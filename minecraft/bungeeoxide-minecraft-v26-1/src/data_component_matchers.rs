@@ -8,11 +8,11 @@ pub struct DataComponentMatchers {
 	pub partial_matchers: Vec<super::DataComponentMatchersPartialMatchersValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::slot_component_array_inline_varint::serialize_bytes(&_0.exact_matchers, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::slot_component_array_inline_varint::serialize_bytes(&value.exact_matchers, output)?;
 	super::data_component_matchers_partial_matchers_value_array_inline_varint::serialize_bytes(
-		&_0.partial_matchers,
+		&value.partial_matchers,
 		output,
 	)?;
 	Ok(())
@@ -20,24 +20,25 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_exactMatchers = super::slot_component_array_inline_varint::deserialize_bytes(input)?;
-	let f_partialMatchers = super::data_component_matchers_partial_matchers_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
+	let exact_matchers = super::slot_component_array_inline_varint::deserialize_bytes(input)?;
+	let partial_matchers =
+		super::data_component_matchers_partial_matchers_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		exact_matchers: f_exactMatchers,
-		partial_matchers: f_partialMatchers,
+		exact_matchers,
+		partial_matchers,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.exact_matchers.len() + _0.partial_matchers.len() * 2
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.exact_matchers.len() + value.partial_matchers.len() * 2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::slot_component_array_inline_varint::size_of_bytes(&_0.exact_matchers)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::slot_component_array_inline_varint::size_of_bytes(&value.exact_matchers)
 		+ super::data_component_matchers_partial_matchers_value_array_inline_varint::size_of_bytes(
-			&_0.partial_matchers,
+			&value.partial_matchers,
 		)
 }
 

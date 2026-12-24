@@ -8,38 +8,41 @@ pub struct BannerPattern<'i> {
 	pub translation_key: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::BannerPattern) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::BannerPattern) -> Ty<'i> {
 	Ty {
-		asset_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.asset_id),
-		translation_key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.translation_key),
+		asset_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.asset_id),
+		translation_key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.translation_key),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.asset_id, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.translation_key, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.asset_id, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(
+		&value.translation_key,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_assetId = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_translationKey =
+	let asset_id = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let translation_key =
 		::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		asset_id: f_assetId,
-		translation_key: f_translationKey,
+		asset_id,
+		translation_key,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.asset_id.len() + _0.translation_key.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.asset_id.len() + value.translation_key.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.asset_id)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.translation_key)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.asset_id)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.translation_key)
 }
 
 pub use self::{

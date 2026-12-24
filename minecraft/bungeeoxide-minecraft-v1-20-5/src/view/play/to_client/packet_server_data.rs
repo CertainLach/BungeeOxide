@@ -8,45 +8,45 @@ pub struct PacketServerData<'i> {
 	pub icon_bytes: ::bungeeoxide_minecraft_v1_7::view::ByteArrayOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketServerData) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketServerData) -> Ty<'i> {
 	Ty {
-		motd: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.motd),
-		icon_bytes: ::bungeeoxide_minecraft_v1_7::view::byte_array_option::view(&_0.icon_bytes),
+		motd: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.motd),
+		icon_bytes: ::bungeeoxide_minecraft_v1_7::view::byte_array_option::view(&value.icon_bytes),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketServerData) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketServerData) -> Ty<'i> {
 	Ty {
-		motd: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.motd),
-		icon_bytes: ::bungeeoxide_minecraft_v1_7::view::byte_array_option::view(&mut _0.icon_bytes),
+		motd: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.motd),
+		icon_bytes: ::bungeeoxide_minecraft_v1_7::view::byte_array_option::view(&mut value.icon_bytes),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.motd, output)?;
-	::bungeeoxide_minecraft_v1_7::view::byte_array_option::serialize_bytes(&_0.icon_bytes, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.motd, output)?;
+	::bungeeoxide_minecraft_v1_7::view::byte_array_option::serialize_bytes(
+		&value.icon_bytes,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_motd = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	let f_iconBytes =
+	let motd = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let icon_bytes =
 		::bungeeoxide_minecraft_v1_7::view::byte_array_option::deserialize_bytes(input)?;
-	Ok(Ty {
-		motd: f_motd,
-		icon_bytes: f_iconBytes,
-	})
+	Ok(Ty { motd, icon_bytes })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.icon_bytes.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.icon_bytes.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.motd)
-		+ ::bungeeoxide_minecraft_v1_7::view::byte_array_option::size_of_bytes(&_0.icon_bytes)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.motd)
+		+ ::bungeeoxide_minecraft_v1_7::view::byte_array_option::size_of_bytes(&value.icon_bytes)
 }
 
 pub use self::{

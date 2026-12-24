@@ -10,20 +10,19 @@ export type Ty = {
 	yaw: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
-	pds$f32be.serialize_bytes(_0.yaw, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
+	pds$f32be.serialize_bytes(value.yaw, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_yaw = pds$f32be.deserialize_bytes(input);
-	return { entityId: f_entityId, yaw: f_yaw };
+	const entityId = pds$varint.deserialize_bytes(input);
+	const yaw = pds$f32be.deserialize_bytes(input);
+	return { entityId, yaw };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
-		pds$f32be.size_of_bytes(_0.yaw);
+export function size_of_bytes(value: Ty): number {
+	return 4 + pds$varint.size_of_bytes(value.entityId);
 }
 
 export {

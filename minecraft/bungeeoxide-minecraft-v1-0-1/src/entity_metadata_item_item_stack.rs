@@ -10,44 +10,33 @@ pub struct EntityMetadataItemItemStack {
 	pub item: super::LegacyItem,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(5);
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.item.id, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.item_count, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.item.damage, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&value.item.id, output)?;
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.item_count, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&value.item.damage, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_id = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_itemCount = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_itemDamage = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_item = super::LegacyItem {
-		id: f_id,
-		damage: f_itemDamage,
+	let mut fixed = input.fixed::<5>()?;
+	let id = fixed.be::<i16>();
+	let item_count = fixed.be::<i8>();
+	let item_damage = fixed.be::<i16>();
+	let item = super::LegacyItem {
+		id,
+		damage: item_damage,
 	};
-	if f_id != f_item.id {
+	if id != item.id {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
-	if f_itemDamage != f_item.damage {
+	if item_damage != item.damage {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
-	Ok(Ty {
-		item_count: f_itemCount,
-		item: f_item,
-	})
+	Ok(Ty { item_count, item })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.item.id)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.item_count)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.item.damage)
-}
-
-pub use self::{
-	deserialize_bytes as deserialize, serialize_bytes as serialize,
-	size_of_bytes as size_of,
-};
+pub use self::{deserialize_bytes as deserialize, serialize_bytes as serialize};
 
 pub type Ty = EntityMetadataItemItemStack;

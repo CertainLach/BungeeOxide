@@ -38,8 +38,6 @@
     -biomes: field() => array(Count: varint) => varint;
     ~chunkData: nested change
     ~blockEntities: nested change
-~ play::toClient::packet_multi_block_change [FieldsRetypedNested]
-    ~chunkCoordinates: nested change
 ~ play::toClient::packet_tile_entity_data [FieldsRetypedScalar]
     ~action: field() => u8; -> field() => BlockEntityType;
 = play::toClient::packet_world_particles (references changed)

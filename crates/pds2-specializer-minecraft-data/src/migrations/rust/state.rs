@@ -181,11 +181,11 @@ impl Gen<'_> {
 			(true, ..) => quote!($pattern => $(layout::block(code))),
 			(_, false, _) => quote!($pattern(_) => $(layout::block(code))),
 			(_, _, true) => {
-				code.insert(0, quote!(let _0 = &**p;));
+				code.insert(0, quote!(let value = &**p;));
 				quote!($pattern(p) => $(layout::block(code)))
 			}
 			(_, _, false) => {
-				code.insert(0, quote!(let _0 = p;));
+				code.insert(0, quote!(let value = p;));
 				quote!($pattern(p) => $(layout::block(code)))
 			}
 		})

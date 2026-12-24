@@ -15,38 +15,32 @@ export type Ty = {
 	canDestroyBlocksInCreative: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$SlotComponent_tool_rules_Value_array_inline_varint.serialize_bytes(
-		_0.rules,
+		value.rules,
 		output,
 	);
-	pds$f32be.serialize_bytes(_0.defaultMiningSpeed, output);
-	pds$varint.serialize_bytes(_0.damagePerBlock, output);
-	pds$bool.serialize_bytes(_0.canDestroyBlocksInCreative, output);
+	pds$f32be.serialize_bytes(value.defaultMiningSpeed, output);
+	pds$varint.serialize_bytes(value.damagePerBlock, output);
+	pds$bool.serialize_bytes(value.canDestroyBlocksInCreative, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_rules = pds$SlotComponent_tool_rules_Value_array_inline_varint.deserialize_bytes(
+	const rules = pds$SlotComponent_tool_rules_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	const f_defaultMiningSpeed = pds$f32be.deserialize_bytes(input);
-	const f_damagePerBlock = pds$varint.deserialize_bytes(input);
-	const f_canDestroyBlocksInCreative = pds$bool.deserialize_bytes(input);
-	return {
-		rules: f_rules,
-		defaultMiningSpeed: f_defaultMiningSpeed,
-		damagePerBlock: f_damagePerBlock,
-		canDestroyBlocksInCreative: f_canDestroyBlocksInCreative,
-	};
+	const defaultMiningSpeed = pds$f32be.deserialize_bytes(input);
+	const damagePerBlock = pds$varint.deserialize_bytes(input);
+	const canDestroyBlocksInCreative = pds$bool.deserialize_bytes(input);
+	return { rules, defaultMiningSpeed, damagePerBlock, canDestroyBlocksInCreative };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$SlotComponent_tool_rules_Value_array_inline_varint.size_of_bytes(
-		_0.rules,
-	) +
-		pds$f32be.size_of_bytes(_0.defaultMiningSpeed) +
-		pds$varint.size_of_bytes(_0.damagePerBlock) +
-		pds$bool.size_of_bytes(_0.canDestroyBlocksInCreative);
+export function size_of_bytes(value: Ty): number {
+	return 5 +
+		pds$SlotComponent_tool_rules_Value_array_inline_varint.size_of_bytes(
+			value.rules,
+		) +
+		pds$varint.size_of_bytes(value.damagePerBlock);
 }
 
 export {

@@ -359,8 +359,8 @@ impl Gen<'_> {
 			let value = self.field_value(c.action, &place, b_ty)?;
 			let bind = match (mentions_self(&layout::text(&value)), a_boxed) {
 				(false, _) => quote!(),
-				(true, true) => quote!(let _0 = &*p;),
-				(true, false) => quote!(let _0 = &p;),
+				(true, true) => quote!(let value = &*p;),
+				(true, false) => quote!(let value = &p;),
 			};
 			let value = if b_boxed { quote!(Box::new($value)) } else { value };
 			let pattern = quote!(($(key(c.key)), $(&old_ty)::$(self.names.variant(old, a.as_str()))(p))$guard);

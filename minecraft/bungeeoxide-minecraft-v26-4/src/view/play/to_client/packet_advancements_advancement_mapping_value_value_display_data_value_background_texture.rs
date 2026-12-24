@@ -12,16 +12,16 @@ pub enum PacketAdvancementsAdvancementMappingValueValueDisplayDataValueBackgroun
 	Default(::bungeeoxide_minecraft_root::U8),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::V1(_) => "v1",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag<'i>(_0: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::U8) {
+pub fn debug_assert_tag<'i>(value: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::U8) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::V1(_) => *__tag == 1_u8,
 			Ty::Default(_) => true,
 		},
@@ -29,8 +29,8 @@ pub fn debug_assert_tag<'i>(_0: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::U
 	);
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketAdvancementsAdvancementMappingValueValueDisplayDataValueBackgroundTexture) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketAdvancementsAdvancementMappingValueValueDisplayDataValueBackgroundTexture) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::PacketAdvancementsAdvancementMappingValueValueDisplayDataValueBackgroundTexture::V1(__v) => {
 			Ty::V1(::bungeeoxide_minecraft_root::view::pstring_varint::view(__v))
 		}
@@ -40,35 +40,31 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketAdvan
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::V1(__v) => {
-			::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(__v, output)
-		}
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V1(v) => ::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(v, output)?,
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	let __tag = args.flags_has_background_texture;
-	match *__tag {
-		1_u8 => Ok(Ty::V1(::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(
-			input,
-		)?)),
-		_ => Ok(Ty::Default(*__tag)),
-	}
+	Ok(match *args.flags_has_background_texture {
+		1 => Ty::V1(::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?),
+		_ => Ty::Default(*args.flags_has_background_texture),
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::V1(__v) => 1 + __v.len(),
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::V1(v) => 1 + v.len(),
 		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(__v),
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::V1(v) => ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

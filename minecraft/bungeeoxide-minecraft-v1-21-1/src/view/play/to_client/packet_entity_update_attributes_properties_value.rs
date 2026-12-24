@@ -9,20 +9,20 @@ pub struct PacketEntityUpdateAttributesPropertiesValue<'i> {
 	pub modifiers: super::PacketEntityUpdateAttributesPropertiesValueModifiersValueArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketEntityUpdateAttributesPropertiesValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketEntityUpdateAttributesPropertiesValue) -> Ty<'i> {
 	Ty {
-		key: ::core::clone::Clone::clone(&_0.key),
-		value: ::core::clone::Clone::clone(&_0.value),
-		modifiers: super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::view(&_0.modifiers),
+		key: ::core::clone::Clone::clone(&value.key),
+		value: ::core::clone::Clone::clone(&value.value),
+		modifiers: super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::view(&value.modifiers),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(10, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_20_5::attribute_id::serialize_bytes(&_0.key, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_20_5::attribute_id::serialize_bytes(&value.key, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&value.value, output)?;
 	super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::serialize_bytes(
-		&_0.modifiers,
+		&value.modifiers,
 		output,
 	)?;
 	Ok(())
@@ -30,27 +30,28 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(10)?;
-	let f_key = ::bungeeoxide_minecraft_v1_20_5::attribute_id::deserialize_bytes(input)?;
-	let f_value = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_modifiers = super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
+	let key = ::bungeeoxide_minecraft_v1_20_5::attribute_id::deserialize_bytes(input)?;
+	let value = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let modifiers =
+		super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		key: f_key,
-		value: f_value,
-		modifiers: f_modifiers,
+		key,
+		value,
+		modifiers,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	10 + _0.modifiers.len() * 10
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	10 + value.modifiers.len() * 10
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_20_5::attribute_id::size_of_bytes(&_0.key)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.value)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_v1_20_5::attribute_id::size_of_bytes(&value.key)
 		+ super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::size_of_bytes(
-			&_0.modifiers,
+			&value.modifiers,
 		)
 }
 

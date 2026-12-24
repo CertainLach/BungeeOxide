@@ -13,16 +13,18 @@ pub struct PacketMapChunk {
 	pub block_entities: Vec<::bungeeoxide_minecraft_root::Nbt>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(14, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.ground_up, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.bit_map, output)?;
-	::bungeeoxide_minecraft_root::nbt::serialize_bytes(&_0.heightmaps, output)?;
-	super::packet_map_chunk_chunk_data::serialize_bytes(&_0.chunk_data, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(14, || estimate_bytes(value));
+	output.fixed::<9>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.z);
+		fixed.bool(value.ground_up);
+	});
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.bit_map, output)?;
+	::bungeeoxide_minecraft_root::nbt::serialize_bytes(&value.heightmaps, output)?;
+	super::packet_map_chunk_chunk_data::serialize_bytes(&value.chunk_data, output)?;
 	::bungeeoxide_minecraft_root::nbt_array_inline_varint::serialize_bytes(
-		&_0.block_entities,
+		&value.block_entities,
 		output,
 	)?;
 	Ok(())
@@ -30,37 +32,36 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(14)?;
-	let f_x = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_groundUp = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_bitMap = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_heightmaps = ::bungeeoxide_minecraft_root::nbt::deserialize_bytes(input)?;
-	let f_chunkData = super::packet_map_chunk_chunk_data::deserialize_bytes(input)?;
-	let f_blockEntities =
+	let mut fixed = input.fixed::<9>()?;
+	let x = fixed.be::<i32>();
+	let z = fixed.be::<i32>();
+	let ground_up = fixed.bool();
+	let bit_map = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let heightmaps = ::bungeeoxide_minecraft_root::nbt::deserialize_bytes(input)?;
+	let chunk_data = super::packet_map_chunk_chunk_data::deserialize_bytes(input)?;
+	let block_entities =
 		::bungeeoxide_minecraft_root::nbt_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		x: f_x,
-		z: f_z,
-		ground_up: f_groundUp,
-		bit_map: f_bitMap,
-		heightmaps: f_heightmaps,
-		chunk_data: f_chunkData,
-		block_entities: f_blockEntities,
+		x,
+		z,
+		ground_up,
+		bit_map,
+		heightmaps,
+		chunk_data,
+		block_entities,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	14 + _0.block_entities.len() * 3
+pub fn estimate_bytes(value: &Ty) -> usize {
+	14 + value.block_entities.len() * 3
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.ground_up)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.bit_map)
-		+ ::bungeeoxide_minecraft_root::nbt::size_of_bytes(&_0.heightmaps)
-		+ super::packet_map_chunk_chunk_data::size_of_bytes(&_0.chunk_data)
-		+ ::bungeeoxide_minecraft_root::nbt_array_inline_varint::size_of_bytes(&_0.block_entities)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	9
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.bit_map)
+		+ ::bungeeoxide_minecraft_root::nbt::size_of_bytes(&value.heightmaps)
+		+ super::packet_map_chunk_chunk_data::size_of_bytes(&value.chunk_data)
+		+ ::bungeeoxide_minecraft_root::nbt_array_inline_varint::size_of_bytes(&value.block_entities)
 }
 
 pub use self::{

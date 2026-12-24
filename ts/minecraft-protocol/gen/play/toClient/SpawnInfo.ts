@@ -24,54 +24,50 @@ export type Ty = {
 	seaLevel: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.dimension, output);
-	pds$pstring_varint.serialize_bytes(_0.name, output);
-	pds$i64be.serialize_bytes(_0.hashedSeed, output);
-	pds$play$toClient$SpawnInfo_gamemode.serialize_bytes(_0.gamemode, output);
-	pds$u8.serialize_bytes(_0.previousGamemode, output);
-	pds$bool.serialize_bytes(_0.isDebug, output);
-	pds$bool.serialize_bytes(_0.isFlat, output);
-	pds$GlobalPos_option.serialize_bytes(_0.death, output);
-	pds$varint.serialize_bytes(_0.portalCooldown, output);
-	pds$varint.serialize_bytes(_0.seaLevel, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.dimension, output);
+	pds$pstring_varint.serialize_bytes(value.name, output);
+	pds$i64be.serialize_bytes(value.hashedSeed, output);
+	pds$play$toClient$SpawnInfo_gamemode.serialize_bytes(value.gamemode, output);
+	pds$u8.serialize_bytes(value.previousGamemode, output);
+	pds$bool.serialize_bytes(value.isDebug, output);
+	pds$bool.serialize_bytes(value.isFlat, output);
+	pds$GlobalPos_option.serialize_bytes(value.death, output);
+	pds$varint.serialize_bytes(value.portalCooldown, output);
+	pds$varint.serialize_bytes(value.seaLevel, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_dimension = pds$varint.deserialize_bytes(input);
-	const f_name = pds$pstring_varint.deserialize_bytes(input);
-	const f_hashedSeed = pds$i64be.deserialize_bytes(input);
-	const f_gamemode = pds$play$toClient$SpawnInfo_gamemode.deserialize_bytes(input);
-	const f_previousGamemode = pds$u8.deserialize_bytes(input);
-	const f_isDebug = pds$bool.deserialize_bytes(input);
-	const f_isFlat = pds$bool.deserialize_bytes(input);
-	const f_death = pds$GlobalPos_option.deserialize_bytes(input);
-	const f_portalCooldown = pds$varint.deserialize_bytes(input);
-	const f_seaLevel = pds$varint.deserialize_bytes(input);
+	const dimension = pds$varint.deserialize_bytes(input);
+	const name = pds$pstring_varint.deserialize_bytes(input);
+	const hashedSeed = pds$i64be.deserialize_bytes(input);
+	const gamemode = pds$play$toClient$SpawnInfo_gamemode.deserialize_bytes(input);
+	const previousGamemode = pds$u8.deserialize_bytes(input);
+	const isDebug = pds$bool.deserialize_bytes(input);
+	const isFlat = pds$bool.deserialize_bytes(input);
+	const death = pds$GlobalPos_option.deserialize_bytes(input);
+	const portalCooldown = pds$varint.deserialize_bytes(input);
+	const seaLevel = pds$varint.deserialize_bytes(input);
 	return {
-		dimension: f_dimension,
-		name: f_name,
-		hashedSeed: f_hashedSeed,
-		gamemode: f_gamemode,
-		previousGamemode: f_previousGamemode,
-		isDebug: f_isDebug,
-		isFlat: f_isFlat,
-		death: f_death,
-		portalCooldown: f_portalCooldown,
-		seaLevel: f_seaLevel,
+		dimension,
+		name,
+		hashedSeed,
+		gamemode,
+		previousGamemode,
+		isDebug,
+		isFlat,
+		death,
+		portalCooldown,
+		seaLevel,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.dimension) +
-		pds$pstring_varint.size_of_bytes(_0.name) +
-		pds$i64be.size_of_bytes(_0.hashedSeed) +
-		pds$play$toClient$SpawnInfo_gamemode.size_of_bytes(_0.gamemode) +
-		pds$u8.size_of_bytes(_0.previousGamemode) +
-		pds$bool.size_of_bytes(_0.isDebug) + pds$bool.size_of_bytes(_0.isFlat) +
-		pds$GlobalPos_option.size_of_bytes(_0.death) +
-		pds$varint.size_of_bytes(_0.portalCooldown) +
-		pds$varint.size_of_bytes(_0.seaLevel);
+export function size_of_bytes(value: Ty): number {
+	return 12 + pds$varint.size_of_bytes(value.dimension) +
+		pds$pstring_varint.size_of_bytes(value.name) +
+		pds$GlobalPos_option.size_of_bytes(value.death) +
+		pds$varint.size_of_bytes(value.portalCooldown) +
+		pds$varint.size_of_bytes(value.seaLevel);
 }
 
 export {

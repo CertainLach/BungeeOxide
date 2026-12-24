@@ -8,37 +8,37 @@ pub struct PacketTabComplete<'i> {
 	pub text: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_server::PacketTabComplete) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_server::PacketTabComplete) -> Ty<'i> {
 	Ty {
-		transaction_id: ::core::clone::Clone::clone(&_0.transaction_id),
-		text: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.text),
+		transaction_id: ::core::clone::Clone::clone(&value.transaction_id),
+		text: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.text),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.transaction_id, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.text, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.transaction_id, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.text, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_transactionId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_text = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let transaction_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let text = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		transaction_id: f_transactionId,
-		text: f_text,
+		transaction_id,
+		text,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.text.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.text.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.transaction_id)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.text)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.transaction_id)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.text)
 }
 
 pub use self::{

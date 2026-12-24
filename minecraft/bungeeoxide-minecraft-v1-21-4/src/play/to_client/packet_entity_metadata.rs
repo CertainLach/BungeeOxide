@@ -8,30 +8,30 @@ pub struct PacketEntityMetadata {
 	pub metadata: Vec<super::super::super::EntityMetadataEntry>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	super::super::super::entity_metadata::serialize_bytes(&_0.metadata, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	super::super::super::entity_metadata::serialize_bytes(&value.metadata, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>> {
 	input.expect(2)?;
-	let f_entityId = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
-	let f_metadata = super::super::super::entity_metadata::deserialize_bytes(input)?;
+	let entity_id = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
+	let metadata = super::super::super::entity_metadata::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		metadata: f_metadata,
+		entity_id,
+		metadata,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.metadata.len() * 2
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.metadata.len() * 2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ super::super::super::entity_metadata::size_of_bytes(&_0.metadata)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ super::super::super::entity_metadata::size_of_bytes(&value.metadata)
 }
 
 pub use self::{

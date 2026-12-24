@@ -11,8 +11,8 @@ export type Ty =
 	| { kind: "override"; value: pds$anonymousNbt.Ty }
 	| { kind: "default_"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "default":
 			return 0;
 		case "hidden":
@@ -20,53 +20,52 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "override":
 			return 2;
 		case "default_":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "default":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "hidden":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "override":
-			pds$anonymousNbt.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(2, output);
+			pds$anonymousNbt.serialize_bytes(value.value, output);
+			break;
 		case "default_":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "default" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "default" };
+		case 1:
+			return { kind: "hidden" };
+		case 2:
+			return { kind: "override", value: pds$anonymousNbt.deserialize_bytes(input) };
+		default:
+			return { kind: "default_", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "hidden" };
-	}
-	if (__tag === 2) {
-		return {
-			kind: "override",
-			value: pds$anonymousNbt.deserialize_bytes(input),
-		};
-	}
-	return { kind: "default_", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "hidden":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "override":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of_bytes(_0.value);
+			return 1 + pds$anonymousNbt.size_of_bytes(value.value);
 		case "default_":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

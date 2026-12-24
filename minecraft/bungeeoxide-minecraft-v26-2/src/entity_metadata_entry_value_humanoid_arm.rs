@@ -9,54 +9,55 @@ pub enum EntityMetadataEntryValueHumanoidArm {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Left => "left",
 		Ty::Right => "right",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::Left => 0_i32,
 		Ty::Right => 1_i32,
 		Ty::Default(__t) => *__t,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::Left => Ok(()),
-		Ty::Right => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Left => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::Right => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::Left),
-		1_i32 => Ok(Ty::Right),
-		__tagv => Ok(Ty::Default(__tagv)),
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::Left,
+		1 => Ty::Right,
+		_ => Ty::Default(tag),
+	})
+}
+
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Left => 1,
+		Ty::Right => 1,
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Left | Ty::Right | Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Left => 1,
+		Ty::Right => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::Left => 0,
-			Ty::Right => 0,
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

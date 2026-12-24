@@ -11,27 +11,27 @@ export type Ty = {
 	pattern: pds$play$toClient$SlotDisplay_smithing_trim_pattern.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.base, output);
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.material, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.base, output);
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.material, output);
 	pds$play$toClient$SlotDisplay_smithing_trim_pattern.serialize_bytes(
-		_0.pattern,
+		value.pattern,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_base = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	const f_material = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	const f_pattern = pds$play$toClient$SlotDisplay_smithing_trim_pattern.deserialize_bytes(input);
-	return { base: f_base, material: f_material, pattern: f_pattern };
+	const base = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	const material = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	const pattern = pds$play$toClient$SlotDisplay_smithing_trim_pattern.deserialize_bytes(input);
+	return { base, material, pattern };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$SlotDisplay.size_of_bytes(_0.base) +
-		pds$play$toClient$SlotDisplay.size_of_bytes(_0.material) +
+export function size_of_bytes(value: Ty): number {
+	return pds$play$toClient$SlotDisplay.size_of_bytes(value.base) +
+		pds$play$toClient$SlotDisplay.size_of_bytes(value.material) +
 		pds$play$toClient$SlotDisplay_smithing_trim_pattern.size_of_bytes(
-			_0.pattern,
+			value.pattern,
 		);
 }
 

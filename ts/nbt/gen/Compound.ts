@@ -3,36 +3,41 @@
 // deno-lint-ignore-file
 import * as pds$Entry from "./Entry.ts";
 import * as pds$u8 from "./u8.ts";
-import type { Input, Output } from "../pds.ts";
+import { errors, type Input, type Output } from "../pds.ts";
 
 export type Ty = Array<pds$Entry.Ty>;
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	for (const e of _0) {
-		pds$Entry.serialize_bytes(e, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	for (const item of value) {
+		const start = output.length;
+		pds$Entry.serialize_bytes(item, output);
+		if (output.as_bytes()[start] === 0) {
+			throw new errors.InvalidLength.Error();
+		}
 	}
-	pds$u8.serialize_bytes(0, output);
+	output.write_byte(0);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const out: Array<pds$Entry.Ty> = [];
+	const items: Array<pds$Entry.Ty> = [];
 	for (;;) {
 		const at = input.offset;
 		if (pds$u8.deserialize_bytes(input) === 0) {
 			break;
 		}
 		input.rewind(at);
-		out.push(pds$Entry.deserialize_bytes(input));
+		items.push(pds$Entry.deserialize_bytes(input));
 	}
-	return out;
+	return items;
 }
 
-export function size_of_bytes(_0: Ty): number {
-	let n = pds$u8.size_of_bytes(0);
-	for (const e of _0) {
-		n += pds$Entry.size_of_bytes(e);
+export function size_of_bytes(value: Ty): number {
+	let size = 0;
+	for (const item of value) {
+		size += pds$Entry.size_of_bytes(item);
 	}
-	return n;
+	size += 1;
+	return size;
 }
 
 export {

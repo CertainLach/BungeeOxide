@@ -25,77 +25,82 @@ export type Ty = {
 	blockLight: Array<Uint8Array>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i32be.serialize_bytes(_0.x, output);
-	pds$i32be.serialize_bytes(_0.z, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i32be.serialize_bytes(value.x, output);
+	pds$i32be.serialize_bytes(value.z, output);
 	pds$play$toClient$packet_map_chunk_heightmaps_Value_array_inline_varint.serialize_bytes(
-		_0.heightmaps,
+		value.heightmaps,
 		output,
 	);
-	pds$buffer_inline_varint.serialize_bytes(_0.chunkData, output);
+	pds$buffer_inline_varint.serialize_bytes(value.chunkData, output);
 	pds$chunkBlockEntity_array_inline_varint.serialize_bytes(
-		_0.blockEntities,
+		value.blockEntities,
 		output,
 	);
-	pds$i64be_array_inline_varint.serialize_bytes(_0.skyLightMask, output);
-	pds$i64be_array_inline_varint.serialize_bytes(_0.blockLightMask, output);
-	pds$i64be_array_inline_varint.serialize_bytes(_0.emptySkyLightMask, output);
+	pds$i64be_array_inline_varint.serialize_bytes(value.skyLightMask, output);
+	pds$i64be_array_inline_varint.serialize_bytes(value.blockLightMask, output);
 	pds$i64be_array_inline_varint.serialize_bytes(
-		_0.emptyBlockLightMask,
+		value.emptySkyLightMask,
+		output,
+	);
+	pds$i64be_array_inline_varint.serialize_bytes(
+		value.emptyBlockLightMask,
 		output,
 	);
 	pds$u8_array_inline_varint_array_inline_varint.serialize_bytes(
-		_0.skyLight,
+		value.skyLight,
 		output,
 	);
 	pds$u8_array_inline_varint_array_inline_varint.serialize_bytes(
-		_0.blockLight,
+		value.blockLight,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_x = pds$i32be.deserialize_bytes(input);
-	const f_z = pds$i32be.deserialize_bytes(input);
-	const f_heightmaps = pds$play$toClient$packet_map_chunk_heightmaps_Value_array_inline_varint.deserialize_bytes(
+	const x = pds$i32be.deserialize_bytes(input);
+	const z = pds$i32be.deserialize_bytes(input);
+	const heightmaps = pds$play$toClient$packet_map_chunk_heightmaps_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	const f_chunkData = pds$buffer_inline_varint.deserialize_bytes(input);
-	const f_blockEntities = pds$chunkBlockEntity_array_inline_varint.deserialize_bytes(input);
-	const f_skyLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
-	const f_blockLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
-	const f_emptySkyLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
-	const f_emptyBlockLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
-	const f_skyLight = pds$u8_array_inline_varint_array_inline_varint.deserialize_bytes(input);
-	const f_blockLight = pds$u8_array_inline_varint_array_inline_varint.deserialize_bytes(input);
+	const chunkData = pds$buffer_inline_varint.deserialize_bytes(input);
+	const blockEntities = pds$chunkBlockEntity_array_inline_varint.deserialize_bytes(input);
+	const skyLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
+	const blockLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
+	const emptySkyLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
+	const emptyBlockLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
+	const skyLight = pds$u8_array_inline_varint_array_inline_varint.deserialize_bytes(input);
+	const blockLight = pds$u8_array_inline_varint_array_inline_varint.deserialize_bytes(input);
 	return {
-		x: f_x,
-		z: f_z,
-		heightmaps: f_heightmaps,
-		chunkData: f_chunkData,
-		blockEntities: f_blockEntities,
-		skyLightMask: f_skyLightMask,
-		blockLightMask: f_blockLightMask,
-		emptySkyLightMask: f_emptySkyLightMask,
-		emptyBlockLightMask: f_emptyBlockLightMask,
-		skyLight: f_skyLight,
-		blockLight: f_blockLight,
+		x,
+		z,
+		heightmaps,
+		chunkData,
+		blockEntities,
+		skyLightMask,
+		blockLightMask,
+		emptySkyLightMask,
+		emptyBlockLightMask,
+		skyLight,
+		blockLight,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$i32be.size_of_bytes(_0.x) + pds$i32be.size_of_bytes(_0.z) +
+export function size_of_bytes(value: Ty): number {
+	return 8 +
 		pds$play$toClient$packet_map_chunk_heightmaps_Value_array_inline_varint.size_of_bytes(
-			_0.heightmaps,
+			value.heightmaps,
 		) +
-		pds$buffer_inline_varint.size_of_bytes(_0.chunkData) +
-		pds$chunkBlockEntity_array_inline_varint.size_of_bytes(_0.blockEntities) +
-		pds$i64be_array_inline_varint.size_of_bytes(_0.skyLightMask) +
-		pds$i64be_array_inline_varint.size_of_bytes(_0.blockLightMask) +
-		pds$i64be_array_inline_varint.size_of_bytes(_0.emptySkyLightMask) +
-		pds$i64be_array_inline_varint.size_of_bytes(_0.emptyBlockLightMask) +
-		pds$u8_array_inline_varint_array_inline_varint.size_of_bytes(_0.skyLight) +
-		pds$u8_array_inline_varint_array_inline_varint.size_of_bytes(_0.blockLight);
+		pds$buffer_inline_varint.size_of_bytes(value.chunkData) +
+		pds$chunkBlockEntity_array_inline_varint.size_of_bytes(value.blockEntities) +
+		pds$i64be_array_inline_varint.size_of_bytes(value.skyLightMask) +
+		pds$i64be_array_inline_varint.size_of_bytes(value.blockLightMask) +
+		pds$i64be_array_inline_varint.size_of_bytes(value.emptySkyLightMask) +
+		pds$i64be_array_inline_varint.size_of_bytes(value.emptyBlockLightMask) +
+		pds$u8_array_inline_varint_array_inline_varint.size_of_bytes(value.skyLight) +
+		pds$u8_array_inline_varint_array_inline_varint.size_of_bytes(
+			value.blockLight,
+		);
 }
 
 export {

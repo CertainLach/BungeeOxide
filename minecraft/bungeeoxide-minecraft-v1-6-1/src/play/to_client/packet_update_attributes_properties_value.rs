@@ -8,30 +8,26 @@ pub struct PacketUpdateAttributesPropertiesValue {
 	pub value: ::bungeeoxide_minecraft_root::F64be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(10, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.key, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.key, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&value.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_key = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_value = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	Ok(Ty {
-		key: f_key,
-		value: f_value,
-	})
+	let key = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let value = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	Ok(Ty { key, value })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	10 + _0.key.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	10 + value.key.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.key)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.value)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8 + ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.key)
 }
 
 pub use self::{

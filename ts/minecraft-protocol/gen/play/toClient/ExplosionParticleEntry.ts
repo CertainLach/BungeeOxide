@@ -10,20 +10,20 @@ export type Ty = {
 	weight: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$play$toClient$ExplosionParticleInfo.serialize_bytes(_0.data, output);
-	pds$varint.serialize_bytes(_0.weight, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$play$toClient$ExplosionParticleInfo.serialize_bytes(value.data, output);
+	pds$varint.serialize_bytes(value.weight, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_data = pds$play$toClient$ExplosionParticleInfo.deserialize_bytes(input);
-	const f_weight = pds$varint.deserialize_bytes(input);
-	return { data: f_data, weight: f_weight };
+	const data = pds$play$toClient$ExplosionParticleInfo.deserialize_bytes(input);
+	const weight = pds$varint.deserialize_bytes(input);
+	return { data, weight };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$ExplosionParticleInfo.size_of_bytes(_0.data) +
-		pds$varint.size_of_bytes(_0.weight);
+export function size_of_bytes(value: Ty): number {
+	return pds$play$toClient$ExplosionParticleInfo.size_of_bytes(value.data) +
+		pds$varint.size_of_bytes(value.weight);
 }
 
 export {

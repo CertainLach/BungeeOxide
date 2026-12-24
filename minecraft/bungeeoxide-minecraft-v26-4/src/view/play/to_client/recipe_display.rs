@@ -12,8 +12,8 @@ pub enum RecipeDisplay<'i> {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::CraftingShapeless(_) => "crafting_shapeless",
 		Ty::CraftingShaped(_) => "crafting_shaped",
 		Ty::Furnace(_) => "furnace",
@@ -23,8 +23,8 @@ pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
 	}
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::CraftingShapeless(_) => 0_i32,
 		Ty::CraftingShaped(_) => 1_i32,
 		Ty::Furnace(_) => 2_i32,
@@ -34,8 +34,8 @@ pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::RecipeDisplay) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::RecipeDisplay) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::RecipeDisplay::CraftingShapeless(__v) => {
 			Ty::CraftingShapeless(Box::new(super::recipe_display_crafting_shapeless::view(__v)))
 		}
@@ -57,8 +57,8 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::RecipeDispl
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::RecipeDisplay) -> Ty<'i> {
-	match _0 {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::RecipeDisplay) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::RecipeDisplay::CraftingShapeless(__v) => {
 			Ty::CraftingShapeless(Box::new(super::recipe_display_crafting_shapeless::into_view(__v)))
 		}
@@ -80,68 +80,73 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Re
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::CraftingShapeless(__v) => {
-			super::recipe_display_crafting_shapeless::serialize_bytes(__v, output)
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::CraftingShapeless(v) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			super::recipe_display_crafting_shapeless::serialize_bytes(v, output)?;
 		}
-		Ty::CraftingShaped(__v) => {
-			super::recipe_display_crafting_shaped::serialize_bytes(__v, output)
+		Ty::CraftingShaped(v) => {
+			output.reserve(6);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			super::recipe_display_crafting_shaped::serialize_bytes(v, output)?;
 		}
-		Ty::Furnace(__v) => super::recipe_display_furnace::serialize_bytes(__v, output),
-		Ty::Stonecutter(__v) => super::recipe_display_stonecutter::serialize_bytes(__v, output),
-		Ty::Smithing(__v) => super::recipe_display_smithing::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+		Ty::Furnace(v) => {
+			output.reserve(10);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			super::recipe_display_furnace::serialize_bytes(v, output)?;
+		}
+		Ty::Stonecutter(v) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?;
+			super::recipe_display_stonecutter::serialize_bytes(v, output)?;
+		}
+		Ty::Smithing(v) => {
+			output.reserve(6);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?;
+			super::recipe_display_smithing::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::CraftingShapeless(
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::CraftingShapeless(
 			Box::new(super::recipe_display_crafting_shapeless::deserialize_bytes(input)?),
-		)),
-		1_i32 => Ok(Ty::CraftingShaped(
-			Box::new(super::recipe_display_crafting_shaped::deserialize_bytes(input)?),
-		)),
-		2_i32 => {
-			Ok(Ty::Furnace(Box::new(super::recipe_display_furnace::deserialize_bytes(input)?)))
-		}
-		3_i32 => Ok(Ty::Stonecutter(
-			Box::new(super::recipe_display_stonecutter::deserialize_bytes(input)?),
-		)),
-		4_i32 => Ok(Ty::Smithing(
-			Box::new(super::recipe_display_smithing::deserialize_bytes(input)?),
-		)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+		),
+		1 => Ty::CraftingShaped(Box::new(super::recipe_display_crafting_shaped::deserialize_bytes(input)?)),
+		2 => Ty::Furnace(Box::new(super::recipe_display_furnace::deserialize_bytes(input)?)),
+		3 => Ty::Stonecutter(Box::new(super::recipe_display_stonecutter::deserialize_bytes(input)?)),
+		4 => Ty::Smithing(Box::new(super::recipe_display_smithing::deserialize_bytes(input)?)),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::CraftingShapeless(__v) => 1 + super::recipe_display_crafting_shapeless::estimate_bytes(__v),
-		Ty::CraftingShaped(__v) => 1 + super::recipe_display_crafting_shaped::estimate_bytes(__v),
-		Ty::Furnace(__v) => 1 + super::recipe_display_furnace::estimate_bytes(__v),
-		Ty::Stonecutter(__v) => 1 + super::recipe_display_stonecutter::estimate_bytes(__v),
-		Ty::Smithing(__v) => 1 + super::recipe_display_smithing::estimate_bytes(__v),
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::CraftingShapeless(v) => 1 + super::recipe_display_crafting_shapeless::estimate_bytes(v),
+		Ty::CraftingShaped(v) => 1 + super::recipe_display_crafting_shaped::estimate_bytes(v),
+		Ty::Furnace(v) => 1 + super::recipe_display_furnace::estimate_bytes(v),
+		Ty::Stonecutter(v) => 1 + super::recipe_display_stonecutter::estimate_bytes(v),
+		Ty::Smithing(v) => 1 + super::recipe_display_smithing::estimate_bytes(v),
 		Ty::Default(_) => 1,
 	}
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::CraftingShapeless(__v) => {
-				super::recipe_display_crafting_shapeless::size_of_bytes(__v)
-			}
-			Ty::CraftingShaped(__v) => super::recipe_display_crafting_shaped::size_of_bytes(__v),
-			Ty::Furnace(__v) => super::recipe_display_furnace::size_of_bytes(__v),
-			Ty::Stonecutter(__v) => super::recipe_display_stonecutter::size_of_bytes(__v),
-			Ty::Smithing(__v) => super::recipe_display_smithing::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::CraftingShapeless(v) => 1 + super::recipe_display_crafting_shapeless::size_of_bytes(v),
+		Ty::CraftingShaped(v) => 1 + super::recipe_display_crafting_shaped::size_of_bytes(v),
+		Ty::Furnace(v) => 1 + super::recipe_display_furnace::size_of_bytes(v),
+		Ty::Stonecutter(v) => 1 + super::recipe_display_stonecutter::size_of_bytes(v),
+		Ty::Smithing(v) => 1 + super::recipe_display_smithing::size_of_bytes(v),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+	}
 }
 
 pub use self::{

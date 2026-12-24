@@ -9,30 +9,29 @@ pub struct SlotDisplaySmithingTrim {
 	pub pattern: super::SlotDisplaySmithingTrimPattern,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(3);
-	super::slot_display::serialize_guarded_bytes(&_0.base, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.material, output)?;
-	super::slot_display_smithing_trim_pattern::serialize_bytes(&_0.pattern, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	super::slot_display::serialize_guarded_bytes(&value.base, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.material, output)?;
+	super::slot_display_smithing_trim_pattern::serialize_bytes(&value.pattern, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(3)?;
-	let f_base = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_material = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_pattern = super::slot_display_smithing_trim_pattern::deserialize_bytes(input)?;
+	input.expect(1)?;
+	let base = super::slot_display::deserialize_guarded_bytes(input)?;
+	let material = super::slot_display::deserialize_guarded_bytes(input)?;
+	let pattern = super::slot_display_smithing_trim_pattern::deserialize_bytes(input)?;
 	Ok(Ty {
-		base: f_base,
-		material: f_material,
-		pattern: f_pattern,
+		base,
+		material,
+		pattern,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::slot_display::size_of_bytes(&_0.base)
-		+ super::slot_display::size_of_bytes(&_0.material)
-		+ super::slot_display_smithing_trim_pattern::size_of_bytes(&_0.pattern)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::slot_display::size_of_bytes(&value.base)
+		+ super::slot_display::size_of_bytes(&value.material)
+		+ super::slot_display_smithing_trim_pattern::size_of_bytes(&value.pattern)
 }
 
 pub use self::{

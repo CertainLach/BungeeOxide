@@ -10,38 +10,33 @@ pub struct PacketMapColumnsDefault {
 	pub data: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.rows, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.data, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	output.fixed::<3>(|fixed| {
+		fixed.be(value.rows);
+		fixed.be(value.x);
+		fixed.be(value.y);
+	});
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_rows = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_data = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		rows: f_rows,
-		x: f_x,
-		y: f_y,
-		data: f_data,
-	})
+	let mut fixed = input.fixed::<3>()?;
+	let rows = fixed.be::<i8>();
+	let x = fixed.be::<i8>();
+	let y = fixed.be::<i8>();
+	let data = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	Ok(Ty { rows, x, y, data })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	4 + _0.data.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	4 + value.data.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.rows)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	3 + ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.data)
 }
 
 pub use self::{

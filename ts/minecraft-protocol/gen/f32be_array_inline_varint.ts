@@ -7,16 +7,16 @@ import { errors, type Input, type Output, swap32 } from "../pds.ts";
 
 export type Ty = Float32Array;
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.length, output);
-	for (const e of _0) {
-		pds$f32be.serialize_bytes(e, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.length, output);
+	for (const item of value) {
+		pds$f32be.serialize_bytes(item, output);
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const count = Number(pds$varint.deserialize_bytes(input));
-	if (!Number.isSafeInteger(count) || count < 0) {
+	const count = pds$varint.deserialize_bytes(input);
+	if (count < 0) {
 		throw new errors.InvalidLength.Error();
 	}
 	const bytes = input.copy_bytes(count * 4);
@@ -24,8 +24,8 @@ export function deserialize_bytes(input: Input): Ty {
 	return new Float32Array(bytes.buffer);
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.length) + _0.length * 4;
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.length) + value.length * 4;
 }
 
 export {

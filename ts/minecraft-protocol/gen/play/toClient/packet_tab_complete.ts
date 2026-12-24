@@ -13,36 +13,32 @@ export type Ty = {
 	matches: Array<pds$play$toClient$packet_tab_complete_matches_Value.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.transactionId, output);
-	pds$varint.serialize_bytes(_0.start, output);
-	pds$varint.serialize_bytes(_0.length, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.transactionId, output);
+	pds$varint.serialize_bytes(value.start, output);
+	pds$varint.serialize_bytes(value.length, output);
 	pds$play$toClient$packet_tab_complete_matches_Value_array_inline_varint.serialize_bytes(
-		_0.matches,
+		value.matches,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_transactionId = pds$varint.deserialize_bytes(input);
-	const f_start = pds$varint.deserialize_bytes(input);
-	const f_length = pds$varint.deserialize_bytes(input);
-	const f_matches = pds$play$toClient$packet_tab_complete_matches_Value_array_inline_varint.deserialize_bytes(
+	const transactionId = pds$varint.deserialize_bytes(input);
+	const start = pds$varint.deserialize_bytes(input);
+	const length = pds$varint.deserialize_bytes(input);
+	const matches = pds$play$toClient$packet_tab_complete_matches_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	return {
-		transactionId: f_transactionId,
-		start: f_start,
-		length: f_length,
-		matches: f_matches,
-	};
+	return { transactionId, start, length, matches };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.transactionId) +
-		pds$varint.size_of_bytes(_0.start) + pds$varint.size_of_bytes(_0.length) +
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.transactionId) +
+		pds$varint.size_of_bytes(value.start) +
+		pds$varint.size_of_bytes(value.length) +
 		pds$play$toClient$packet_tab_complete_matches_Value_array_inline_varint.size_of_bytes(
-			_0.matches,
+			value.matches,
 		);
 }
 

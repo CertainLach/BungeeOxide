@@ -23,8 +23,8 @@ pub enum DyeColor {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::White => "white",
 		Ty::Orange => "orange",
 		Ty::Purple => "purple",
@@ -45,8 +45,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::White => 0_i32,
 		Ty::Orange => 1_i32,
 		Ty::Purple => 10_i32,
@@ -67,80 +67,73 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::White => Ok(()),
-		Ty::Orange => Ok(()),
-		Ty::Purple => Ok(()),
-		Ty::Blue => Ok(()),
-		Ty::Brown => Ok(()),
-		Ty::Green => Ok(()),
-		Ty::Red => Ok(()),
-		Ty::Black => Ok(()),
-		Ty::Magenta => Ok(()),
-		Ty::LightBlue => Ok(()),
-		Ty::Yellow => Ok(()),
-		Ty::Lime => Ok(()),
-		Ty::Pink => Ok(()),
-		Ty::Gray => Ok(()),
-		Ty::LightGray => Ok(()),
-		Ty::Cyan => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::White => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::Orange => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::Purple => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&10, output)?,
+		Ty::Blue => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&11, output)?,
+		Ty::Brown => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&12, output)?,
+		Ty::Green => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&13, output)?,
+		Ty::Red => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&14, output)?,
+		Ty::Black => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&15, output)?,
+		Ty::Magenta => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::LightBlue => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?,
+		Ty::Yellow => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?,
+		Ty::Lime => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?,
+		Ty::Pink => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?,
+		Ty::Gray => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?,
+		Ty::LightGray => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?,
+		Ty::Cyan => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::White),
-		1_i32 => Ok(Ty::Orange),
-		10_i32 => Ok(Ty::Purple),
-		11_i32 => Ok(Ty::Blue),
-		12_i32 => Ok(Ty::Brown),
-		13_i32 => Ok(Ty::Green),
-		14_i32 => Ok(Ty::Red),
-		15_i32 => Ok(Ty::Black),
-		2_i32 => Ok(Ty::Magenta),
-		3_i32 => Ok(Ty::LightBlue),
-		4_i32 => Ok(Ty::Yellow),
-		5_i32 => Ok(Ty::Lime),
-		6_i32 => Ok(Ty::Pink),
-		7_i32 => Ok(Ty::Gray),
-		8_i32 => Ok(Ty::LightGray),
-		9_i32 => Ok(Ty::Cyan),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::White,
+		1 => Ty::Orange,
+		10 => Ty::Purple,
+		11 => Ty::Blue,
+		12 => Ty::Brown,
+		13 => Ty::Green,
+		14 => Ty::Red,
+		15 => Ty::Black,
+		2 => Ty::Magenta,
+		3 => Ty::LightBlue,
+		4 => Ty::Yellow,
+		5 => Ty::Lime,
+		6 => Ty::Pink,
+		7 => Ty::Gray,
+		8 => Ty::LightGray,
+		9 => Ty::Cyan,
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::White | Ty::Orange | Ty::Purple | Ty::Blue | Ty::Brown | Ty::Green | Ty::Red | Ty::Black | Ty::Magenta | Ty::LightBlue | Ty::Yellow | Ty::Lime | Ty::Pink | Ty::Gray | Ty::LightGray | Ty::Cyan | Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::White => 1,
+		Ty::Orange => 1,
+		Ty::Purple => 1,
+		Ty::Blue => 1,
+		Ty::Brown => 1,
+		Ty::Green => 1,
+		Ty::Red => 1,
+		Ty::Black => 1,
+		Ty::Magenta => 1,
+		Ty::LightBlue => 1,
+		Ty::Yellow => 1,
+		Ty::Lime => 1,
+		Ty::Pink => 1,
+		Ty::Gray => 1,
+		Ty::LightGray => 1,
+		Ty::Cyan => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::White => 0,
-			Ty::Orange => 0,
-			Ty::Purple => 0,
-			Ty::Blue => 0,
-			Ty::Brown => 0,
-			Ty::Green => 0,
-			Ty::Red => 0,
-			Ty::Black => 0,
-			Ty::Magenta => 0,
-			Ty::LightBlue => 0,
-			Ty::Yellow => 0,
-			Ty::Lime => 0,
-			Ty::Pink => 0,
-			Ty::Gray => 0,
-			Ty::LightGray => 0,
-			Ty::Cyan => 0,
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

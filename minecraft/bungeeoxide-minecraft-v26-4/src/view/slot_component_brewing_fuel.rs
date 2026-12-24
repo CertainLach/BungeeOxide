@@ -8,18 +8,18 @@ pub struct SlotComponentBrewingFuel<'i> {
 	pub speed_multiplier: ::bungeeoxide_minecraft_v26_3::view::ResolvableFloat<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::SlotComponentBrewingFuel) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::SlotComponentBrewingFuel) -> Ty<'i> {
 	Ty {
-		uses: ::bungeeoxide_minecraft_v26_3::view::resolvable_int::view(&_0.uses),
-		speed_multiplier: ::bungeeoxide_minecraft_v26_3::view::resolvable_float::view(&_0.speed_multiplier),
+		uses: ::bungeeoxide_minecraft_v26_3::view::resolvable_int::view(&value.uses),
+		speed_multiplier: ::bungeeoxide_minecraft_v26_3::view::resolvable_float::view(&value.speed_multiplier),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v26_3::view::resolvable_int::serialize_bytes(&_0.uses, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v26_3::view::resolvable_int::serialize_bytes(&value.uses, output)?;
 	::bungeeoxide_minecraft_v26_3::view::resolvable_float::serialize_bytes(
-		&_0.speed_multiplier,
+		&value.speed_multiplier,
 		output,
 	)?;
 	Ok(())
@@ -27,22 +27,22 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_uses = ::bungeeoxide_minecraft_v26_3::view::resolvable_int::deserialize_bytes(input)?;
-	let f_speedMultiplier =
+	let uses = ::bungeeoxide_minecraft_v26_3::view::resolvable_int::deserialize_bytes(input)?;
+	let speed_multiplier =
 		::bungeeoxide_minecraft_v26_3::view::resolvable_float::deserialize_bytes(input)?;
 	Ok(Ty {
-		uses: f_uses,
-		speed_multiplier: f_speedMultiplier,
+		uses,
+		speed_multiplier,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v26_3::view::resolvable_int::estimate_bytes(&_0.uses) + ::bungeeoxide_minecraft_v26_3::view::resolvable_float::estimate_bytes(&_0.speed_multiplier)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_v26_3::view::resolvable_int::estimate_bytes(&value.uses) + ::bungeeoxide_minecraft_v26_3::view::resolvable_float::estimate_bytes(&value.speed_multiplier)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v26_3::view::resolvable_int::size_of_bytes(&_0.uses)
-		+ ::bungeeoxide_minecraft_v26_3::view::resolvable_float::size_of_bytes(&_0.speed_multiplier)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_v26_3::view::resolvable_int::size_of_bytes(&value.uses)
+		+ ::bungeeoxide_minecraft_v26_3::view::resolvable_float::size_of_bytes(&value.speed_multiplier)
 }
 
 pub use self::{

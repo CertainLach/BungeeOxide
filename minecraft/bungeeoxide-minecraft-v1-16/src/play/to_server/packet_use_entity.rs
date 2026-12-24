@@ -9,34 +9,34 @@ pub struct PacketUseEntity {
 	pub sneaking: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.target, output)?;
-	super::packet_use_entity_mouse::serialize_bytes(&_0.mouse, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.sneaking, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.target, output)?;
+	super::packet_use_entity_mouse::serialize_bytes(&value.mouse, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.sneaking, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_target = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_mouse = super::packet_use_entity_mouse::deserialize_bytes(input)?;
-	let f_sneaking = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let target = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mouse = super::packet_use_entity_mouse::deserialize_bytes(input)?;
+	let sneaking = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		target: f_target,
-		mouse: f_mouse,
-		sneaking: f_sneaking,
+		target,
+		mouse,
+		sneaking,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + super::packet_use_entity_mouse::estimate_bytes(&_0.mouse)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + super::packet_use_entity_mouse::estimate_bytes(&value.mouse)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.target)
-		+ super::packet_use_entity_mouse::size_of_bytes(&_0.mouse)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.sneaking)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.target)
+		+ super::packet_use_entity_mouse::size_of_bytes(&value.mouse)
 }
 
 pub use self::{

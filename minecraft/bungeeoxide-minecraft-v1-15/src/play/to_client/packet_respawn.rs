@@ -10,38 +10,38 @@ pub struct PacketRespawn {
 	pub level_type: String,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(14, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.dimension, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.hashed_seed, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.gamemode, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.level_type, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(14, || estimate_bytes(value));
+	output.fixed::<13>(|fixed| {
+		fixed.be(value.dimension);
+		fixed.be(value.hashed_seed);
+		fixed.be(value.gamemode);
+	});
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.level_type, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(14)?;
-	let f_dimension = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_hashedSeed = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_gamemode = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_levelType = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<13>()?;
+	let dimension = fixed.be::<i32>();
+	let hashed_seed = fixed.be::<i64>();
+	let gamemode = fixed.be::<u8>();
+	let level_type = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		dimension: f_dimension,
-		hashed_seed: f_hashedSeed,
-		gamemode: f_gamemode,
-		level_type: f_levelType,
+		dimension,
+		hashed_seed,
+		gamemode,
+		level_type,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	14 + _0.level_type.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	14 + value.level_type.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.dimension)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.hashed_seed)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.gamemode)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.level_type)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	13 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.level_type)
 }
 
 pub use self::{

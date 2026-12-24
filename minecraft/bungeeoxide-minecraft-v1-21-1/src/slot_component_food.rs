@@ -12,15 +12,17 @@ pub struct SlotComponentFood {
 	pub effects: Vec<super::SlotComponentFoodEffectsValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(12, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.nutrition, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.saturation_modifier, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.can_always_eat, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.seconds_to_eat, output)?;
-	super::slot::serialize_guarded_bytes(&_0.using_converts_to, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(12, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.nutrition, output)?;
+	output.fixed::<9>(|fixed| {
+		fixed.be(value.saturation_modifier);
+		fixed.bool(value.can_always_eat);
+		fixed.be(value.seconds_to_eat);
+	});
+	super::slot::serialize_guarded_bytes(&value.using_converts_to, output)?;
 	super::slot_component_food_effects_value_array_inline_varint::serialize_bytes(
-		&_0.effects,
+		&value.effects,
 		output,
 	)?;
 	Ok(())
@@ -28,34 +30,33 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(12)?;
-	let f_nutrition = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_saturationModifier = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_canAlwaysEat = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_secondsToEat = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_usingConvertsTo = super::slot::deserialize_guarded_bytes(input)?;
-	let f_effects =
+	let nutrition = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<9>()?;
+	let saturation_modifier = fixed.be::<f32>();
+	let can_always_eat = fixed.bool();
+	let seconds_to_eat = fixed.be::<f32>();
+	let using_converts_to = super::slot::deserialize_guarded_bytes(input)?;
+	let effects =
 		super::slot_component_food_effects_value_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		nutrition: f_nutrition,
-		saturation_modifier: f_saturationModifier,
-		can_always_eat: f_canAlwaysEat,
-		seconds_to_eat: f_secondsToEat,
-		using_converts_to: f_usingConvertsTo,
-		effects: f_effects,
+		nutrition,
+		saturation_modifier,
+		can_always_eat,
+		seconds_to_eat,
+		using_converts_to,
+		effects,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	11 + super::slot::estimate_bytes(&_0.using_converts_to) + _0.effects.len() * 11
+pub fn estimate_bytes(value: &Ty) -> usize {
+	11 + super::slot::estimate_bytes(&value.using_converts_to) + value.effects.len() * 11
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.nutrition)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.saturation_modifier)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.can_always_eat)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.seconds_to_eat)
-		+ super::slot::size_of_bytes(&_0.using_converts_to)
-		+ super::slot_component_food_effects_value_array_inline_varint::size_of_bytes(&_0.effects)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	9
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.nutrition)
+		+ super::slot::size_of_bytes(&value.using_converts_to)
+		+ super::slot_component_food_effects_value_array_inline_varint::size_of_bytes(&value.effects)
 }
 
 pub use self::{

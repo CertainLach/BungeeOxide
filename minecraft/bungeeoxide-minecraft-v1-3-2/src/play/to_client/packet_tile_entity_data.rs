@@ -9,30 +9,37 @@ pub struct PacketTileEntityData {
 	pub nbt_data: ::bungeeoxide_minecraft_root::CompressedNbt,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(13);
-	::bungeeoxide_minecraft_v1_0_1::position_isi::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.action, output)?;
-	::bungeeoxide_minecraft_root::compressed_nbt::serialize_bytes(&_0.nbt_data, output)?;
+	output.fixed::<11>(|fixed| {
+		fixed.be(value.location.x);
+		fixed.be(value.location.y);
+		fixed.be(value.location.z);
+		fixed.be(value.action);
+	});
+	::bungeeoxide_minecraft_root::compressed_nbt::serialize_bytes(&value.nbt_data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(13)?;
-	let f_location = ::bungeeoxide_minecraft_v1_0_1::position_isi::deserialize_bytes(input)?;
-	let f_action = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_nbtData = ::bungeeoxide_minecraft_root::compressed_nbt::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<11>()?;
+	let location = ::bungeeoxide_minecraft_v1_0_1::PositionIsi {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
+	let action = fixed.be::<u8>();
+	let nbt_data = ::bungeeoxide_minecraft_root::compressed_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		location: f_location,
-		action: f_action,
-		nbt_data: f_nbtData,
+		location,
+		action,
+		nbt_data,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_0_1::position_isi::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.action)
-		+ ::bungeeoxide_minecraft_root::compressed_nbt::size_of_bytes(&_0.nbt_data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	11 + ::bungeeoxide_minecraft_root::compressed_nbt::size_of_bytes(&value.nbt_data)
 }
 
 pub use self::{

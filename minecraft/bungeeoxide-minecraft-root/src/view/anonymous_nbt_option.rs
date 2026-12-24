@@ -4,18 +4,21 @@ use crate::pds::{Input, Output};
 
 pub type Ty<'i> = Option<super::AnonymousNbt<'i>>;
 
-pub fn view<'i>(_0: &'i super::super::AnonymousNbtOption) -> Ty<'i> {
-	_0.as_ref().map(|v| super::anonymous_nbt::view(v))
+pub fn view<'i>(value: &'i super::super::AnonymousNbtOption) -> Ty<'i> {
+	value.as_ref().map(|v| super::anonymous_nbt::view(v))
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::AnonymousNbtOption) -> Ty<'i> {
-	_0.as_mut().map(|v| super::anonymous_nbt::into_view(v))
+pub fn into_view<'i>(value: &'i mut super::super::AnonymousNbtOption) -> Ty<'i> {
+	value.as_mut().map(|v| super::anonymous_nbt::into_view(v))
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
-	super::super::bool::serialize_bytes(&_0.is_some(), output)?;
-	if let Some(v) = _0 {
-		super::anonymous_nbt::serialize_bytes(v, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	match value {
+		Some(v) => {
+			super::super::bool::serialize_bytes(&true, output)?;
+			super::anonymous_nbt::serialize_bytes(v, output)?;
+		}
+		_ => super::super::bool::serialize_bytes(&false, output)?,
 	}
 	Ok(())
 }
@@ -28,12 +31,11 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult
 	})
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	let mut n = super::super::bool::size_of_bytes(&_0.is_some());
-	if let Some(v) = _0 {
-		n += super::anonymous_nbt::size_of_bytes(v);
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Some(v) => 1 + super::anonymous_nbt::size_of_bytes(v),
+		_ => 1,
 	}
-	n
 }
 
 pub use self::{

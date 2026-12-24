@@ -10,38 +10,38 @@ pub struct PacketUpdateJigsawBlock {
 	pub final_state: String,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(11, || estimate_bytes(_0));
-	super::super::super::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.attachment_type, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.target_pool, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.final_state, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(11, || estimate_bytes(value));
+	super::super::super::position::serialize_bytes(&value.location, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.attachment_type, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.target_pool, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.final_state, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(11)?;
-	let f_location = super::super::super::position::deserialize_bytes(input)?;
-	let f_attachmentType = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_targetPool = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_finalState = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let location = super::super::super::position::deserialize_bytes(input)?;
+	let attachment_type = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let target_pool = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let final_state = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		location: f_location,
-		attachment_type: f_attachmentType,
-		target_pool: f_targetPool,
-		final_state: f_finalState,
+		location,
+		attachment_type,
+		target_pool,
+		final_state,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	11 + _0.attachment_type.len() + _0.target_pool.len() + _0.final_state.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	11 + value.attachment_type.len() + value.target_pool.len() + value.final_state.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.attachment_type)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.target_pool)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.final_state)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.attachment_type)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.target_pool)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.final_state)
 }
 
 pub use self::{

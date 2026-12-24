@@ -9,34 +9,34 @@ pub struct PacketUpdateCommandBlockMinecart {
 	pub track_output: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.command, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.track_output, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.command, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.track_output, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_command = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_track_output = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let command = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let track_output = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		command: f_command,
-		track_output: f_track_output,
+		entity_id,
+		command,
+		track_output,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.command.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.command.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.command)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.track_output)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.command)
 }
 
 pub use self::{

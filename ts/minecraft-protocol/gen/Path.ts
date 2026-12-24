@@ -17,35 +17,26 @@ export type Ty = {
 	debugData: pds$PathDebugData.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$bool.serialize_bytes(_0.reached, output);
-	pds$i32be.serialize_bytes(_0.nextNodeIndex, output);
-	pds$position.serialize_bytes(_0.target, output);
-	pds$Node_array_inline_varint.serialize_bytes(_0.nodes, output);
-	pds$PathDebugData.serialize_bytes(_0.debugData, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$bool.serialize_bytes(value.reached, output);
+	pds$i32be.serialize_bytes(value.nextNodeIndex, output);
+	pds$position.serialize_bytes(value.target, output);
+	pds$Node_array_inline_varint.serialize_bytes(value.nodes, output);
+	pds$PathDebugData.serialize_bytes(value.debugData, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_reached = pds$bool.deserialize_bytes(input);
-	const f_nextNodeIndex = pds$i32be.deserialize_bytes(input);
-	const f_target = pds$position.deserialize_bytes(input);
-	const f_nodes = pds$Node_array_inline_varint.deserialize_bytes(input);
-	const f_debugData = pds$PathDebugData.deserialize_bytes(input);
-	return {
-		reached: f_reached,
-		nextNodeIndex: f_nextNodeIndex,
-		target: f_target,
-		nodes: f_nodes,
-		debugData: f_debugData,
-	};
+	const reached = pds$bool.deserialize_bytes(input);
+	const nextNodeIndex = pds$i32be.deserialize_bytes(input);
+	const target = pds$position.deserialize_bytes(input);
+	const nodes = pds$Node_array_inline_varint.deserialize_bytes(input);
+	const debugData = pds$PathDebugData.deserialize_bytes(input);
+	return { reached, nextNodeIndex, target, nodes, debugData };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$bool.size_of_bytes(_0.reached) +
-		pds$i32be.size_of_bytes(_0.nextNodeIndex) +
-		pds$position.size_of_bytes(_0.target) +
-		pds$Node_array_inline_varint.size_of_bytes(_0.nodes) +
-		pds$PathDebugData.size_of_bytes(_0.debugData);
+export function size_of_bytes(value: Ty): number {
+	return 13 + pds$Node_array_inline_varint.size_of_bytes(value.nodes) +
+		pds$PathDebugData.size_of_bytes(value.debugData);
 }
 
 export {

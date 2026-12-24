@@ -12,16 +12,16 @@ pub enum UntrustedSlotAnon<'i> {
 	Default(::bungeeoxide_minecraft_root::Varint, super::UntrustedSlotAnonDefault<'i>),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::V0 => "v0",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag<'i>(_0: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::Varint) {
+pub fn debug_assert_tag<'i>(value: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::Varint) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::V0 => *__tag == 0_i32,
 			Ty::Default(..) => true,
 		},
@@ -29,8 +29,8 @@ pub fn debug_assert_tag<'i>(_0: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::V
 	);
 }
 
-pub fn view<'i>(_0: &'i super::super::UntrustedSlotAnon) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::UntrustedSlotAnon) -> Ty<'i> {
+	match value {
 		super::super::UntrustedSlotAnon::V0 => Ty::V0,
 		super::super::UntrustedSlotAnon::Default(__t, __v) => Ty::Default(
 			::core::clone::Clone::clone(__t),
@@ -39,8 +39,8 @@ pub fn view<'i>(_0: &'i super::super::UntrustedSlotAnon) -> Ty<'i> {
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::UntrustedSlotAnon) -> Ty<'i> {
-	match _0 {
+pub fn into_view<'i>(value: &'i mut super::super::UntrustedSlotAnon) -> Ty<'i> {
+	match value {
 		super::super::UntrustedSlotAnon::V0 => Ty::V0,
 		super::super::UntrustedSlotAnon::Default(__t, __v) => Ty::Default(
 			::core::clone::Clone::clone(__t),
@@ -49,35 +49,38 @@ pub fn into_view<'i>(_0: &'i mut super::super::UntrustedSlotAnon) -> Ty<'i> {
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::V0 => Ok(()),
-		Ty::Default(_, __v) => super::untrusted_slot_anon_default::serialize_bytes(__v, output),
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V0 => {}
+		Ty::Default(_, v) => {
+			output.reserve(3);
+			super::untrusted_slot_anon_default::serialize_bytes(v, output)?;
+		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	let __tag = args.item_count;
-	match *__tag {
-		0_i32 => Ok(Ty::V0),
-		_ => Ok(Ty::Default(
-			*__tag,
+	Ok(match *args.item_count {
+		0 => Ty::V0,
+		_ => Ty::Default(
+			*args.item_count,
 			super::untrusted_slot_anon_default::deserialize_bytes(input)?,
-		)),
+		),
+	})
+}
+
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::V0 => 0,
+		Ty::Default(_, v) => super::untrusted_slot_anon_default::estimate_bytes(v),
 	}
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::Default(_, __v) => super::untrusted_slot_anon_default::estimate_bytes(__v),
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
 		Ty::V0 => 0,
-	}
-}
-
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::V0 => 0,
-		Ty::Default(_, __v) => super::untrusted_slot_anon_default::size_of_bytes(__v),
+		Ty::Default(_, v) => super::untrusted_slot_anon_default::size_of_bytes(v),
 	}
 }
 

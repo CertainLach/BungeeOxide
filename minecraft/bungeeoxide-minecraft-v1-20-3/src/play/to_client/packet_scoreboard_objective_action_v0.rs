@@ -10,51 +10,45 @@ pub struct PacketScoreboardObjectiveActionV0 {
 	pub styling: super::PacketScoreboardObjectiveActionV0Styling,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.display_text, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.display_text, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.r#type, output)?;
 	::bungeeoxide_minecraft_root::varint_option::serialize_bytes(
-		&super::packet_scoreboard_objective_action_v0_styling::virtual_tag(&_0.styling),
+		&super::packet_scoreboard_objective_action_v0_styling::virtual_tag(&value.styling),
 		output,
 	)?;
-	super::packet_scoreboard_objective_action_v0_styling::serialize_bytes(&_0.styling, output)?;
+	super::packet_scoreboard_objective_action_v0_styling::serialize_bytes(&value.styling, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_displayText = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_number_format = ::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?;
-	let f_styling = super::packet_scoreboard_objective_action_v0_styling::deserialize_bytes(
+	let display_text = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let r#type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let number_format = ::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?;
+	let styling = super::packet_scoreboard_objective_action_v0_styling::deserialize_bytes(
 		input,
-		super::packet_scoreboard_objective_action_v0_styling::Args {
-			number_format: &f_number_format,
-		},
+		super::packet_scoreboard_objective_action_v0_styling::Args { number_format: &number_format },
 	)?;
-	debug_assert!(
-		f_number_format == super::packet_scoreboard_objective_action_v0_styling::virtual_tag(&f_styling),
-		"virtual field number_format does not match its value source",
-	);
 	Ok(Ty {
-		display_text: f_displayText,
-		r#type: f_type,
-		styling: f_styling,
+		display_text,
+		r#type,
+		styling,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + super::packet_scoreboard_objective_action_v0_styling::estimate_bytes(&_0.styling)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + super::packet_scoreboard_objective_action_v0_styling::estimate_bytes(&value.styling)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.display_text)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.r#type)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.display_text)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.r#type)
 		+ ::bungeeoxide_minecraft_root::varint_option::size_of_bytes(
-			&super::packet_scoreboard_objective_action_v0_styling::virtual_tag(&_0.styling),
+			&super::packet_scoreboard_objective_action_v0_styling::virtual_tag(&value.styling),
 		)
-		+ super::packet_scoreboard_objective_action_v0_styling::size_of_bytes(&_0.styling)
+		+ super::packet_scoreboard_objective_action_v0_styling::size_of_bytes(&value.styling)
 }
 
 pub use self::{

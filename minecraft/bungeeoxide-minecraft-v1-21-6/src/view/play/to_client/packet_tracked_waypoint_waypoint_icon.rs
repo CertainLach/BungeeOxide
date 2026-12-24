@@ -8,18 +8,18 @@ pub struct PacketTrackedWaypointWaypointIcon<'i> {
 	pub color: super::super::super::super::play::to_client::PacketTrackedWaypointWaypointIconColorValueOption,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTrackedWaypointWaypointIcon) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketTrackedWaypointWaypointIcon) -> Ty<'i> {
 	Ty {
-		style: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.style),
-		color: ::core::clone::Clone::clone(&_0.color),
+		style: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.style),
+		color: ::core::clone::Clone::clone(&value.color),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.style, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.style, output)?;
 	super::super::super::super::play::to_client::packet_tracked_waypoint_waypoint_icon_color_value_option::serialize_bytes(
-		&_0.color,
+		&value.color,
 		output,
 	)?;
 	Ok(())
@@ -27,24 +27,22 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_style = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_color = super::super::super::super::play::to_client::packet_tracked_waypoint_waypoint_icon_color_value_option::deserialize_bytes(
-		input,
-	)?;
-	Ok(Ty {
-		style: f_style,
-		color: f_color,
-	})
+	let style = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let color =
+		super::super::super::super::play::to_client::packet_tracked_waypoint_waypoint_icon_color_value_option::deserialize_bytes(
+			input,
+		)?;
+	Ok(Ty { style, color })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.style.len() + _0.color.iter().map(|v| 3).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.style.len() + value.color.iter().map(|v| 3).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.style)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.style)
 		+ super::super::super::super::play::to_client::packet_tracked_waypoint_waypoint_icon_color_value_option::size_of_bytes(
-			&_0.color,
+			&value.color,
 		)
 }
 

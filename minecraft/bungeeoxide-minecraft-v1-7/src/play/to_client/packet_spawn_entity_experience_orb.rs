@@ -11,38 +11,37 @@ pub struct PacketSpawnEntityExperienceOrb {
 	pub count: ::bungeeoxide_minecraft_root::I16be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(15);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.count, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	output.fixed::<14>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+		fixed.be(value.count);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(15)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_count = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<14>()?;
+	let x = fixed.be::<i32>();
+	let y = fixed.be::<i32>();
+	let z = fixed.be::<i32>();
+	let count = fixed.be::<i16>();
 	Ok(Ty {
-		entity_id: f_entityId,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		count: f_count,
+		entity_id,
+		x,
+		y,
+		z,
+		count,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.count)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	14 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
 }
 
 pub use self::{

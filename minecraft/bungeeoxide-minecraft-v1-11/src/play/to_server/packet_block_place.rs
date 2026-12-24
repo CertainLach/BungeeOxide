@@ -12,42 +12,42 @@ pub struct PacketBlockPlace {
 	pub cursor_z: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(22);
-	::bungeeoxide_minecraft_v1_8::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.direction, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.cursor_x, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.cursor_y, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.cursor_z, output)?;
+	::bungeeoxide_minecraft_v1_8::position::serialize_bytes(&value.location, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.direction, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.hand, output)?;
+	output.fixed::<12>(|fixed| {
+		fixed.be(value.cursor_x);
+		fixed.be(value.cursor_y);
+		fixed.be(value.cursor_z);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(22)?;
-	let f_location = ::bungeeoxide_minecraft_v1_8::position::deserialize_bytes(input)?;
-	let f_direction = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_cursorX = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_cursorY = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_cursorZ = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let location = ::bungeeoxide_minecraft_v1_8::position::deserialize_bytes(input)?;
+	let direction = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<12>()?;
+	let cursor_x = fixed.be::<f32>();
+	let cursor_y = fixed.be::<f32>();
+	let cursor_z = fixed.be::<f32>();
 	Ok(Ty {
-		location: f_location,
-		direction: f_direction,
-		hand: f_hand,
-		cursor_x: f_cursorX,
-		cursor_y: f_cursorY,
-		cursor_z: f_cursorZ,
+		location,
+		direction,
+		hand,
+		cursor_x,
+		cursor_y,
+		cursor_z,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_8::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.direction)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.hand)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.cursor_x)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.cursor_y)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.cursor_z)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	20
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.direction)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.hand)
 }
 
 pub use self::{

@@ -9,35 +9,34 @@ pub struct InstrumentData {
 	pub range: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(6, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(&_0.sound_event, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.use_duration, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.range, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(&value.sound_event, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.use_duration, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.range, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
-	let f_soundEvent =
-		::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?;
-	let f_useDuration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_range = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let sound_event = ::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?;
+	let use_duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let range = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
-		sound_event: f_soundEvent,
-		use_duration: f_useDuration,
-		range: f_range,
+		sound_event,
+		use_duration,
+		range,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
+pub fn estimate_bytes(_value: &Ty) -> usize {
 	6
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::size_of_bytes(&_0.sound_event)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.use_duration)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.range)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4
+		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder::size_of_bytes(&value.sound_event)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.use_duration)
 }
 
 pub use self::{

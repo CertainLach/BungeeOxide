@@ -8,37 +8,38 @@ pub struct SlotComponentAttributeModifiers {
 	pub show_tooltip: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
 	super::slot_component_attribute_modifiers_attributes_value_array_inline_varint::serialize_bytes(
-		&_0.attributes,
+		&value.attributes,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.show_tooltip, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.show_tooltip, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_attributes = super::slot_component_attribute_modifiers_attributes_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_showTooltip = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let attributes =
+		super::slot_component_attribute_modifiers_attributes_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let show_tooltip = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		attributes: f_attributes,
-		show_tooltip: f_showTooltip,
+		attributes,
+		show_tooltip,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.attributes.len() * 28
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.attributes.len() * 28
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::slot_component_attribute_modifiers_attributes_value_array_inline_varint::size_of_bytes(
-		&_0.attributes,
-	)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.show_tooltip)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ super::slot_component_attribute_modifiers_attributes_value_array_inline_varint::size_of_bytes(
+			&value.attributes,
+		)
 }
 
 pub use self::{

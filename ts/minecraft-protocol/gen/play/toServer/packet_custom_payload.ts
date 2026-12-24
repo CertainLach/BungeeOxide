@@ -10,20 +10,20 @@ export type Ty = {
 	data: pds$restBuffer.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.channel, output);
-	pds$restBuffer.serialize_bytes(_0.data, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.channel, output);
+	pds$restBuffer.serialize_bytes(value.data, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_channel = pds$pstring_varint.deserialize_bytes(input);
-	const f_data = pds$restBuffer.deserialize_bytes(input);
-	return { channel: f_channel, data: f_data };
+	const channel = pds$pstring_varint.deserialize_bytes(input);
+	const data = pds$restBuffer.deserialize_bytes(input);
+	return { channel, data };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.channel) +
-		pds$restBuffer.size_of_bytes(_0.data);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.channel) +
+		pds$restBuffer.size_of_bytes(value.data);
 }
 
 export {

@@ -17,8 +17,8 @@ pub enum ServerLinkType {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::BugReport => "bug_report",
 		Ty::CommunityGuidelines => "community_guidelines",
 		Ty::Support => "support",
@@ -33,8 +33,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::BugReport => 0_i32,
 		Ty::CommunityGuidelines => 1_i32,
 		Ty::Support => 2_i32,
@@ -49,62 +49,71 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::BugReport => Ok(()),
-		Ty::CommunityGuidelines => Ok(()),
-		Ty::Support => Ok(()),
-		Ty::Status => Ok(()),
-		Ty::Feedback => Ok(()),
-		Ty::Community => Ok(()),
-		Ty::Website => Ok(()),
-		Ty::Forums => Ok(()),
-		Ty::News => Ok(()),
-		Ty::Announcements => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::BugReport => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::CommunityGuidelines => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::Support => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::Status => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?,
+		Ty::Feedback => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?,
+		Ty::Community => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?,
+		Ty::Website => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?,
+		Ty::Forums => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?,
+		Ty::News => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?,
+		Ty::Announcements => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::BugReport),
-		1_i32 => Ok(Ty::CommunityGuidelines),
-		2_i32 => Ok(Ty::Support),
-		3_i32 => Ok(Ty::Status),
-		4_i32 => Ok(Ty::Feedback),
-		5_i32 => Ok(Ty::Community),
-		6_i32 => Ok(Ty::Website),
-		7_i32 => Ok(Ty::Forums),
-		8_i32 => Ok(Ty::News),
-		9_i32 => Ok(Ty::Announcements),
-		__tagv => Ok(Ty::Default(__tagv)),
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::BugReport,
+		1 => Ty::CommunityGuidelines,
+		2 => Ty::Support,
+		3 => Ty::Status,
+		4 => Ty::Feedback,
+		5 => Ty::Community,
+		6 => Ty::Website,
+		7 => Ty::Forums,
+		8 => Ty::News,
+		9 => Ty::Announcements,
+		_ => Ty::Default(tag),
+	})
+}
+
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::BugReport => 1,
+		Ty::CommunityGuidelines => 1,
+		Ty::Support => 1,
+		Ty::Status => 1,
+		Ty::Feedback => 1,
+		Ty::Community => 1,
+		Ty::Website => 1,
+		Ty::Forums => 1,
+		Ty::News => 1,
+		Ty::Announcements => 1,
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::BugReport | Ty::CommunityGuidelines | Ty::Support | Ty::Status | Ty::Feedback | Ty::Community | Ty::Website | Ty::Forums | Ty::News | Ty::Announcements | Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::BugReport => 1,
+		Ty::CommunityGuidelines => 1,
+		Ty::Support => 1,
+		Ty::Status => 1,
+		Ty::Feedback => 1,
+		Ty::Community => 1,
+		Ty::Website => 1,
+		Ty::Forums => 1,
+		Ty::News => 1,
+		Ty::Announcements => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::BugReport => 0,
-			Ty::CommunityGuidelines => 0,
-			Ty::Support => 0,
-			Ty::Status => 0,
-			Ty::Feedback => 0,
-			Ty::Community => 0,
-			Ty::Website => 0,
-			Ty::Forums => 0,
-			Ty::News => 0,
-			Ty::Announcements => 0,
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

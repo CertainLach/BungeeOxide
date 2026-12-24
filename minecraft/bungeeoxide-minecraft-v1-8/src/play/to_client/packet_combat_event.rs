@@ -9,56 +9,55 @@ pub enum PacketCombatEvent {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::V1(_) => "v1",
 		Ty::V2(_) => "v2",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::V1(_) => 1_i32,
 		Ty::V2(_) => 2_i32,
 		Ty::Default(__t) => *__t,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::V1(__v) => super::packet_combat_event_v1::serialize_bytes(__v, output),
-		Ty::V2(__v) => super::packet_combat_event_v2::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V1(v) => {
+			output.reserve(6);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			super::packet_combat_event_v1::serialize_bytes(v, output)?;
+		}
+		Ty::V2(v) => {
+			output.reserve(7);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			super::packet_combat_event_v2::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		1_i32 => Ok(Ty::V1(super::packet_combat_event_v1::deserialize_bytes(input)?)),
-		2_i32 => Ok(Ty::V2(super::packet_combat_event_v2::deserialize_bytes(input)?)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		1 => Ty::V1(super::packet_combat_event_v1::deserialize_bytes(input)?),
+		2 => Ty::V2(super::packet_combat_event_v2::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::V2(__v) => 1 + super::packet_combat_event_v2::estimate_bytes(__v),
-		Ty::Default(_) => 1,
-		Ty::V1(_) => 6,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::V1(v) => 1 + super::packet_combat_event_v1::size_of_bytes(v),
+		Ty::V2(v) => 1 + super::packet_combat_event_v2::size_of_bytes(v),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::V1(__v) => super::packet_combat_event_v1::size_of_bytes(__v),
-			Ty::V2(__v) => super::packet_combat_event_v2::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

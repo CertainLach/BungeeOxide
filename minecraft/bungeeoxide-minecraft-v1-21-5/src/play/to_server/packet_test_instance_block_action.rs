@@ -9,34 +9,30 @@ pub struct PacketTestInstanceBlockAction {
 	pub data: super::PacketTestInstanceBlockActionData,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(17, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.pos, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.action, output)?;
-	super::packet_test_instance_block_action_data::serialize_bytes(&_0.data, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.pos, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.action, output)?;
+	super::packet_test_instance_block_action_data::serialize_bytes(&value.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
-	let f_pos = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_action = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_data = super::packet_test_instance_block_action_data::deserialize_bytes(input)?;
-	Ok(Ty {
-		pos: f_pos,
-		action: f_action,
-		data: f_data,
-	})
+	let pos = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let action = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let data = super::packet_test_instance_block_action_data::deserialize_bytes(input)?;
+	Ok(Ty { pos, action, data })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	9 + super::packet_test_instance_block_action_data::estimate_bytes(&_0.data)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	9 + super::packet_test_instance_block_action_data::estimate_bytes(&value.data)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.pos)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.action)
-		+ super::packet_test_instance_block_action_data::size_of_bytes(&_0.data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.action)
+		+ super::packet_test_instance_block_action_data::size_of_bytes(&value.data)
 }
 
 pub use self::{

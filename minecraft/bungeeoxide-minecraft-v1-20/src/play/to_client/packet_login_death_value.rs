@@ -8,30 +8,29 @@ pub struct PacketLoginDeathValue {
 	pub location: ::bungeeoxide_minecraft_v1_14::Position,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(9, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.dimension_name, output)?;
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.dimension_name, output)?;
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.location, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_dimensionName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let dimension_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
 	Ok(Ty {
-		dimension_name: f_dimensionName,
-		location: f_location,
+		dimension_name,
+		location,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	9 + _0.dimension_name.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	9 + value.dimension_name.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.dimension_name)
-		+ ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.dimension_name)
 }
 
 pub use self::{

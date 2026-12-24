@@ -10,38 +10,38 @@ pub struct PacketScoreboardTeamModeV2 {
 	pub friendly_fire: ::bungeeoxide_minecraft_root::I8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(7, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.prefix, output)?;
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.suffix, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.friendly_fire, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.name, output)?;
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.prefix, output)?;
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.suffix, output)?;
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.friendly_fire, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(7)?;
-	let f_name = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_prefix = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_suffix = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_friendlyFire = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let prefix = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let suffix = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let friendly_fire = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	Ok(Ty {
-		name: f_name,
-		prefix: f_prefix,
-		suffix: f_suffix,
-		friendly_fire: f_friendlyFire,
+		name,
+		prefix,
+		suffix,
+		friendly_fire,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	7 + _0.name.len() + _0.prefix.len() + _0.suffix.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	7 + value.name.len() + value.prefix.len() + value.suffix.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.prefix)
-		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.suffix)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.friendly_fire)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.name)
+		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.prefix)
+		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.suffix)
 }
 
 pub use self::{

@@ -14,40 +14,34 @@ export type Ty = {
 	craftingStation: pds$play$toClient$SlotDisplay.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.width, output);
-	pds$varint.serialize_bytes(_0.height, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.width, output);
+	pds$varint.serialize_bytes(value.height, output);
 	pds$play$toClient$SlotDisplay_array_inline_varint.serialize_bytes(
-		_0.ingredients,
+		value.ingredients,
 		output,
 	);
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.result, output);
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.craftingStation, output);
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.result, output);
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.craftingStation, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_width = pds$varint.deserialize_bytes(input);
-	const f_height = pds$varint.deserialize_bytes(input);
-	const f_ingredients = pds$play$toClient$SlotDisplay_array_inline_varint.deserialize_bytes(input);
-	const f_result = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	const f_craftingStation = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	return {
-		width: f_width,
-		height: f_height,
-		ingredients: f_ingredients,
-		result: f_result,
-		craftingStation: f_craftingStation,
-	};
+	const width = pds$varint.deserialize_bytes(input);
+	const height = pds$varint.deserialize_bytes(input);
+	const ingredients = pds$play$toClient$SlotDisplay_array_inline_varint.deserialize_bytes(input);
+	const result = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	const craftingStation = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	return { width, height, ingredients, result, craftingStation };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.width) +
-		pds$varint.size_of_bytes(_0.height) +
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.width) +
+		pds$varint.size_of_bytes(value.height) +
 		pds$play$toClient$SlotDisplay_array_inline_varint.size_of_bytes(
-			_0.ingredients,
+			value.ingredients,
 		) +
-		pds$play$toClient$SlotDisplay.size_of_bytes(_0.result) +
-		pds$play$toClient$SlotDisplay.size_of_bytes(_0.craftingStation);
+		pds$play$toClient$SlotDisplay.size_of_bytes(value.result) +
+		pds$play$toClient$SlotDisplay.size_of_bytes(value.craftingStation);
 }
 
 export {

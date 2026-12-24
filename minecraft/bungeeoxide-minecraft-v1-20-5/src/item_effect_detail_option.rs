@@ -4,10 +4,13 @@ use crate::pds::{Input, Output};
 
 pub type Ty = Option<Box<super::ItemEffectDetail>>;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_some(), output)?;
-	if let Some(v) = _0 {
-		super::item_effect_detail::serialize_guarded_bytes(v, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Some(v) => {
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(&true, output)?;
+			super::item_effect_detail::serialize_guarded_bytes(v, output)?;
+		}
+		_ => ::bungeeoxide_minecraft_root::bool::serialize_bytes(&false, output)?,
 	}
 	Ok(())
 }
@@ -20,12 +23,11 @@ pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::Byt
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	let mut n = ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_some());
-	if let Some(v) = _0 {
-		n += super::item_effect_detail::size_of_bytes(v);
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Some(v) => 1 + super::item_effect_detail::size_of_bytes(v),
+		_ => 1,
 	}
-	n
 }
 
 pub use self::{

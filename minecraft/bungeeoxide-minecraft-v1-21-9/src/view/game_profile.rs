@@ -9,42 +9,42 @@ pub struct GameProfile<'i> {
 	pub properties: super::GameProfilePropertyArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::GameProfile) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::GameProfile) -> Ty<'i> {
 	Ty {
-		uuid: ::core::clone::Clone::clone(&_0.uuid),
-		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.name),
-		properties: super::game_profile_property_array_inline_varint::view(&_0.properties),
+		uuid: ::core::clone::Clone::clone(&value.uuid),
+		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.name),
+		properties: super::game_profile_property_array_inline_varint::view(&value.properties),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(18, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.name, output)?;
-	super::game_profile_property_array_inline_varint::serialize_bytes(&_0.properties, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(18, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.uuid, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.name, output)?;
+	super::game_profile_property_array_inline_varint::serialize_bytes(&value.properties, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(18)?;
-	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_properties = super::game_profile_property_array_inline_varint::deserialize_bytes(input)?;
+	let uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let properties = super::game_profile_property_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		uuid: f_uuid,
-		name: f_name,
-		properties: f_properties,
+		uuid,
+		name,
+		properties,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	18 + _0.name.len() + _0.properties.len() * 3
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	18 + value.name.len() + value.properties.len() * 3
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.uuid)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.name)
-		+ super::game_profile_property_array_inline_varint::size_of_bytes(&_0.properties)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.uuid)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.name)
+		+ super::game_profile_property_array_inline_varint::size_of_bytes(&value.properties)
 }
 
 pub use self::{

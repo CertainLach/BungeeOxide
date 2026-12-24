@@ -9,30 +9,30 @@ pub struct PacketExperience {
 	pub total_experience: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(6);
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.experience_bar, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.level, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.total_experience, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.experience_bar, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.level, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.total_experience, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
-	let f_experienceBar = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_level = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_totalExperience = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let experience_bar = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let level = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let total_experience = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		experience_bar: f_experienceBar,
-		level: f_level,
-		total_experience: f_totalExperience,
+		experience_bar,
+		level,
+		total_experience,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.experience_bar)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.level)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.total_experience)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.level)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.total_experience)
 }
 
 pub use self::{

@@ -12,9 +12,9 @@ export type Ty =
 	| { kind: "v2"; value: pds$command_node_extraNodeData_v2.Ty }
 	| { kind: "default"; tag: pds$u8.Ty };
 
-export function assert_tag(_0: Ty, __tag: pds$u8.Ty): void {
+export function assert_tag(value: Ty, __tag: pds$u8.Ty): void {
 	let ok = true;
-	switch (_0.kind) {
+	switch (value.kind) {
 		case "v0":
 			ok = __tag === 0;
 			break;
@@ -30,49 +30,48 @@ export function assert_tag(_0: Ty, __tag: pds$u8.Ty): void {
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "v0":
-			return;
+			break;
 		case "v1":
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 		case "v2":
-			pds$command_node_extraNodeData_v2.serialize_bytes(_0.value, output);
-			return;
+			pds$command_node_extraNodeData_v2.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input, a_flags_has_custom_suggestions: pds$u8.Ty, a_flags_command_node_type: pds$u8.Ty): Ty {
-	const __tag = a_flags_command_node_type;
-	if (__tag === 0) {
-		return { kind: "v0" };
+	switch (a_flags_command_node_type) {
+		case 0:
+			return { kind: "v0" };
+		case 1:
+			return { kind: "v1", value: pds$pstring_varint.deserialize_bytes(input) };
+		case 2:
+			return {
+				kind: "v2",
+				value: pds$command_node_extraNodeData_v2.deserialize_bytes(
+					input,
+					a_flags_has_custom_suggestions,
+				),
+			};
+		default:
+			return { kind: "default", tag: a_flags_command_node_type };
 	}
-	if (__tag === 1) {
-		return { kind: "v1", value: pds$pstring_varint.deserialize_bytes(input) };
-	}
-	if (__tag === 2) {
-		return {
-			kind: "v2",
-			value: pds$command_node_extraNodeData_v2.deserialize_bytes(
-				input,
-				a_flags_has_custom_suggestions,
-			),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "v0":
 			return 0;
 		case "v1":
-			return pds$pstring_varint.size_of_bytes(_0.value);
+			return pds$pstring_varint.size_of_bytes(value.value);
 		case "v2":
-			return pds$command_node_extraNodeData_v2.size_of_bytes(_0.value);
+			return pds$command_node_extraNodeData_v2.size_of_bytes(value.value);
 		case "default":
 			return 0;
 	}

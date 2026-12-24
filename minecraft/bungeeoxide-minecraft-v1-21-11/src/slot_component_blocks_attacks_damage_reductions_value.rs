@@ -10,38 +10,38 @@ pub struct SlotComponentBlocksAttacksDamageReductionsValue {
 	pub factor: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(13, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.horizontal_blocking_angle, output)?;
-	::bungeeoxide_minecraft_v1_20_5::id_set_option::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.base, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.factor, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(13, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.horizontal_blocking_angle, output)?;
+	::bungeeoxide_minecraft_v1_20_5::id_set_option::serialize_bytes(&value.r#type, output)?;
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.base);
+		fixed.be(value.factor);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(13)?;
-	let f_horizontalBlockingAngle = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_v1_20_5::id_set_option::deserialize_bytes(input)?;
-	let f_base = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_factor = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let horizontal_blocking_angle = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let r#type = ::bungeeoxide_minecraft_v1_20_5::id_set_option::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let base = fixed.be::<f32>();
+	let factor = fixed.be::<f32>();
 	Ok(Ty {
-		horizontal_blocking_angle: f_horizontalBlockingAngle,
-		r#type: f_type,
-		base: f_base,
-		factor: f_factor,
+		horizontal_blocking_angle,
+		r#type,
+		base,
+		factor,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	13 + _0.r#type.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	13 + (&value.r#type).iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.horizontal_blocking_angle)
-		+ ::bungeeoxide_minecraft_v1_20_5::id_set_option::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.base)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.factor)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	12 + ::bungeeoxide_minecraft_v1_20_5::id_set_option::size_of_bytes(&value.r#type)
 }
 
 pub use self::{

@@ -10,20 +10,19 @@ export type Ty = {
 	is_frozen: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.tick_rate, output);
-	pds$bool.serialize_bytes(_0.is_frozen, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.tick_rate, output);
+	pds$bool.serialize_bytes(value.is_frozen, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_tick_rate = pds$f32be.deserialize_bytes(input);
-	const f_is_frozen = pds$bool.deserialize_bytes(input);
-	return { tick_rate: f_tick_rate, is_frozen: f_is_frozen };
+	const tick_rate = pds$f32be.deserialize_bytes(input);
+	const is_frozen = pds$bool.deserialize_bytes(input);
+	return { tick_rate, is_frozen };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.tick_rate) +
-		pds$bool.size_of_bytes(_0.is_frozen);
+export function size_of_bytes(value: Ty): number {
+	return 5;
 }
 
 export {

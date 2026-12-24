@@ -8,30 +8,26 @@ pub struct PacketEntityEquipmentEquipmentsValue {
 	pub item: super::super::super::Slot,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.slot, output)?;
-	super::super::super::slot::serialize_bytes(&_0.item, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.slot, output)?;
+	super::super::super::slot::serialize_bytes(&value.item, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_slot = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_item = super::super::super::slot::deserialize_bytes(input)?;
-	Ok(Ty {
-		slot: f_slot,
-		item: f_item,
-	})
+	let slot = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let item = super::super::super::slot::deserialize_bytes(input)?;
+	Ok(Ty { slot, item })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::super::super::slot::estimate_bytes(&_0.item)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::super::super::slot::estimate_bytes(&value.item)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.slot)
-		+ super::super::super::slot::size_of_bytes(&_0.item)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1 + super::super::super::slot::size_of_bytes(&value.item)
 }
 
 pub use self::{

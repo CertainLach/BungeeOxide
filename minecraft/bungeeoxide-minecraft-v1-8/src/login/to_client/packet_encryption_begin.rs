@@ -9,35 +9,35 @@ pub struct PacketEncryptionBegin {
 	pub verify_token: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.server_id, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.public_key, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.verify_token, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.server_id, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.public_key, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.verify_token, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_serverId = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_publicKey = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
-	let f_verifyToken =
+	let server_id = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let public_key = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	let verify_token =
 		::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		server_id: f_serverId,
-		public_key: f_publicKey,
-		verify_token: f_verifyToken,
+		server_id,
+		public_key,
+		verify_token,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.server_id.len() + _0.public_key.len() + _0.verify_token.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.server_id.len() + value.public_key.len() + value.verify_token.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.server_id)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.public_key)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.verify_token)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.server_id)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.public_key)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.verify_token)
 }
 
 pub use self::{

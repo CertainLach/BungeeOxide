@@ -12,20 +12,20 @@ export type Ty = {
 	jumpTarget: pds$position.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint_option.serialize_bytes(_0.attackTarget, output);
-	pds$position_option.serialize_bytes(_0.jumpTarget, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint_option.serialize_bytes(value.attackTarget, output);
+	pds$position_option.serialize_bytes(value.jumpTarget, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_attackTarget = pds$varint_option.deserialize_bytes(input);
-	const f_jumpTarget = pds$position_option.deserialize_bytes(input);
-	return { attackTarget: f_attackTarget, jumpTarget: f_jumpTarget };
+	const attackTarget = pds$varint_option.deserialize_bytes(input);
+	const jumpTarget = pds$position_option.deserialize_bytes(input);
+	return { attackTarget, jumpTarget };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint_option.size_of_bytes(_0.attackTarget) +
-		pds$position_option.size_of_bytes(_0.jumpTarget);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint_option.size_of_bytes(value.attackTarget) +
+		pds$position_option.size_of_bytes(value.jumpTarget);
 }
 
 export {

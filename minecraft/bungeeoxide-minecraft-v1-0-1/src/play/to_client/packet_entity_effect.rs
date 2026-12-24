@@ -10,34 +10,32 @@ pub struct PacketEntityEffect {
 	pub duration: ::bungeeoxide_minecraft_root::I16be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(8);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	super::super::super::effect_id::serialize_bytes(&_0.effect_id, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.amplifier, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.duration, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.entity_id);
+		fixed.be(value.effect_id.0);
+		fixed.be(value.amplifier);
+		fixed.be(value.duration);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(8)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_effectId = super::super::super::effect_id::deserialize_bytes(input)?;
-	let f_amplifier = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_duration = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let entity_id = fixed.be::<i32>();
+	let effect_id = super::super::super::EffectId(fixed.be());
+	let amplifier = fixed.be::<i8>();
+	let duration = fixed.be::<i16>();
 	Ok(Ty {
-		entity_id: f_entityId,
-		effect_id: f_effectId,
-		amplifier: f_amplifier,
-		duration: f_duration,
+		entity_id,
+		effect_id,
+		amplifier,
+		duration,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ super::super::super::effect_id::size_of_bytes(&_0.effect_id)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.amplifier)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.duration)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	8
 }
 
 pub use self::{

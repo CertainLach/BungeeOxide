@@ -8,59 +8,64 @@ pub enum PacketSpawnEntityObjectData {
 	Default(::bungeeoxide_minecraft_root::I32be, super::PacketSpawnEntityObjectDataDefault),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::V0 => "v0",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I32be {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::I32be {
+	match value {
 		Ty::V0 => 0_i32,
 		Ty::Default(__t, _) => *__t,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::V0 => Ok(()),
-		Ty::Default(_, __v) => {
-			super::packet_spawn_entity_object_data_default::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V0 => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(&0, output)?;
+		}
+		Ty::Default(v, v_2) => {
+			output.reserve(10);
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
+			super::packet_spawn_entity_object_data_default::serialize_bytes(v_2, output)?;
 		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	match ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::V0),
-		__tagv => Ok(Ty::Default(
-			__tagv,
-			super::packet_spawn_entity_object_data_default::deserialize_bytes(
-				input,
-			)?,
-		)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::V0,
+		_ => {
+			let mut fixed = input.fixed::<6>()?;
+			let default = super::PacketSpawnEntityObjectDataDefault {
+				velocity_x: fixed.be(),
+				velocity_y: fixed.be(),
+				velocity_z: fixed.be(),
+			};
+			Ty::Default(tag, default)
+		}
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::V0 => 4,
 		Ty::Default(_, _) => 10,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::V0 => 0,
-			Ty::Default(_, __v) => {
-				super::packet_spawn_entity_object_data_default::size_of_bytes(__v)
-			}
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::V0 => 4,
+		Ty::Default(_, _) => 10,
+	}
 }
 
 pub use self::{

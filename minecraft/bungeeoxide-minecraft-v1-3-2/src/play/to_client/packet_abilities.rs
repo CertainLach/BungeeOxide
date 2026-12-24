@@ -9,30 +9,29 @@ pub struct PacketAbilities {
 	pub walking_speed: ::bungeeoxide_minecraft_root::I8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(3);
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.flags, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.flying_speed, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.walking_speed, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<3>(|fixed| {
+		fixed.be(value.flags);
+		fixed.be(value.flying_speed);
+		fixed.be(value.walking_speed);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(3)?;
-	let f_flags = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_flyingSpeed = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_walkingSpeed = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<3>()?;
+	let flags = fixed.be::<i8>();
+	let flying_speed = fixed.be::<i8>();
+	let walking_speed = fixed.be::<i8>();
 	Ok(Ty {
-		flags: f_flags,
-		flying_speed: f_flyingSpeed,
-		walking_speed: f_walkingSpeed,
+		flags,
+		flying_speed,
+		walking_speed,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.flags)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.flying_speed)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.walking_speed)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	3
 }
 
 pub use self::{

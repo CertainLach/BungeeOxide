@@ -8,30 +8,27 @@ pub struct PacketScoreboardScore {
 	pub action: super::PacketScoreboardScoreAction,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.item_name, output)?;
-	super::packet_scoreboard_score_action::serialize_bytes(&_0.action, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.item_name, output)?;
+	super::packet_scoreboard_score_action::serialize_bytes(&value.action, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_itemName = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_action = super::packet_scoreboard_score_action::deserialize_bytes(input)?;
-	Ok(Ty {
-		item_name: f_itemName,
-		action: f_action,
-	})
+	let item_name = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let action = super::packet_scoreboard_score_action::deserialize_bytes(input)?;
+	Ok(Ty { item_name, action })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.item_name.len() + super::packet_scoreboard_score_action::estimate_bytes(&_0.action)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.item_name.len() + super::packet_scoreboard_score_action::estimate_bytes(&value.action)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.item_name)
-		+ super::packet_scoreboard_score_action::size_of_bytes(&_0.action)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.item_name)
+		+ super::packet_scoreboard_score_action::size_of_bytes(&value.action)
 }
 
 pub use self::{

@@ -10,20 +10,19 @@ export type Ty = {
 	location: pds$position.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.dimensionName, output);
-	pds$position.serialize_bytes(_0.location, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.dimensionName, output);
+	pds$position.serialize_bytes(value.location, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_dimensionName = pds$pstring_varint.deserialize_bytes(input);
-	const f_location = pds$position.deserialize_bytes(input);
-	return { dimensionName: f_dimensionName, location: f_location };
+	const dimensionName = pds$pstring_varint.deserialize_bytes(input);
+	const location = pds$position.deserialize_bytes(input);
+	return { dimensionName, location };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.dimensionName) +
-		pds$position.size_of_bytes(_0.location);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$pstring_varint.size_of_bytes(value.dimensionName);
 }
 
 export {

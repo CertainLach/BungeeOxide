@@ -12,8 +12,8 @@ pub enum PacketPlayerInfoAction {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::AddPlayer => "add_player",
 		Ty::UpdateGameMode => "update_game_mode",
 		Ty::UpdateLatency => "update_latency",
@@ -23,8 +23,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::AddPlayer => 0_i32,
 		Ty::UpdateGameMode => 1_i32,
 		Ty::UpdateLatency => 2_i32,
@@ -34,47 +34,51 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::AddPlayer => Ok(()),
-		Ty::UpdateGameMode => Ok(()),
-		Ty::UpdateLatency => Ok(()),
-		Ty::UpdateDisplayName => Ok(()),
-		Ty::RemovePlayer => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::AddPlayer => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::UpdateGameMode => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::UpdateLatency => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::UpdateDisplayName => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?,
+		Ty::RemovePlayer => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::AddPlayer),
-		1_i32 => Ok(Ty::UpdateGameMode),
-		2_i32 => Ok(Ty::UpdateLatency),
-		3_i32 => Ok(Ty::UpdateDisplayName),
-		4_i32 => Ok(Ty::RemovePlayer),
-		__tagv => Ok(Ty::Default(__tagv)),
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::AddPlayer,
+		1 => Ty::UpdateGameMode,
+		2 => Ty::UpdateLatency,
+		3 => Ty::UpdateDisplayName,
+		4 => Ty::RemovePlayer,
+		_ => Ty::Default(tag),
+	})
+}
+
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::AddPlayer => 1,
+		Ty::UpdateGameMode => 1,
+		Ty::UpdateLatency => 1,
+		Ty::UpdateDisplayName => 1,
+		Ty::RemovePlayer => 1,
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::AddPlayer | Ty::UpdateGameMode | Ty::UpdateLatency | Ty::UpdateDisplayName | Ty::RemovePlayer | Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::AddPlayer => 1,
+		Ty::UpdateGameMode => 1,
+		Ty::UpdateLatency => 1,
+		Ty::UpdateDisplayName => 1,
+		Ty::RemovePlayer => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::AddPlayer => 0,
-			Ty::UpdateGameMode => 0,
-			Ty::UpdateLatency => 0,
-			Ty::UpdateDisplayName => 0,
-			Ty::RemovePlayer => 0,
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

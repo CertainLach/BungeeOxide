@@ -10,27 +10,23 @@ export type Ty = {
 	level: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.villagerType, output);
-	pds$varint.serialize_bytes(_0.villagerProfession, output);
-	pds$varint.serialize_bytes(_0.level, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.villagerType, output);
+	pds$varint.serialize_bytes(value.villagerProfession, output);
+	pds$varint.serialize_bytes(value.level, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_villagerType = pds$varint.deserialize_bytes(input);
-	const f_villagerProfession = pds$varint.deserialize_bytes(input);
-	const f_level = pds$varint.deserialize_bytes(input);
-	return {
-		villagerType: f_villagerType,
-		villagerProfession: f_villagerProfession,
-		level: f_level,
-	};
+	const villagerType = pds$varint.deserialize_bytes(input);
+	const villagerProfession = pds$varint.deserialize_bytes(input);
+	const level = pds$varint.deserialize_bytes(input);
+	return { villagerType, villagerProfession, level };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.villagerType) +
-		pds$varint.size_of_bytes(_0.villagerProfession) +
-		pds$varint.size_of_bytes(_0.level);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.villagerType) +
+		pds$varint.size_of_bytes(value.villagerProfession) +
+		pds$varint.size_of_bytes(value.level);
 }
 
 export {

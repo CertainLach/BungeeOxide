@@ -9,35 +9,38 @@ pub struct SlotComponentToolRulesValue {
 	pub correct_drop_for_blocks: Option<::bungeeoxide_minecraft_root::Bool>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	super::block_set::serialize_bytes(&_0.blocks, output)?;
-	::bungeeoxide_minecraft_root::f32be_option::serialize_bytes(&_0.speed, output)?;
-	::bungeeoxide_minecraft_root::bool_option::serialize_bytes(&_0.correct_drop_for_blocks, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	super::block_set::serialize_bytes(&value.blocks, output)?;
+	::bungeeoxide_minecraft_root::f32be_option::serialize_bytes(&value.speed, output)?;
+	::bungeeoxide_minecraft_root::bool_option::serialize_bytes(
+		&value.correct_drop_for_blocks,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_blocks = super::block_set::deserialize_bytes(input)?;
-	let f_speed = ::bungeeoxide_minecraft_root::f32be_option::deserialize_bytes(input)?;
-	let f_correctDropForBlocks =
+	let blocks = super::block_set::deserialize_bytes(input)?;
+	let speed = ::bungeeoxide_minecraft_root::f32be_option::deserialize_bytes(input)?;
+	let correct_drop_for_blocks =
 		::bungeeoxide_minecraft_root::bool_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		blocks: f_blocks,
-		speed: f_speed,
-		correct_drop_for_blocks: f_correctDropForBlocks,
+		blocks,
+		speed,
+		correct_drop_for_blocks,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.speed.iter().map(|v| 4).sum::<usize>() + _0.correct_drop_for_blocks.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.speed.iter().map(|v| 4).sum::<usize>() + value.correct_drop_for_blocks.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::block_set::size_of_bytes(&_0.blocks)
-		+ ::bungeeoxide_minecraft_root::f32be_option::size_of_bytes(&_0.speed)
-		+ ::bungeeoxide_minecraft_root::bool_option::size_of_bytes(&_0.correct_drop_for_blocks)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::block_set::size_of_bytes(&value.blocks)
+		+ ::bungeeoxide_minecraft_root::f32be_option::size_of_bytes(&value.speed)
+		+ ::bungeeoxide_minecraft_root::bool_option::size_of_bytes(&value.correct_drop_for_blocks)
 }
 
 pub use self::{

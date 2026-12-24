@@ -8,22 +8,22 @@ pub enum PacketCommonServerLinksValueHasKnownType<'i> {
 	True(super::super::ServerLinkType),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::False(_) => "false",
 		Ty::True(_) => "true",
 	}
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Bool {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Bool {
+	match value {
 		Ty::False(_) => false,
 		Ty::True(_) => true,
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::PacketCommonServerLinksValueHasKnownType) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::PacketCommonServerLinksValueHasKnownType) -> Ty<'i> {
+	match value {
 		super::super::PacketCommonServerLinksValueHasKnownType::False(__v) => {
 			Ty::False(::bungeeoxide_minecraft_root::view::anonymous_nbt::view(__v))
 		}
@@ -33,8 +33,8 @@ pub fn view<'i>(_0: &'i super::super::PacketCommonServerLinksValueHasKnownType) 
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::PacketCommonServerLinksValueHasKnownType) -> Ty<'i> {
-	match _0 {
+pub fn into_view<'i>(value: &'i mut super::super::PacketCommonServerLinksValueHasKnownType) -> Ty<'i> {
+	match value {
 		super::super::PacketCommonServerLinksValueHasKnownType::False(__v) => {
 			Ty::False(::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(__v))
 		}
@@ -44,40 +44,42 @@ pub fn into_view<'i>(_0: &'i mut super::super::PacketCommonServerLinksValueHasKn
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::False(__v) => {
-			::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(__v, output)
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::False(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(&false, output)?;
+			::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::True(__v) => super::super::server_link_type::serialize_bytes(__v, output),
+		Ty::True(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(&true, output)?;
+			super::super::server_link_type::serialize_bytes(v, output)?;
+		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
-		false => Ok(Ty::False(::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(
-			input,
-		)?)),
-		true => Ok(Ty::True(super::super::server_link_type::deserialize_bytes(input)?)),
-	}
+	Ok(match ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
+		false => Ty::False(::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?),
+		true => Ty::True(super::super::server_link_type::deserialize_bytes(input)?),
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::True(__v) => 1 + super::super::server_link_type::estimate_bytes(__v),
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
 		Ty::False(_) => 2,
+		Ty::True(v) => 1 + super::super::server_link_type::estimate_bytes(v),
 	}
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::False(__v) => ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(__v),
-			Ty::True(__v) => super::super::server_link_type::size_of_bytes(__v),
-		}
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::False(v) => 1 + ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(v),
+		Ty::True(v) => 1 + super::super::server_link_type::size_of_bytes(v),
+	}
 }
 
 pub use self::{

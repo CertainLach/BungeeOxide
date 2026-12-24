@@ -9,34 +9,34 @@ pub struct DebugSubscriptionEventEntityPaths {
 	pub stuck_countdown: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(22, || estimate_bytes(_0));
-	super::path::serialize_bytes(&_0.path, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.max_node_distance, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.stuck_countdown, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(22, || estimate_bytes(value));
+	super::path::serialize_bytes(&value.path, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.max_node_distance, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.stuck_countdown, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(22)?;
-	let f_path = super::path::deserialize_bytes(input)?;
-	let f_maxNodeDistance = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_stuckCountdown = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let path = super::path::deserialize_bytes(input)?;
+	let max_node_distance = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let stuck_countdown = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		path: f_path,
-		max_node_distance: f_maxNodeDistance,
-		stuck_countdown: f_stuckCountdown,
+		path,
+		max_node_distance,
+		stuck_countdown,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + super::path::estimate_bytes(&_0.path)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + super::path::estimate_bytes(&value.path)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::path::size_of_bytes(&_0.path)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.max_node_distance)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.stuck_countdown)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4
+		+ super::path::size_of_bytes(&value.path)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.stuck_countdown)
 }
 
 pub use self::{

@@ -8,41 +8,41 @@ pub struct SlotComponentLodestoneTracker<'i> {
 	pub tracked: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn view<'i>(_0: &'i super::super::SlotComponentLodestoneTracker) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::SlotComponentLodestoneTracker) -> Ty<'i> {
 	Ty {
-		global_position: ::bungeeoxide_minecraft_v1_21_9::view::global_pos_option::view(&_0.global_position),
-		tracked: ::core::clone::Clone::clone(&_0.tracked),
+		global_position: ::bungeeoxide_minecraft_v1_21_9::view::global_pos_option::view(&value.global_position),
+		tracked: ::core::clone::Clone::clone(&value.tracked),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
 	::bungeeoxide_minecraft_v1_21_9::view::global_pos_option::serialize_bytes(
-		&_0.global_position,
+		&value.global_position,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.tracked, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.tracked, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_globalPosition =
+	let global_position =
 		::bungeeoxide_minecraft_v1_21_9::view::global_pos_option::deserialize_bytes(input)?;
-	let f_tracked = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let tracked = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		global_position: f_globalPosition,
-		tracked: f_tracked,
+		global_position,
+		tracked,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.global_position.iter().map(|v| ::bungeeoxide_minecraft_v1_21_9::view::global_pos::estimate_bytes(v)).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.global_position.iter().map(|v| ::bungeeoxide_minecraft_v1_21_9::view::global_pos::estimate_bytes(v)).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_21_9::view::global_pos_option::size_of_bytes(&_0.global_position)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.tracked)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_v1_21_9::view::global_pos_option::size_of_bytes(&value.global_position)
 }
 
 pub use self::{

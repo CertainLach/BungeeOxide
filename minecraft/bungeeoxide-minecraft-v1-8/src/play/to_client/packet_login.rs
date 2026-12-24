@@ -13,50 +13,47 @@ pub struct PacketLogin {
 	pub reduced_debug_info: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(10, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.game_mode, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.dimension, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.difficulty, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.max_players, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.level_type, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.reduced_debug_info, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(value));
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.entity_id);
+		fixed.be(value.game_mode);
+		fixed.be(value.dimension);
+		fixed.be(value.difficulty);
+		fixed.be(value.max_players);
+	});
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.level_type, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.reduced_debug_info, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_gameMode = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_dimension = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_difficulty = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_maxPlayers = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_levelType = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_reducedDebugInfo = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let entity_id = fixed.be::<i32>();
+	let game_mode = fixed.be::<u8>();
+	let dimension = fixed.be::<i8>();
+	let difficulty = fixed.be::<u8>();
+	let max_players = fixed.be::<u8>();
+	let level_type = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let reduced_debug_info = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		game_mode: f_gameMode,
-		dimension: f_dimension,
-		difficulty: f_difficulty,
-		max_players: f_maxPlayers,
-		level_type: f_levelType,
-		reduced_debug_info: f_reducedDebugInfo,
+		entity_id,
+		game_mode,
+		dimension,
+		difficulty,
+		max_players,
+		level_type,
+		reduced_debug_info,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	10 + _0.level_type.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	10 + value.level_type.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.game_mode)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.dimension)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.difficulty)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.max_players)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.level_type)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.reduced_debug_info)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	9 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.level_type)
 }
 
 pub use self::{

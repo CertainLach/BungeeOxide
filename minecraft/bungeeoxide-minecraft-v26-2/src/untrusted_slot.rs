@@ -8,36 +8,31 @@ pub struct UntrustedSlot {
 	pub anon: super::UntrustedSlotAnon,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_count, output)?;
-	super::untrusted_slot_anon::debug_assert_tag(&_0.anon, &_0.item_count);
-	super::untrusted_slot_anon::serialize_bytes(&_0.anon, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.item_count, output)?;
+	super::untrusted_slot_anon::debug_assert_tag(&value.anon, &value.item_count);
+	super::untrusted_slot_anon::serialize_bytes(&value.anon, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	let f_itemCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_ANON = super::untrusted_slot_anon::deserialize_bytes(
+	let item_count = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let anon = super::untrusted_slot_anon::deserialize_bytes(
 		input,
-		super::untrusted_slot_anon::Args {
-			item_count: &f_itemCount,
-		},
+		super::untrusted_slot_anon::Args { item_count: &item_count },
 	)?;
-	Ok(Ty {
-		item_count: f_itemCount,
-		anon: f_ANON,
-	})
+	Ok(Ty { item_count, anon })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::untrusted_slot_anon::estimate_bytes(&_0.anon)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::untrusted_slot_anon::estimate_bytes(&value.anon)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.item_count)
-		+ super::untrusted_slot_anon::size_of_bytes(&_0.anon)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.item_count)
+		+ super::untrusted_slot_anon::size_of_bytes(&value.anon)
 }
 
 pub use self::{

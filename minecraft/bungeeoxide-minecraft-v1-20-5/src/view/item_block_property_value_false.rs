@@ -8,37 +8,37 @@ pub struct ItemBlockPropertyValueFalse<'i> {
 	pub max_value: ::bungeeoxide_minecraft_v1_7::view::StringOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::ItemBlockPropertyValueFalse) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::ItemBlockPropertyValueFalse) -> Ty<'i> {
 	Ty {
-		min_value: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&_0.min_value),
-		max_value: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&_0.max_value),
+		min_value: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&value.min_value),
+		max_value: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&value.max_value),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.min_value, output)?;
-	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.max_value, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&value.min_value, output)?;
+	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&value.max_value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_minValue = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
-	let f_maxValue = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
+	let min_value = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
+	let max_value = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		min_value: f_minValue,
-		max_value: f_maxValue,
+		min_value,
+		max_value,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.min_value.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.max_value.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.min_value.iter().map(|v| 1 + v.len()).sum::<usize>() + value.max_value.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&_0.min_value)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&_0.max_value)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&value.min_value)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&value.max_value)
 }
 
 pub use self::{

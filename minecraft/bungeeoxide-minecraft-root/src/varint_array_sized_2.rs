@@ -4,14 +4,14 @@ use crate::pds::{Input, Output, try_array};
 
 pub type Ty = [super::Varint; 2];
 
-pub fn virtual_size(_0: &Ty) -> super::Varint {
-	_0.len().try_into().unwrap_or_default()
+pub fn virtual_size(value: &Ty) -> super::Varint {
+	value.len().try_into().unwrap_or_default()
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
-	output.reserve(_0.len());
-	for e in _0.iter() {
-		super::varint::serialize_bytes(e, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	output.reserve(2);
+	for item in value.iter() {
+		super::varint::serialize_bytes(item, output)?;
 	}
 	Ok(())
 }
@@ -21,12 +21,11 @@ pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
 	try_array(|| super::varint::deserialize_bytes(input))
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	let mut n = 0;
-	for e in _0.iter() {
-		n += super::varint::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes(value: &Ty) -> usize {
+	value
+		.iter()
+		.map(|item| super::varint::size_of_bytes(item))
+		.sum::<usize>()
 }
 
 pub use self::{

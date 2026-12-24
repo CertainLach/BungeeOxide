@@ -11,37 +11,37 @@ pub struct PacketRecipeBookAddEntriesValueRecipe<'i> {
 	pub crafting_requirements: ::bungeeoxide_minecraft_v1_21_3::view::ItemSetArrayInlineVarintOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketRecipeBookAddEntriesValueRecipe) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketRecipeBookAddEntriesValueRecipe) -> Ty<'i> {
 	Ty {
-		display_id: ::core::clone::Clone::clone(&_0.display_id),
-		display: super::recipe_display::view(&_0.display),
-		group: ::core::clone::Clone::clone(&_0.group),
-		category: ::core::clone::Clone::clone(&_0.category),
-		crafting_requirements: ::bungeeoxide_minecraft_v1_21_3::view::item_set_array_inline_varint_option::view(&_0.crafting_requirements),
+		display_id: ::core::clone::Clone::clone(&value.display_id),
+		display: super::recipe_display::view(&value.display),
+		group: ::core::clone::Clone::clone(&value.group),
+		category: ::core::clone::Clone::clone(&value.category),
+		crafting_requirements: ::bungeeoxide_minecraft_v1_21_3::view::item_set_array_inline_varint_option::view(&value.crafting_requirements),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketRecipeBookAddEntriesValueRecipe) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketRecipeBookAddEntriesValueRecipe) -> Ty<'i> {
 	Ty {
-		display_id: ::core::clone::Clone::clone(&mut _0.display_id),
-		display: super::recipe_display::into_view(&mut _0.display),
-		group: ::core::clone::Clone::clone(&mut _0.group),
-		category: ::core::clone::Clone::clone(&mut _0.category),
-		crafting_requirements: ::bungeeoxide_minecraft_v1_21_3::view::item_set_array_inline_varint_option::into_view(&mut _0.crafting_requirements),
+		display_id: ::core::clone::Clone::clone(&mut value.display_id),
+		display: super::recipe_display::into_view(&mut value.display),
+		group: ::core::clone::Clone::clone(&mut value.group),
+		category: ::core::clone::Clone::clone(&mut value.category),
+		crafting_requirements: ::bungeeoxide_minecraft_v1_21_3::view::item_set_array_inline_varint_option::into_view(&mut value.crafting_requirements),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.display_id, output)?;
-	super::recipe_display::serialize_bytes(&_0.display, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.group, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.display_id, output)?;
+	super::recipe_display::serialize_bytes(&value.display, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.group, output)?;
 	super::super::super::super::play::to_client::packet_recipe_book_add_entries_value_recipe_category::serialize_bytes(
-		&_0.category,
+		&value.category,
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_21_3::view::item_set_array_inline_varint_option::serialize_bytes(
-		&_0.crafting_requirements,
+		&value.crafting_requirements,
 		output,
 	)?;
 	Ok(())
@@ -49,37 +49,39 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(5)?;
-	let f_displayId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_display = super::recipe_display::deserialize_bytes(input)?;
-	let f_group = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_category = super::super::super::super::play::to_client::packet_recipe_book_add_entries_value_recipe_category::deserialize_bytes(
-		input,
-	)?;
-	let f_craftingRequirements = ::bungeeoxide_minecraft_v1_21_3::view::item_set_array_inline_varint_option::deserialize_bytes(
-		input,
-	)?;
+	let display_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let display = super::recipe_display::deserialize_bytes(input)?;
+	let group = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let category =
+		super::super::super::super::play::to_client::packet_recipe_book_add_entries_value_recipe_category::deserialize_bytes(
+			input,
+		)?;
+	let crafting_requirements =
+		::bungeeoxide_minecraft_v1_21_3::view::item_set_array_inline_varint_option::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		display_id: f_displayId,
-		display: f_display,
-		group: f_group,
-		category: f_category,
-		crafting_requirements: f_craftingRequirements,
+		display_id,
+		display,
+		group,
+		category,
+		crafting_requirements,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	3 + super::recipe_display::estimate_bytes(&_0.display) + super::super::super::super::play::to_client::packet_recipe_book_add_entries_value_recipe_category::estimate_bytes(&_0.category) + _0.crafting_requirements.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	3 + super::recipe_display::estimate_bytes(&value.display) + super::super::super::super::play::to_client::packet_recipe_book_add_entries_value_recipe_category::estimate_bytes(&value.category) + value.crafting_requirements.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.display_id)
-		+ super::recipe_display::size_of_bytes(&_0.display)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.group)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.display_id)
+		+ super::recipe_display::size_of_bytes(&value.display)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.group)
 		+ super::super::super::super::play::to_client::packet_recipe_book_add_entries_value_recipe_category::size_of_bytes(
-			&_0.category,
+			&value.category,
 		)
 		+ ::bungeeoxide_minecraft_v1_21_3::view::item_set_array_inline_varint_option::size_of_bytes(
-			&_0.crafting_requirements,
+			&value.crafting_requirements,
 		)
 }
 

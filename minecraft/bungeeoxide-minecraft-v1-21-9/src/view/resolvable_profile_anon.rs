@@ -9,24 +9,24 @@ pub enum ResolvableProfileAnon<'i> {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::Partial(_) => "partial",
 		Ty::Complete(_) => "complete",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::Partial(_) => 0_i32,
 		Ty::Complete(_) => 1_i32,
 		Ty::Default(__t) => *__t,
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::ResolvableProfileAnon) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::ResolvableProfileAnon) -> Ty<'i> {
+	match value {
 		super::super::ResolvableProfileAnon::Partial(__v) => {
 			Ty::Partial(super::partial_resolvable_profile::view(__v))
 		}
@@ -39,8 +39,8 @@ pub fn view<'i>(_0: &'i super::super::ResolvableProfileAnon) -> Ty<'i> {
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::ResolvableProfileAnon) -> Ty<'i> {
-	match _0 {
+pub fn into_view<'i>(value: &'i mut super::super::ResolvableProfileAnon) -> Ty<'i> {
+	match value {
 		super::super::ResolvableProfileAnon::Partial(__v) => {
 			Ty::Partial(super::partial_resolvable_profile::into_view(__v))
 		}
@@ -53,40 +53,47 @@ pub fn into_view<'i>(_0: &'i mut super::super::ResolvableProfileAnon) -> Ty<'i> 
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::Partial(__v) => super::partial_resolvable_profile::serialize_bytes(__v, output),
-		Ty::Complete(__v) => super::game_profile::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Partial(v) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			super::partial_resolvable_profile::serialize_bytes(v, output)?;
+		}
+		Ty::Complete(v) => {
+			output.reserve(19);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			super::game_profile::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::Partial(super::partial_resolvable_profile::deserialize_bytes(input)?)),
-		1_i32 => Ok(Ty::Complete(super::game_profile::deserialize_bytes(input)?)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::Partial(super::partial_resolvable_profile::deserialize_bytes(input)?),
+		1 => Ty::Complete(super::game_profile::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::Partial(__v) => 1 + super::partial_resolvable_profile::estimate_bytes(__v),
-		Ty::Complete(__v) => 1 + super::game_profile::estimate_bytes(__v),
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::Partial(v) => 1 + super::partial_resolvable_profile::estimate_bytes(v),
+		Ty::Complete(v) => 1 + super::game_profile::estimate_bytes(v),
 		Ty::Default(_) => 1,
 	}
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::Partial(__v) => super::partial_resolvable_profile::size_of_bytes(__v),
-			Ty::Complete(__v) => super::game_profile::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::Partial(v) => 1 + super::partial_resolvable_profile::size_of_bytes(v),
+		Ty::Complete(v) => 1 + super::game_profile::size_of_bytes(v),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+	}
 }
 
 pub use self::{

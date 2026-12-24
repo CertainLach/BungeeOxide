@@ -8,37 +8,38 @@ pub struct SlotComponentStoredEnchantments {
 	pub show_in_tooltip: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
 	super::slot_component_stored_enchantments_enchantments_value_array_inline_varint::serialize_bytes(
-		&_0.enchantments,
+		&value.enchantments,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.show_in_tooltip, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.show_in_tooltip, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_enchantments = super::slot_component_stored_enchantments_enchantments_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_showInTooltip = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let enchantments =
+		super::slot_component_stored_enchantments_enchantments_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let show_in_tooltip = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		enchantments: f_enchantments,
-		show_in_tooltip: f_showInTooltip,
+		enchantments,
+		show_in_tooltip,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.enchantments.len() * 2
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.enchantments.len() * 2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::slot_component_stored_enchantments_enchantments_value_array_inline_varint::size_of_bytes(
-		&_0.enchantments,
-	)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.show_in_tooltip)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ super::slot_component_stored_enchantments_enchantments_value_array_inline_varint::size_of_bytes(
+			&value.enchantments,
+		)
 }
 
 pub use self::{

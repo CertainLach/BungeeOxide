@@ -6,23 +6,23 @@ import { errors, type Input, type Output, utf8_decode, utf8_encode } from "../pd
 
 export type Ty = string;
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	const bytes = utf8_encode(_0);
+export function serialize_bytes(value: Ty, output: Output): void {
+	const bytes = utf8_encode(value);
 	pds$varint.serialize_bytes(bytes.length, output);
 	output.write(bytes);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const count = Number(pds$varint.deserialize_bytes(input));
-	if (!Number.isSafeInteger(count) || count < 0) {
+	const length = pds$varint.deserialize_bytes(input);
+	if (length < 0) {
 		throw new errors.InvalidLength.Error();
 	}
-	return utf8_decode(input.read_bytes(count));
+	return utf8_decode(input.read_bytes(length));
 }
 
-export function size_of_bytes(_0: Ty): number {
-	const len = utf8_encode(_0).length;
-	return pds$varint.size_of_bytes(len) + len;
+export function size_of_bytes(value: Ty): number {
+	const bytes = utf8_encode(value);
+	return pds$varint.size_of_bytes(bytes.length) + bytes.length;
 }
 
 export {

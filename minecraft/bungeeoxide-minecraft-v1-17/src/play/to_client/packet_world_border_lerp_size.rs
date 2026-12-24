@@ -9,30 +9,31 @@ pub struct PacketWorldBorderLerpSize {
 	pub speed: ::bungeeoxide_minecraft_root::Varlong,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(17);
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.old_diameter, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.new_diameter, output)?;
-	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&_0.speed, output)?;
+	output.fixed::<16>(|fixed| {
+		fixed.be(value.old_diameter);
+		fixed.be(value.new_diameter);
+	});
+	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&value.speed, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
-	let f_oldDiameter = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_newDiameter = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_speed = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<16>()?;
+	let old_diameter = fixed.be::<f64>();
+	let new_diameter = fixed.be::<f64>();
+	let speed = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
 	Ok(Ty {
-		old_diameter: f_oldDiameter,
-		new_diameter: f_newDiameter,
-		speed: f_speed,
+		old_diameter,
+		new_diameter,
+		speed,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.old_diameter)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.new_diameter)
-		+ ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&_0.speed)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	16 + ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&value.speed)
 }
 
 pub use self::{

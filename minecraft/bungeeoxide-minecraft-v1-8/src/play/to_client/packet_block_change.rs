@@ -9,17 +9,17 @@ pub struct PacketBlockChange {
 	pub block: ::bungeeoxide_minecraft_v1_0_1::LegacyBlock,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	if _0.block.id != (_0.block.id as ::bungeeoxide_minecraft_root::Varint).wrapping_mul(16_i32).wrapping_add(_0.block.metadata as ::bungeeoxide_minecraft_root::Varint).wrapping_div(16_i32) as ::bungeeoxide_minecraft_root::U16be {
-		return Err(Error::from(VirtualFieldMismatch {}).into());
-	}
-	if _0.block.metadata != (_0.block.id as ::bungeeoxide_minecraft_root::Varint).wrapping_mul(16_i32).wrapping_add(_0.block.metadata as ::bungeeoxide_minecraft_root::Varint).wrapping_rem(16_i32) as ::bungeeoxide_minecraft_root::U8 {
-		return Err(Error::from(VirtualFieldMismatch {}).into());
-	}
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(9);
-	super::super::super::position::serialize_bytes(&_0.location, output)?;
+	if value.block.id != (((value.block.id as i32).wrapping_mul(16).wrapping_add(value.block.metadata as i32) / 16) as u16) {
+		return Err(Error::from(VirtualFieldMismatch {}).into());
+	}
+	if value.block.metadata != (((value.block.id as i32).wrapping_mul(16).wrapping_add(value.block.metadata as i32) % 16) as u8) {
+		return Err(Error::from(VirtualFieldMismatch {}).into());
+	}
+	super::super::super::position::serialize_bytes(&value.location, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(
-		&(_0.block.id as ::bungeeoxide_minecraft_root::Varint).wrapping_mul(16_i32).wrapping_add(_0.block.metadata as ::bungeeoxide_minecraft_root::Varint),
+		&(value.block.id as i32).wrapping_mul(16).wrapping_add(value.block.metadata as i32),
 		output,
 	)?;
 	Ok(())
@@ -27,25 +27,22 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_location = super::super::super::position::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_block = ::bungeeoxide_minecraft_v1_0_1::LegacyBlock {
-		id: f_type.wrapping_div(16_i32) as ::bungeeoxide_minecraft_root::U16be,
-		metadata: f_type.wrapping_rem(16_i32) as ::bungeeoxide_minecraft_root::U8,
+	let location = super::super::super::position::deserialize_bytes(input)?;
+	let r#type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let block = ::bungeeoxide_minecraft_v1_0_1::LegacyBlock {
+		id: ((r#type) / 16) as u16,
+		metadata: ((r#type) % 16) as u8,
 	};
-	if f_type != (f_block.id as ::bungeeoxide_minecraft_root::Varint).wrapping_mul(16_i32).wrapping_add(f_block.metadata as ::bungeeoxide_minecraft_root::Varint) {
+	if (r#type) != (block.id as i32).wrapping_mul(16).wrapping_add(block.metadata as i32) {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
-	Ok(Ty {
-		location: f_location,
-		block: f_block,
-	})
+	Ok(Ty { location, block })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::position::size_of_bytes(&_0.location)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(
-			&(_0.block.id as ::bungeeoxide_minecraft_root::Varint).wrapping_mul(16_i32).wrapping_add(_0.block.metadata as ::bungeeoxide_minecraft_root::Varint),
+			&(value.block.id as i32).wrapping_mul(16).wrapping_add(value.block.metadata as i32),
 		)
 }
 

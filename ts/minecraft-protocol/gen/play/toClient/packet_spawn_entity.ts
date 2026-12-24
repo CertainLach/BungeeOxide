@@ -22,55 +22,53 @@ export type Ty = {
 	objectData: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
-	pds$UUID.serialize_bytes(_0.objectUUID, output);
-	pds$varint.serialize_bytes(_0.type, output);
-	pds$f64be.serialize_bytes(_0.x, output);
-	pds$f64be.serialize_bytes(_0.y, output);
-	pds$f64be.serialize_bytes(_0.z, output);
-	pds$lpVec3.serialize_bytes(_0.velocity, output);
-	pds$i8.serialize_bytes(_0.pitch, output);
-	pds$i8.serialize_bytes(_0.yaw, output);
-	pds$i8.serialize_bytes(_0.headPitch, output);
-	pds$varint.serialize_bytes(_0.objectData, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
+	pds$UUID.serialize_bytes(value.objectUUID, output);
+	pds$varint.serialize_bytes(value.type, output);
+	pds$f64be.serialize_bytes(value.x, output);
+	pds$f64be.serialize_bytes(value.y, output);
+	pds$f64be.serialize_bytes(value.z, output);
+	pds$lpVec3.serialize_bytes(value.velocity, output);
+	pds$i8.serialize_bytes(value.pitch, output);
+	pds$i8.serialize_bytes(value.yaw, output);
+	pds$i8.serialize_bytes(value.headPitch, output);
+	pds$varint.serialize_bytes(value.objectData, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_objectUUID = pds$UUID.deserialize_bytes(input);
-	const f_type = pds$varint.deserialize_bytes(input);
-	const f_x = pds$f64be.deserialize_bytes(input);
-	const f_y = pds$f64be.deserialize_bytes(input);
-	const f_z = pds$f64be.deserialize_bytes(input);
-	const f_velocity = pds$lpVec3.deserialize_bytes(input);
-	const f_pitch = pds$i8.deserialize_bytes(input);
-	const f_yaw = pds$i8.deserialize_bytes(input);
-	const f_headPitch = pds$i8.deserialize_bytes(input);
-	const f_objectData = pds$varint.deserialize_bytes(input);
+	const entityId = pds$varint.deserialize_bytes(input);
+	const objectUUID = pds$UUID.deserialize_bytes(input);
+	const type = pds$varint.deserialize_bytes(input);
+	const x = pds$f64be.deserialize_bytes(input);
+	const y = pds$f64be.deserialize_bytes(input);
+	const z = pds$f64be.deserialize_bytes(input);
+	const velocity = pds$lpVec3.deserialize_bytes(input);
+	const pitch = pds$i8.deserialize_bytes(input);
+	const yaw = pds$i8.deserialize_bytes(input);
+	const headPitch = pds$i8.deserialize_bytes(input);
+	const objectData = pds$varint.deserialize_bytes(input);
 	return {
-		entityId: f_entityId,
-		objectUUID: f_objectUUID,
-		type: f_type,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		velocity: f_velocity,
-		pitch: f_pitch,
-		yaw: f_yaw,
-		headPitch: f_headPitch,
-		objectData: f_objectData,
+		entityId,
+		objectUUID,
+		type,
+		x,
+		y,
+		z,
+		velocity,
+		pitch,
+		yaw,
+		headPitch,
+		objectData,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
-		pds$UUID.size_of_bytes(_0.objectUUID) + pds$varint.size_of_bytes(_0.type) +
-		pds$f64be.size_of_bytes(_0.x) + pds$f64be.size_of_bytes(_0.y) +
-		pds$f64be.size_of_bytes(_0.z) + pds$lpVec3.size_of_bytes(_0.velocity) +
-		pds$i8.size_of_bytes(_0.pitch) + pds$i8.size_of_bytes(_0.yaw) +
-		pds$i8.size_of_bytes(_0.headPitch) +
-		pds$varint.size_of_bytes(_0.objectData);
+export function size_of_bytes(value: Ty): number {
+	return 27 + pds$varint.size_of_bytes(value.entityId) +
+		pds$UUID.size_of_bytes(value.objectUUID) +
+		pds$varint.size_of_bytes(value.type) +
+		pds$lpVec3.size_of_bytes(value.velocity) +
+		pds$varint.size_of_bytes(value.objectData);
 }
 
 export {

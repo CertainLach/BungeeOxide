@@ -9,24 +9,24 @@ pub enum PacketScoreboardObjectiveAction<'i> {
 	Default(::bungeeoxide_minecraft_root::I8),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::V0(_) => "v0",
 		Ty::V2(_) => "v2",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::I8 {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::I8 {
+	match value {
 		Ty::V0(_) => 0_i8,
 		Ty::V2(_) => 2_i8,
 		Ty::Default(__t) => *__t,
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketScoreboardObjectiveAction) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketScoreboardObjectiveAction) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::PacketScoreboardObjectiveAction::V0(__v) => {
 			Ty::V0(super::packet_scoreboard_objective_action_v0::view(__v))
 		}
@@ -39,8 +39,8 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketScore
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketScoreboardObjectiveAction) -> Ty<'i> {
-	match _0 {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketScoreboardObjectiveAction) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::PacketScoreboardObjectiveAction::V0(__v) => {
 			Ty::V0(super::packet_scoreboard_objective_action_v0::into_view(__v))
 		}
@@ -53,40 +53,47 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::V0(__v) => super::packet_scoreboard_objective_action_v0::serialize_bytes(__v, output),
-		Ty::V2(__v) => super::packet_scoreboard_objective_action_v2::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V0(v) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::i8::serialize_bytes(&0, output)?;
+			super::packet_scoreboard_objective_action_v0::serialize_bytes(v, output)?;
+		}
+		Ty::V2(v) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::i8::serialize_bytes(&2, output)?;
+			super::packet_scoreboard_objective_action_v2::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::i8::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)? {
-		0_i8 => Ok(Ty::V0(super::packet_scoreboard_objective_action_v0::deserialize_bytes(input)?)),
-		2_i8 => Ok(Ty::V2(super::packet_scoreboard_objective_action_v2::deserialize_bytes(input)?)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::V0(super::packet_scoreboard_objective_action_v0::deserialize_bytes(input)?),
+		2 => Ty::V2(super::packet_scoreboard_objective_action_v2::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::V0(__v) => 1 + super::packet_scoreboard_objective_action_v0::estimate_bytes(__v),
-		Ty::V2(__v) => 1 + super::packet_scoreboard_objective_action_v2::estimate_bytes(__v),
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::V0(v) => 1 + super::packet_scoreboard_objective_action_v0::estimate_bytes(v),
+		Ty::V2(v) => 1 + super::packet_scoreboard_objective_action_v2::estimate_bytes(v),
 		Ty::Default(_) => 1,
 	}
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::V0(__v) => super::packet_scoreboard_objective_action_v0::size_of_bytes(__v),
-			Ty::V2(__v) => super::packet_scoreboard_objective_action_v2::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::V0(v) => 1 + super::packet_scoreboard_objective_action_v0::size_of_bytes(v),
+		Ty::V2(v) => 1 + super::packet_scoreboard_objective_action_v2::size_of_bytes(v),
+		Ty::Default(_) => 1,
+	}
 }
 
 pub use self::{

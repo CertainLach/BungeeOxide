@@ -4,37 +4,39 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub type Ty<'i> = Vec<super::U8ArrayInlineVarint<'i>>;
 
-pub fn view<'i>(_0: &'i super::super::U8ArrayInlineVarintArrayInlineVarint) -> Ty<'i> {
-	_0.iter()
+pub fn view<'i>(value: &'i super::super::U8ArrayInlineVarintArrayInlineVarint) -> Ty<'i> {
+	value
+		.iter()
 		.map(|e| super::u8_array_inline_varint::view(e))
 		.collect()
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
-	output.reserve(1 + _0.len());
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve(1 + value.len());
 	super::super::varint::serialize_bytes(
-		&_0.len().try_into().map_err(|_| super::super::LengthOverflow {})?,
+		&super::super::Varint::try_from(value.len()).map_err(|_| super::super::LengthOverflow {})?,
 		output,
 	)?;
-	for e in _0.iter() {
-		super::u8_array_inline_varint::serialize_bytes(e, output)?;
+	for item in value.iter() {
+		super::u8_array_inline_varint::serialize_bytes(item, output)?;
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult<Ty<'i>> {
-	let count: usize = super::super::varint::deserialize_bytes(input)?
-		.try_into()
+	let count = usize::try_from(super::super::varint::deserialize_bytes(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
 	input.list(count, 1, super::u8_array_inline_varint::deserialize_bytes)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	let mut n = super::super::varint::size_of_bytes(&_0.len().try_into().unwrap_or_default());
-	for e in _0.iter() {
-		n += super::u8_array_inline_varint::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::super::varint::size_of_bytes(
+		&super::super::Varint::try_from(value.len()).unwrap_or_default(),
+	)
+		+ value
+			.iter()
+			.map(|item| super::u8_array_inline_varint::size_of_bytes(item))
+			.sum::<usize>()
 }
 
 pub use self::{

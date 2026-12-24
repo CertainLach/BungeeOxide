@@ -11,24 +11,23 @@ export type Ty = {
 	scale: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.red, output);
-	pds$f32be.serialize_bytes(_0.green, output);
-	pds$f32be.serialize_bytes(_0.blue, output);
-	pds$f32be.serialize_bytes(_0.scale, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.red, output);
+	pds$f32be.serialize_bytes(value.green, output);
+	pds$f32be.serialize_bytes(value.blue, output);
+	pds$f32be.serialize_bytes(value.scale, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_red = pds$f32be.deserialize_bytes(input);
-	const f_green = pds$f32be.deserialize_bytes(input);
-	const f_blue = pds$f32be.deserialize_bytes(input);
-	const f_scale = pds$f32be.deserialize_bytes(input);
-	return { red: f_red, green: f_green, blue: f_blue, scale: f_scale };
+	const red = pds$f32be.deserialize_bytes(input);
+	const green = pds$f32be.deserialize_bytes(input);
+	const blue = pds$f32be.deserialize_bytes(input);
+	const scale = pds$f32be.deserialize_bytes(input);
+	return { red, green, blue, scale };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.red) + pds$f32be.size_of_bytes(_0.green) +
-		pds$f32be.size_of_bytes(_0.blue) + pds$f32be.size_of_bytes(_0.scale);
+export function size_of_bytes(value: Ty): number {
+	return 16;
 }
 
 export {

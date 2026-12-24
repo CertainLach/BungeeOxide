@@ -4,50 +4,58 @@ use crate::pds::{Backing, Error, Input, InvalidLength, Output, plain};
 
 pub type Ty<'i> = Vec<super::EntityMetadataEntry<'i>>;
 
-pub fn view<'i>(_0: &'i super::super::EntityMetadata) -> Ty<'i> {
-	_0.iter()
+pub fn view<'i>(value: &'i super::super::EntityMetadata) -> Ty<'i> {
+	value
+		.iter()
 		.map(|e| super::entity_metadata_entry::view(e))
 		.collect()
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::EntityMetadata) -> Ty<'i> {
-	_0.iter_mut()
+pub fn into_view<'i>(value: &'i mut super::super::EntityMetadata) -> Ty<'i> {
+	value
+		.iter_mut()
 		.map(|e| super::entity_metadata_entry::into_view(e))
 		.collect()
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	if _0.len() > 255 {
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(1 + value.len() * 2);
+	if value.len() > 255 {
 		return Err(Error::from(InvalidLength {}).into());
 	}
-	output.reserve(1 + _0.len() * 2);
-	for e in _0.iter() {
-		super::entity_metadata_entry::serialize_bytes(e, output)?;
+	for item in value.iter() {
+		let start = output.len();
+		super::entity_metadata_entry::serialize_bytes(item, output)?;
+		if output.as_slice()[start..].starts_with(&[0xff]) {
+			return Err(Error::from(InvalidLength {}).into());
+		}
 	}
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&255_u8, output)
+	output.write(&[0xff]);
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>> {
-	let mut out = Vec::new();
+	let mut items = Vec::new();
 	loop {
 		let at = input.offset();
 		if plain(::bungeeoxide_minecraft_root::u8::deserialize_bytes)(input)? == 255_u8 {
-			return Ok(out);
+			break;
 		}
 		input.rewind(at);
-		if out.len() == 255 {
+		if items.len() >= 255 {
 			return Err(Error::from(InvalidLength {}).into());
 		}
-		out.push(super::entity_metadata_entry::deserialize_bytes(input)?);
+		items.push(super::entity_metadata_entry::deserialize_bytes(input)?);
 	}
+	Ok(items)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	let mut n = ::bungeeoxide_minecraft_root::u8::size_of_bytes(&255_u8);
-	for e in _0.iter() {
-		n += super::entity_metadata_entry::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1
+		+ value
+			.iter()
+			.map(|item| super::entity_metadata_entry::size_of_bytes(item))
+			.sum::<usize>()
 }
 
 pub use self::{

@@ -8,32 +8,31 @@ pub struct PacketSharedKey {
 	pub verify_token: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::buffer_inline_i16be::serialize_bytes(&_0.shared_secret, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_i16be::serialize_bytes(&_0.verify_token, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::buffer_inline_i16be::serialize_bytes(&value.shared_secret, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_i16be::serialize_bytes(&value.verify_token, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_sharedSecret =
+	let shared_secret =
 		::bungeeoxide_minecraft_root::buffer_inline_i16be::deserialize_bytes(input)?;
-	let f_verifyToken =
-		::bungeeoxide_minecraft_root::buffer_inline_i16be::deserialize_bytes(input)?;
+	let verify_token = ::bungeeoxide_minecraft_root::buffer_inline_i16be::deserialize_bytes(input)?;
 	Ok(Ty {
-		shared_secret: f_sharedSecret,
-		verify_token: f_verifyToken,
+		shared_secret,
+		verify_token,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	4 + _0.shared_secret.len() + _0.verify_token.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	4 + value.shared_secret.len() + value.verify_token.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::buffer_inline_i16be::size_of_bytes(&_0.shared_secret)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_i16be::size_of_bytes(&_0.verify_token)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::buffer_inline_i16be::size_of_bytes(&value.shared_secret)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_i16be::size_of_bytes(&value.verify_token)
 }
 
 pub use self::{

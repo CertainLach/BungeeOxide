@@ -8,39 +8,26 @@ pub struct PacketRecipeBookAddEntriesValueFlags {
 	pub highlight: ::bungeeoxide_minecraft_root::Bool,
 }
 
-fn pack(_0: &Ty) -> u64 {
-	let mut acc: u64 = 0;
-	if _0.notification {
-		acc |= 0x1;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	let mut acc: u8 = 0;
+	if value.notification {
+		acc |= 1;
 	}
-	if _0.highlight {
-		acc |= 0x2;
+	if value.highlight {
+		acc |= 2;
 	}
-	acc
-}
-
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(
-		&(pack(_0) as ::bungeeoxide_minecraft_root::U8),
-		output,
-	)
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&acc, output)?;
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let acc = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)? as u64;
+	let raw = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	Ok(Ty {
-		notification: acc & 0x1 != 0,
-		highlight: acc & 0x2 != 0,
+		notification: raw & 0x1 != 0,
+		highlight: raw & 0x2 != 0,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&(pack(_0) as ::bungeeoxide_minecraft_root::U8))
-}
-
-pub use self::{
-	deserialize_bytes as deserialize, serialize_bytes as serialize,
-	size_of_bytes as size_of,
-};
+pub use self::{deserialize_bytes as deserialize, serialize_bytes as serialize};
 
 pub type Ty = PacketRecipeBookAddEntriesValueFlags;

@@ -7,31 +7,31 @@ import { errors, type Input, type Output } from "../pds.ts";
 
 export type Ty = Array<Int32Array>;
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i32be.serialize_bytes(_0.length, output);
-	for (const e of _0) {
-		pds$i32be_array_inline_i32be.serialize_bytes(e, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i32be.serialize_bytes(value.length, output);
+	for (const item of value) {
+		pds$i32be_array_inline_i32be.serialize_bytes(item, output);
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const count = Number(pds$i32be.deserialize_bytes(input));
-	if (!Number.isSafeInteger(count) || count < 0) {
+	const count = pds$i32be.deserialize_bytes(input);
+	if (count < 0) {
 		throw new errors.InvalidLength.Error();
 	}
-	const out: Ty = [];
+	const items: Ty = [];
 	for (let i = 0; i < count; i++) {
-		out.push(pds$i32be_array_inline_i32be.deserialize_bytes(input));
+		items.push(pds$i32be_array_inline_i32be.deserialize_bytes(input));
 	}
-	return out;
+	return items;
 }
 
-export function size_of_bytes(_0: Ty): number {
-	let n = pds$i32be.size_of_bytes(_0.length);
-	for (const e of _0) {
-		n += pds$i32be_array_inline_i32be.size_of_bytes(e);
+export function size_of_bytes(value: Ty): number {
+	let size = 4;
+	for (const item of value) {
+		size += pds$i32be_array_inline_i32be.size_of_bytes(item);
 	}
-	return n;
+	return size;
 }
 
 export {

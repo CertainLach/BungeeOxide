@@ -20,73 +20,80 @@ pub struct DebugSubscriptionEventBrains<'i> {
 	pub potential_pois: ::bungeeoxide_minecraft_v1_14::PositionArrayInlineVarint,
 }
 
-pub fn view<'i>(_0: &'i super::super::DebugSubscriptionEventBrains) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::DebugSubscriptionEventBrains) -> Ty<'i> {
 	Ty {
-		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.name),
-		profession: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.profession),
-		xp: ::core::clone::Clone::clone(&_0.xp),
-		health: ::core::clone::Clone::clone(&_0.health),
-		max_health: ::core::clone::Clone::clone(&_0.max_health),
-		inventory: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.inventory),
-		wants_golem: ::core::clone::Clone::clone(&_0.wants_golem),
-		anger_level: ::core::clone::Clone::clone(&_0.anger_level),
-		activities: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&_0.activities),
-		behaviors: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&_0.behaviors),
-		memories: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&_0.memories),
-		gossips: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&_0.gossips),
-		pois: ::core::clone::Clone::clone(&_0.pois),
-		potential_pois: ::core::clone::Clone::clone(&_0.potential_pois),
+		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.name),
+		profession: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.profession),
+		xp: ::core::clone::Clone::clone(&value.xp),
+		health: ::core::clone::Clone::clone(&value.health),
+		max_health: ::core::clone::Clone::clone(&value.max_health),
+		inventory: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.inventory),
+		wants_golem: ::core::clone::Clone::clone(&value.wants_golem),
+		anger_level: ::core::clone::Clone::clone(&value.anger_level),
+		activities: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&value.activities),
+		behaviors: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&value.behaviors),
+		memories: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&value.memories),
+		gossips: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&value.gossips),
+		pois: ::core::clone::Clone::clone(&value.pois),
+		potential_pois: ::core::clone::Clone::clone(&value.potential_pois),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::DebugSubscriptionEventBrains) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::DebugSubscriptionEventBrains) -> Ty<'i> {
 	Ty {
-		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.name),
-		profession: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.profession),
-		xp: ::core::clone::Clone::clone(&mut _0.xp),
-		health: ::core::clone::Clone::clone(&mut _0.health),
-		max_health: ::core::clone::Clone::clone(&mut _0.max_health),
-		inventory: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.inventory),
-		wants_golem: ::core::clone::Clone::clone(&mut _0.wants_golem),
-		anger_level: ::core::clone::Clone::clone(&mut _0.anger_level),
-		activities: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&mut _0.activities),
-		behaviors: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&mut _0.behaviors),
-		memories: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&mut _0.memories),
-		gossips: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&mut _0.gossips),
-		pois: ::core::mem::take(&mut _0.pois),
-		potential_pois: ::core::mem::take(&mut _0.potential_pois),
+		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.name),
+		profession: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.profession),
+		xp: ::core::clone::Clone::clone(&mut value.xp),
+		health: ::core::clone::Clone::clone(&mut value.health),
+		max_health: ::core::clone::Clone::clone(&mut value.max_health),
+		inventory: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.inventory),
+		wants_golem: ::core::clone::Clone::clone(&mut value.wants_golem),
+		anger_level: ::core::clone::Clone::clone(&mut value.anger_level),
+		activities: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&mut value.activities),
+		behaviors: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&mut value.behaviors),
+		memories: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&mut value.memories),
+		gossips: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&mut value.gossips),
+		pois: ::core::mem::take(&mut value.pois),
+		potential_pois: ::core::mem::take(&mut value.potential_pois),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(26, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.profession, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.xp, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.health, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.max_health, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.inventory, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.wants_golem, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.anger_level, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(26, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.name, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.profession, output)?;
+	output.fixed::<12>(|fixed| {
+		fixed.be(value.xp);
+		fixed.be(value.health);
+		fixed.be(value.max_health);
+	});
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.inventory, output)?;
+	output.fixed::<5>(|fixed| {
+		fixed.bool(value.wants_golem);
+		fixed.be(value.anger_level);
+	});
 	::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(
-		&_0.activities,
+		&value.activities,
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(
-		&_0.behaviors,
+		&value.behaviors,
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(
-		&_0.memories,
+		&value.memories,
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(
-		&_0.gossips,
+		&value.gossips,
 		output,
 	)?;
-	::bungeeoxide_minecraft_v1_14::position_array_inline_varint::serialize_bytes(&_0.pois, output)?;
 	::bungeeoxide_minecraft_v1_14::position_array_inline_varint::serialize_bytes(
-		&_0.potential_pois,
+		&value.pois,
+		output,
+	)?;
+	::bungeeoxide_minecraft_v1_14::position_array_inline_varint::serialize_bytes(
+		&value.potential_pois,
 		output,
 	)?;
 	Ok(())
@@ -94,64 +101,63 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(26)?;
-	let f_name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_profession =
-		::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_xp = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_health = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_maxHealth = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_inventory = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_wantsGolem = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_angerLevel = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_activities =
+	let name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let profession = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<12>()?;
+	let xp = fixed.be::<i32>();
+	let health = fixed.be::<f32>();
+	let max_health = fixed.be::<f32>();
+	let inventory = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<5>()?;
+	let wants_golem = fixed.bool();
+	let anger_level = fixed.be::<i32>();
+	let activities =
 		::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?;
-	let f_behaviors =
+	let behaviors =
 		::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?;
-	let f_memories =
+	let memories =
 		::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?;
-	let f_gossips =
+	let gossips =
 		::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?;
-	let f_pois =
+	let pois =
 		::bungeeoxide_minecraft_v1_14::position_array_inline_varint::deserialize_bytes(input)?;
-	let f_potentialPois =
+	let potential_pois =
 		::bungeeoxide_minecraft_v1_14::position_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		name: f_name,
-		profession: f_profession,
-		xp: f_xp,
-		health: f_health,
-		max_health: f_maxHealth,
-		inventory: f_inventory,
-		wants_golem: f_wantsGolem,
-		anger_level: f_angerLevel,
-		activities: f_activities,
-		behaviors: f_behaviors,
-		memories: f_memories,
-		gossips: f_gossips,
-		pois: f_pois,
-		potential_pois: f_potentialPois,
+		name,
+		profession,
+		xp,
+		health,
+		max_health,
+		inventory,
+		wants_golem,
+		anger_level,
+		activities,
+		behaviors,
+		memories,
+		gossips,
+		pois,
+		potential_pois,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	26 + _0.name.len() + _0.profession.len() + _0.inventory.len() + _0.activities.len() + _0.behaviors.len() + _0.memories.len() + _0.gossips.len() + _0.pois.len() * 8 + _0.potential_pois.len() * 8
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	26 + value.name.len() + value.profession.len() + value.inventory.len() + value.activities.len() + value.behaviors.len() + value.memories.len() + value.gossips.len() + value.pois.len() * 8 + value.potential_pois.len() * 8
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.profession)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.xp)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.health)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.max_health)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.inventory)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.wants_golem)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.anger_level)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&_0.activities)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&_0.behaviors)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&_0.memories)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&_0.gossips)
-		+ ::bungeeoxide_minecraft_v1_14::position_array_inline_varint::size_of_bytes(&_0.pois)
-		+ ::bungeeoxide_minecraft_v1_14::position_array_inline_varint::size_of_bytes(&_0.potential_pois)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	17
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.name)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.profession)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.inventory)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&value.activities)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&value.behaviors)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&value.memories)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&value.gossips)
+		+ ::bungeeoxide_minecraft_v1_14::position_array_inline_varint::size_of_bytes(&value.pois)
+		+ ::bungeeoxide_minecraft_v1_14::position_array_inline_varint::size_of_bytes(
+			&value.potential_pois,
+		)
 }
 
 pub use self::{

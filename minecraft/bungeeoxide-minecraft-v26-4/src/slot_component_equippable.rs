@@ -17,23 +17,25 @@ pub struct SlotComponentEquippable {
 	pub shearing_sound: Option<::bungeeoxide_minecraft_v1_19_3::ItemSoundHolder>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(11, || estimate_bytes(_0));
-	super::slot_component_equippable_slot::serialize_bytes(&_0.slot, output)?;
-	::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::serialize_bytes(&_0.sound, output)?;
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.model, output)?;
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.camera_overlay, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(11, || estimate_bytes(value));
+	super::slot_component_equippable_slot::serialize_bytes(&value.slot, output)?;
+	::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::serialize_bytes(&value.sound, output)?;
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.model, output)?;
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.camera_overlay, output)?;
 	::bungeeoxide_minecraft_v1_21_3::entity_set_option::serialize_bytes(
-		&_0.allowed_entities,
+		&value.allowed_entities,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.dispensable, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.swappable, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.damageable, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.equip_on_interact, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.shearable, output)?;
+	output.fixed::<5>(|fixed| {
+		fixed.bool(value.dispensable);
+		fixed.bool(value.swappable);
+		fixed.bool(value.damageable);
+		fixed.bool(value.equip_on_interact);
+		fixed.bool(value.shearable);
+	});
 	::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::serialize_bytes(
-		&_0.shearing_sound,
+		&value.shearing_sound,
 		output,
 	)?;
 	Ok(())
@@ -41,51 +43,48 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(11)?;
-	let f_slot = super::slot_component_equippable_slot::deserialize_bytes(input)?;
-	let f_sound =
+	let slot = super::slot_component_equippable_slot::deserialize_bytes(input)?;
+	let sound =
 		::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::deserialize_bytes(input)?;
-	let f_model = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
-	let f_cameraOverlay = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
-	let f_allowedEntities =
+	let model = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	let camera_overlay = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	let allowed_entities =
 		::bungeeoxide_minecraft_v1_21_3::entity_set_option::deserialize_bytes(input)?;
-	let f_dispensable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_swappable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_damageable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_equipOnInteract = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_shearable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_shearingSound =
+	let mut fixed = input.fixed::<5>()?;
+	let dispensable = fixed.bool();
+	let swappable = fixed.bool();
+	let damageable = fixed.bool();
+	let equip_on_interact = fixed.bool();
+	let shearable = fixed.bool();
+	let shearing_sound =
 		::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		slot: f_slot,
-		sound: f_sound,
-		model: f_model,
-		camera_overlay: f_cameraOverlay,
-		allowed_entities: f_allowedEntities,
-		dispensable: f_dispensable,
-		swappable: f_swappable,
-		damageable: f_damageable,
-		equip_on_interact: f_equipOnInteract,
-		shearable: f_shearable,
-		shearing_sound: f_shearingSound,
+		slot,
+		sound,
+		model,
+		camera_overlay,
+		allowed_entities,
+		dispensable,
+		swappable,
+		damageable,
+		equip_on_interact,
+		shearable,
+		shearing_sound,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	10 + super::slot_component_equippable_slot::estimate_bytes(&_0.slot) + _0.sound.iter().map(|v| 1).sum::<usize>() + _0.model.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.camera_overlay.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.allowed_entities.iter().map(|v| 1).sum::<usize>() + _0.shearing_sound.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	10 + super::slot_component_equippable_slot::estimate_bytes(&value.slot) + value.sound.iter().map(|v| 1).sum::<usize>() + value.model.iter().map(|v| 1 + v.len()).sum::<usize>() + value.camera_overlay.iter().map(|v| 1 + v.len()).sum::<usize>() + value.allowed_entities.iter().map(|v| 1).sum::<usize>() + value.shearing_sound.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::slot_component_equippable_slot::size_of_bytes(&_0.slot)
-		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::size_of_bytes(&_0.sound)
-		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.model)
-		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.camera_overlay)
-		+ ::bungeeoxide_minecraft_v1_21_3::entity_set_option::size_of_bytes(&_0.allowed_entities)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.dispensable)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.swappable)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.damageable)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.equip_on_interact)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.shearable)
-		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::size_of_bytes(&_0.shearing_sound)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	5
+		+ super::slot_component_equippable_slot::size_of_bytes(&value.slot)
+		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::size_of_bytes(&value.sound)
+		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.model)
+		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.camera_overlay)
+		+ ::bungeeoxide_minecraft_v1_21_3::entity_set_option::size_of_bytes(&value.allowed_entities)
+		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::size_of_bytes(&value.shearing_sound)
 }
 
 pub use self::{

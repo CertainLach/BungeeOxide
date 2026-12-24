@@ -10,56 +10,56 @@ pub struct SlotComponentPotDecorations<'i> {
 	pub front: super::ItemStackTemplateOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::SlotComponentPotDecorations) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::SlotComponentPotDecorations) -> Ty<'i> {
 	Ty {
-		back: super::item_stack_template_option::view(&_0.back),
-		left: super::item_stack_template_option::view(&_0.left),
-		right: super::item_stack_template_option::view(&_0.right),
-		front: super::item_stack_template_option::view(&_0.front),
+		back: super::item_stack_template_option::view(&value.back),
+		left: super::item_stack_template_option::view(&value.left),
+		right: super::item_stack_template_option::view(&value.right),
+		front: super::item_stack_template_option::view(&value.front),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentPotDecorations) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::SlotComponentPotDecorations) -> Ty<'i> {
 	Ty {
-		back: super::item_stack_template_option::into_view(&mut _0.back),
-		left: super::item_stack_template_option::into_view(&mut _0.left),
-		right: super::item_stack_template_option::into_view(&mut _0.right),
-		front: super::item_stack_template_option::into_view(&mut _0.front),
+		back: super::item_stack_template_option::into_view(&mut value.back),
+		left: super::item_stack_template_option::into_view(&mut value.left),
+		right: super::item_stack_template_option::into_view(&mut value.right),
+		front: super::item_stack_template_option::into_view(&mut value.front),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	super::item_stack_template_option::serialize_bytes(&_0.back, output)?;
-	super::item_stack_template_option::serialize_bytes(&_0.left, output)?;
-	super::item_stack_template_option::serialize_bytes(&_0.right, output)?;
-	super::item_stack_template_option::serialize_bytes(&_0.front, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	super::item_stack_template_option::serialize_bytes(&value.back, output)?;
+	super::item_stack_template_option::serialize_bytes(&value.left, output)?;
+	super::item_stack_template_option::serialize_bytes(&value.right, output)?;
+	super::item_stack_template_option::serialize_bytes(&value.front, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(4)?;
-	let f_back = super::item_stack_template_option::deserialize_bytes(input)?;
-	let f_left = super::item_stack_template_option::deserialize_bytes(input)?;
-	let f_right = super::item_stack_template_option::deserialize_bytes(input)?;
-	let f_front = super::item_stack_template_option::deserialize_bytes(input)?;
+	let back = super::item_stack_template_option::deserialize_bytes(input)?;
+	let left = super::item_stack_template_option::deserialize_bytes(input)?;
+	let right = super::item_stack_template_option::deserialize_bytes(input)?;
+	let front = super::item_stack_template_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		back: f_back,
-		left: f_left,
-		right: f_right,
-		front: f_front,
+		back,
+		left,
+		right,
+		front,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	4 + _0.back.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>() + _0.left.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>() + _0.right.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>() + _0.front.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	4 + value.back.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>() + value.left.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>() + value.right.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>() + value.front.iter().map(|v| super::item_stack_template::estimate_bytes(v)).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::item_stack_template_option::size_of_bytes(&_0.back)
-		+ super::item_stack_template_option::size_of_bytes(&_0.left)
-		+ super::item_stack_template_option::size_of_bytes(&_0.right)
-		+ super::item_stack_template_option::size_of_bytes(&_0.front)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::item_stack_template_option::size_of_bytes(&value.back)
+		+ super::item_stack_template_option::size_of_bytes(&value.left)
+		+ super::item_stack_template_option::size_of_bytes(&value.right)
+		+ super::item_stack_template_option::size_of_bytes(&value.front)
 }
 
 pub use self::{

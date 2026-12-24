@@ -9,34 +9,34 @@ pub struct ArmorTrimPattern {
 	pub decal: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.asset_id, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.description, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.decal, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.asset_id, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.description, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.decal, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_assetId = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_description = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	let f_decal = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let asset_id = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let description = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let decal = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		asset_id: f_assetId,
-		description: f_description,
-		decal: f_decal,
+		asset_id,
+		description,
+		decal,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.asset_id.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.asset_id.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.asset_id)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.description)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.decal)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.asset_id)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.description)
 }
 
 pub use self::{

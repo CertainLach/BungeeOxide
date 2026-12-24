@@ -8,39 +8,35 @@ pub struct Args<'a> {
 
 pub type Ty = Vec<super::PacketMultiBlockChangeRecordsValue>;
 
-pub fn check_count(_0: &Ty, count: &::bungeeoxide_minecraft_root::I16be) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	if usize::try_from(*count).ok() != Some(_0.len()) {
+pub fn check_count(value: &Ty, count: &::bungeeoxide_minecraft_root::I16be) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	if usize::try_from(*count).ok() != Some(value.len()) {
 		return Err(::bungeeoxide_minecraft_root::LengthMismatch {}.into());
 	}
 	Ok(())
 }
 
-pub fn virtual_size(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	_0.len().try_into().unwrap_or_default()
+pub fn virtual_size(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	value.len().try_into().unwrap_or_default()
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	let _: ::bungeeoxide_minecraft_root::Varint = _0.len().try_into().map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?;
-	output.reserve(_0.len() * 4);
-	for e in _0.iter() {
-		super::packet_multi_block_change_records_value::serialize_bytes(e, output)?;
-	}
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(value.len() * 4);
+	output.fixed_list::<4, _, _>(value, super::packet_multi_block_change_records_value::serialize_fixed_bytes)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let count: usize = (*args.count).try_into().map_err(|_| Error::from(InvalidLength {}))?;
-	input.list(count, 4, |input| super::packet_multi_block_change_records_value::deserialize_bytes(
-		input,
-	))
+	if (*args.count) < 0 {
+		return Err(Error::from(InvalidLength {}).into());
+	}
+	input.fixed_list::<4, _, _>(
+		usize::try_from(*args.count).map_err(|_| Error::from(InvalidLength {}))?,
+		super::packet_multi_block_change_records_value::deserialize_fixed_bytes,
+	)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	let mut n = 0;
-	for e in _0.iter() {
-		n += super::packet_multi_block_change_records_value::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes(value: &Ty) -> usize {
+	value.len() * 4
 }
 
 pub use self::{

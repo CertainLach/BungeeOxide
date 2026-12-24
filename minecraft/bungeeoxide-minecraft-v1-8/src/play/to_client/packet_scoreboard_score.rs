@@ -10,49 +10,45 @@ pub struct PacketScoreboardScore {
 	pub value: super::PacketScoreboardScoreValue,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.item_name, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.item_name, output)?;
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(
-		&super::packet_scoreboard_score_value::virtual_tag(&_0.value),
+		&super::packet_scoreboard_score_value::virtual_tag(&value.value),
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.score_name, output)?;
-	super::packet_scoreboard_score_value::serialize_bytes(&_0.value, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.score_name, output)?;
+	super::packet_scoreboard_score_value::serialize_bytes(&value.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_itemName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_action = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_scoreName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_value = super::packet_scoreboard_score_value::deserialize_bytes(
+	let item_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let action = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let score_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let value = super::packet_scoreboard_score_value::deserialize_bytes(
 		input,
-		super::packet_scoreboard_score_value::Args { action: &f_action },
+		super::packet_scoreboard_score_value::Args { action: &action },
 	)?;
-	debug_assert!(
-		f_action == super::packet_scoreboard_score_value::virtual_tag(&f_value),
-		"virtual field action does not match its value source",
-	);
 	Ok(Ty {
-		item_name: f_itemName,
-		score_name: f_scoreName,
-		value: f_value,
+		item_name,
+		score_name,
+		value,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.item_name.len() + _0.score_name.len() + super::packet_scoreboard_score_value::estimate_bytes(&_0.value)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.item_name.len() + value.score_name.len() + super::packet_scoreboard_score_value::estimate_bytes(&value.value)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.item_name)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.item_name)
 		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(
-			&super::packet_scoreboard_score_value::virtual_tag(&_0.value),
+			&super::packet_scoreboard_score_value::virtual_tag(&value.value),
 		)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.score_name)
-		+ super::packet_scoreboard_score_value::size_of_bytes(&_0.value)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.score_name)
+		+ super::packet_scoreboard_score_value::size_of_bytes(&value.value)
 }
 
 pub use self::{

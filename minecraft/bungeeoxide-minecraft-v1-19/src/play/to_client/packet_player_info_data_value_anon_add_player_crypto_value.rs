@@ -9,34 +9,34 @@ pub struct PacketPlayerInfoDataValueAnonAddPlayerCryptoValue {
 	pub signature: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(10, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.timestamp, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.public_key, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.signature, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&value.timestamp, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.public_key, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.signature, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_timestamp = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_publicKey = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
-	let f_signature = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	let timestamp = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
+	let public_key = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	let signature = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		timestamp: f_timestamp,
-		public_key: f_publicKey,
-		signature: f_signature,
+		timestamp,
+		public_key,
+		signature,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	10 + _0.public_key.len() + _0.signature.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	10 + value.public_key.len() + value.signature.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.timestamp)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.public_key)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.signature)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.public_key)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.signature)
 }
 
 pub use self::{

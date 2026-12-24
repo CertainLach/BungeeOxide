@@ -15,51 +15,47 @@ export type Ty = {
 	sprint: pds$bool.Ty;
 };
 
-function pack(_0: Ty): bigint {
-	let acc = 0n;
-	if (_0.forward) {
-		acc |= 0x1n;
+export function serialize_bytes(value: Ty, output: Output): void {
+	let acc = 0;
+	if (value.forward) {
+		acc |= 1;
 	}
-	if (_0.backward) {
-		acc |= 0x2n;
+	if (value.backward) {
+		acc |= 2;
 	}
-	if (_0.left) {
-		acc |= 0x4n;
+	if (value.left) {
+		acc |= 4;
 	}
-	if (_0.right) {
-		acc |= 0x8n;
+	if (value.right) {
+		acc |= 8;
 	}
-	if (_0.jump) {
-		acc |= 0x10n;
+	if (value.jump) {
+		acc |= 0x10;
 	}
-	if (_0.shift) {
-		acc |= 0x20n;
+	if (value.shift) {
+		acc |= 0x20;
 	}
-	if (_0.sprint) {
-		acc |= 0x40n;
+	if (value.sprint) {
+		acc |= 0x40;
 	}
-	return acc;
-}
-
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$u8.serialize_bytes(Number(pack(_0)), output);
+	pds$u8.serialize_bytes(acc, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const acc = BigInt(pds$u8.deserialize_bytes(input));
+	const raw = pds$u8.deserialize_bytes(input);
 	return {
-		forward: (acc & 0x1n) !== 0n,
-		backward: (acc & 0x2n) !== 0n,
-		left: (acc & 0x4n) !== 0n,
-		right: (acc & 0x8n) !== 0n,
-		jump: (acc & 0x10n) !== 0n,
-		shift: (acc & 0x20n) !== 0n,
-		sprint: (acc & 0x40n) !== 0n,
+		forward: (raw & 0x1) !== 0,
+		backward: (raw & 0x2) !== 0,
+		left: (raw & 0x4) !== 0,
+		right: (raw & 0x8) !== 0,
+		jump: (raw & 0x10) !== 0,
+		shift: (raw & 0x20) !== 0,
+		sprint: (raw & 0x40) !== 0,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$u8.size_of_bytes(Number(pack(_0)));
+export function size_of_bytes(value: Ty): number {
+	return 1;
 }
 
 export {

@@ -12,24 +12,23 @@ export type Ty = {
 	hand: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.x, output);
-	pds$f32be.serialize_bytes(_0.y, output);
-	pds$f32be.serialize_bytes(_0.z, output);
-	pds$varint.serialize_bytes(_0.hand, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.x, output);
+	pds$f32be.serialize_bytes(value.y, output);
+	pds$f32be.serialize_bytes(value.z, output);
+	pds$varint.serialize_bytes(value.hand, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_x = pds$f32be.deserialize_bytes(input);
-	const f_y = pds$f32be.deserialize_bytes(input);
-	const f_z = pds$f32be.deserialize_bytes(input);
-	const f_hand = pds$varint.deserialize_bytes(input);
-	return { x: f_x, y: f_y, z: f_z, hand: f_hand };
+	const x = pds$f32be.deserialize_bytes(input);
+	const y = pds$f32be.deserialize_bytes(input);
+	const z = pds$f32be.deserialize_bytes(input);
+	const hand = pds$varint.deserialize_bytes(input);
+	return { x, y, z, hand };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.x) + pds$f32be.size_of_bytes(_0.y) +
-		pds$f32be.size_of_bytes(_0.z) + pds$varint.size_of_bytes(_0.hand);
+export function size_of_bytes(value: Ty): number {
+	return 12 + pds$varint.size_of_bytes(value.hand);
 }
 
 export {

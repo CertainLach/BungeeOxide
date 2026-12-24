@@ -13,26 +13,26 @@ export type Ty = {
 	model: pds$PlayerSkinPatch_model_Value.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$string_option.serialize_bytes(_0.body, output);
-	pds$string_option.serialize_bytes(_0.cape, output);
-	pds$string_option.serialize_bytes(_0.elytra, output);
-	pds$PlayerSkinPatch_model_Value_option.serialize_bytes(_0.model, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$string_option.serialize_bytes(value.body, output);
+	pds$string_option.serialize_bytes(value.cape, output);
+	pds$string_option.serialize_bytes(value.elytra, output);
+	pds$PlayerSkinPatch_model_Value_option.serialize_bytes(value.model, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_body = pds$string_option.deserialize_bytes(input);
-	const f_cape = pds$string_option.deserialize_bytes(input);
-	const f_elytra = pds$string_option.deserialize_bytes(input);
-	const f_model = pds$PlayerSkinPatch_model_Value_option.deserialize_bytes(input);
-	return { body: f_body, cape: f_cape, elytra: f_elytra, model: f_model };
+	const body = pds$string_option.deserialize_bytes(input);
+	const cape = pds$string_option.deserialize_bytes(input);
+	const elytra = pds$string_option.deserialize_bytes(input);
+	const model = pds$PlayerSkinPatch_model_Value_option.deserialize_bytes(input);
+	return { body, cape, elytra, model };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$string_option.size_of_bytes(_0.body) +
-		pds$string_option.size_of_bytes(_0.cape) +
-		pds$string_option.size_of_bytes(_0.elytra) +
-		pds$PlayerSkinPatch_model_Value_option.size_of_bytes(_0.model);
+export function size_of_bytes(value: Ty): number {
+	return pds$string_option.size_of_bytes(value.body) +
+		pds$string_option.size_of_bytes(value.cape) +
+		pds$string_option.size_of_bytes(value.elytra) +
+		pds$PlayerSkinPatch_model_Value_option.size_of_bytes(value.model);
 }
 
 export {

@@ -10,33 +10,31 @@ export type Ty = {
 	flags: pds$play$toClient$packet_recipe_book_add_entries_Value_flags.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$play$toClient$packet_recipe_book_add_entries_Value_recipe.serialize_bytes(
-		_0.recipe,
+		value.recipe,
 		output,
 	);
 	pds$play$toClient$packet_recipe_book_add_entries_Value_flags.serialize_bytes(
-		_0.flags,
+		value.flags,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_recipe = pds$play$toClient$packet_recipe_book_add_entries_Value_recipe.deserialize_bytes(
+	const recipe = pds$play$toClient$packet_recipe_book_add_entries_Value_recipe.deserialize_bytes(
 		input,
 	);
-	const f_flags = pds$play$toClient$packet_recipe_book_add_entries_Value_flags.deserialize_bytes(
+	const flags = pds$play$toClient$packet_recipe_book_add_entries_Value_flags.deserialize_bytes(
 		input,
 	);
-	return { recipe: f_recipe, flags: f_flags };
+	return { recipe, flags };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$packet_recipe_book_add_entries_Value_recipe.size_of_bytes(
-		_0.recipe,
-	) +
-		pds$play$toClient$packet_recipe_book_add_entries_Value_flags.size_of_bytes(
-			_0.flags,
+export function size_of_bytes(value: Ty): number {
+	return 1 +
+		pds$play$toClient$packet_recipe_book_add_entries_Value_recipe.size_of_bytes(
+			value.recipe,
 		);
 }
 

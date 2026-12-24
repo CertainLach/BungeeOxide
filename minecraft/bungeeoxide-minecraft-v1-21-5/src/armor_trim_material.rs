@@ -9,41 +9,42 @@ pub struct ArmorTrimMaterial {
 	pub description: ::bungeeoxide_minecraft_root::AnonymousNbt,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.asset_base, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.asset_base, output)?;
 	super::armor_trim_material_override_armor_assets_value_array_inline_varint::serialize_bytes(
-		&_0.override_armor_assets,
+		&value.override_armor_assets,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.description, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.description, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_assetBase = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_overrideArmorAssets = super::armor_trim_material_override_armor_assets_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_description = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let asset_base = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let override_armor_assets =
+		super::armor_trim_material_override_armor_assets_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let description = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		asset_base: f_assetBase,
-		override_armor_assets: f_overrideArmorAssets,
-		description: f_description,
+		asset_base,
+		override_armor_assets,
+		description,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.asset_base.len() + _0.override_armor_assets.len() * 2
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.asset_base.len() + value.override_armor_assets.len() * 2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.asset_base)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.asset_base)
 		+ super::armor_trim_material_override_armor_assets_value_array_inline_varint::size_of_bytes(
-			&_0.override_armor_assets,
+			&value.override_armor_assets,
 		)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.description)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.description)
 }
 
 pub use self::{

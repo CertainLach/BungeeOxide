@@ -12,30 +12,23 @@ export type Ty = {
 	relativePitch: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.yaw, output);
-	pds$bool.serialize_bytes(_0.relativeYaw, output);
-	pds$f32be.serialize_bytes(_0.pitch, output);
-	pds$bool.serialize_bytes(_0.relativePitch, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.yaw, output);
+	pds$bool.serialize_bytes(value.relativeYaw, output);
+	pds$f32be.serialize_bytes(value.pitch, output);
+	pds$bool.serialize_bytes(value.relativePitch, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_yaw = pds$f32be.deserialize_bytes(input);
-	const f_relativeYaw = pds$bool.deserialize_bytes(input);
-	const f_pitch = pds$f32be.deserialize_bytes(input);
-	const f_relativePitch = pds$bool.deserialize_bytes(input);
-	return {
-		yaw: f_yaw,
-		relativeYaw: f_relativeYaw,
-		pitch: f_pitch,
-		relativePitch: f_relativePitch,
-	};
+	const yaw = pds$f32be.deserialize_bytes(input);
+	const relativeYaw = pds$bool.deserialize_bytes(input);
+	const pitch = pds$f32be.deserialize_bytes(input);
+	const relativePitch = pds$bool.deserialize_bytes(input);
+	return { yaw, relativeYaw, pitch, relativePitch };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.yaw) +
-		pds$bool.size_of_bytes(_0.relativeYaw) + pds$f32be.size_of_bytes(_0.pitch) +
-		pds$bool.size_of_bytes(_0.relativePitch);
+export function size_of_bytes(value: Ty): number {
+	return 10;
 }
 
 export {

@@ -11,27 +11,27 @@ export type Ty = {
 	replace: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$play$toClient$packet_recipe_book_add_entries_Value_array_inline_varint.serialize_bytes(
-		_0.entries,
+		value.entries,
 		output,
 	);
-	pds$bool.serialize_bytes(_0.replace, output);
+	pds$bool.serialize_bytes(value.replace, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entries = pds$play$toClient$packet_recipe_book_add_entries_Value_array_inline_varint.deserialize_bytes(
+	const entries = pds$play$toClient$packet_recipe_book_add_entries_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	const f_replace = pds$bool.deserialize_bytes(input);
-	return { entries: f_entries, replace: f_replace };
+	const replace = pds$bool.deserialize_bytes(input);
+	return { entries, replace };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$packet_recipe_book_add_entries_Value_array_inline_varint.size_of_bytes(
-		_0.entries,
-	) +
-		pds$bool.size_of_bytes(_0.replace);
+export function size_of_bytes(value: Ty): number {
+	return 1 +
+		pds$play$toClient$packet_recipe_book_add_entries_Value_array_inline_varint.size_of_bytes(
+			value.entries,
+		);
 }
 
 export {

@@ -14,54 +14,56 @@ pub struct PacketSettings {
 	pub enable_server_listing: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(8, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.locale, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.view_distance, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.chat_flags, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.chat_colors, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.skin_parts, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.main_hand, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.enable_text_filtering, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.enable_server_listing, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.locale, output)?;
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.view_distance, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.chat_flags, output)?;
+	output.fixed::<2>(|fixed| {
+		fixed.bool(value.chat_colors);
+		fixed.be(value.skin_parts);
+	});
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.main_hand, output)?;
+	output.fixed::<2>(|fixed| {
+		fixed.bool(value.enable_text_filtering);
+		fixed.bool(value.enable_server_listing);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(8)?;
-	let f_locale = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_viewDistance = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_chatFlags = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_chatColors = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_skinParts = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_mainHand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_enableTextFiltering = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_enableServerListing = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let locale = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let view_distance = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let chat_flags = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let chat_colors = fixed.bool();
+	let skin_parts = fixed.be::<u8>();
+	let main_hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let enable_text_filtering = fixed.bool();
+	let enable_server_listing = fixed.bool();
 	Ok(Ty {
-		locale: f_locale,
-		view_distance: f_viewDistance,
-		chat_flags: f_chatFlags,
-		chat_colors: f_chatColors,
-		skin_parts: f_skinParts,
-		main_hand: f_mainHand,
-		enable_text_filtering: f_enableTextFiltering,
-		enable_server_listing: f_enableServerListing,
+		locale,
+		view_distance,
+		chat_flags,
+		chat_colors,
+		skin_parts,
+		main_hand,
+		enable_text_filtering,
+		enable_server_listing,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	8 + _0.locale.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	8 + value.locale.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.locale)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.view_distance)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.chat_flags)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.chat_colors)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.skin_parts)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.main_hand)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.enable_text_filtering)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.enable_server_listing)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	5
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.locale)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.chat_flags)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.main_hand)
 }
 
 pub use self::{

@@ -8,37 +8,36 @@ pub struct PacketRespawn<'i> {
 	pub copy_metadata: ::bungeeoxide_minecraft_root::U8,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketRespawn) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketRespawn) -> Ty<'i> {
 	Ty {
-		world_state: super::spawn_info::view(&_0.world_state),
-		copy_metadata: ::core::clone::Clone::clone(&_0.copy_metadata),
+		world_state: super::spawn_info::view(&value.world_state),
+		copy_metadata: ::core::clone::Clone::clone(&value.copy_metadata),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(9, || estimate_bytes(_0));
-	super::spawn_info::serialize_bytes(&_0.world_state, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.copy_metadata, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(value));
+	super::spawn_info::serialize_bytes(&value.world_state, output)?;
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&value.copy_metadata, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(9)?;
-	let f_worldState = super::spawn_info::deserialize_bytes(input)?;
-	let f_copyMetadata = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	let world_state = super::spawn_info::deserialize_bytes(input)?;
+	let copy_metadata = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	Ok(Ty {
-		world_state: f_worldState,
-		copy_metadata: f_copyMetadata,
+		world_state,
+		copy_metadata,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	1 + super::spawn_info::estimate_bytes(&_0.world_state)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + super::spawn_info::estimate_bytes(&value.world_state)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::spawn_info::size_of_bytes(&_0.world_state)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.copy_metadata)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + super::spawn_info::size_of_bytes(&value.world_state)
 }
 
 pub use self::{

@@ -14,50 +14,50 @@ pub struct PacketWorldBorderV3 {
 	pub warning_blocks: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(36);
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.old_radius, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.new_radius, output)?;
-	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&_0.speed, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.portal_boundary, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.warning_time, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.warning_blocks, output)?;
+	output.fixed::<32>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.z);
+		fixed.be(value.old_radius);
+		fixed.be(value.new_radius);
+	});
+	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&value.speed, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.portal_boundary, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.warning_time, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.warning_blocks, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(36)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_old_radius = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_new_radius = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_speed = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
-	let f_portalBoundary = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_warning_time = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_warning_blocks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<32>()?;
+	let x = fixed.be::<f64>();
+	let z = fixed.be::<f64>();
+	let old_radius = fixed.be::<f64>();
+	let new_radius = fixed.be::<f64>();
+	let speed = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
+	let portal_boundary = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let warning_time = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let warning_blocks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		x: f_x,
-		z: f_z,
-		old_radius: f_old_radius,
-		new_radius: f_new_radius,
-		speed: f_speed,
-		portal_boundary: f_portalBoundary,
-		warning_time: f_warning_time,
-		warning_blocks: f_warning_blocks,
+		x,
+		z,
+		old_radius,
+		new_radius,
+		speed,
+		portal_boundary,
+		warning_time,
+		warning_blocks,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.old_radius)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.new_radius)
-		+ ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&_0.speed)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.portal_boundary)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.warning_time)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.warning_blocks)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	32
+		+ ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&value.speed)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.portal_boundary)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.warning_time)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.warning_blocks)
 }
 
 pub use self::{

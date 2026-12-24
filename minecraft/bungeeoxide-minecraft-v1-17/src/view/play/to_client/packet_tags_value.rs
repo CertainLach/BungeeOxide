@@ -8,25 +8,25 @@ pub struct PacketTagsValue<'i> {
 	pub tags: ::bungeeoxide_minecraft_v1_14::view::TagsValueArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTagsValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketTagsValue) -> Ty<'i> {
 	Ty {
-		tag_type: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.tag_type),
-		tags: ::bungeeoxide_minecraft_v1_14::view::tags_value_array_inline_varint::view(&_0.tags),
+		tag_type: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.tag_type),
+		tags: ::bungeeoxide_minecraft_v1_14::view::tags_value_array_inline_varint::view(&value.tags),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketTagsValue) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketTagsValue) -> Ty<'i> {
 	Ty {
-		tag_type: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.tag_type),
-		tags: ::bungeeoxide_minecraft_v1_14::view::tags_value_array_inline_varint::into_view(&mut _0.tags),
+		tag_type: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.tag_type),
+		tags: ::bungeeoxide_minecraft_v1_14::view::tags_value_array_inline_varint::into_view(&mut value.tags),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.tag_type, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.tag_type, output)?;
 	::bungeeoxide_minecraft_v1_14::view::tags_value_array_inline_varint::serialize_bytes(
-		&_0.tags,
+		&value.tags,
 		output,
 	)?;
 	Ok(())
@@ -34,23 +34,19 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_tagType = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_tags = ::bungeeoxide_minecraft_v1_14::view::tags_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	Ok(Ty {
-		tag_type: f_tagType,
-		tags: f_tags,
-	})
+	let tag_type = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let tags =
+		::bungeeoxide_minecraft_v1_14::view::tags_value_array_inline_varint::deserialize_bytes(input)?;
+	Ok(Ty { tag_type, tags })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.tag_type.len() + _0.tags.len() * 2
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.tag_type.len() + value.tags.len() * 2
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.tag_type)
-		+ ::bungeeoxide_minecraft_v1_14::view::tags_value_array_inline_varint::size_of_bytes(&_0.tags)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.tag_type)
+		+ ::bungeeoxide_minecraft_v1_14::view::tags_value_array_inline_varint::size_of_bytes(&value.tags)
 }
 
 pub use self::{

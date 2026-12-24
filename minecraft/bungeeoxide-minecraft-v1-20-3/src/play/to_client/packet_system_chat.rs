@@ -8,26 +8,25 @@ pub struct PacketSystemChat {
 	pub is_action_bar: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.content, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_action_bar, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.content, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.is_action_bar, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_content = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	let f_isActionBar = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let content = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let is_action_bar = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		content: f_content,
-		is_action_bar: f_isActionBar,
+		content,
+		is_action_bar,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.content)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_action_bar)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.content)
 }
 
 pub use self::{

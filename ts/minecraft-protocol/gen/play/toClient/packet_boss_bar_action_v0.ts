@@ -15,33 +15,27 @@ export type Ty = {
 	flags: pds$u8.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$anonymousNbt.serialize_bytes(_0.title, output);
-	pds$f32be.serialize_bytes(_0.health, output);
-	pds$varint.serialize_bytes(_0.color, output);
-	pds$varint.serialize_bytes(_0.dividers, output);
-	pds$u8.serialize_bytes(_0.flags, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$anonymousNbt.serialize_bytes(value.title, output);
+	pds$f32be.serialize_bytes(value.health, output);
+	pds$varint.serialize_bytes(value.color, output);
+	pds$varint.serialize_bytes(value.dividers, output);
+	pds$u8.serialize_bytes(value.flags, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_title = pds$anonymousNbt.deserialize_bytes(input);
-	const f_health = pds$f32be.deserialize_bytes(input);
-	const f_color = pds$varint.deserialize_bytes(input);
-	const f_dividers = pds$varint.deserialize_bytes(input);
-	const f_flags = pds$u8.deserialize_bytes(input);
-	return {
-		title: f_title,
-		health: f_health,
-		color: f_color,
-		dividers: f_dividers,
-		flags: f_flags,
-	};
+	const title = pds$anonymousNbt.deserialize_bytes(input);
+	const health = pds$f32be.deserialize_bytes(input);
+	const color = pds$varint.deserialize_bytes(input);
+	const dividers = pds$varint.deserialize_bytes(input);
+	const flags = pds$u8.deserialize_bytes(input);
+	return { title, health, color, dividers, flags };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$anonymousNbt.size_of_bytes(_0.title) +
-		pds$f32be.size_of_bytes(_0.health) + pds$varint.size_of_bytes(_0.color) +
-		pds$varint.size_of_bytes(_0.dividers) + pds$u8.size_of_bytes(_0.flags);
+export function size_of_bytes(value: Ty): number {
+	return 5 + pds$anonymousNbt.size_of_bytes(value.title) +
+		pds$varint.size_of_bytes(value.color) +
+		pds$varint.size_of_bytes(value.dividers);
 }
 
 export {

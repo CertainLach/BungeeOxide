@@ -23,59 +23,54 @@ export type Ty = {
 	shearingSound: pds$ItemSoundHolder.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$SlotComponent_equippable_slot.serialize_bytes(_0.slot, output);
-	pds$ItemSoundHolder.serialize_bytes(_0.sound, output);
-	pds$string_option.serialize_bytes(_0.model, output);
-	pds$string_option.serialize_bytes(_0.cameraOverlay, output);
-	pds$IDSet_option.serialize_bytes(_0.allowedEntities, output);
-	pds$bool.serialize_bytes(_0.dispensable, output);
-	pds$bool.serialize_bytes(_0.swappable, output);
-	pds$bool.serialize_bytes(_0.damageable, output);
-	pds$bool.serialize_bytes(_0.equipOnInteract, output);
-	pds$bool.serialize_bytes(_0.shearable, output);
-	pds$ItemSoundHolder.serialize_bytes(_0.shearingSound, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$SlotComponent_equippable_slot.serialize_bytes(value.slot, output);
+	pds$ItemSoundHolder.serialize_bytes(value.sound, output);
+	pds$string_option.serialize_bytes(value.model, output);
+	pds$string_option.serialize_bytes(value.cameraOverlay, output);
+	pds$IDSet_option.serialize_bytes(value.allowedEntities, output);
+	pds$bool.serialize_bytes(value.dispensable, output);
+	pds$bool.serialize_bytes(value.swappable, output);
+	pds$bool.serialize_bytes(value.damageable, output);
+	pds$bool.serialize_bytes(value.equipOnInteract, output);
+	pds$bool.serialize_bytes(value.shearable, output);
+	pds$ItemSoundHolder.serialize_bytes(value.shearingSound, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_slot = pds$SlotComponent_equippable_slot.deserialize_bytes(input);
-	const f_sound = pds$ItemSoundHolder.deserialize_bytes(input);
-	const f_model = pds$string_option.deserialize_bytes(input);
-	const f_cameraOverlay = pds$string_option.deserialize_bytes(input);
-	const f_allowedEntities = pds$IDSet_option.deserialize_bytes(input);
-	const f_dispensable = pds$bool.deserialize_bytes(input);
-	const f_swappable = pds$bool.deserialize_bytes(input);
-	const f_damageable = pds$bool.deserialize_bytes(input);
-	const f_equipOnInteract = pds$bool.deserialize_bytes(input);
-	const f_shearable = pds$bool.deserialize_bytes(input);
-	const f_shearingSound = pds$ItemSoundHolder.deserialize_bytes(input);
+	const slot = pds$SlotComponent_equippable_slot.deserialize_bytes(input);
+	const sound = pds$ItemSoundHolder.deserialize_bytes(input);
+	const model = pds$string_option.deserialize_bytes(input);
+	const cameraOverlay = pds$string_option.deserialize_bytes(input);
+	const allowedEntities = pds$IDSet_option.deserialize_bytes(input);
+	const dispensable = pds$bool.deserialize_bytes(input);
+	const swappable = pds$bool.deserialize_bytes(input);
+	const damageable = pds$bool.deserialize_bytes(input);
+	const equipOnInteract = pds$bool.deserialize_bytes(input);
+	const shearable = pds$bool.deserialize_bytes(input);
+	const shearingSound = pds$ItemSoundHolder.deserialize_bytes(input);
 	return {
-		slot: f_slot,
-		sound: f_sound,
-		model: f_model,
-		cameraOverlay: f_cameraOverlay,
-		allowedEntities: f_allowedEntities,
-		dispensable: f_dispensable,
-		swappable: f_swappable,
-		damageable: f_damageable,
-		equipOnInteract: f_equipOnInteract,
-		shearable: f_shearable,
-		shearingSound: f_shearingSound,
+		slot,
+		sound,
+		model,
+		cameraOverlay,
+		allowedEntities,
+		dispensable,
+		swappable,
+		damageable,
+		equipOnInteract,
+		shearable,
+		shearingSound,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$SlotComponent_equippable_slot.size_of_bytes(_0.slot) +
-		pds$ItemSoundHolder.size_of_bytes(_0.sound) +
-		pds$string_option.size_of_bytes(_0.model) +
-		pds$string_option.size_of_bytes(_0.cameraOverlay) +
-		pds$IDSet_option.size_of_bytes(_0.allowedEntities) +
-		pds$bool.size_of_bytes(_0.dispensable) +
-		pds$bool.size_of_bytes(_0.swappable) +
-		pds$bool.size_of_bytes(_0.damageable) +
-		pds$bool.size_of_bytes(_0.equipOnInteract) +
-		pds$bool.size_of_bytes(_0.shearable) +
-		pds$ItemSoundHolder.size_of_bytes(_0.shearingSound);
+export function size_of_bytes(value: Ty): number {
+	return 5 + pds$SlotComponent_equippable_slot.size_of_bytes(value.slot) +
+		pds$ItemSoundHolder.size_of_bytes(value.sound) +
+		pds$string_option.size_of_bytes(value.model) +
+		pds$string_option.size_of_bytes(value.cameraOverlay) +
+		pds$IDSet_option.size_of_bytes(value.allowedEntities) +
+		pds$ItemSoundHolder.size_of_bytes(value.shearingSound);
 }
 
 export {

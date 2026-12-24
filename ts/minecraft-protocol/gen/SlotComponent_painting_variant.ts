@@ -9,35 +9,35 @@ export type Ty =
 	| { kind: "id"; value: pds$varint.Ty }
 	| { kind: "inline"; value: pds$EntityMetadataPaintingVariant.Ty };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "id":
-			pds$varint.serialize_bytes(_0.value + 1, output);
-			return;
+			pds$varint.serialize_bytes((value.value + 1) | 0, output);
+			break;
 		case "inline":
 			pds$varint.serialize_bytes(0, output);
-			pds$EntityMetadataPaintingVariant.serialize_bytes(_0.value, output);
-			return;
+			pds$EntityMetadataPaintingVariant.serialize_bytes(value.value, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const n = pds$varint.deserialize_bytes(input);
-	return n === 0
+	const n_raw = pds$varint.deserialize_bytes(input);
+	return n_raw === 0
 		? {
 			kind: "inline",
 			value: pds$EntityMetadataPaintingVariant.deserialize_bytes(input),
 		}
-		: { kind: "id", value: n - 1 };
+		: { kind: "id", value: (n_raw - 1) | 0 };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "id":
-			return pds$varint.size_of_bytes(_0.value + 1);
+			return pds$varint.size_of_bytes((value.value + 1) | 0);
 		case "inline":
 			return pds$varint.size_of_bytes(0) +
-				pds$EntityMetadataPaintingVariant.size_of_bytes(_0.value);
+				pds$EntityMetadataPaintingVariant.size_of_bytes(value.value);
 	}
 }
 

@@ -9,20 +9,19 @@ export type Ty = {
 	rightPaddle: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$bool.serialize_bytes(_0.leftPaddle, output);
-	pds$bool.serialize_bytes(_0.rightPaddle, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$bool.serialize_bytes(value.leftPaddle, output);
+	pds$bool.serialize_bytes(value.rightPaddle, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_leftPaddle = pds$bool.deserialize_bytes(input);
-	const f_rightPaddle = pds$bool.deserialize_bytes(input);
-	return { leftPaddle: f_leftPaddle, rightPaddle: f_rightPaddle };
+	const leftPaddle = pds$bool.deserialize_bytes(input);
+	const rightPaddle = pds$bool.deserialize_bytes(input);
+	return { leftPaddle, rightPaddle };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$bool.size_of_bytes(_0.leftPaddle) +
-		pds$bool.size_of_bytes(_0.rightPaddle);
+export function size_of_bytes(value: Ty): number {
+	return 2;
 }
 
 export {

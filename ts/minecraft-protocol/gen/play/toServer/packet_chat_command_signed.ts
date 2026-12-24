@@ -20,50 +20,48 @@ export type Ty = {
 	checksum: pds$u8.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.command, output);
-	pds$i64be.serialize_bytes(_0.timestamp, output);
-	pds$i64be.serialize_bytes(_0.salt, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.command, output);
+	pds$i64be.serialize_bytes(value.timestamp, output);
+	pds$i64be.serialize_bytes(value.salt, output);
 	pds$play$toServer$packet_chat_command_signed_argumentSignatures_Value_array_inline_varint.serialize_bytes(
-		_0.argumentSignatures,
+		value.argumentSignatures,
 		output,
 	);
-	pds$varint.serialize_bytes(_0.messageCount, output);
-	pds$buffer$sized.check_count(_0.acknowledged, 3);
-	pds$buffer$sized.serialize_bytes(_0.acknowledged, output);
-	pds$u8.serialize_bytes(_0.checksum, output);
+	pds$varint.serialize_bytes(value.messageCount, output);
+	pds$buffer$sized.check_count(value.acknowledged, 3);
+	pds$buffer$sized.serialize_bytes(value.acknowledged, output);
+	pds$u8.serialize_bytes(value.checksum, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_command = pds$pstring_varint.deserialize_bytes(input);
-	const f_timestamp = pds$i64be.deserialize_bytes(input);
-	const f_salt = pds$i64be.deserialize_bytes(input);
-	const f_argumentSignatures = pds$play$toServer$packet_chat_command_signed_argumentSignatures_Value_array_inline_varint.deserialize_bytes(
+	const command = pds$pstring_varint.deserialize_bytes(input);
+	const timestamp = pds$i64be.deserialize_bytes(input);
+	const salt = pds$i64be.deserialize_bytes(input);
+	const argumentSignatures = pds$play$toServer$packet_chat_command_signed_argumentSignatures_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	const f_messageCount = pds$varint.deserialize_bytes(input);
-	const f_acknowledged = pds$buffer$sized.deserialize_bytes(input, 3);
-	const f_checksum = pds$u8.deserialize_bytes(input);
+	const messageCount = pds$varint.deserialize_bytes(input);
+	const acknowledged = pds$buffer$sized.deserialize_bytes(input, 3);
+	const checksum = pds$u8.deserialize_bytes(input);
 	return {
-		command: f_command,
-		timestamp: f_timestamp,
-		salt: f_salt,
-		argumentSignatures: f_argumentSignatures,
-		messageCount: f_messageCount,
-		acknowledged: f_acknowledged,
-		checksum: f_checksum,
+		command,
+		timestamp,
+		salt,
+		argumentSignatures,
+		messageCount,
+		acknowledged,
+		checksum,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.command) +
-		pds$i64be.size_of_bytes(_0.timestamp) + pds$i64be.size_of_bytes(_0.salt) +
+export function size_of_bytes(value: Ty): number {
+	return 17 + pds$pstring_varint.size_of_bytes(value.command) +
 		pds$play$toServer$packet_chat_command_signed_argumentSignatures_Value_array_inline_varint.size_of_bytes(
-			_0.argumentSignatures,
+			value.argumentSignatures,
 		) +
-		pds$varint.size_of_bytes(_0.messageCount) +
-		pds$buffer$sized.size_of_bytes(_0.acknowledged) +
-		pds$u8.size_of_bytes(_0.checksum);
+		pds$varint.size_of_bytes(value.messageCount) +
+		pds$buffer$sized.size_of_bytes(value.acknowledged);
 }
 
 export {

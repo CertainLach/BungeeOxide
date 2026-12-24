@@ -11,8 +11,8 @@ export type Ty =
 	| { kind: "hard" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "peaceful":
 			return 0;
 		case "easy":
@@ -22,55 +22,58 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "hard":
 			return 3;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "peaceful":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "easy":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "normal":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "hard":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "peaceful" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "peaceful" };
+		case 1:
+			return { kind: "easy" };
+		case 2:
+			return { kind: "normal" };
+		case 3:
+			return { kind: "hard" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "easy" };
-	}
-	if (__tag === 2) {
-		return { kind: "normal" };
-	}
-	if (__tag === 3) {
-		return { kind: "hard" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "peaceful":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "easy":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "normal":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "hard":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

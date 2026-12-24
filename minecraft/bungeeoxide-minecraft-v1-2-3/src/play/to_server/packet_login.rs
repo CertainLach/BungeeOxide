@@ -14,54 +14,52 @@ pub struct PacketLogin {
 	pub max_players: ::bungeeoxide_minecraft_root::U8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(19, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.protocol_version, output)?;
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.username, output)?;
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.level_type, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.game_mode, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.dimension, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.difficulty, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.world_height, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.max_players, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(19, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&value.protocol_version, output)?;
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.username, output)?;
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.level_type, output)?;
+	output.fixed::<11>(|fixed| {
+		fixed.be(value.game_mode);
+		fixed.be(value.dimension);
+		fixed.be(value.difficulty);
+		fixed.be(value.world_height);
+		fixed.be(value.max_players);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(19)?;
-	let f_protocolVersion = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_username = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_levelType = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_gameMode = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_dimension = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_difficulty = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_worldHeight = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_maxPlayers = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	let protocol_version = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let username = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let level_type = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<11>()?;
+	let game_mode = fixed.be::<i32>();
+	let dimension = fixed.be::<i32>();
+	let difficulty = fixed.be::<u8>();
+	let world_height = fixed.be::<u8>();
+	let max_players = fixed.be::<u8>();
 	Ok(Ty {
-		protocol_version: f_protocolVersion,
-		username: f_username,
-		level_type: f_levelType,
-		game_mode: f_gameMode,
-		dimension: f_dimension,
-		difficulty: f_difficulty,
-		world_height: f_worldHeight,
-		max_players: f_maxPlayers,
+		protocol_version,
+		username,
+		level_type,
+		game_mode,
+		dimension,
+		difficulty,
+		world_height,
+		max_players,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	19 + _0.username.len() + _0.level_type.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	19 + value.username.len() + value.level_type.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.protocol_version)
-		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.username)
-		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.level_type)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.game_mode)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.dimension)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.difficulty)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.world_height)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.max_players)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	15
+		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.username)
+		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.level_type)
 }
 
 pub use self::{

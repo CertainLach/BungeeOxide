@@ -9,50 +9,50 @@ pub struct PartialResolvableProfile<'i> {
 	pub properties: super::GameProfilePropertyArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::PartialResolvableProfile) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::PartialResolvableProfile) -> Ty<'i> {
 	Ty {
-		name: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&_0.name),
-		uuid: ::core::clone::Clone::clone(&_0.uuid),
-		properties: super::game_profile_property_array_inline_varint::view(&_0.properties),
+		name: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&value.name),
+		uuid: ::core::clone::Clone::clone(&value.uuid),
+		properties: super::game_profile_property_array_inline_varint::view(&value.properties),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::PartialResolvableProfile) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::PartialResolvableProfile) -> Ty<'i> {
 	Ty {
-		name: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&mut _0.name),
-		uuid: ::core::mem::take(&mut _0.uuid),
-		properties: super::game_profile_property_array_inline_varint::view(&mut _0.properties),
+		name: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&mut value.name),
+		uuid: ::core::mem::take(&mut value.uuid),
+		properties: super::game_profile_property_array_inline_varint::view(&mut value.properties),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::uuid_option::serialize_bytes(&_0.uuid, output)?;
-	super::game_profile_property_array_inline_varint::serialize_bytes(&_0.properties, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&value.name, output)?;
+	::bungeeoxide_minecraft_root::uuid_option::serialize_bytes(&value.uuid, output)?;
+	super::game_profile_property_array_inline_varint::serialize_bytes(&value.properties, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
-	let f_name = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
-	let f_uuid = ::bungeeoxide_minecraft_root::uuid_option::deserialize_bytes(input)?;
-	let f_properties = super::game_profile_property_array_inline_varint::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
+	let uuid = ::bungeeoxide_minecraft_root::uuid_option::deserialize_bytes(input)?;
+	let properties = super::game_profile_property_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		name: f_name,
-		uuid: f_uuid,
-		properties: f_properties,
+		name,
+		uuid,
+		properties,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	3 + _0.name.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.uuid.iter().map(|v| 16).sum::<usize>() + _0.properties.len() * 3
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	3 + value.name.iter().map(|v| 1 + v.len()).sum::<usize>() + value.uuid.iter().map(|v| 16).sum::<usize>() + value.properties.len() * 3
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::uuid_option::size_of_bytes(&_0.uuid)
-		+ super::game_profile_property_array_inline_varint::size_of_bytes(&_0.properties)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&value.name)
+		+ ::bungeeoxide_minecraft_root::uuid_option::size_of_bytes(&value.uuid)
+		+ super::game_profile_property_array_inline_varint::size_of_bytes(&value.properties)
 }
 
 pub use self::{

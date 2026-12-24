@@ -11,27 +11,27 @@ pub struct PacketSuccess<'i> {
 	pub options: super::super::super::super::login::to_client::ConnectionOptions,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::login::to_client::PacketSuccess) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::login::to_client::PacketSuccess) -> Ty<'i> {
 	Ty {
-		uuid: ::core::clone::Clone::clone(&_0.uuid),
-		username: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.username),
-		properties: super::packet_success_properties_value_array_inline_varint::view(&_0.properties),
-		session_id: ::core::clone::Clone::clone(&_0.session_id),
-		options: ::core::clone::Clone::clone(&_0.options),
+		uuid: ::core::clone::Clone::clone(&value.uuid),
+		username: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.username),
+		properties: super::packet_success_properties_value_array_inline_varint::view(&value.properties),
+		session_id: ::core::clone::Clone::clone(&value.session_id),
+		options: ::core::clone::Clone::clone(&value.options),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(35, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.username, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(35, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.uuid, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.username, output)?;
 	super::packet_success_properties_value_array_inline_varint::serialize_bytes(
-		&_0.properties,
+		&value.properties,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.session_id, output)?;
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.session_id, output)?;
 	super::super::super::super::login::to_client::connection_options::serialize_bytes(
-		&_0.options,
+		&value.options,
 		output,
 	)?;
 	Ok(())
@@ -39,32 +39,32 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(35)?;
-	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_username = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_properties =
+	let uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let username = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let properties =
 		super::packet_success_properties_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_sessionId = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_options =
+	let session_id = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let options =
 		super::super::super::super::login::to_client::connection_options::deserialize_bytes(input)?;
 	Ok(Ty {
-		uuid: f_uuid,
-		username: f_username,
-		properties: f_properties,
-		session_id: f_sessionId,
-		options: f_options,
+		uuid,
+		username,
+		properties,
+		session_id,
+		options,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	35 + _0.username.len() + _0.properties.len() * 3
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	35 + value.username.len() + value.properties.len() * 3
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.uuid)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.username)
-		+ super::packet_success_properties_value_array_inline_varint::size_of_bytes(&_0.properties)
-		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.session_id)
-		+ super::super::super::super::login::to_client::connection_options::size_of_bytes(&_0.options)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.uuid)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.username)
+		+ super::packet_success_properties_value_array_inline_varint::size_of_bytes(&value.properties)
+		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.session_id)
 }
 
 pub use self::{

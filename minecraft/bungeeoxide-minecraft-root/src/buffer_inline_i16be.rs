@@ -4,25 +4,24 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub type Ty = Vec<u8>;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
-	output.reserve(2 + _0.len());
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	output.reserve(2 + value.len());
 	super::i16be::serialize_bytes(
-		&_0.len().try_into().map_err(|_| super::LengthOverflow {})?,
+		&super::I16be::try_from(value.len()).map_err(|_| super::LengthOverflow {})?,
 		output,
 	)?;
-	output.write(_0);
+	output.write(value);
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
-	let count: usize = super::i16be::deserialize_bytes(input)?
-		.try_into()
+	let count = usize::try_from(super::i16be::deserialize_bytes(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
 	Ok(input.u8_slice(count)?.to_vec())
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::i16be::size_of_bytes(&_0.len().try_into().unwrap_or_default()) + _0.len()
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2 + value.len()
 }
 
 pub use self::{

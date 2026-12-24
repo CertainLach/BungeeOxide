@@ -8,28 +8,28 @@ pub struct PacketDeclareRecipes<'i> {
 	pub stone_cutter_recipes: super::PacketDeclareRecipesStoneCutterRecipesValueArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketDeclareRecipes) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketDeclareRecipes) -> Ty<'i> {
 	Ty {
-		recipes: super::packet_declare_recipes_recipes_value_array_inline_varint::view(&_0.recipes),
-		stone_cutter_recipes: super::packet_declare_recipes_stone_cutter_recipes_value_array_inline_varint::view(&_0.stone_cutter_recipes),
+		recipes: super::packet_declare_recipes_recipes_value_array_inline_varint::view(&value.recipes),
+		stone_cutter_recipes: super::packet_declare_recipes_stone_cutter_recipes_value_array_inline_varint::view(&value.stone_cutter_recipes),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketDeclareRecipes) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketDeclareRecipes) -> Ty<'i> {
 	Ty {
-		recipes: super::packet_declare_recipes_recipes_value_array_inline_varint::into_view(&mut _0.recipes),
-		stone_cutter_recipes: super::packet_declare_recipes_stone_cutter_recipes_value_array_inline_varint::into_view(&mut _0.stone_cutter_recipes),
+		recipes: super::packet_declare_recipes_recipes_value_array_inline_varint::into_view(&mut value.recipes),
+		stone_cutter_recipes: super::packet_declare_recipes_stone_cutter_recipes_value_array_inline_varint::into_view(&mut value.stone_cutter_recipes),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
 	super::packet_declare_recipes_recipes_value_array_inline_varint::serialize_bytes(
-		&_0.recipes,
+		&value.recipes,
 		output,
 	)?;
 	super::packet_declare_recipes_stone_cutter_recipes_value_array_inline_varint::serialize_bytes(
-		&_0.stone_cutter_recipes,
+		&value.stone_cutter_recipes,
 		output,
 	)?;
 	Ok(())
@@ -37,25 +37,26 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_recipes =
+	let recipes =
 		super::packet_declare_recipes_recipes_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_stoneCutterRecipes = super::packet_declare_recipes_stone_cutter_recipes_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
+	let stone_cutter_recipes =
+		super::packet_declare_recipes_stone_cutter_recipes_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		recipes: f_recipes,
-		stone_cutter_recipes: f_stoneCutterRecipes,
+		recipes,
+		stone_cutter_recipes,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.recipes.len() * 2 + _0.stone_cutter_recipes.len() * 2
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.recipes.len() * 2 + value.stone_cutter_recipes.len() * 2
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::packet_declare_recipes_recipes_value_array_inline_varint::size_of_bytes(&_0.recipes)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::packet_declare_recipes_recipes_value_array_inline_varint::size_of_bytes(&value.recipes)
 		+ super::packet_declare_recipes_stone_cutter_recipes_value_array_inline_varint::size_of_bytes(
-			&_0.stone_cutter_recipes,
+			&value.stone_cutter_recipes,
 		)
 }
 

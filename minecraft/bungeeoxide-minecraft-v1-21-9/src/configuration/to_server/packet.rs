@@ -17,8 +17,8 @@ pub enum Packet {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Settings(_) => "settings",
 		Ty::CookieResponse(_) => "cookie_response",
 		Ty::CustomPayload(_) => "custom_payload",
@@ -33,8 +33,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::Settings(_) => 0_i32,
 		Ty::CookieResponse(_) => 1_i32,
 		Ty::CustomPayload(_) => 2_i32,
@@ -49,126 +49,137 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::Settings(__v) => {
-			::bungeeoxide_minecraft_v1_21_3::packet_common_settings::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Settings(v) => {
+			output.reserve(10);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			::bungeeoxide_minecraft_v1_21_3::packet_common_settings::serialize_bytes(v, output)?;
 		}
-		Ty::CookieResponse(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::packet_common_cookie_response::serialize_bytes(__v, output)
+		Ty::CookieResponse(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			::bungeeoxide_minecraft_v1_20_5::packet_common_cookie_response::serialize_bytes(v, output)?;
 		}
-		Ty::CustomPayload(__v) => {
-			::bungeeoxide_minecraft_v1_20_2::configuration::to_server::packet_custom_payload::serialize_bytes(__v, output)
+		Ty::CustomPayload(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			::bungeeoxide_minecraft_v1_20_2::configuration::to_server::packet_custom_payload::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::FinishConfiguration(__v) => {
-			::bungeeoxide_minecraft_v1_20_2::configuration::to_server::packet_finish_configuration::serialize_bytes(__v, output)
+		Ty::FinishConfiguration(v) => {
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?;
+			::bungeeoxide_minecraft_v1_20_2::configuration::to_server::packet_finish_configuration::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::serialize_bytes(__v, output),
-		Ty::Pong(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::ResourcePackReceive(__v) => {
-			::bungeeoxide_minecraft_v1_20_3::configuration::to_server::packet_resource_pack_receive::serialize_bytes(__v, output)
+		Ty::KeepAlive(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?;
+			::bungeeoxide_minecraft_root::i64be::serialize_bytes(v, output)?;
 		}
-		Ty::SelectKnownPacks(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::packet_common_select_known_packs_value_array_inline_varint::serialize_bytes(__v, output)
+		Ty::Pong(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?;
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
 		}
-		Ty::CustomClickAction(__v) => {
-			::bungeeoxide_minecraft_v1_21_6::packet_common_custom_click_action::serialize_bytes(__v, output)
+		Ty::ResourcePackReceive(v) => {
+			output.reserve(18);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?;
+			::bungeeoxide_minecraft_v1_20_3::configuration::to_server::packet_resource_pack_receive::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::AcceptCodeOfConduct(__v) => {
-			super::packet_accept_code_of_conduct::serialize_bytes(__v, output)
+		Ty::SelectKnownPacks(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?;
+			::bungeeoxide_minecraft_v1_20_5::packet_common_select_known_packs_value_array_inline_varint::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::Default(_) => Ok(()),
+		Ty::CustomClickAction(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?;
+			::bungeeoxide_minecraft_v1_21_6::packet_common_custom_click_action::serialize_bytes(v, output)?;
+		}
+		Ty::AcceptCodeOfConduct(v) => {
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?;
+			super::packet_accept_code_of_conduct::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::Settings(
-			::bungeeoxide_minecraft_v1_21_3::packet_common_settings::deserialize_bytes(input)?,
-		)),
-		1_i32 => Ok(Ty::CookieResponse(
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::Settings(::bungeeoxide_minecraft_v1_21_3::packet_common_settings::deserialize_bytes(input)?),
+		1 => Ty::CookieResponse(
 			::bungeeoxide_minecraft_v1_20_5::packet_common_cookie_response::deserialize_bytes(input)?,
-		)),
-		2_i32 => Ok(Ty::CustomPayload(
+		),
+		2 => Ty::CustomPayload(
 			::bungeeoxide_minecraft_v1_20_2::configuration::to_server::packet_custom_payload::deserialize_bytes(
 				input,
 			)?,
-		)),
-		3_i32 => Ok(Ty::FinishConfiguration(
+		),
+		3 => Ty::FinishConfiguration(
 			::bungeeoxide_minecraft_v1_20_2::configuration::to_server::packet_finish_configuration::deserialize_bytes(
 				input,
 			)?,
-		)),
-		4_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?)),
-		5_i32 => Ok(Ty::Pong(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
-		6_i32 => Ok(Ty::ResourcePackReceive(
+		),
+		4 => Ty::KeepAlive(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?),
+		5 => Ty::Pong(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		6 => Ty::ResourcePackReceive(
 			::bungeeoxide_minecraft_v1_20_3::configuration::to_server::packet_resource_pack_receive::deserialize_bytes(
 				input,
 			)?,
-		)),
-		7_i32 => Ok(Ty::SelectKnownPacks(
+		),
+		7 => Ty::SelectKnownPacks(
 			::bungeeoxide_minecraft_v1_20_5::packet_common_select_known_packs_value_array_inline_varint::deserialize_bytes(
 				input,
 			)?,
-		)),
-		8_i32 => Ok(Ty::CustomClickAction(
+		),
+		8 => Ty::CustomClickAction(
 			::bungeeoxide_minecraft_v1_21_6::packet_common_custom_click_action::deserialize_bytes(input)?,
-		)),
-		9_i32 => Ok(Ty::AcceptCodeOfConduct(
-			super::packet_accept_code_of_conduct::deserialize_bytes(input)?,
-		)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+		),
+		9 => Ty::AcceptCodeOfConduct(super::packet_accept_code_of_conduct::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Settings(__v) => 1 + ::bungeeoxide_minecraft_v1_21_3::packet_common_settings::estimate_bytes(__v),
-		Ty::CookieResponse(__v) => 1 + ::bungeeoxide_minecraft_v1_20_5::packet_common_cookie_response::estimate_bytes(__v),
-		Ty::CustomPayload(__v) => 1 + ::bungeeoxide_minecraft_v1_20_2::configuration::to_server::packet_custom_payload::estimate_bytes(__v),
-		Ty::SelectKnownPacks(__v) => 2 + __v.len() * 3,
-		Ty::CustomClickAction(__v) => 1 + ::bungeeoxide_minecraft_v1_21_6::packet_common_custom_click_action::estimate_bytes(__v),
-		Ty::FinishConfiguration(_) | Ty::AcceptCodeOfConduct(_) | Ty::Default(_) => 1,
-		Ty::Pong(_) => 5,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Settings(v) => 1 + ::bungeeoxide_minecraft_v1_21_3::packet_common_settings::size_of_bytes(v),
+		Ty::CookieResponse(v) => 1 + ::bungeeoxide_minecraft_v1_20_5::packet_common_cookie_response::size_of_bytes(v),
+		Ty::CustomPayload(v) => 1
+			+ ::bungeeoxide_minecraft_v1_20_2::configuration::to_server::packet_custom_payload::size_of_bytes(
+				v,
+			)
+		,
+		Ty::FinishConfiguration(_) => 1,
 		Ty::KeepAlive(_) => 9,
-		Ty::ResourcePackReceive(_) => 18,
+		Ty::Pong(_) => 5,
+		Ty::ResourcePackReceive(v) => 1
+			+ ::bungeeoxide_minecraft_v1_20_3::configuration::to_server::packet_resource_pack_receive::size_of_bytes(
+				v,
+			)
+		,
+		Ty::SelectKnownPacks(v) => 1
+			+ ::bungeeoxide_minecraft_v1_20_5::packet_common_select_known_packs_value_array_inline_varint::size_of_bytes(
+				v,
+			)
+		,
+		Ty::CustomClickAction(v) => 1 + ::bungeeoxide_minecraft_v1_21_6::packet_common_custom_click_action::size_of_bytes(v),
+		Ty::AcceptCodeOfConduct(_) => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::Settings(__v) => {
-				::bungeeoxide_minecraft_v1_21_3::packet_common_settings::size_of_bytes(__v)
-			}
-			Ty::CookieResponse(__v) => {
-				::bungeeoxide_minecraft_v1_20_5::packet_common_cookie_response::size_of_bytes(__v)
-			}
-			Ty::CustomPayload(__v) => {
-				::bungeeoxide_minecraft_v1_20_2::configuration::to_server::packet_custom_payload::size_of_bytes(__v)
-			}
-			Ty::FinishConfiguration(__v) => {
-				::bungeeoxide_minecraft_v1_20_2::configuration::to_server::packet_finish_configuration::size_of_bytes(__v)
-			}
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
-			Ty::Pong(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
-			Ty::ResourcePackReceive(__v) => {
-				::bungeeoxide_minecraft_v1_20_3::configuration::to_server::packet_resource_pack_receive::size_of_bytes(__v)
-			}
-			Ty::SelectKnownPacks(__v) => {
-				::bungeeoxide_minecraft_v1_20_5::packet_common_select_known_packs_value_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::CustomClickAction(__v) => {
-				::bungeeoxide_minecraft_v1_21_6::packet_common_custom_click_action::size_of_bytes(__v)
-			}
-			Ty::AcceptCodeOfConduct(__v) => {
-				super::packet_accept_code_of_conduct::size_of_bytes(__v)
-			}
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

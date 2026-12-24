@@ -8,26 +8,25 @@ pub struct PacketSetProjectilePower {
 	pub acceleration_power: ::bungeeoxide_minecraft_root::F64be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(9);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.id, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.acceleration_power, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.id, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&value.acceleration_power, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_accelerationPower = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let acceleration_power = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
 	Ok(Ty {
-		id: f_id,
-		acceleration_power: f_accelerationPower,
+		id,
+		acceleration_power,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.id)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.acceleration_power)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.id)
 }
 
 pub use self::{

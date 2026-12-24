@@ -8,41 +8,41 @@ pub struct PacketAdvancementsProgressMappingValueValueValue<'i> {
 	pub criterion_progress: ::bungeeoxide_minecraft_root::I64beOption,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketAdvancementsProgressMappingValueValueValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketAdvancementsProgressMappingValueValueValue) -> Ty<'i> {
 	Ty {
-		criterion_identifier: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.criterion_identifier),
-		criterion_progress: ::core::clone::Clone::clone(&_0.criterion_progress),
+		criterion_identifier: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.criterion_identifier),
+		criterion_progress: ::core::clone::Clone::clone(&value.criterion_progress),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
 	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(
-		&_0.criterion_identifier,
+		&value.criterion_identifier,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::i64be_option::serialize_bytes(&_0.criterion_progress, output)?;
+	::bungeeoxide_minecraft_root::i64be_option::serialize_bytes(&value.criterion_progress, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_criterionIdentifier =
+	let criterion_identifier =
 		::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_criterionProgress = ::bungeeoxide_minecraft_root::i64be_option::deserialize_bytes(input)?;
+	let criterion_progress = ::bungeeoxide_minecraft_root::i64be_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		criterion_identifier: f_criterionIdentifier,
-		criterion_progress: f_criterionProgress,
+		criterion_identifier,
+		criterion_progress,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.criterion_identifier.len() + _0.criterion_progress.iter().map(|v| 8).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.criterion_identifier.len() + value.criterion_progress.iter().map(|v| 8).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.criterion_identifier)
-		+ ::bungeeoxide_minecraft_root::i64be_option::size_of_bytes(&_0.criterion_progress)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.criterion_identifier)
+		+ ::bungeeoxide_minecraft_root::i64be_option::size_of_bytes(&value.criterion_progress)
 }
 
 pub use self::{

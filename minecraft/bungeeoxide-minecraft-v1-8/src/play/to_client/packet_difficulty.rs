@@ -11,8 +11,8 @@ pub enum PacketDifficulty {
 	Default(::bungeeoxide_minecraft_root::U8),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Peaceful => "peaceful",
 		Ty::Easy => "easy",
 		Ty::Normal => "normal",
@@ -21,8 +21,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::U8 {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::U8 {
+	match value {
 		Ty::Peaceful => 0_u8,
 		Ty::Easy => 1_u8,
 		Ty::Normal => 2_u8,
@@ -31,44 +31,31 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::U8 {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::Peaceful => Ok(()),
-		Ty::Easy => Ok(()),
-		Ty::Normal => Ok(()),
-		Ty::Hard => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Peaceful => ::bungeeoxide_minecraft_root::u8::serialize_bytes(&0, output)?,
+		Ty::Easy => ::bungeeoxide_minecraft_root::u8::serialize_bytes(&1, output)?,
+		Ty::Normal => ::bungeeoxide_minecraft_root::u8::serialize_bytes(&2, output)?,
+		Ty::Hard => ::bungeeoxide_minecraft_root::u8::serialize_bytes(&3, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::u8::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)? {
-		0_u8 => Ok(Ty::Peaceful),
-		1_u8 => Ok(Ty::Easy),
-		2_u8 => Ok(Ty::Normal),
-		3_u8 => Ok(Ty::Hard),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::Peaceful,
+		1 => Ty::Easy,
+		2 => Ty::Normal,
+		3 => Ty::Hard,
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Peaceful | Ty::Easy | Ty::Normal | Ty::Hard | Ty::Default(_) => 1,
-	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::Peaceful => 0,
-			Ty::Easy => 0,
-			Ty::Normal => 0,
-			Ty::Hard => 0,
-			Ty::Default(_) => 0,
-		}
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	1
 }
 
 pub use self::{

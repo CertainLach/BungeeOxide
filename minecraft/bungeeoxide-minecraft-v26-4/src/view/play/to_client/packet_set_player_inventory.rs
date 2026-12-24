@@ -8,44 +8,41 @@ pub struct PacketSetPlayerInventory<'i> {
 	pub contents: super::super::super::Slot<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketSetPlayerInventory) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketSetPlayerInventory) -> Ty<'i> {
 	Ty {
-		slot_id: ::core::clone::Clone::clone(&_0.slot_id),
-		contents: super::super::super::slot::view(&_0.contents),
+		slot_id: ::core::clone::Clone::clone(&value.slot_id),
+		contents: super::super::super::slot::view(&value.contents),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketSetPlayerInventory) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketSetPlayerInventory) -> Ty<'i> {
 	Ty {
-		slot_id: ::core::clone::Clone::clone(&mut _0.slot_id),
-		contents: super::super::super::slot::into_view(&mut _0.contents),
+		slot_id: ::core::clone::Clone::clone(&mut value.slot_id),
+		contents: super::super::super::slot::into_view(&mut value.contents),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.slot_id, output)?;
-	super::super::super::slot::serialize_bytes(&_0.contents, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.slot_id, output)?;
+	super::super::super::slot::serialize_bytes(&value.contents, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_slotId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_contents = super::super::super::slot::deserialize_bytes(input)?;
-	Ok(Ty {
-		slot_id: f_slotId,
-		contents: f_contents,
-	})
+	let slot_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let contents = super::super::super::slot::deserialize_bytes(input)?;
+	Ok(Ty { slot_id, contents })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	1 + super::super::super::slot::estimate_bytes(&_0.contents)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + super::super::super::slot::estimate_bytes(&value.contents)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.slot_id)
-		+ super::super::super::slot::size_of_bytes(&_0.contents)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.slot_id)
+		+ super::super::super::slot::size_of_bytes(&value.contents)
 }
 
 pub use self::{

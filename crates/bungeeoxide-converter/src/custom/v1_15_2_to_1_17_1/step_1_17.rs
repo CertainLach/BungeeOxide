@@ -2,7 +2,6 @@ use crate::custom::ids::BlockState;
 use ::bungeeoxide_nbt::{CompoundExt, CompoundVecExt, Entry, Payload as P};
 
 use super::meta::{self, Pos, Slot};
-use super::step_1_16_2::section_y;
 use super::tall::{self, Painting as TrackedPainting, Tall};
 use super::*;
 use crate::custom::chunks::{BlockEntity, dimension_height};
@@ -204,7 +203,7 @@ fn mask_longs(mask: i32) -> Vec<i64> {
 	}
 }
 
-pub fn nether_section_change_1_17(x: i32, z: i32, y: u32, states: &[u32]) -> NewRoot {
+pub fn nether_section_change_1_17(x: i32, z: i32, y: i32, states: &[u32]) -> NewRoot {
 	let records = states
 		.iter()
 		.enumerate()
@@ -236,7 +235,7 @@ pub fn nether_map_chunk_1_17(
 		return Ok(present(p.bit_map, p.chunk_data.len())?
 			.zip(p.chunk_data)
 			.map(|(y, s)| {
-				nether_section_change_1_17(p.x, p.z, y as u32, &ids(&remap(FROM, TO, s.states)))
+				nether_section_change_1_17(p.x, p.z, y as i32, &ids(&remap(FROM, TO, s.states)))
 			})
 			.collect());
 	};
@@ -708,15 +707,14 @@ fn remap_records(records: Vec<i64>, from: Version, to: Version) -> Vec<i64> {
 
 pub fn nether_multi_block_change_1_17(mut v: MultiBlock, cx: &mut Session) -> Result<MultiBlock> {
 	v.records = remap_records(v.records, FROM, TO);
-	v.chunk_coordinates.y =
-		(section_y(v.chunk_coordinates.y) + (input_base(cx) >> 4)) as u32 & 0xfffff;
+	v.chunk_coordinates.y += input_base(cx) >> 4;
 	Ok(v)
 }
 
 pub fn nether_multi_block_change_1_16_2(mut v: MultiBlock, cx: &mut Session) -> Result<MultiBlock> {
 	let (x, y, z) = (
 		v.chunk_coordinates.x,
-		section_y(v.chunk_coordinates.y),
+		v.chunk_coordinates.y,
 		v.chunk_coordinates.z,
 	);
 	let changes: Vec<(i32, i32, i32, u32)> = v
@@ -743,7 +741,7 @@ pub fn nether_multi_block_change_1_16_2(mut v: MultiBlock, cx: &mut Session) -> 
 		})
 		.collect();
 	records.sort_unstable_by_key(|r| r & 0xfff);
-	v.chunk_coordinates.y = section as u32;
+	v.chunk_coordinates.y = section;
 	v.records = records;
 	Ok(v)
 }

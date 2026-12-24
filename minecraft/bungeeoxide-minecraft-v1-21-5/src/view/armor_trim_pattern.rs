@@ -9,51 +9,50 @@ pub struct ArmorTrimPattern<'i> {
 	pub decal: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn view<'i>(_0: &'i super::super::ArmorTrimPattern) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::ArmorTrimPattern) -> Ty<'i> {
 	Ty {
-		asset_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.asset_id),
-		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.description),
-		decal: ::core::clone::Clone::clone(&_0.decal),
+		asset_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.asset_id),
+		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.description),
+		decal: ::core::clone::Clone::clone(&value.decal),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::ArmorTrimPattern) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::ArmorTrimPattern) -> Ty<'i> {
 	Ty {
-		asset_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.asset_id),
-		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.description),
-		decal: ::core::clone::Clone::clone(&mut _0.decal),
+		asset_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.asset_id),
+		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.description),
+		decal: ::core::clone::Clone::clone(&mut value.decal),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.asset_id, output)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.description, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.decal, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.asset_id, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.description, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.decal, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
-	let f_assetId = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_description =
-		::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	let f_decal = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let asset_id = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let description = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let decal = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		asset_id: f_assetId,
-		description: f_description,
-		decal: f_decal,
+		asset_id,
+		description,
+		decal,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	3 + _0.asset_id.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	3 + value.asset_id.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.asset_id)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.description)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.decal)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.asset_id)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.description)
 }
 
 pub use self::{

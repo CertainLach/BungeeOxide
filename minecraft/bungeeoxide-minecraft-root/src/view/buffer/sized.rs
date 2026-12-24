@@ -8,34 +8,35 @@ pub struct Args<'a> {
 
 pub type Ty<'i> = &'i [u8];
 
-pub fn check_count<'i>(_0: &Ty<'i>, count: &super::super::super::I32be) -> super::super::super::BytesResult<()> {
-	if usize::try_from(*count).ok() != Some(_0.len()) {
+pub fn check_count<'i>(value: &Ty<'i>, count: &super::super::super::I32be) -> super::super::super::BytesResult<()> {
+	if usize::try_from(*count).ok() != Some(value.len()) {
 		return Err(super::super::super::LengthMismatch {}.into());
 	}
 	Ok(())
 }
 
-pub fn virtual_size<'i>(_0: &Ty<'i>) -> super::super::super::Varint {
-	_0.len().try_into().unwrap_or_default()
+pub fn virtual_size<'i>(value: &Ty<'i>) -> super::super::super::Varint {
+	value.len().try_into().unwrap_or_default()
 }
 
-pub fn view<'i>(_0: &'i super::super::super::buffer::Sized) -> Ty<'i> {
-	_0.as_slice()
+pub fn view<'i>(value: &'i super::super::super::buffer::Sized) -> Ty<'i> {
+	value.as_slice()
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::super::BytesResult<()> {
-	let _: super::super::super::Varint = _0.len().try_into().map_err(|_| super::super::super::LengthOverflow {})?;
-	output.write(_0);
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::super::BytesResult<()> {
+	output.write(value);
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> super::super::super::BytesResult<Ty<'i>> {
-	let count: usize = (*args.count).try_into().map_err(|_| Error::from(InvalidLength {}))?;
-	Ok(input.u8_slice(count)?)
+	if (*args.count) < 0 {
+		return Err(Error::from(InvalidLength {}).into());
+	}
+	Ok(input.u8_slice(usize::try_from(*args.count).map_err(|_| Error::from(InvalidLength {}))?)?)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	_0.len()
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	value.len()
 }
 
 pub use self::{

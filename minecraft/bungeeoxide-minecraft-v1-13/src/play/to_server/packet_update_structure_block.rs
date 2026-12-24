@@ -22,86 +22,81 @@ pub struct PacketUpdateStructureBlock {
 	pub flags: ::bungeeoxide_minecraft_root::U8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(26, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_8::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.action, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.mode, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.offset_x, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.offset_y, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.offset_z, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.size_x, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.size_y, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.size_z, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.mirror, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.rotation, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.metadata, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.integrity, output)?;
-	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&_0.seed, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.flags, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(26, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_8::position::serialize_bytes(&value.location, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.action, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.mode, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.name, output)?;
+	output.fixed::<6>(|fixed| {
+		fixed.be(value.offset_x);
+		fixed.be(value.offset_y);
+		fixed.be(value.offset_z);
+		fixed.be(value.size_x);
+		fixed.be(value.size_y);
+		fixed.be(value.size_z);
+	});
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.mirror, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.rotation, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.metadata, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.integrity, output)?;
+	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&value.seed, output)?;
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&value.flags, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(26)?;
-	let f_location = ::bungeeoxide_minecraft_v1_8::position::deserialize_bytes(input)?;
-	let f_action = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_mode = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_offset_x = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_offset_y = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_offset_z = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_size_x = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_size_y = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_size_z = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_mirror = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_rotation = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_metadata = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_integrity = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_seed = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
-	let f_flags = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	let location = ::bungeeoxide_minecraft_v1_8::position::deserialize_bytes(input)?;
+	let action = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mode = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<6>()?;
+	let offset_x = fixed.be::<i8>();
+	let offset_y = fixed.be::<i8>();
+	let offset_z = fixed.be::<i8>();
+	let size_x = fixed.be::<i8>();
+	let size_y = fixed.be::<i8>();
+	let size_z = fixed.be::<i8>();
+	let mirror = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let rotation = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let metadata = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let integrity = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let seed = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
+	let flags = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	Ok(Ty {
-		location: f_location,
-		action: f_action,
-		mode: f_mode,
-		name: f_name,
-		offset_x: f_offset_x,
-		offset_y: f_offset_y,
-		offset_z: f_offset_z,
-		size_x: f_size_x,
-		size_y: f_size_y,
-		size_z: f_size_z,
-		mirror: f_mirror,
-		rotation: f_rotation,
-		metadata: f_metadata,
-		integrity: f_integrity,
-		seed: f_seed,
-		flags: f_flags,
+		location,
+		action,
+		mode,
+		name,
+		offset_x,
+		offset_y,
+		offset_z,
+		size_x,
+		size_y,
+		size_z,
+		mirror,
+		rotation,
+		metadata,
+		integrity,
+		seed,
+		flags,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	26 + _0.name.len() + _0.metadata.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	26 + value.name.len() + value.metadata.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_8::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.action)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.mode)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.offset_x)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.offset_y)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.offset_z)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.size_x)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.size_y)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.size_z)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.mirror)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.rotation)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.metadata)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.integrity)
-		+ ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&_0.seed)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.flags)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	19
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.action)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.mode)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.name)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.mirror)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.rotation)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.metadata)
+		+ ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&value.seed)
 }
 
 pub use self::{

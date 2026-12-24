@@ -8,30 +8,26 @@ pub struct PacketWindowClickChangedSlotsValue {
 	pub item: ::bungeeoxide_minecraft_v1_13_2::Slot,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&_0.item, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&value.location, output)?;
+	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&value.item, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_location = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_item = ::bungeeoxide_minecraft_v1_13_2::slot::deserialize_bytes(input)?;
-	Ok(Ty {
-		location: f_location,
-		item: f_item,
-	})
+	let location = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let item = ::bungeeoxide_minecraft_v1_13_2::slot::deserialize_bytes(input)?;
+	Ok(Ty { location, item })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(&_0.item)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(&value.item)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_v1_13_2::slot::size_of_bytes(&_0.item)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2 + ::bungeeoxide_minecraft_v1_13_2::slot::size_of_bytes(&value.item)
 }
 
 pub use self::{

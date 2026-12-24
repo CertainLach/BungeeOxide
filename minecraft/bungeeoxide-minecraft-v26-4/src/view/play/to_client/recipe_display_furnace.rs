@@ -12,68 +12,68 @@ pub struct RecipeDisplayFurnace<'i> {
 	pub experience: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::RecipeDisplayFurnace) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::RecipeDisplayFurnace) -> Ty<'i> {
 	Ty {
-		ingredient: super::slot_display::view(&_0.ingredient),
-		fuel: super::slot_display::view(&_0.fuel),
-		result: super::slot_display::view(&_0.result),
-		crafting_station: super::slot_display::view(&_0.crafting_station),
-		duration: ::core::clone::Clone::clone(&_0.duration),
-		experience: ::core::clone::Clone::clone(&_0.experience),
+		ingredient: super::slot_display::view(&value.ingredient),
+		fuel: super::slot_display::view(&value.fuel),
+		result: super::slot_display::view(&value.result),
+		crafting_station: super::slot_display::view(&value.crafting_station),
+		duration: ::core::clone::Clone::clone(&value.duration),
+		experience: ::core::clone::Clone::clone(&value.experience),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::RecipeDisplayFurnace) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::RecipeDisplayFurnace) -> Ty<'i> {
 	Ty {
-		ingredient: super::slot_display::into_view(&mut _0.ingredient),
-		fuel: super::slot_display::into_view(&mut _0.fuel),
-		result: super::slot_display::into_view(&mut _0.result),
-		crafting_station: super::slot_display::into_view(&mut _0.crafting_station),
-		duration: ::core::clone::Clone::clone(&mut _0.duration),
-		experience: ::core::clone::Clone::clone(&mut _0.experience),
+		ingredient: super::slot_display::into_view(&mut value.ingredient),
+		fuel: super::slot_display::into_view(&mut value.fuel),
+		result: super::slot_display::into_view(&mut value.result),
+		crafting_station: super::slot_display::into_view(&mut value.crafting_station),
+		duration: ::core::clone::Clone::clone(&mut value.duration),
+		experience: ::core::clone::Clone::clone(&mut value.experience),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(9, || estimate_bytes(_0));
-	super::slot_display::serialize_guarded_bytes(&_0.ingredient, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.fuel, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.result, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.crafting_station, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.duration, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.experience, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(value));
+	super::slot_display::serialize_guarded_bytes(&value.ingredient, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.fuel, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.result, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.crafting_station, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.duration, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.experience, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(9)?;
-	let f_ingredient = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_fuel = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_result = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_craftingStation = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_experience = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let ingredient = super::slot_display::deserialize_guarded_bytes(input)?;
+	let fuel = super::slot_display::deserialize_guarded_bytes(input)?;
+	let result = super::slot_display::deserialize_guarded_bytes(input)?;
+	let crafting_station = super::slot_display::deserialize_guarded_bytes(input)?;
+	let duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let experience = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
-		ingredient: f_ingredient,
-		fuel: f_fuel,
-		result: f_result,
-		crafting_station: f_craftingStation,
-		duration: f_duration,
-		experience: f_experience,
+		ingredient,
+		fuel,
+		result,
+		crafting_station,
+		duration,
+		experience,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+pub fn estimate_bytes<'i>(_value: &Ty<'i>) -> usize {
 	9
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::slot_display::size_of_bytes(&_0.ingredient)
-		+ super::slot_display::size_of_bytes(&_0.fuel)
-		+ super::slot_display::size_of_bytes(&_0.result)
-		+ super::slot_display::size_of_bytes(&_0.crafting_station)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.duration)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.experience)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	4
+		+ super::slot_display::size_of_bytes(&value.ingredient)
+		+ super::slot_display::size_of_bytes(&value.fuel)
+		+ super::slot_display::size_of_bytes(&value.result)
+		+ super::slot_display::size_of_bytes(&value.crafting_station)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.duration)
 }
 
 pub use self::{

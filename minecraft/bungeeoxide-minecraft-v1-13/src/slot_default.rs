@@ -13,28 +13,26 @@ pub struct SlotDefault {
 	pub nbt_data: ::bungeeoxide_minecraft_root::OptionalNbt,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.item_count, output)?;
-	::bungeeoxide_minecraft_root::optional_nbt::serialize_bytes(&_0.nbt_data, output)?;
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.item_count, output)?;
+	::bungeeoxide_minecraft_root::optional_nbt::serialize_bytes(&value.nbt_data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_itemId = super::item_id::ItemId(*args.tag_0 as ::bungeeoxide_minecraft_root::Varint);
-	let f_itemCount = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_nbtData = ::bungeeoxide_minecraft_root::optional_nbt::deserialize_bytes(input)?;
+	let item_count = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let nbt_data = ::bungeeoxide_minecraft_root::optional_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		item_id: f_itemId,
-		item_count: f_itemCount,
-		nbt_data: f_nbtData,
+		item_id: super::ItemId((*args.tag_0) as i32),
+		item_count,
+		nbt_data,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.item_count)
-		+ ::bungeeoxide_minecraft_root::optional_nbt::size_of_bytes(&_0.nbt_data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1 + ::bungeeoxide_minecraft_root::optional_nbt::size_of_bytes(&value.nbt_data)
 }
 
 pub use self::{

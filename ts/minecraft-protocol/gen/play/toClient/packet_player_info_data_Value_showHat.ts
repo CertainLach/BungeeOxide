@@ -8,9 +8,9 @@ export type Ty =
 	| { kind: "true"; value: pds$bool.Ty }
 	| { kind: "default"; tag: pds$bool.Ty };
 
-export function assert_tag(_0: Ty, __tag: pds$bool.Ty): void {
+export function assert_tag(value: Ty, __tag: pds$bool.Ty): void {
 	let ok = true;
-	switch (_0.kind) {
+	switch (value.kind) {
 		case "true":
 			ok = __tag === true;
 			break;
@@ -20,28 +20,27 @@ export function assert_tag(_0: Ty, __tag: pds$bool.Ty): void {
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "true":
-			pds$bool.serialize_bytes(_0.value, output);
-			return;
+			pds$bool.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input, a_action_update_hat: pds$bool.Ty): Ty {
-	const __tag = a_action_update_hat;
-	if (__tag === true) {
+	if (a_action_update_hat) {
 		return { kind: "true", value: pds$bool.deserialize_bytes(input) };
 	}
-	return { kind: "default", tag: __tag };
+	return { kind: "default", tag: a_action_update_hat };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "true":
-			return pds$bool.size_of_bytes(_0.value);
+			return 1;
 		case "default":
 			return 0;
 	}

@@ -10,27 +10,23 @@ export type Ty = {
 	craftingStation: pds$play$toClient$SlotDisplay.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.ingredient, output);
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.result, output);
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.craftingStation, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.ingredient, output);
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.result, output);
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.craftingStation, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_ingredient = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	const f_result = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	const f_craftingStation = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	return {
-		ingredient: f_ingredient,
-		result: f_result,
-		craftingStation: f_craftingStation,
-	};
+	const ingredient = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	const result = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	const craftingStation = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	return { ingredient, result, craftingStation };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$SlotDisplay.size_of_bytes(_0.ingredient) +
-		pds$play$toClient$SlotDisplay.size_of_bytes(_0.result) +
-		pds$play$toClient$SlotDisplay.size_of_bytes(_0.craftingStation);
+export function size_of_bytes(value: Ty): number {
+	return pds$play$toClient$SlotDisplay.size_of_bytes(value.ingredient) +
+		pds$play$toClient$SlotDisplay.size_of_bytes(value.result) +
+		pds$play$toClient$SlotDisplay.size_of_bytes(value.craftingStation);
 }
 
 export {

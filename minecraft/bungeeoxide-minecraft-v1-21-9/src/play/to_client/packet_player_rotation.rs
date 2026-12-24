@@ -10,34 +10,32 @@ pub struct PacketPlayerRotation {
 	pub relative_pitch: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(10);
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.relative_yaw, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.relative_pitch, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<10>(|fixed| {
+		fixed.be(value.yaw);
+		fixed.bool(value.relative_yaw);
+		fixed.be(value.pitch);
+		fixed.bool(value.relative_pitch);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(10)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_relativeYaw = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_relativePitch = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<10>()?;
+	let yaw = fixed.be::<f32>();
+	let relative_yaw = fixed.bool();
+	let pitch = fixed.be::<f32>();
+	let relative_pitch = fixed.bool();
 	Ok(Ty {
-		yaw: f_yaw,
-		relative_yaw: f_relativeYaw,
-		pitch: f_pitch,
-		relative_pitch: f_relativePitch,
+		yaw,
+		relative_yaw,
+		pitch,
+		relative_pitch,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.relative_yaw)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.pitch)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.relative_pitch)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	10
 }
 
 pub use self::{

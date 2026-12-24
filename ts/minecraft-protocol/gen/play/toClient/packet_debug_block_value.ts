@@ -10,20 +10,19 @@ export type Ty = {
 	update: pds$DebugSubscriptionUpdate.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$position.serialize_bytes(_0.blockPos, output);
-	pds$DebugSubscriptionUpdate.serialize_bytes(_0.update, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$position.serialize_bytes(value.blockPos, output);
+	pds$DebugSubscriptionUpdate.serialize_bytes(value.update, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_blockPos = pds$position.deserialize_bytes(input);
-	const f_update = pds$DebugSubscriptionUpdate.deserialize_bytes(input);
-	return { blockPos: f_blockPos, update: f_update };
+	const blockPos = pds$position.deserialize_bytes(input);
+	const update = pds$DebugSubscriptionUpdate.deserialize_bytes(input);
+	return { blockPos, update };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$position.size_of_bytes(_0.blockPos) +
-		pds$DebugSubscriptionUpdate.size_of_bytes(_0.update);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$DebugSubscriptionUpdate.size_of_bytes(value.update);
 }
 
 export {

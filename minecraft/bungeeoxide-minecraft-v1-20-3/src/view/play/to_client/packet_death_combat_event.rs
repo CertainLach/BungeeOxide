@@ -8,40 +8,37 @@ pub struct PacketDeathCombatEvent<'i> {
 	pub message: ::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketDeathCombatEvent) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketDeathCombatEvent) -> Ty<'i> {
 	Ty {
-		player_id: ::core::clone::Clone::clone(&_0.player_id),
-		message: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.message),
+		player_id: ::core::clone::Clone::clone(&value.player_id),
+		message: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.message),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketDeathCombatEvent) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketDeathCombatEvent) -> Ty<'i> {
 	Ty {
-		player_id: ::core::clone::Clone::clone(&mut _0.player_id),
-		message: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.message),
+		player_id: ::core::clone::Clone::clone(&mut value.player_id),
+		message: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.message),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.player_id, output)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.message, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.player_id, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.message, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_playerId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_message = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	Ok(Ty {
-		player_id: f_playerId,
-		message: f_message,
-	})
+	let player_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let message = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	Ok(Ty { player_id, message })
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.player_id)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.message)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.player_id)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.message)
 }
 
 pub use self::{

@@ -8,26 +8,26 @@ pub struct PacketSelectBundleItem {
 	pub selected_item_index: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.slot_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.selected_item_index, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.slot_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.selected_item_index, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_slotId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_selectedItemIndex = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let slot_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let selected_item_index = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		slot_id: f_slotId,
-		selected_item_index: f_selectedItemIndex,
+		slot_id,
+		selected_item_index,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.slot_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.selected_item_index)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.slot_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.selected_item_index)
 }
 
 pub use self::{

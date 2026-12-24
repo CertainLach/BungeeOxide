@@ -8,25 +8,25 @@ pub struct PacketEntityEquipment<'i> {
 	pub equipments: super::PacketEntityEquipmentEquipmentsValueTopBitSetTerminatedArray<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketEntityEquipment) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketEntityEquipment) -> Ty<'i> {
 	Ty {
-		entity_id: ::core::clone::Clone::clone(&_0.entity_id),
-		equipments: super::packet_entity_equipment_equipments_value_top_bit_set_terminated_array::view(&_0.equipments),
+		entity_id: ::core::clone::Clone::clone(&value.entity_id),
+		equipments: super::packet_entity_equipment_equipments_value_top_bit_set_terminated_array::view(&value.equipments),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketEntityEquipment) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketEntityEquipment) -> Ty<'i> {
 	Ty {
-		entity_id: ::core::clone::Clone::clone(&mut _0.entity_id),
-		equipments: super::packet_entity_equipment_equipments_value_top_bit_set_terminated_array::into_view(&mut _0.equipments),
+		entity_id: ::core::clone::Clone::clone(&mut value.entity_id),
+		equipments: super::packet_entity_equipment_equipments_value_top_bit_set_terminated_array::into_view(&mut value.equipments),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
 	super::packet_entity_equipment_equipments_value_top_bit_set_terminated_array::serialize_bytes(
-		&_0.equipments,
+		&value.equipments,
 		output,
 	)?;
 	Ok(())
@@ -34,24 +34,25 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_equipments = super::packet_entity_equipment_equipments_value_top_bit_set_terminated_array::deserialize_bytes(
-		input,
-	)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let equipments =
+		super::packet_entity_equipment_equipments_value_top_bit_set_terminated_array::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		equipments: f_equipments,
+		entity_id,
+		equipments,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	1 + _0.equipments.len() * 2
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + value.equipments.len() * 2
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
 		+ super::packet_entity_equipment_equipments_value_top_bit_set_terminated_array::size_of_bytes(
-			&_0.equipments,
+			&value.equipments,
 		)
 }
 

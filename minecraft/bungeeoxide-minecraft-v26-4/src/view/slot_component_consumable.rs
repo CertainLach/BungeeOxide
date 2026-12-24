@@ -11,37 +11,37 @@ pub struct SlotComponentConsumable<'i> {
 	pub effects: ::bungeeoxide_minecraft_v26_3::view::ItemConsumeEffectArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::SlotComponentConsumable) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::SlotComponentConsumable) -> Ty<'i> {
 	Ty {
-		consume_seconds: ::core::clone::Clone::clone(&_0.consume_seconds),
-		animation: ::core::clone::Clone::clone(&_0.animation),
-		sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&_0.sound),
-		makes_particles: ::core::clone::Clone::clone(&_0.makes_particles),
-		effects: ::bungeeoxide_minecraft_v26_3::view::item_consume_effect_array_inline_varint::view(&_0.effects),
+		consume_seconds: ::core::clone::Clone::clone(&value.consume_seconds),
+		animation: ::core::clone::Clone::clone(&value.animation),
+		sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&value.sound),
+		makes_particles: ::core::clone::Clone::clone(&value.makes_particles),
+		effects: ::bungeeoxide_minecraft_v26_3::view::item_consume_effect_array_inline_varint::view(&value.effects),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentConsumable) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::SlotComponentConsumable) -> Ty<'i> {
 	Ty {
-		consume_seconds: ::core::clone::Clone::clone(&mut _0.consume_seconds),
-		animation: ::core::clone::Clone::clone(&mut _0.animation),
-		sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&mut _0.sound),
-		makes_particles: ::core::clone::Clone::clone(&mut _0.makes_particles),
-		effects: ::bungeeoxide_minecraft_v26_3::view::item_consume_effect_array_inline_varint::into_view(&mut _0.effects),
+		consume_seconds: ::core::clone::Clone::clone(&mut value.consume_seconds),
+		animation: ::core::clone::Clone::clone(&mut value.animation),
+		sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&mut value.sound),
+		makes_particles: ::core::clone::Clone::clone(&mut value.makes_particles),
+		effects: ::bungeeoxide_minecraft_v26_3::view::item_consume_effect_array_inline_varint::into_view(&mut value.effects),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(8, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.consume_seconds, output)?;
-	super::super::slot_component_consumable_animation::serialize_bytes(&_0.animation, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.consume_seconds, output)?;
+	super::super::slot_component_consumable_animation::serialize_bytes(&value.animation, output)?;
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::serialize_bytes(
-		&_0.sound,
+		&value.sound,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.makes_particles, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.makes_particles, output)?;
 	::bungeeoxide_minecraft_v26_3::view::item_consume_effect_array_inline_varint::serialize_bytes(
-		&_0.effects,
+		&value.effects,
 		output,
 	)?;
 	Ok(())
@@ -49,34 +49,34 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(8)?;
-	let f_consume_seconds = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_animation = super::super::slot_component_consumable_animation::deserialize_bytes(input)?;
-	let f_sound =
+	let consume_seconds = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let animation = super::super::slot_component_consumable_animation::deserialize_bytes(input)?;
+	let sound =
 		::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::deserialize_bytes(input)?;
-	let f_makes_particles = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_effects = ::bungeeoxide_minecraft_v26_3::view::item_consume_effect_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
+	let makes_particles = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let effects =
+		::bungeeoxide_minecraft_v26_3::view::item_consume_effect_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		consume_seconds: f_consume_seconds,
-		animation: f_animation,
-		sound: f_sound,
-		makes_particles: f_makes_particles,
-		effects: f_effects,
+		consume_seconds,
+		animation,
+		sound,
+		makes_particles,
+		effects,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	7 + super::super::slot_component_consumable_animation::estimate_bytes(&_0.animation) + _0.sound.iter().map(|v| 1).sum::<usize>() + _0.effects.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	7 + super::super::slot_component_consumable_animation::estimate_bytes(&value.animation) + value.sound.iter().map(|v| 1).sum::<usize>() + value.effects.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.consume_seconds)
-		+ super::super::slot_component_consumable_animation::size_of_bytes(&_0.animation)
-		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(&_0.sound)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.makes_particles)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	5
+		+ super::super::slot_component_consumable_animation::size_of_bytes(&value.animation)
+		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(&value.sound)
 		+ ::bungeeoxide_minecraft_v26_3::view::item_consume_effect_array_inline_varint::size_of_bytes(
-			&_0.effects,
+			&value.effects,
 		)
 }
 

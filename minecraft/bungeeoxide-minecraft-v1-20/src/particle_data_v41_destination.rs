@@ -12,16 +12,16 @@ pub enum ParticleDataV41Destination {
 	Default(String),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::MinecraftBlock(_) => "minecraft_block",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
+pub fn debug_assert_tag(value: &Ty, __tag: &String) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::MinecraftBlock(_) => *__tag == "minecraft:block",
 			Ty::Default(_) => true,
 		},
@@ -29,35 +29,34 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::MinecraftBlock(__v) => {
-			::bungeeoxide_minecraft_v1_14::position::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::MinecraftBlock(v) => {
+			output.reserve(8);
+			::bungeeoxide_minecraft_v1_14::position::serialize_bytes(v, output)?;
 		}
-		Ty::Default(_) => Ok(()),
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.position_type;
-	match __tag.as_str() {
-		"minecraft:block" => Ok(Ty::MinecraftBlock(
-			::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?,
-		)),
-		_ => Ok(Ty::Default(__tag.clone())),
-	}
+	Ok(match args.position_type.as_str() {
+		"minecraft:block" => Ty::MinecraftBlock(::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?),
+		_ => Ty::Default(args.position_type.clone()),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Default(_) => 0,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::MinecraftBlock(_) => 8,
+		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::MinecraftBlock(__v) => ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(__v),
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::MinecraftBlock(_) => 8,
 		Ty::Default(_) => 0,
 	}
 }

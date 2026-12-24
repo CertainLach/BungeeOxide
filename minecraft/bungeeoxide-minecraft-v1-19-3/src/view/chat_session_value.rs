@@ -8,37 +8,34 @@ pub struct ChatSessionValue<'i> {
 	pub public_key: super::ChatSessionValuePublicKey<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::ChatSessionValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::ChatSessionValue) -> Ty<'i> {
 	Ty {
-		uuid: ::core::clone::Clone::clone(&_0.uuid),
-		public_key: super::chat_session_value_public_key::view(&_0.public_key),
+		uuid: ::core::clone::Clone::clone(&value.uuid),
+		public_key: super::chat_session_value_public_key::view(&value.public_key),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(26, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
-	super::chat_session_value_public_key::serialize_bytes(&_0.public_key, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(26, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.uuid, output)?;
+	super::chat_session_value_public_key::serialize_bytes(&value.public_key, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(26)?;
-	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_publicKey = super::chat_session_value_public_key::deserialize_bytes(input)?;
-	Ok(Ty {
-		uuid: f_uuid,
-		public_key: f_publicKey,
-	})
+	let uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let public_key = super::chat_session_value_public_key::deserialize_bytes(input)?;
+	Ok(Ty { uuid, public_key })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	16 + super::chat_session_value_public_key::estimate_bytes(&_0.public_key)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	16 + super::chat_session_value_public_key::estimate_bytes(&value.public_key)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.uuid)
-		+ super::chat_session_value_public_key::size_of_bytes(&_0.public_key)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.uuid)
+		+ super::chat_session_value_public_key::size_of_bytes(&value.public_key)
 }
 
 pub use self::{

@@ -8,37 +8,34 @@ pub struct PacketStopSoundV3<'i> {
 	pub sound: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketStopSoundV3) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketStopSoundV3) -> Ty<'i> {
 	Ty {
-		source: ::core::clone::Clone::clone(&_0.source),
-		sound: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.sound),
+		source: ::core::clone::Clone::clone(&value.source),
+		sound: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.sound),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.source, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.sound, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.source, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.sound, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_source = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_sound = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		source: f_source,
-		sound: f_sound,
-	})
+	let source = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let sound = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	Ok(Ty { source, sound })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.sound.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.sound.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.source)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.sound)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.source)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.sound)
 }
 
 pub use self::{

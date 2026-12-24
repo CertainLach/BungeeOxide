@@ -10,39 +10,38 @@ pub struct JukeboxSongData {
 	pub comparator_output: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(7, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(&_0.sound_event, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.description, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.length_in_seconds, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.comparator_output, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(&value.sound_event, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.description, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.length_in_seconds, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.comparator_output, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(7)?;
-	let f_soundEvent =
-		::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?;
-	let f_description = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	let f_lengthInSeconds = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_comparatorOutput = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let sound_event = ::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?;
+	let description = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let length_in_seconds = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let comparator_output = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		sound_event: f_soundEvent,
-		description: f_description,
-		length_in_seconds: f_lengthInSeconds,
-		comparator_output: f_comparatorOutput,
+		sound_event,
+		description,
+		length_in_seconds,
+		comparator_output,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
+pub fn estimate_bytes(_value: &Ty) -> usize {
 	7
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::size_of_bytes(&_0.sound_event)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.description)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.length_in_seconds)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.comparator_output)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4
+		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder::size_of_bytes(&value.sound_event)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.description)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.comparator_output)
 }
 
 pub use self::{

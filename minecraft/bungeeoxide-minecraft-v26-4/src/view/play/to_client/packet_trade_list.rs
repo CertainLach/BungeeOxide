@@ -12,69 +12,74 @@ pub struct PacketTradeList<'i> {
 	pub can_restock: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTradeList) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketTradeList) -> Ty<'i> {
 	Ty {
-		window_id: ::core::clone::Clone::clone(&_0.window_id),
-		trades: super::packet_trade_list_trades_value_array_inline_varint::view(&_0.trades),
-		villager_level: ::core::clone::Clone::clone(&_0.villager_level),
-		experience: ::core::clone::Clone::clone(&_0.experience),
-		is_regular_villager: ::core::clone::Clone::clone(&_0.is_regular_villager),
-		can_restock: ::core::clone::Clone::clone(&_0.can_restock),
+		window_id: ::core::clone::Clone::clone(&value.window_id),
+		trades: super::packet_trade_list_trades_value_array_inline_varint::view(&value.trades),
+		villager_level: ::core::clone::Clone::clone(&value.villager_level),
+		experience: ::core::clone::Clone::clone(&value.experience),
+		is_regular_villager: ::core::clone::Clone::clone(&value.is_regular_villager),
+		can_restock: ::core::clone::Clone::clone(&value.can_restock),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketTradeList) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketTradeList) -> Ty<'i> {
 	Ty {
-		window_id: ::core::clone::Clone::clone(&mut _0.window_id),
-		trades: super::packet_trade_list_trades_value_array_inline_varint::into_view(&mut _0.trades),
-		villager_level: ::core::clone::Clone::clone(&mut _0.villager_level),
-		experience: ::core::clone::Clone::clone(&mut _0.experience),
-		is_regular_villager: ::core::clone::Clone::clone(&mut _0.is_regular_villager),
-		can_restock: ::core::clone::Clone::clone(&mut _0.can_restock),
+		window_id: ::core::clone::Clone::clone(&mut value.window_id),
+		trades: super::packet_trade_list_trades_value_array_inline_varint::into_view(&mut value.trades),
+		villager_level: ::core::clone::Clone::clone(&mut value.villager_level),
+		experience: ::core::clone::Clone::clone(&mut value.experience),
+		is_regular_villager: ::core::clone::Clone::clone(&mut value.is_regular_villager),
+		can_restock: ::core::clone::Clone::clone(&mut value.can_restock),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(6, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.window_id, output)?;
-	super::packet_trade_list_trades_value_array_inline_varint::serialize_bytes(&_0.trades, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.villager_level, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.experience, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_regular_villager, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.can_restock, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.window_id, output)?;
+	super::packet_trade_list_trades_value_array_inline_varint::serialize_bytes(
+		&value.trades,
+		output,
+	)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.villager_level, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.experience, output)?;
+	output.fixed::<2>(|fixed| {
+		fixed.bool(value.is_regular_villager);
+		fixed.bool(value.can_restock);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(6)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_trades =
+	let window_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let trades =
 		super::packet_trade_list_trades_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_villagerLevel = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_experience = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_isRegularVillager = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_canRestock = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let villager_level = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let experience = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let is_regular_villager = fixed.bool();
+	let can_restock = fixed.bool();
 	Ok(Ty {
-		window_id: f_windowId,
-		trades: f_trades,
-		villager_level: f_villagerLevel,
-		experience: f_experience,
-		is_regular_villager: f_isRegularVillager,
-		can_restock: f_canRestock,
+		window_id,
+		trades,
+		villager_level,
+		experience,
+		is_regular_villager,
+		can_restock,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	6 + _0.trades.len() * 30
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	6 + value.trades.len() * 30
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.window_id)
-		+ super::packet_trade_list_trades_value_array_inline_varint::size_of_bytes(&_0.trades)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.villager_level)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.experience)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_regular_villager)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.can_restock)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	2
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.window_id)
+		+ super::packet_trade_list_trades_value_array_inline_varint::size_of_bytes(&value.trades)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.villager_level)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.experience)
 }
 
 pub use self::{

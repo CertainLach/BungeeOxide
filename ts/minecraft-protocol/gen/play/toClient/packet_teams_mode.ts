@@ -15,8 +15,8 @@ export type Ty =
 	| { kind: "leave"; value: Array<string> }
 	| { kind: "default"; tag: pds$i8.Ty };
 
-export function virtual_tag(_0: Ty): pds$i8.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$i8.Ty {
+	switch (value.kind) {
 		case "add":
 			return 0;
 		case "remove":
@@ -28,82 +28,86 @@ export function virtual_tag(_0: Ty): pds$i8.Ty {
 		case "leave":
 			return 4;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i8.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "add":
-			pds$play$toClient$packet_teams_mode_add.serialize_bytes(_0.value, output);
-			return;
+			pds$i8.serialize_bytes(0, output);
+			pds$play$toClient$packet_teams_mode_add.serialize_bytes(value.value, output);
+			break;
 		case "remove":
-			return;
+			pds$i8.serialize_bytes(1, output);
+			break;
 		case "change":
-			pds$play$toClient$packet_teams_mode_change.serialize_bytes(_0.value, output);
-			return;
+			pds$i8.serialize_bytes(2, output);
+			pds$play$toClient$packet_teams_mode_change.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "join":
-			pds$string_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$i8.serialize_bytes(3, output);
+			pds$string_array_inline_varint.serialize_bytes(value.value, output);
+			break;
 		case "leave":
-			pds$string_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$i8.serialize_bytes(4, output);
+			pds$string_array_inline_varint.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			pds$i8.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$i8.deserialize_bytes(input);
-	if (__tag === 0) {
-		return {
-			kind: "add",
-			value: pds$play$toClient$packet_teams_mode_add.deserialize_bytes(input),
-		};
+	const tag = pds$i8.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return {
+				kind: "add",
+				value: pds$play$toClient$packet_teams_mode_add.deserialize_bytes(input),
+			};
+		case 1:
+			return { kind: "remove" };
+		case 2:
+			return {
+				kind: "change",
+				value: pds$play$toClient$packet_teams_mode_change.deserialize_bytes(input),
+			};
+		case 3:
+			return {
+				kind: "join",
+				value: pds$string_array_inline_varint.deserialize_bytes(input),
+			};
+		case 4:
+			return {
+				kind: "leave",
+				value: pds$string_array_inline_varint.deserialize_bytes(input),
+			};
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "remove" };
-	}
-	if (__tag === 2) {
-		return {
-			kind: "change",
-			value: pds$play$toClient$packet_teams_mode_change.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 3) {
-		return {
-			kind: "join",
-			value: pds$string_array_inline_varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 4) {
-		return {
-			kind: "leave",
-			value: pds$string_array_inline_varint.deserialize_bytes(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "add":
-			return pds$i8.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_teams_mode_add.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_teams_mode_add.size_of_bytes(value.value);
 		case "remove":
-			return pds$i8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "change":
-			return pds$i8.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_teams_mode_change.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_teams_mode_change.size_of_bytes(value.value);
 		case "join":
-			return pds$i8.size_of_bytes(virtual_tag(_0)) +
-				pds$string_array_inline_varint.size_of_bytes(_0.value);
+			return 1 + pds$string_array_inline_varint.size_of_bytes(value.value);
 		case "leave":
-			return pds$i8.size_of_bytes(virtual_tag(_0)) +
-				pds$string_array_inline_varint.size_of_bytes(_0.value);
+			return 1 + pds$string_array_inline_varint.size_of_bytes(value.value);
 		case "default":
-			return pds$i8.size_of_bytes(virtual_tag(_0));
+			return 1;
 	}
 }
 

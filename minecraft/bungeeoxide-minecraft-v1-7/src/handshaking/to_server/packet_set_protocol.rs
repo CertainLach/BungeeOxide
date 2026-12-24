@@ -10,38 +10,38 @@ pub struct PacketSetProtocol {
 	pub next_state: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.protocol_version, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.server_host, output)?;
-	::bungeeoxide_minecraft_root::u16be::serialize_bytes(&_0.server_port, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.next_state, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.protocol_version, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.server_host, output)?;
+	::bungeeoxide_minecraft_root::u16be::serialize_bytes(&value.server_port, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.next_state, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_protocolVersion = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_serverHost = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_serverPort = ::bungeeoxide_minecraft_root::u16be::deserialize_bytes(input)?;
-	let f_nextState = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let protocol_version = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let server_host = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let server_port = ::bungeeoxide_minecraft_root::u16be::deserialize_bytes(input)?;
+	let next_state = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		protocol_version: f_protocolVersion,
-		server_host: f_serverHost,
-		server_port: f_serverPort,
-		next_state: f_nextState,
+		protocol_version,
+		server_host,
+		server_port,
+		next_state,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.server_host.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.server_host.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.protocol_version)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.server_host)
-		+ ::bungeeoxide_minecraft_root::u16be::size_of_bytes(&_0.server_port)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.next_state)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.protocol_version)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.server_host)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.next_state)
 }
 
 pub use self::{

@@ -14,54 +14,54 @@ pub struct SpawnInfo {
 	pub sea_level: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(8, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.dimension, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
-	super::spawn_info_gamemode::serialize_bytes(&_0.gamemode, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.previous_gamemode, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_flat, output)?;
-	::bungeeoxide_minecraft_v1_21_9::global_pos_option::serialize_bytes(&_0.death, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.portal_cooldown, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.sea_level, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.dimension, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.name, output)?;
+	super::spawn_info_gamemode::serialize_bytes(&value.gamemode, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.previous_gamemode, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.is_flat, output)?;
+	::bungeeoxide_minecraft_v1_21_9::global_pos_option::serialize_bytes(&value.death, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.portal_cooldown, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.sea_level, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(8)?;
-	let f_dimension = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_gamemode = super::spawn_info_gamemode::deserialize_bytes(input)?;
-	let f_previousGamemode = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_isFlat = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_death = ::bungeeoxide_minecraft_v1_21_9::global_pos_option::deserialize_bytes(input)?;
-	let f_portalCooldown = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_seaLevel = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let dimension = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let gamemode = super::spawn_info_gamemode::deserialize_bytes(input)?;
+	let previous_gamemode = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let is_flat = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let death = ::bungeeoxide_minecraft_v1_21_9::global_pos_option::deserialize_bytes(input)?;
+	let portal_cooldown = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let sea_level = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		dimension: f_dimension,
-		name: f_name,
-		gamemode: f_gamemode,
-		previous_gamemode: f_previousGamemode,
-		is_flat: f_isFlat,
-		death: f_death,
-		portal_cooldown: f_portalCooldown,
-		sea_level: f_seaLevel,
+		dimension,
+		name,
+		gamemode,
+		previous_gamemode,
+		is_flat,
+		death,
+		portal_cooldown,
+		sea_level,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	7 + _0.name.len() + super::spawn_info_gamemode::estimate_bytes(&_0.gamemode) + _0.death.iter().map(|v| ::bungeeoxide_minecraft_v1_21_9::global_pos::estimate_bytes(v)).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	7 + value.name.len() + super::spawn_info_gamemode::estimate_bytes(&value.gamemode) + value.death.iter().map(|v| ::bungeeoxide_minecraft_v1_21_9::global_pos::estimate_bytes(v)).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.dimension)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.name)
-		+ super::spawn_info_gamemode::size_of_bytes(&_0.gamemode)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.previous_gamemode)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_flat)
-		+ ::bungeeoxide_minecraft_v1_21_9::global_pos_option::size_of_bytes(&_0.death)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.portal_cooldown)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.sea_level)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.dimension)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.name)
+		+ super::spawn_info_gamemode::size_of_bytes(&value.gamemode)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.previous_gamemode)
+		+ ::bungeeoxide_minecraft_v1_21_9::global_pos_option::size_of_bytes(&value.death)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.portal_cooldown)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.sea_level)
 }
 
 pub use self::{

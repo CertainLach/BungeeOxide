@@ -8,22 +8,22 @@ pub enum ItemBlockPropertyValue<'i> {
 	True(::bungeeoxide_minecraft_root::view::PstringVarint<'i>),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::False(_) => "false",
 		Ty::True(_) => "true",
 	}
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Bool {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Bool {
+	match value {
 		Ty::False(_) => false,
 		Ty::True(_) => true,
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::ItemBlockPropertyValue) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::ItemBlockPropertyValue) -> Ty<'i> {
+	match value {
 		super::super::ItemBlockPropertyValue::False(__v) => {
 			Ty::False(Box::new(super::item_block_property_value_false::view(__v)))
 		}
@@ -33,42 +33,42 @@ pub fn view<'i>(_0: &'i super::super::ItemBlockPropertyValue) -> Ty<'i> {
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::False(__v) => super::item_block_property_value_false::serialize_bytes(__v, output),
-		Ty::True(__v) => {
-			::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(__v, output)
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::False(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(&false, output)?;
+			super::item_block_property_value_false::serialize_bytes(v, output)?;
+		}
+		Ty::True(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(&true, output)?;
+			::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(v, output)?;
 		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
-		false => Ok(Ty::False(Box::new(super::item_block_property_value_false::deserialize_bytes(
-			input,
-		)?))),
-		true => Ok(Ty::True(::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(
-			input,
-		)?)),
+	Ok(match ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
+		false => Ty::False(Box::new(super::item_block_property_value_false::deserialize_bytes(input)?)),
+		true => Ty::True(::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?),
+	})
+}
+
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::False(v) => 1 + super::item_block_property_value_false::estimate_bytes(v),
+		Ty::True(v) => 2 + v.len(),
 	}
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::False(__v) => 1 + super::item_block_property_value_false::estimate_bytes(__v),
-		Ty::True(__v) => 2 + __v.len(),
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::False(v) => 1 + super::item_block_property_value_false::size_of_bytes(v),
+		Ty::True(v) => 1 + ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::False(__v) => super::item_block_property_value_false::size_of_bytes(__v),
-			Ty::True(__v) => ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(__v),
-		}
 }
 
 pub use self::{

@@ -11,42 +11,42 @@ pub struct PacketTradeList {
 	pub is_regular_villager: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.window_id, output)?;
-	super::packet_trade_list_trades_value_array_inline_u8::serialize_bytes(&_0.trades, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.villager_level, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.experience, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_regular_villager, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.window_id, output)?;
+	super::packet_trade_list_trades_value_array_inline_u8::serialize_bytes(&value.trades, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.villager_level, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.experience, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.is_regular_villager, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_trades = super::packet_trade_list_trades_value_array_inline_u8::deserialize_bytes(input)?;
-	let f_villagerLevel = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_experience = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_isRegularVillager = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let window_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let trades = super::packet_trade_list_trades_value_array_inline_u8::deserialize_bytes(input)?;
+	let villager_level = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let experience = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let is_regular_villager = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		window_id: f_windowId,
-		trades: f_trades,
-		villager_level: f_villagerLevel,
-		experience: f_experience,
-		is_regular_villager: f_isRegularVillager,
+		window_id,
+		trades,
+		villager_level,
+		experience,
+		is_regular_villager,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.trades.len() * 24
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.trades.len() * 24
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.window_id)
-		+ super::packet_trade_list_trades_value_array_inline_u8::size_of_bytes(&_0.trades)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.villager_level)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.experience)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_regular_villager)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.window_id)
+		+ super::packet_trade_list_trades_value_array_inline_u8::size_of_bytes(&value.trades)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.villager_level)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.experience)
 }
 
 pub use self::{

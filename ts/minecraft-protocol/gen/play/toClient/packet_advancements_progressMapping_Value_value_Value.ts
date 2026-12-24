@@ -11,23 +11,20 @@ export type Ty = {
 	criterionProgress: pds$i64be.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.criterionIdentifier, output);
-	pds$i64be_option.serialize_bytes(_0.criterionProgress, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.criterionIdentifier, output);
+	pds$i64be_option.serialize_bytes(value.criterionProgress, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_criterionIdentifier = pds$pstring_varint.deserialize_bytes(input);
-	const f_criterionProgress = pds$i64be_option.deserialize_bytes(input);
-	return {
-		criterionIdentifier: f_criterionIdentifier,
-		criterionProgress: f_criterionProgress,
-	};
+	const criterionIdentifier = pds$pstring_varint.deserialize_bytes(input);
+	const criterionProgress = pds$i64be_option.deserialize_bytes(input);
+	return { criterionIdentifier, criterionProgress };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.criterionIdentifier) +
-		pds$i64be_option.size_of_bytes(_0.criterionProgress);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.criterionIdentifier) +
+		pds$i64be_option.size_of_bytes(value.criterionProgress);
 }
 
 export {

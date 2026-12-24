@@ -13,26 +13,26 @@ export type Ty = {
 	target: pds$anonymousNbt.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$anonymousNbt.serialize_bytes(_0.message, output);
-	pds$play$toClient$ChatTypesHolder.serialize_bytes(_0.type, output);
-	pds$anonymousNbt.serialize_bytes(_0.name, output);
-	pds$anonymousNbt_option.serialize_bytes(_0.target, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$anonymousNbt.serialize_bytes(value.message, output);
+	pds$play$toClient$ChatTypesHolder.serialize_bytes(value.type, output);
+	pds$anonymousNbt.serialize_bytes(value.name, output);
+	pds$anonymousNbt_option.serialize_bytes(value.target, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_message = pds$anonymousNbt.deserialize_bytes(input);
-	const f_type = pds$play$toClient$ChatTypesHolder.deserialize_bytes(input);
-	const f_name = pds$anonymousNbt.deserialize_bytes(input);
-	const f_target = pds$anonymousNbt_option.deserialize_bytes(input);
-	return { message: f_message, type: f_type, name: f_name, target: f_target };
+	const message = pds$anonymousNbt.deserialize_bytes(input);
+	const type = pds$play$toClient$ChatTypesHolder.deserialize_bytes(input);
+	const name = pds$anonymousNbt.deserialize_bytes(input);
+	const target = pds$anonymousNbt_option.deserialize_bytes(input);
+	return { message, type, name, target };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$anonymousNbt.size_of_bytes(_0.message) +
-		pds$play$toClient$ChatTypesHolder.size_of_bytes(_0.type) +
-		pds$anonymousNbt.size_of_bytes(_0.name) +
-		pds$anonymousNbt_option.size_of_bytes(_0.target);
+export function size_of_bytes(value: Ty): number {
+	return pds$anonymousNbt.size_of_bytes(value.message) +
+		pds$play$toClient$ChatTypesHolder.size_of_bytes(value.type) +
+		pds$anonymousNbt.size_of_bytes(value.name) +
+		pds$anonymousNbt_option.size_of_bytes(value.target);
 }
 
 export {

@@ -9,20 +9,19 @@ export type Ty = {
 	chunkX: pds$i32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i32be.serialize_bytes(_0.chunkZ, output);
-	pds$i32be.serialize_bytes(_0.chunkX, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i32be.serialize_bytes(value.chunkZ, output);
+	pds$i32be.serialize_bytes(value.chunkX, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_chunkZ = pds$i32be.deserialize_bytes(input);
-	const f_chunkX = pds$i32be.deserialize_bytes(input);
-	return { chunkZ: f_chunkZ, chunkX: f_chunkX };
+	const chunkZ = pds$i32be.deserialize_bytes(input);
+	const chunkX = pds$i32be.deserialize_bytes(input);
+	return { chunkZ, chunkX };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$i32be.size_of_bytes(_0.chunkZ) +
-		pds$i32be.size_of_bytes(_0.chunkX);
+export function size_of_bytes(value: Ty): number {
+	return 8;
 }
 
 export {

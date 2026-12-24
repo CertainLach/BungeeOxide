@@ -10,45 +10,48 @@ pub struct SlotComponentSignTextBack {
 	pub has_glowing_text: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(7, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_4::serialize_bytes(&_0.messages, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_option::serialize_bytes(
-		&_0.filtered_messages,
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_4::serialize_bytes(
+		&value.messages,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.color, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.has_glowing_text, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_option::serialize_bytes(
+		&value.filtered_messages,
+		output,
+	)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.color, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.has_glowing_text, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(7)?;
-	let f_messages =
+	let messages =
 		::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_4::deserialize_bytes(input)?;
-	let f_filteredMessages =
+	let filtered_messages =
 		::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_option::deserialize_bytes(input)?;
-	let f_color = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_hasGlowingText = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let color = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let has_glowing_text = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		messages: f_messages,
-		filtered_messages: f_filteredMessages,
-		color: f_color,
-		has_glowing_text: f_hasGlowingText,
+		messages,
+		filtered_messages,
+		color,
+		has_glowing_text,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	7 + _0.filtered_messages.iter().map(|v| 4).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	7 + value.filtered_messages.iter().map(|v| 4).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_4::size_of_bytes(&_0.messages)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_4::size_of_bytes(&value.messages)
 		+ ::bungeeoxide_minecraft_root::anonymous_nbt_array_sized_option::size_of_bytes(
-			&_0.filtered_messages,
+			&value.filtered_messages,
 		)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.color)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.has_glowing_text)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.color)
 }
 
 pub use self::{

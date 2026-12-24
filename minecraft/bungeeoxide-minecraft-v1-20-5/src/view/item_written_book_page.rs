@@ -8,25 +8,25 @@ pub struct ItemWrittenBookPage<'i> {
 	pub filtered_content: ::bungeeoxide_minecraft_root::view::AnonymousNbtOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::ItemWrittenBookPage) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::ItemWrittenBookPage) -> Ty<'i> {
 	Ty {
-		content: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.content),
-		filtered_content: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&_0.filtered_content),
+		content: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.content),
+		filtered_content: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&value.filtered_content),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::ItemWrittenBookPage) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::ItemWrittenBookPage) -> Ty<'i> {
 	Ty {
-		content: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.content),
-		filtered_content: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut _0.filtered_content),
+		content: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.content),
+		filtered_content: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut value.filtered_content),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.content, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.content, output)?;
 	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(
-		&_0.filtered_content,
+		&value.filtered_content,
 		output,
 	)?;
 	Ok(())
@@ -34,22 +34,22 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_content = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	let f_filteredContent =
+	let content = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let filtered_content =
 		::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		content: f_content,
-		filtered_content: f_filteredContent,
+		content,
+		filtered_content,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.filtered_content.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.filtered_content.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.content)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&_0.filtered_content)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.content)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&value.filtered_content)
 }
 
 pub use self::{

@@ -46,8 +46,8 @@ export type Ty =
 	}
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "settings":
 			return 0;
 		case "cookie_response":
@@ -69,149 +69,164 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "accept_code_of_conduct":
 			return 9;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "settings":
-			pds$packet_common_settings.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(0, output);
+			pds$packet_common_settings.serialize_bytes(value.value, output);
+			break;
 		case "cookie_response":
-			pds$packet_common_cookie_response.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(1, output);
+			pds$packet_common_cookie_response.serialize_bytes(value.value, output);
+			break;
 		case "custom_payload":
-			pds$configuration$toServer$packet_custom_payload.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(2, output);
+			pds$configuration$toServer$packet_custom_payload.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "finish_configuration":
-			pds$configuration$toServer$packet_finish_configuration.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(3, output);
+			pds$configuration$toServer$packet_finish_configuration.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "keep_alive":
-			pds$i64be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(4, output);
+			pds$i64be.serialize_bytes(value.value, output);
+			break;
 		case "pong":
-			pds$i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(5, output);
+			pds$i32be.serialize_bytes(value.value, output);
+			break;
 		case "resource_pack_receive":
-			pds$configuration$toServer$packet_resource_pack_receive.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(6, output);
+			pds$configuration$toServer$packet_resource_pack_receive.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "select_known_packs":
-			pds$packet_common_select_known_packs_Value_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(7, output);
+			pds$packet_common_select_known_packs_Value_array_inline_varint.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "custom_click_action":
-			pds$packet_common_custom_click_action.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(8, output);
+			pds$packet_common_custom_click_action.serialize_bytes(value.value, output);
+			break;
 		case "accept_code_of_conduct":
-			pds$configuration$toServer$packet_accept_code_of_conduct.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(9, output);
+			pds$configuration$toServer$packet_accept_code_of_conduct.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return {
-			kind: "settings",
-			value: pds$packet_common_settings.deserialize_bytes(input),
-		};
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return {
+				kind: "settings",
+				value: pds$packet_common_settings.deserialize_bytes(input),
+			};
+		case 1:
+			return {
+				kind: "cookie_response",
+				value: pds$packet_common_cookie_response.deserialize_bytes(input),
+			};
+		case 2:
+			return {
+				kind: "custom_payload",
+				value: pds$configuration$toServer$packet_custom_payload.deserialize_bytes(input),
+			};
+		case 3:
+			return {
+				kind: "finish_configuration",
+				value: pds$configuration$toServer$packet_finish_configuration.deserialize_bytes(
+					input,
+				),
+			};
+		case 4:
+			return { kind: "keep_alive", value: pds$i64be.deserialize_bytes(input) };
+		case 5:
+			return { kind: "pong", value: pds$i32be.deserialize_bytes(input) };
+		case 6:
+			return {
+				kind: "resource_pack_receive",
+				value: pds$configuration$toServer$packet_resource_pack_receive.deserialize_bytes(
+					input,
+				),
+			};
+		case 7:
+			return {
+				kind: "select_known_packs",
+				value: pds$packet_common_select_known_packs_Value_array_inline_varint.deserialize_bytes(
+					input,
+				),
+			};
+		case 8:
+			return {
+				kind: "custom_click_action",
+				value: pds$packet_common_custom_click_action.deserialize_bytes(input),
+			};
+		case 9:
+			return {
+				kind: "accept_code_of_conduct",
+				value: pds$configuration$toServer$packet_accept_code_of_conduct.deserialize_bytes(
+					input,
+				),
+			};
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return {
-			kind: "cookie_response",
-			value: pds$packet_common_cookie_response.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 2) {
-		return {
-			kind: "custom_payload",
-			value: pds$configuration$toServer$packet_custom_payload.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 3) {
-		return {
-			kind: "finish_configuration",
-			value: pds$configuration$toServer$packet_finish_configuration.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 4) {
-		return { kind: "keep_alive", value: pds$i64be.deserialize_bytes(input) };
-	}
-	if (__tag === 5) {
-		return { kind: "pong", value: pds$i32be.deserialize_bytes(input) };
-	}
-	if (__tag === 6) {
-		return {
-			kind: "resource_pack_receive",
-			value: pds$configuration$toServer$packet_resource_pack_receive.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 7) {
-		return {
-			kind: "select_known_packs",
-			value: pds$packet_common_select_known_packs_Value_array_inline_varint.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 8) {
-		return {
-			kind: "custom_click_action",
-			value: pds$packet_common_custom_click_action.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 9) {
-		return {
-			kind: "accept_code_of_conduct",
-			value: pds$configuration$toServer$packet_accept_code_of_conduct.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "settings":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$packet_common_settings.size_of_bytes(_0.value);
+			return 1 + pds$packet_common_settings.size_of_bytes(value.value);
 		case "cookie_response":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$packet_common_cookie_response.size_of_bytes(_0.value);
+			return 1 + pds$packet_common_cookie_response.size_of_bytes(value.value);
 		case "custom_payload":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$configuration$toServer$packet_custom_payload.size_of_bytes(_0.value);
+			return 1 +
+				pds$configuration$toServer$packet_custom_payload.size_of_bytes(value.value);
 		case "finish_configuration":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$configuration$toServer$packet_finish_configuration.size_of_bytes(_0.value);
+			return 1;
 		case "keep_alive":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i64be.size_of_bytes(_0.value);
+			return 9;
 		case "pong":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32be.size_of_bytes(_0.value);
+			return 5;
 		case "resource_pack_receive":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$configuration$toServer$packet_resource_pack_receive.size_of_bytes(_0.value);
+			return 1 +
+				pds$configuration$toServer$packet_resource_pack_receive.size_of_bytes(
+					value.value,
+				);
 		case "select_known_packs":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$packet_common_select_known_packs_Value_array_inline_varint.size_of_bytes(_0.value);
+			return 1 +
+				pds$packet_common_select_known_packs_Value_array_inline_varint.size_of_bytes(
+					value.value,
+				);
 		case "custom_click_action":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$packet_common_custom_click_action.size_of_bytes(_0.value);
+			return 1 + pds$packet_common_custom_click_action.size_of_bytes(value.value);
 		case "accept_code_of_conduct":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$configuration$toServer$packet_accept_code_of_conduct.size_of_bytes(_0.value);
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

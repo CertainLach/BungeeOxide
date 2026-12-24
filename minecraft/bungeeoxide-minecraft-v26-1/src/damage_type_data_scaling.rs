@@ -8,8 +8,8 @@ pub enum DamageTypeDataScaling {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Never => "never",
 		Ty::WhenCausedByLivingNonPlayer => "when_caused_by_living_non_player",
 		Ty::Always => "always",
@@ -17,8 +17,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::Never => 0_i32,
 		Ty::WhenCausedByLivingNonPlayer => 1_i32,
 		Ty::Always => 2_i32,

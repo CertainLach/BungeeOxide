@@ -15,60 +15,68 @@ pub struct PacketPlayerChat {
 	pub signature: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(38, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.signed_chat_content, output)?;
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.unsigned_chat_content, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.sender_uuid, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.sender_name, output)?;
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.sender_team, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.timestamp, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.salt, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.signature, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(38, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(
+		&value.signed_chat_content,
+		output,
+	)?;
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(
+		&value.unsigned_chat_content,
+		output,
+	)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.r#type, output)?;
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.sender_uuid, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.sender_name, output)?;
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.sender_team, output)?;
+	output.fixed::<16>(|fixed| {
+		fixed.be(value.timestamp);
+		fixed.be(value.salt);
+	});
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.signature, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(38)?;
-	let f_signedChatContent =
+	let signed_chat_content =
 		::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_unsignedChatContent =
+	let unsigned_chat_content =
 		::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_senderUuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_senderName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_senderTeam = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
-	let f_timestamp = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_salt = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_signature = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	let r#type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let sender_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let sender_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let sender_team = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<16>()?;
+	let timestamp = fixed.be::<i64>();
+	let salt = fixed.be::<i64>();
+	let signature = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		signed_chat_content: f_signedChatContent,
-		unsigned_chat_content: f_unsignedChatContent,
-		r#type: f_type,
-		sender_uuid: f_senderUuid,
-		sender_name: f_senderName,
-		sender_team: f_senderTeam,
-		timestamp: f_timestamp,
-		salt: f_salt,
-		signature: f_signature,
+		signed_chat_content,
+		unsigned_chat_content,
+		r#type,
+		sender_uuid,
+		sender_name,
+		sender_team,
+		timestamp,
+		salt,
+		signature,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	38 + _0.signed_chat_content.len() + _0.unsigned_chat_content.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.sender_name.len() + _0.sender_team.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.signature.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	38 + value.signed_chat_content.len() + value.unsigned_chat_content.iter().map(|v| 1 + v.len()).sum::<usize>() + value.sender_name.len() + value.sender_team.iter().map(|v| 1 + v.len()).sum::<usize>() + value.signature.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.signed_chat_content)
-		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.unsigned_chat_content)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.sender_uuid)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.sender_name)
-		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.sender_team)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.timestamp)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.salt)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.signature)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	16
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.signed_chat_content)
+		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.unsigned_chat_content)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.r#type)
+		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.sender_uuid)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.sender_name)
+		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.sender_team)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.signature)
 }
 
 pub use self::{

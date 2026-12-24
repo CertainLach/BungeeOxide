@@ -33,8 +33,8 @@ export type Ty =
 	| { kind: "water" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "blocked":
 			return 0;
 		case "open":
@@ -88,209 +88,212 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "water":
 			return 9;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "blocked":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "open":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "water_border":
-			return;
+			pds$varint.serialize_bytes(10, output);
+			break;
 		case "rail":
-			return;
+			pds$varint.serialize_bytes(11, output);
+			break;
 		case "unpassable_rail":
-			return;
+			pds$varint.serialize_bytes(12, output);
+			break;
 		case "danger_fire":
-			return;
+			pds$varint.serialize_bytes(13, output);
+			break;
 		case "damage_fire":
-			return;
+			pds$varint.serialize_bytes(14, output);
+			break;
 		case "danger_other":
-			return;
+			pds$varint.serialize_bytes(15, output);
+			break;
 		case "damage_other":
-			return;
+			pds$varint.serialize_bytes(16, output);
+			break;
 		case "door_open":
-			return;
+			pds$varint.serialize_bytes(17, output);
+			break;
 		case "door_wood_closed":
-			return;
+			pds$varint.serialize_bytes(18, output);
+			break;
 		case "door_iron_closed":
-			return;
+			pds$varint.serialize_bytes(19, output);
+			break;
 		case "walkable":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "breach":
-			return;
+			pds$varint.serialize_bytes(20, output);
+			break;
 		case "leaves":
-			return;
+			pds$varint.serialize_bytes(21, output);
+			break;
 		case "sticky_honey":
-			return;
+			pds$varint.serialize_bytes(22, output);
+			break;
 		case "cocoa":
-			return;
+			pds$varint.serialize_bytes(23, output);
+			break;
 		case "damage_cautious":
-			return;
+			pds$varint.serialize_bytes(24, output);
+			break;
 		case "danger_trapdoor":
-			return;
+			pds$varint.serialize_bytes(25, output);
+			break;
 		case "walkable_door":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "trapdoor":
-			return;
+			pds$varint.serialize_bytes(4, output);
+			break;
 		case "powder_snow":
-			return;
+			pds$varint.serialize_bytes(5, output);
+			break;
 		case "danger_powder_snow":
-			return;
+			pds$varint.serialize_bytes(6, output);
+			break;
 		case "fence":
-			return;
+			pds$varint.serialize_bytes(7, output);
+			break;
 		case "lava":
-			return;
+			pds$varint.serialize_bytes(8, output);
+			break;
 		case "water":
-			return;
+			pds$varint.serialize_bytes(9, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "blocked" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "blocked" };
+		case 1:
+			return { kind: "open" };
+		case 10:
+			return { kind: "water_border" };
+		case 11:
+			return { kind: "rail" };
+		case 12:
+			return { kind: "unpassable_rail" };
+		case 13:
+			return { kind: "danger_fire" };
+		case 14:
+			return { kind: "damage_fire" };
+		case 15:
+			return { kind: "danger_other" };
+		case 16:
+			return { kind: "damage_other" };
+		case 17:
+			return { kind: "door_open" };
+		case 18:
+			return { kind: "door_wood_closed" };
+		case 19:
+			return { kind: "door_iron_closed" };
+		case 2:
+			return { kind: "walkable" };
+		case 20:
+			return { kind: "breach" };
+		case 21:
+			return { kind: "leaves" };
+		case 22:
+			return { kind: "sticky_honey" };
+		case 23:
+			return { kind: "cocoa" };
+		case 24:
+			return { kind: "damage_cautious" };
+		case 25:
+			return { kind: "danger_trapdoor" };
+		case 3:
+			return { kind: "walkable_door" };
+		case 4:
+			return { kind: "trapdoor" };
+		case 5:
+			return { kind: "powder_snow" };
+		case 6:
+			return { kind: "danger_powder_snow" };
+		case 7:
+			return { kind: "fence" };
+		case 8:
+			return { kind: "lava" };
+		case 9:
+			return { kind: "water" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "open" };
-	}
-	if (__tag === 10) {
-		return { kind: "water_border" };
-	}
-	if (__tag === 11) {
-		return { kind: "rail" };
-	}
-	if (__tag === 12) {
-		return { kind: "unpassable_rail" };
-	}
-	if (__tag === 13) {
-		return { kind: "danger_fire" };
-	}
-	if (__tag === 14) {
-		return { kind: "damage_fire" };
-	}
-	if (__tag === 15) {
-		return { kind: "danger_other" };
-	}
-	if (__tag === 16) {
-		return { kind: "damage_other" };
-	}
-	if (__tag === 17) {
-		return { kind: "door_open" };
-	}
-	if (__tag === 18) {
-		return { kind: "door_wood_closed" };
-	}
-	if (__tag === 19) {
-		return { kind: "door_iron_closed" };
-	}
-	if (__tag === 2) {
-		return { kind: "walkable" };
-	}
-	if (__tag === 20) {
-		return { kind: "breach" };
-	}
-	if (__tag === 21) {
-		return { kind: "leaves" };
-	}
-	if (__tag === 22) {
-		return { kind: "sticky_honey" };
-	}
-	if (__tag === 23) {
-		return { kind: "cocoa" };
-	}
-	if (__tag === 24) {
-		return { kind: "damage_cautious" };
-	}
-	if (__tag === 25) {
-		return { kind: "danger_trapdoor" };
-	}
-	if (__tag === 3) {
-		return { kind: "walkable_door" };
-	}
-	if (__tag === 4) {
-		return { kind: "trapdoor" };
-	}
-	if (__tag === 5) {
-		return { kind: "powder_snow" };
-	}
-	if (__tag === 6) {
-		return { kind: "danger_powder_snow" };
-	}
-	if (__tag === 7) {
-		return { kind: "fence" };
-	}
-	if (__tag === 8) {
-		return { kind: "lava" };
-	}
-	if (__tag === 9) {
-		return { kind: "water" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "blocked":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "open":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "water_border":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "rail":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "unpassable_rail":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "danger_fire":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "damage_fire":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "danger_other":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "damage_other":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "door_open":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "door_wood_closed":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "door_iron_closed":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "walkable":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "breach":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "leaves":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "sticky_honey":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "cocoa":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "damage_cautious":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "danger_trapdoor":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "walkable_door":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "trapdoor":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "powder_snow":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "danger_powder_snow":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "fence":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "lava":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "water":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

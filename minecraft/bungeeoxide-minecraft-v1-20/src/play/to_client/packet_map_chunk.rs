@@ -17,38 +17,40 @@ pub struct PacketMapChunk {
 	pub block_light: Vec<Vec<::bungeeoxide_minecraft_root::U8>>,
 }
 
-pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
-	output.reserve_for(18, || estimate_bytes(_0));
-	plain_output(::bungeeoxide_minecraft_root::i32be::serialize_bytes)(&_0.x, output)?;
-	plain_output(::bungeeoxide_minecraft_root::i32be::serialize_bytes)(&_0.z, output)?;
-	plain_output(::bungeeoxide_minecraft_root::nbt::serialize_bytes)(&_0.heightmaps, output)?;
-	super::packet_map_chunk_chunk_data::serialize_bytes(&_0.chunk_data, output)?;
+pub fn serialize_bytes<S>(value: &Ty, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
+	output.reserve_for(18, || estimate_bytes(value));
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.z);
+	});
+	plain_output(::bungeeoxide_minecraft_root::nbt::serialize_bytes)(&value.heightmaps, output)?;
+	super::packet_map_chunk_chunk_data::serialize_bytes(&value.chunk_data, output)?;
 	plain_output(::bungeeoxide_minecraft_v1_18::chunk_block_entity_array_inline_varint::serialize_bytes)(
-		&_0.block_entities,
+		&value.block_entities,
 		output,
 	)?;
 	plain_output(::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes)(
-		&_0.sky_light_mask,
+		&value.sky_light_mask,
 		output,
 	)?;
 	plain_output(::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes)(
-		&_0.block_light_mask,
+		&value.block_light_mask,
 		output,
 	)?;
 	plain_output(::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes)(
-		&_0.empty_sky_light_mask,
+		&value.empty_sky_light_mask,
 		output,
 	)?;
 	plain_output(::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes)(
-		&_0.empty_block_light_mask,
+		&value.empty_block_light_mask,
 		output,
 	)?;
 	plain_output(::bungeeoxide_minecraft_root::u8_array_inline_varint_array_inline_varint::serialize_bytes)(
-		&_0.sky_light,
+		&value.sky_light,
 		output,
 	)?;
 	plain_output(::bungeeoxide_minecraft_root::u8_array_inline_varint_array_inline_varint::serialize_bytes)(
-		&_0.block_light,
+		&value.block_light,
 		output,
 	)?;
 	Ok(())
@@ -56,65 +58,70 @@ pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_mine
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::ChunkContext {
 	input.expect(18)?;
-	let f_x = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
-	let f_z = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
-	let f_heightmaps = plain(::bungeeoxide_minecraft_root::nbt::deserialize_bytes)(input)?;
-	let f_chunkData = super::packet_map_chunk_chunk_data::deserialize_bytes(input)?;
-	let f_blockEntities = plain(::bungeeoxide_minecraft_v1_18::chunk_block_entity_array_inline_varint::deserialize_bytes)(
-		input,
-	)?;
-	let f_skyLightMask =
+	let mut fixed = input.fixed::<8>()?;
+	let x = fixed.be::<i32>();
+	let z = fixed.be::<i32>();
+	let heightmaps = plain(::bungeeoxide_minecraft_root::nbt::deserialize_bytes)(input)?;
+	let chunk_data = super::packet_map_chunk_chunk_data::deserialize_bytes(input)?;
+	let block_entities =
+		plain(::bungeeoxide_minecraft_v1_18::chunk_block_entity_array_inline_varint::deserialize_bytes)(
+			input,
+		)?;
+	let sky_light_mask =
 		plain(::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes)(input)?;
-	let f_blockLightMask =
+	let block_light_mask =
 		plain(::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes)(input)?;
-	let f_emptySkyLightMask =
+	let empty_sky_light_mask =
 		plain(::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes)(input)?;
-	let f_emptyBlockLightMask =
+	let empty_block_light_mask =
 		plain(::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes)(input)?;
-	let f_skyLight = plain(::bungeeoxide_minecraft_root::u8_array_inline_varint_array_inline_varint::deserialize_bytes)(
-		input,
-	)?;
-	let f_blockLight = plain(::bungeeoxide_minecraft_root::u8_array_inline_varint_array_inline_varint::deserialize_bytes)(
-		input,
-	)?;
+	let sky_light =
+		plain(::bungeeoxide_minecraft_root::u8_array_inline_varint_array_inline_varint::deserialize_bytes)(
+			input,
+		)?;
+	let block_light =
+		plain(::bungeeoxide_minecraft_root::u8_array_inline_varint_array_inline_varint::deserialize_bytes)(
+			input,
+		)?;
 	Ok(Ty {
-		x: f_x,
-		z: f_z,
-		heightmaps: f_heightmaps,
-		chunk_data: f_chunkData,
-		block_entities: f_blockEntities,
-		sky_light_mask: f_skyLightMask,
-		block_light_mask: f_blockLightMask,
-		empty_sky_light_mask: f_emptySkyLightMask,
-		empty_block_light_mask: f_emptyBlockLightMask,
-		sky_light: f_skyLight,
-		block_light: f_blockLight,
+		x,
+		z,
+		heightmaps,
+		chunk_data,
+		block_entities,
+		sky_light_mask,
+		block_light_mask,
+		empty_sky_light_mask,
+		empty_block_light_mask,
+		sky_light,
+		block_light,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	18 + _0.block_entities.len() * 5 + _0.sky_light_mask.len() * 8 + _0.block_light_mask.len() * 8 + _0.empty_sky_light_mask.len() * 8 + _0.empty_block_light_mask.len() * 8 + _0.sky_light.len() + _0.block_light.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	18 + value.block_entities.len() * 5 + value.sky_light_mask.len() * 8 + value.block_light_mask.len() * 8 + value.empty_sky_light_mask.len() * 8 + value.empty_block_light_mask.len() * 8 + value.sky_light.len() + value.block_light.len()
 }
 
-pub fn size_of_bytes<S>(_0: &Ty, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::nbt::size_of_bytes(&_0.heightmaps)
-		+ super::packet_map_chunk_chunk_data::size_of_bytes(&_0.chunk_data, context)
+pub fn size_of_bytes<S>(value: &Ty, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {
+	8
+		+ ::bungeeoxide_minecraft_root::nbt::size_of_bytes(&value.heightmaps)
+		+ super::packet_map_chunk_chunk_data::size_of_bytes(&value.chunk_data, context)
 		+ ::bungeeoxide_minecraft_v1_18::chunk_block_entity_array_inline_varint::size_of_bytes(
-			&_0.block_entities,
+			&value.block_entities,
 		)
-		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(&_0.sky_light_mask)
-		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(&_0.block_light_mask)
-		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(&_0.empty_sky_light_mask)
+		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(&value.sky_light_mask)
+		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(&value.block_light_mask)
 		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(
-			&_0.empty_block_light_mask,
+			&value.empty_sky_light_mask,
+		)
+		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(
+			&value.empty_block_light_mask,
 		)
 		+ ::bungeeoxide_minecraft_root::u8_array_inline_varint_array_inline_varint::size_of_bytes(
-			&_0.sky_light,
+			&value.sky_light,
 		)
 		+ ::bungeeoxide_minecraft_root::u8_array_inline_varint_array_inline_varint::size_of_bytes(
-			&_0.block_light,
+			&value.block_light,
 		)
 }
 

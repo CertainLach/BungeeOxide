@@ -13,17 +13,17 @@ pub enum PacketScoreboardObjectiveActionV2Styling<'i> {
 	Default(::bungeeoxide_minecraft_root::VarintOption),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::V1(_) => "v1",
 		Ty::V2(_) => "v2",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag<'i>(_0: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::VarintOption) {
+pub fn debug_assert_tag<'i>(value: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::VarintOption) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::V1(_) => *__tag == Some(1_i32),
 			Ty::V2(_) => *__tag == Some(2_i32),
 			Ty::Default(_) => true,
@@ -32,16 +32,16 @@ pub fn debug_assert_tag<'i>(_0: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::V
 	);
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::VarintOption {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::VarintOption {
+	match value {
 		Ty::V1(_) => Some(1_i32),
 		Ty::V2(_) => Some(2_i32),
 		Ty::Default(__t) => __t.clone(),
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketScoreboardObjectiveActionV2Styling) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketScoreboardObjectiveActionV2Styling) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::PacketScoreboardObjectiveActionV2Styling::V1(__v) => {
 			Ty::V1(::bungeeoxide_minecraft_root::view::anonymous_nbt::view(__v))
 		}
@@ -54,8 +54,8 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketScore
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketScoreboardObjectiveActionV2Styling) -> Ty<'i> {
-	match _0 {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketScoreboardObjectiveActionV2Styling) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::PacketScoreboardObjectiveActionV2Styling::V1(__v) => {
 			Ty::V1(::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(__v))
 		}
@@ -68,44 +68,37 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::V1(__v) => {
-			::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(__v, output)
-		}
-		Ty::V2(__v) => {
-			::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(__v, output)
-		}
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V1(v) => ::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(v, output)?,
+		Ty::V2(v) => ::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(v, output)?,
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	let __tag = args.number_format;
-	if *__tag == Some(1_i32) {
-		return Ok(Ty::V1(::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(
-			input,
-		)?));
-	}
-	if *__tag == Some(2_i32) {
-		return Ok(Ty::V2(::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(
-			input,
-		)?));
-	}
-	Ok(Ty::Default(__tag.clone()))
+	Ok(if args.number_format == &Some(1_i32) {
+		Ty::V1(::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?)
+	} else if args.number_format == &Some(2_i32) {
+		Ty::V2(::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?)
+	} else {
+		Ty::Default(args.number_format.clone())
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::V1(_) => 1,
+		Ty::V2(_) => 1,
 		Ty::Default(_) => 0,
-		Ty::V1(_) | Ty::V2(_) => 1,
 	}
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(__v),
-		Ty::V2(__v) => ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(__v),
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::V1(v) => ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(v),
+		Ty::V2(v) => ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

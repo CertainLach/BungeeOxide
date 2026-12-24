@@ -11,20 +11,20 @@ export type Ty = {
 	fixedRange: pds$f32be.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.soundName, output);
-	pds$f32be_option.serialize_bytes(_0.fixedRange, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.soundName, output);
+	pds$f32be_option.serialize_bytes(value.fixedRange, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_soundName = pds$pstring_varint.deserialize_bytes(input);
-	const f_fixedRange = pds$f32be_option.deserialize_bytes(input);
-	return { soundName: f_soundName, fixedRange: f_fixedRange };
+	const soundName = pds$pstring_varint.deserialize_bytes(input);
+	const fixedRange = pds$f32be_option.deserialize_bytes(input);
+	return { soundName, fixedRange };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.soundName) +
-		pds$f32be_option.size_of_bytes(_0.fixedRange);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.soundName) +
+		pds$f32be_option.size_of_bytes(value.fixedRange);
 }
 
 export {

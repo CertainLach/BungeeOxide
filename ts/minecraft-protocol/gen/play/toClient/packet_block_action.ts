@@ -13,25 +13,23 @@ export type Ty = {
 	blockId: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$position.serialize_bytes(_0.location, output);
-	pds$u8.serialize_bytes(_0.byte1, output);
-	pds$u8.serialize_bytes(_0.byte2, output);
-	pds$varint.serialize_bytes(_0.blockId, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$position.serialize_bytes(value.location, output);
+	pds$u8.serialize_bytes(value.byte1, output);
+	pds$u8.serialize_bytes(value.byte2, output);
+	pds$varint.serialize_bytes(value.blockId, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_location = pds$position.deserialize_bytes(input);
-	const f_byte1 = pds$u8.deserialize_bytes(input);
-	const f_byte2 = pds$u8.deserialize_bytes(input);
-	const f_blockId = pds$varint.deserialize_bytes(input);
-	return { location: f_location, byte1: f_byte1, byte2: f_byte2, blockId: f_blockId };
+	const location = pds$position.deserialize_bytes(input);
+	const byte1 = pds$u8.deserialize_bytes(input);
+	const byte2 = pds$u8.deserialize_bytes(input);
+	const blockId = pds$varint.deserialize_bytes(input);
+	return { location, byte1, byte2, blockId };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$position.size_of_bytes(_0.location) +
-		pds$u8.size_of_bytes(_0.byte1) + pds$u8.size_of_bytes(_0.byte2) +
-		pds$varint.size_of_bytes(_0.blockId);
+export function size_of_bytes(value: Ty): number {
+	return 10 + pds$varint.size_of_bytes(value.blockId);
 }
 
 export {

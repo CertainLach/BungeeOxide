@@ -13,54 +13,54 @@ pub struct PacketTeamsModeChange {
 	pub flags: super::PacketTeamsModeChangeFlags,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(7, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.prefix, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.suffix, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.name, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.prefix, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.suffix, output)?;
 	super::packet_teams_mode_change_name_tag_visibility::serialize_bytes(
-		&_0.name_tag_visibility,
+		&value.name_tag_visibility,
 		output,
 	)?;
-	super::packet_teams_mode_change_collision_rule::serialize_bytes(&_0.collision_rule, output)?;
-	::bungeeoxide_minecraft_root::varint_option::serialize_bytes(&_0.formatting, output)?;
-	super::packet_teams_mode_change_flags::serialize_bytes(&_0.flags, output)?;
+	super::packet_teams_mode_change_collision_rule::serialize_bytes(&value.collision_rule, output)?;
+	::bungeeoxide_minecraft_root::varint_option::serialize_bytes(&value.formatting, output)?;
+	super::packet_teams_mode_change_flags::serialize_bytes(&value.flags, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(7)?;
-	let f_name = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	let f_prefix = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	let f_suffix = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	let f_nameTagVisibility =
+	let name = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let prefix = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let suffix = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let name_tag_visibility =
 		super::packet_teams_mode_change_name_tag_visibility::deserialize_bytes(input)?;
-	let f_collisionRule = super::packet_teams_mode_change_collision_rule::deserialize_bytes(input)?;
-	let f_formatting = ::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?;
-	let f_flags = super::packet_teams_mode_change_flags::deserialize_bytes(input)?;
+	let collision_rule = super::packet_teams_mode_change_collision_rule::deserialize_bytes(input)?;
+	let formatting = ::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?;
+	let flags = super::packet_teams_mode_change_flags::deserialize_bytes(input)?;
 	Ok(Ty {
-		name: f_name,
-		prefix: f_prefix,
-		suffix: f_suffix,
-		name_tag_visibility: f_nameTagVisibility,
-		collision_rule: f_collisionRule,
-		formatting: f_formatting,
-		flags: f_flags,
+		name,
+		prefix,
+		suffix,
+		name_tag_visibility,
+		collision_rule,
+		formatting,
+		flags,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + super::packet_teams_mode_change_name_tag_visibility::estimate_bytes(&_0.name_tag_visibility) + super::packet_teams_mode_change_collision_rule::estimate_bytes(&_0.collision_rule) + _0.formatting.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + super::packet_teams_mode_change_name_tag_visibility::estimate_bytes(&value.name_tag_visibility) + super::packet_teams_mode_change_collision_rule::estimate_bytes(&value.collision_rule) + value.formatting.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.prefix)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.suffix)
-		+ super::packet_teams_mode_change_name_tag_visibility::size_of_bytes(&_0.name_tag_visibility)
-		+ super::packet_teams_mode_change_collision_rule::size_of_bytes(&_0.collision_rule)
-		+ ::bungeeoxide_minecraft_root::varint_option::size_of_bytes(&_0.formatting)
-		+ super::packet_teams_mode_change_flags::size_of_bytes(&_0.flags)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.name)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.prefix)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.suffix)
+		+ super::packet_teams_mode_change_name_tag_visibility::size_of_bytes(&value.name_tag_visibility)
+		+ super::packet_teams_mode_change_collision_rule::size_of_bytes(&value.collision_rule)
+		+ ::bungeeoxide_minecraft_root::varint_option::size_of_bytes(&value.formatting)
 }
 
 pub use self::{

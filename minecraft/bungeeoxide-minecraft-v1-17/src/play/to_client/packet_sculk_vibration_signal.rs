@@ -10,51 +10,51 @@ pub struct PacketSculkVibrationSignal {
 	pub arrival_ticks: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(10, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.source_position, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.source_position, output)?;
 	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(
-		&_0.destination_identifier,
+		&value.destination_identifier,
 		output,
 	)?;
 	super::packet_sculk_vibration_signal_destination::debug_assert_tag(
-		&_0.destination,
-		&_0.destination_identifier,
+		&value.destination,
+		&value.destination_identifier,
 	);
-	super::packet_sculk_vibration_signal_destination::serialize_bytes(&_0.destination, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.arrival_ticks, output)?;
+	super::packet_sculk_vibration_signal_destination::serialize_bytes(&value.destination, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.arrival_ticks, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_sourcePosition = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_destinationIdentifier =
+	let source_position = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let destination_identifier =
 		::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_destination = super::packet_sculk_vibration_signal_destination::deserialize_bytes(
+	let destination = super::packet_sculk_vibration_signal_destination::deserialize_bytes(
 		input,
 		super::packet_sculk_vibration_signal_destination::Args {
-			destination_identifier: &f_destinationIdentifier,
+			destination_identifier: &destination_identifier,
 		},
 	)?;
-	let f_arrivalTicks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let arrival_ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		source_position: f_sourcePosition,
-		destination_identifier: f_destinationIdentifier,
-		destination: f_destination,
-		arrival_ticks: f_arrivalTicks,
+		source_position,
+		destination_identifier,
+		destination,
+		arrival_ticks,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	10 + _0.destination_identifier.len() + super::packet_sculk_vibration_signal_destination::estimate_bytes(&_0.destination)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	10 + value.destination_identifier.len() + super::packet_sculk_vibration_signal_destination::estimate_bytes(&value.destination)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.source_position)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.destination_identifier)
-		+ super::packet_sculk_vibration_signal_destination::size_of_bytes(&_0.destination)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.arrival_ticks)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.destination_identifier)
+		+ super::packet_sculk_vibration_signal_destination::size_of_bytes(&value.destination)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.arrival_ticks)
 }
 
 pub use self::{

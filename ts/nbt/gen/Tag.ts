@@ -3,29 +3,25 @@
 // deno-lint-ignore-file
 import * as pds$Payload from "./Payload.ts";
 import * as pds$u8 from "./u8.ts";
-import { equal, errors, type Input, type Output } from "../pds.ts";
+import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
 	value: pds$Payload.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$u8.serialize_bytes(pds$Payload.virtual_tag(_0.value), output);
-	pds$Payload.serialize_bytes(_0.value, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$u8.serialize_bytes(pds$Payload.virtual_tag(value.value), output);
+	pds$Payload.serialize_bytes(value.value, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_type = pds$u8.deserialize_bytes(input);
-	const f_value = pds$Payload.deserialize_bytes(input, f_type);
-	if (!equal(f_type, pds$Payload.virtual_tag(f_value))) {
-		throw new errors.VirtualFieldMismatch.Error();
-	}
-	return { value: f_value };
+	const type = pds$u8.deserialize_bytes(input);
+	const value = pds$Payload.deserialize_bytes(input, type);
+	return { value };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$u8.size_of_bytes(pds$Payload.virtual_tag(_0.value)) +
-		pds$Payload.size_of_bytes(_0.value);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$Payload.size_of_bytes(value.value);
 }
 
 export {

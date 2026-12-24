@@ -11,30 +11,37 @@ export type Ty = {
 	data: Array<pds$play$toClient$packet_player_info_data_Value.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$play$toClient$packet_player_info_action.serialize_bytes(
-		_0.action,
+		value.action,
 		output,
 	);
 	pds$play$toClient$packet_player_info_data_Value_array_inline_varint.serialize_bytes(
-		_0.data,
+		value.data,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_action = pds$play$toClient$packet_player_info_action.deserialize_bytes(input);
-	const f_data = pds$play$toClient$packet_player_info_data_Value_array_inline_varint.deserialize_bytes(
+	const action = pds$play$toClient$packet_player_info_action.deserialize_bytes(input);
+	const data = pds$play$toClient$packet_player_info_data_Value_array_inline_varint.deserialize_bytes(
 		input,
-		f_action.add_player, f_action.initialize_chat, f_action.update_display_name, f_action.update_game_mode, f_action.update_hat, f_action.update_latency, f_action.update_list_order, f_action.update_listed,
+		action.add_player,
+		action.initialize_chat,
+		action.update_display_name,
+		action.update_game_mode,
+		action.update_hat,
+		action.update_latency,
+		action.update_list_order,
+		action.update_listed,
 	);
-	return { action: f_action, data: f_data };
+	return { action, data };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$packet_player_info_action.size_of_bytes(_0.action) +
+export function size_of_bytes(value: Ty): number {
+	return 1 +
 		pds$play$toClient$packet_player_info_data_Value_array_inline_varint.size_of_bytes(
-			_0.data,
+			value.data,
 		);
 }
 

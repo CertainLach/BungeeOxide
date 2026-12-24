@@ -16,39 +16,34 @@ export type Ty = {
 	components: pds$DataComponentMatchers.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$ItemBlockPredicate_blockSet_Value_option.serialize_bytes(
-		_0.blockSet,
+		value.blockSet,
 		output,
 	);
 	pds$ItemBlockProperty_array_inline_varint_option.serialize_bytes(
-		_0.properties,
+		value.properties,
 		output,
 	);
-	pds$anonOptionalNbt.serialize_bytes(_0.nbt, output);
-	pds$DataComponentMatchers.serialize_bytes(_0.components, output);
+	pds$anonOptionalNbt.serialize_bytes(value.nbt, output);
+	pds$DataComponentMatchers.serialize_bytes(value.components, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_blockSet = pds$ItemBlockPredicate_blockSet_Value_option.deserialize_bytes(input);
-	const f_properties = pds$ItemBlockProperty_array_inline_varint_option.deserialize_bytes(input);
-	const f_nbt = pds$anonOptionalNbt.deserialize_bytes(input);
-	const f_components = pds$DataComponentMatchers.deserialize_bytes(input);
-	return {
-		blockSet: f_blockSet,
-		properties: f_properties,
-		nbt: f_nbt,
-		components: f_components,
-	};
+	const blockSet = pds$ItemBlockPredicate_blockSet_Value_option.deserialize_bytes(input);
+	const properties = pds$ItemBlockProperty_array_inline_varint_option.deserialize_bytes(input);
+	const nbt = pds$anonOptionalNbt.deserialize_bytes(input);
+	const components = pds$DataComponentMatchers.deserialize_bytes(input);
+	return { blockSet, properties, nbt, components };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$ItemBlockPredicate_blockSet_Value_option.size_of_bytes(_0.blockSet) +
+export function size_of_bytes(value: Ty): number {
+	return pds$ItemBlockPredicate_blockSet_Value_option.size_of_bytes(value.blockSet) +
 		pds$ItemBlockProperty_array_inline_varint_option.size_of_bytes(
-			_0.properties,
+			value.properties,
 		) +
-		pds$anonOptionalNbt.size_of_bytes(_0.nbt) +
-		pds$DataComponentMatchers.size_of_bytes(_0.components);
+		pds$anonOptionalNbt.size_of_bytes(value.nbt) +
+		pds$DataComponentMatchers.size_of_bytes(value.components);
 }
 
 export {

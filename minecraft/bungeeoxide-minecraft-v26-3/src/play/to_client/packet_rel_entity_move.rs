@@ -8,26 +8,23 @@ pub struct PacketRelEntityMove {
 	pub r#move: ::bungeeoxide_minecraft_root::EntityDelta,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::entity_delta::serialize_bytes(&_0.r#move, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_root::entity_delta::serialize_bytes(&value.r#move, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_move = ::bungeeoxide_minecraft_root::entity_delta::deserialize_bytes(input)?;
-	Ok(Ty {
-		entity_id: f_entityId,
-		r#move: f_move,
-	})
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let r#move = ::bungeeoxide_minecraft_root::entity_delta::deserialize_bytes(input)?;
+	Ok(Ty { entity_id, r#move })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::entity_delta::size_of_bytes(&_0.r#move)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ ::bungeeoxide_minecraft_root::entity_delta::size_of_bytes(&value.r#move)
 }
 
 pub use self::{

@@ -10,20 +10,20 @@ export type Ty = {
 	contents: pds$Slot.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.slotId, output);
-	pds$Slot.serialize_bytes(_0.contents, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.slotId, output);
+	pds$Slot.serialize_bytes(value.contents, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_slotId = pds$varint.deserialize_bytes(input);
-	const f_contents = pds$Slot.deserialize_bytes(input);
-	return { slotId: f_slotId, contents: f_contents };
+	const slotId = pds$varint.deserialize_bytes(input);
+	const contents = pds$Slot.deserialize_bytes(input);
+	return { slotId, contents };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.slotId) +
-		pds$Slot.size_of_bytes(_0.contents);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.slotId) +
+		pds$Slot.size_of_bytes(value.contents);
 }
 
 export {

@@ -15,29 +15,27 @@ export type Ty = {
 	onGround: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f64be.serialize_bytes(_0.x, output);
-	pds$f64be.serialize_bytes(_0.y, output);
-	pds$f64be.serialize_bytes(_0.z, output);
-	pds$f32be.serialize_bytes(_0.yaw, output);
-	pds$f32be.serialize_bytes(_0.pitch, output);
-	pds$bool.serialize_bytes(_0.onGround, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f64be.serialize_bytes(value.x, output);
+	pds$f64be.serialize_bytes(value.y, output);
+	pds$f64be.serialize_bytes(value.z, output);
+	pds$f32be.serialize_bytes(value.yaw, output);
+	pds$f32be.serialize_bytes(value.pitch, output);
+	pds$bool.serialize_bytes(value.onGround, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_x = pds$f64be.deserialize_bytes(input);
-	const f_y = pds$f64be.deserialize_bytes(input);
-	const f_z = pds$f64be.deserialize_bytes(input);
-	const f_yaw = pds$f32be.deserialize_bytes(input);
-	const f_pitch = pds$f32be.deserialize_bytes(input);
-	const f_onGround = pds$bool.deserialize_bytes(input);
-	return { x: f_x, y: f_y, z: f_z, yaw: f_yaw, pitch: f_pitch, onGround: f_onGround };
+	const x = pds$f64be.deserialize_bytes(input);
+	const y = pds$f64be.deserialize_bytes(input);
+	const z = pds$f64be.deserialize_bytes(input);
+	const yaw = pds$f32be.deserialize_bytes(input);
+	const pitch = pds$f32be.deserialize_bytes(input);
+	const onGround = pds$bool.deserialize_bytes(input);
+	return { x, y, z, yaw, pitch, onGround };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f64be.size_of_bytes(_0.x) + pds$f64be.size_of_bytes(_0.y) +
-		pds$f64be.size_of_bytes(_0.z) + pds$f32be.size_of_bytes(_0.yaw) +
-		pds$f32be.size_of_bytes(_0.pitch) + pds$bool.size_of_bytes(_0.onGround);
+export function size_of_bytes(value: Ty): number {
+	return 33;
 }
 
 export {

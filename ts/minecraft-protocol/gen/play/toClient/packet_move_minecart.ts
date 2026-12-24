@@ -11,26 +11,26 @@ export type Ty = {
 	steps: Array<pds$play$toClient$packet_move_minecart_steps_Value.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
 	pds$play$toClient$packet_move_minecart_steps_Value_array_inline_varint.serialize_bytes(
-		_0.steps,
+		value.steps,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_steps = pds$play$toClient$packet_move_minecart_steps_Value_array_inline_varint.deserialize_bytes(
+	const entityId = pds$varint.deserialize_bytes(input);
+	const steps = pds$play$toClient$packet_move_minecart_steps_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	return { entityId: f_entityId, steps: f_steps };
+	return { entityId, steps };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.entityId) +
 		pds$play$toClient$packet_move_minecart_steps_Value_array_inline_varint.size_of_bytes(
-			_0.steps,
+			value.steps,
 		);
 }
 

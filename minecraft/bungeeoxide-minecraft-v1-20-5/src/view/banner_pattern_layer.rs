@@ -8,37 +8,34 @@ pub struct BannerPatternLayer<'i> {
 	pub color_id: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn view<'i>(_0: &'i super::super::BannerPatternLayer) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::BannerPatternLayer) -> Ty<'i> {
 	Ty {
-		pattern: super::banner_pattern_layer_pattern::view(&_0.pattern),
-		color_id: ::core::clone::Clone::clone(&_0.color_id),
+		pattern: super::banner_pattern_layer_pattern::view(&value.pattern),
+		color_id: ::core::clone::Clone::clone(&value.color_id),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::banner_pattern_layer_pattern::serialize_bytes(&_0.pattern, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.color_id, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::banner_pattern_layer_pattern::serialize_bytes(&value.pattern, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.color_id, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_pattern = super::banner_pattern_layer_pattern::deserialize_bytes(input)?;
-	let f_colorId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		pattern: f_pattern,
-		color_id: f_colorId,
-	})
+	let pattern = super::banner_pattern_layer_pattern::deserialize_bytes(input)?;
+	let color_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(Ty { pattern, color_id })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+pub fn estimate_bytes<'i>(_value: &Ty<'i>) -> usize {
 	2
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::banner_pattern_layer_pattern::size_of_bytes(&_0.pattern)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.color_id)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::banner_pattern_layer_pattern::size_of_bytes(&value.pattern)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.color_id)
 }
 
 pub use self::{

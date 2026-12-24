@@ -14,75 +14,76 @@ pub struct PacketAdvancementsAdvancementMappingValueValueDisplayDataValue {
 	pub y_cord: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(17, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.title, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.description, output)?;
-	::bungeeoxide_minecraft_v1_8::slot::serialize_bytes(&_0.icon, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.frame_type, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.title, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.description, output)?;
+	::bungeeoxide_minecraft_v1_8::slot::serialize_bytes(&value.icon, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.frame_type, output)?;
 	super::packet_advancements_advancement_mapping_value_value_display_data_value_flags::serialize_bytes(
-		&_0.flags,
+		&value.flags,
 		output,
 	)?;
 	super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::debug_assert_tag(
-		&_0.background_texture,
-		&_0.flags.has_background_texture,
+		&value.background_texture,
+		&value.flags.has_background_texture,
 	);
 	super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::serialize_bytes(
-		&_0.background_texture,
+		&value.background_texture,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.x_cord, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.y_cord, output)?;
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.x_cord);
+		fixed.be(value.y_cord);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
-	let f_title = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_description = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_icon = ::bungeeoxide_minecraft_v1_8::slot::deserialize_bytes(input)?;
-	let f_frameType = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_flags = super::packet_advancements_advancement_mapping_value_value_display_data_value_flags::deserialize_bytes(
-		input,
-	)?;
-	let f_backgroundTexture = super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::deserialize_bytes(
-		input,
-		super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::Args {
-			flags_has_background_texture: &f_flags.has_background_texture,
-		},
-	)?;
-	let f_xCord = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_yCord = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let title = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let description = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let icon = ::bungeeoxide_minecraft_v1_8::slot::deserialize_bytes(input)?;
+	let frame_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let flags =
+		super::packet_advancements_advancement_mapping_value_value_display_data_value_flags::deserialize_bytes(
+			input,
+		)?;
+	let background_texture =
+		super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::deserialize_bytes(
+			input,
+			super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::Args {
+				flags_has_background_texture: &flags.has_background_texture,
+			},
+		)?;
+	let mut fixed = input.fixed::<8>()?;
+	let x_cord = fixed.be::<f32>();
+	let y_cord = fixed.be::<f32>();
 	Ok(Ty {
-		title: f_title,
-		description: f_description,
-		icon: f_icon,
-		frame_type: f_frameType,
-		flags: f_flags,
-		background_texture: f_backgroundTexture,
-		x_cord: f_xCord,
-		y_cord: f_yCord,
+		title,
+		description,
+		icon,
+		frame_type,
+		flags,
+		background_texture,
+		x_cord,
+		y_cord,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	15 + _0.title.len() + _0.description.len() + ::bungeeoxide_minecraft_v1_8::slot::estimate_bytes(&_0.icon) + super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::estimate_bytes(&_0.background_texture)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	15 + value.title.len() + value.description.len() + ::bungeeoxide_minecraft_v1_8::slot::estimate_bytes(&value.icon) + super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::estimate_bytes(&value.background_texture)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.title)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.description)
-		+ ::bungeeoxide_minecraft_v1_8::slot::size_of_bytes(&_0.icon)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.frame_type)
-		+ super::packet_advancements_advancement_mapping_value_value_display_data_value_flags::size_of_bytes(
-			&_0.flags,
-		)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	12
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.title)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.description)
+		+ ::bungeeoxide_minecraft_v1_8::slot::size_of_bytes(&value.icon)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.frame_type)
 		+ super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::size_of_bytes(
-			&_0.background_texture,
+			&value.background_texture,
 		)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.x_cord)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.y_cord)
 }
 
 pub use self::{

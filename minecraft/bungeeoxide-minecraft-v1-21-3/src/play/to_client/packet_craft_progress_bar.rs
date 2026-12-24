@@ -9,30 +9,31 @@ pub struct PacketCraftProgressBar {
 	pub value: ::bungeeoxide_minecraft_root::I16be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(5);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.property, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.value, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.window_id, output)?;
+	output.fixed::<4>(|fixed| {
+		fixed.be(value.property);
+		fixed.be(value.value);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_property = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_value = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let window_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<4>()?;
+	let property = fixed.be::<i16>();
+	let value = fixed.be::<i16>();
 	Ok(Ty {
-		window_id: f_windowId,
-		property: f_property,
-		value: f_value,
+		window_id,
+		property,
+		value,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.property)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.value)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.window_id)
 }
 
 pub use self::{

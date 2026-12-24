@@ -11,42 +11,44 @@ pub struct Path {
 	pub debug_data: super::PathDebugData,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(17, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.reached, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.next_node_index, output)?;
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.target, output)?;
-	super::node_array_inline_varint::serialize_bytes(&_0.nodes, output)?;
-	super::path_debug_data::serialize_bytes(&_0.debug_data, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(value));
+	output.try_fixed::<13, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		fixed.bool(value.reached);
+		fixed.be(value.next_node_index);
+		::bungeeoxide_minecraft_v1_14::position::serialize_fixed_bytes(&value.target, fixed)?;
+		Ok(())
+	})?;
+	super::node_array_inline_varint::serialize_bytes(&value.nodes, output)?;
+	super::path_debug_data::serialize_bytes(&value.debug_data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
-	let f_reached = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_nextNodeIndex = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_target = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_nodes = super::node_array_inline_varint::deserialize_bytes(input)?;
-	let f_debugData = super::path_debug_data::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<13>()?;
+	let reached = fixed.bool();
+	let next_node_index = fixed.be::<i32>();
+	let target = ::bungeeoxide_minecraft_v1_14::position::deserialize_fixed_bytes(&mut fixed)?;
+	let nodes = super::node_array_inline_varint::deserialize_bytes(input)?;
+	let debug_data = super::path_debug_data::deserialize_bytes(input)?;
 	Ok(Ty {
-		reached: f_reached,
-		next_node_index: f_nextNodeIndex,
-		target: f_target,
-		nodes: f_nodes,
-		debug_data: f_debugData,
+		reached,
+		next_node_index,
+		target,
+		nodes,
+		debug_data,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	14 + _0.nodes.len() * 26 + super::path_debug_data::estimate_bytes(&_0.debug_data)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	14 + value.nodes.len() * 26 + super::path_debug_data::estimate_bytes(&value.debug_data)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.reached)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.next_node_index)
-		+ ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.target)
-		+ super::node_array_inline_varint::size_of_bytes(&_0.nodes)
-		+ super::path_debug_data::size_of_bytes(&_0.debug_data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	13
+		+ super::node_array_inline_varint::size_of_bytes(&value.nodes)
+		+ super::path_debug_data::size_of_bytes(&value.debug_data)
 }
 
 pub use self::{

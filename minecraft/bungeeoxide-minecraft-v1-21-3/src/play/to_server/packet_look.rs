@@ -9,30 +9,26 @@ pub struct PacketLook {
 	pub flags: super::MovementFlags,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(9);
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;
-	super::movement_flags::serialize_bytes(&_0.flags, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.try_fixed::<9, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		fixed.be(value.yaw);
+		fixed.be(value.pitch);
+		super::movement_flags::serialize_fixed_bytes(&value.flags, fixed)?;
+		Ok(())
+	})?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(9)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_flags = super::movement_flags::deserialize_bytes(input)?;
-	Ok(Ty {
-		yaw: f_yaw,
-		pitch: f_pitch,
-		flags: f_flags,
-	})
+	let mut fixed = input.fixed::<9>()?;
+	let yaw = fixed.be::<f32>();
+	let pitch = fixed.be::<f32>();
+	let flags = super::movement_flags::deserialize_fixed_bytes(&mut fixed)?;
+	Ok(Ty { yaw, pitch, flags })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.pitch)
-		+ super::movement_flags::size_of_bytes(&_0.flags)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	9
 }
 
 pub use self::{

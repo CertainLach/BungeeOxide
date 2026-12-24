@@ -17,8 +17,8 @@ pub enum SlotComponentConsumableAnimation {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::None => "none",
 		Ty::Eat => "eat",
 		Ty::Drink => "drink",
@@ -33,8 +33,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::None => 0_i32,
 		Ty::Eat => 1_i32,
 		Ty::Drink => 2_i32,
@@ -49,62 +49,71 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::None => Ok(()),
-		Ty::Eat => Ok(()),
-		Ty::Drink => Ok(()),
-		Ty::Block => Ok(()),
-		Ty::Bow => Ok(()),
-		Ty::Spear => Ok(()),
-		Ty::Crossbow => Ok(()),
-		Ty::Spyglass => Ok(()),
-		Ty::TootHorn => Ok(()),
-		Ty::Brush => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::None => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::Eat => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::Drink => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::Block => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?,
+		Ty::Bow => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?,
+		Ty::Spear => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?,
+		Ty::Crossbow => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?,
+		Ty::Spyglass => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?,
+		Ty::TootHorn => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?,
+		Ty::Brush => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::None),
-		1_i32 => Ok(Ty::Eat),
-		2_i32 => Ok(Ty::Drink),
-		3_i32 => Ok(Ty::Block),
-		4_i32 => Ok(Ty::Bow),
-		5_i32 => Ok(Ty::Spear),
-		6_i32 => Ok(Ty::Crossbow),
-		7_i32 => Ok(Ty::Spyglass),
-		8_i32 => Ok(Ty::TootHorn),
-		9_i32 => Ok(Ty::Brush),
-		__tagv => Ok(Ty::Default(__tagv)),
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::None,
+		1 => Ty::Eat,
+		2 => Ty::Drink,
+		3 => Ty::Block,
+		4 => Ty::Bow,
+		5 => Ty::Spear,
+		6 => Ty::Crossbow,
+		7 => Ty::Spyglass,
+		8 => Ty::TootHorn,
+		9 => Ty::Brush,
+		_ => Ty::Default(tag),
+	})
+}
+
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::None => 1,
+		Ty::Eat => 1,
+		Ty::Drink => 1,
+		Ty::Block => 1,
+		Ty::Bow => 1,
+		Ty::Spear => 1,
+		Ty::Crossbow => 1,
+		Ty::Spyglass => 1,
+		Ty::TootHorn => 1,
+		Ty::Brush => 1,
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::None | Ty::Eat | Ty::Drink | Ty::Block | Ty::Bow | Ty::Spear | Ty::Crossbow | Ty::Spyglass | Ty::TootHorn | Ty::Brush | Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::None => 1,
+		Ty::Eat => 1,
+		Ty::Drink => 1,
+		Ty::Block => 1,
+		Ty::Bow => 1,
+		Ty::Spear => 1,
+		Ty::Crossbow => 1,
+		Ty::Spyglass => 1,
+		Ty::TootHorn => 1,
+		Ty::Brush => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::None => 0,
-			Ty::Eat => 0,
-			Ty::Drink => 0,
-			Ty::Block => 0,
-			Ty::Bow => 0,
-			Ty::Spear => 0,
-			Ty::Crossbow => 0,
-			Ty::Spyglass => 0,
-			Ty::TootHorn => 0,
-			Ty::Brush => 0,
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

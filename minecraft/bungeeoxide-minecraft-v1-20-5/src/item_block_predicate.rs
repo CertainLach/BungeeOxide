@@ -9,35 +9,38 @@ pub struct ItemBlockPredicate {
 	pub nbt: Option<::bungeeoxide_minecraft_root::AnonymousNbt>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	super::block_set_option::serialize_bytes(&_0.block_set, output)?;
-	super::item_block_property_array_inline_varint_option::serialize_bytes(&_0.properties, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(&_0.nbt, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	super::block_set_option::serialize_bytes(&value.block_set, output)?;
+	super::item_block_property_array_inline_varint_option::serialize_bytes(
+		&value.properties,
+		output,
+	)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(&value.nbt, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_blockSet = super::block_set_option::deserialize_bytes(input)?;
-	let f_properties =
+	let block_set = super::block_set_option::deserialize_bytes(input)?;
+	let properties =
 		super::item_block_property_array_inline_varint_option::deserialize_bytes(input)?;
-	let f_nbt = ::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
+	let nbt = ::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		block_set: f_blockSet,
-		properties: f_properties,
-		nbt: f_nbt,
+		block_set,
+		properties,
+		nbt,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.block_set.iter().map(|v| 1).sum::<usize>() + _0.properties.iter().map(|v| 1 + v.len() * 2).sum::<usize>() + _0.nbt.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.block_set.iter().map(|v| 1).sum::<usize>() + value.properties.iter().map(|v| 1 + v.len() * 2).sum::<usize>() + value.nbt.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::block_set_option::size_of_bytes(&_0.block_set)
-		+ super::item_block_property_array_inline_varint_option::size_of_bytes(&_0.properties)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&_0.nbt)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::block_set_option::size_of_bytes(&value.block_set)
+		+ super::item_block_property_array_inline_varint_option::size_of_bytes(&value.properties)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&value.nbt)
 }
 
 pub use self::{

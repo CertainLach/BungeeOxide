@@ -24,12 +24,6 @@ namespace(play) {
 
 		updated(packet_unload_chunk, up: custom(caves_unload_chunk_1_18));
 
-		updated(packet_multi_block_change) {
-			updated(chunkCoordinates) {
-				converted(y);
-			};
-		};
-
 		updated(packet_tile_entity_data) {
 			converted(action, up: custom(caves_tile_entity_action_1_18), down: custom(caves_tile_entity_action_down_1_17_1));
 			converted(nbtData, up: custom(caves_tile_entity_nbt_1_18), down: custom(caves_tile_entity_nbt_down_1_17_1));

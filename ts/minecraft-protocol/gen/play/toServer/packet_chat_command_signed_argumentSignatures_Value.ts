@@ -10,21 +10,21 @@ export type Ty = {
 	signature: Uint8Array;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.argumentName, output);
-	pds$buffer$sized.check_count(_0.signature, 256);
-	pds$buffer$sized.serialize_bytes(_0.signature, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.argumentName, output);
+	pds$buffer$sized.check_count(value.signature, 256);
+	pds$buffer$sized.serialize_bytes(value.signature, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_argumentName = pds$pstring_varint.deserialize_bytes(input);
-	const f_signature = pds$buffer$sized.deserialize_bytes(input, 256);
-	return { argumentName: f_argumentName, signature: f_signature };
+	const argumentName = pds$pstring_varint.deserialize_bytes(input);
+	const signature = pds$buffer$sized.deserialize_bytes(input, 256);
+	return { argumentName, signature };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.argumentName) +
-		pds$buffer$sized.size_of_bytes(_0.signature);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.argumentName) +
+		pds$buffer$sized.size_of_bytes(value.signature);
 }
 
 export {

@@ -9,42 +9,42 @@ pub struct DebugSubscriptionUpdateGoalSelectorsValueValue<'i> {
 	pub name: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::DebugSubscriptionUpdateGoalSelectorsValueValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::DebugSubscriptionUpdateGoalSelectorsValueValue) -> Ty<'i> {
 	Ty {
-		priority: ::core::clone::Clone::clone(&_0.priority),
-		running: ::core::clone::Clone::clone(&_0.running),
-		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.name),
+		priority: ::core::clone::Clone::clone(&value.priority),
+		running: ::core::clone::Clone::clone(&value.running),
+		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.name),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.priority, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.running, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.name, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.priority, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.running, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.name, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
-	let f_priority = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_running = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let priority = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let running = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		priority: f_priority,
-		running: f_running,
-		name: f_name,
+		priority,
+		running,
+		name,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	3 + _0.name.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	3 + value.name.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.priority)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.running)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.name)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.priority)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.name)
 }
 
 pub use self::{

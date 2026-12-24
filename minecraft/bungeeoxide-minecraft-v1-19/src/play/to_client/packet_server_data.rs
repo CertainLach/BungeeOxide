@@ -9,34 +9,34 @@ pub struct PacketServerData {
 	pub previews_chat: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.motd, output)?;
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.icon, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.previews_chat, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.motd, output)?;
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.icon, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.previews_chat, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_motd = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
-	let f_icon = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
-	let f_previewsChat = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let motd = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	let icon = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	let previews_chat = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		motd: f_motd,
-		icon: f_icon,
-		previews_chat: f_previewsChat,
+		motd,
+		icon,
+		previews_chat,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.motd.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.icon.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.motd.iter().map(|v| 1 + v.len()).sum::<usize>() + value.icon.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.motd)
-		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.icon)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.previews_chat)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.motd)
+		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.icon)
 }
 
 pub use self::{

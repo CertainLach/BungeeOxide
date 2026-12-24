@@ -4,7 +4,8 @@
 import * as pds$Node_type from "./Node_type.ts";
 import * as pds$bool from "./bool.ts";
 import * as pds$f32be from "./f32be.ts";
-import * as pds$vec3i32 from "./vec3i32.ts";
+import * as pds$i32be from "./i32be.ts";
+import type * as pds$vec3i32 from "./vec3i32.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
@@ -16,37 +17,33 @@ export type Ty = {
 	f: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$vec3i32.serialize_bytes(_0.position, output);
-	pds$f32be.serialize_bytes(_0.walkedDistance, output);
-	pds$f32be.serialize_bytes(_0.costMalus, output);
-	pds$bool.serialize_bytes(_0.closed, output);
-	pds$Node_type.serialize_bytes(_0.type, output);
-	pds$f32be.serialize_bytes(_0.f, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i32be.serialize_bytes(value.position.x, output);
+	pds$i32be.serialize_bytes(value.position.y, output);
+	pds$i32be.serialize_bytes(value.position.z, output);
+	pds$f32be.serialize_bytes(value.walkedDistance, output);
+	pds$f32be.serialize_bytes(value.costMalus, output);
+	pds$bool.serialize_bytes(value.closed, output);
+	pds$Node_type.serialize_bytes(value.type, output);
+	pds$f32be.serialize_bytes(value.f, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_position = pds$vec3i32.deserialize_bytes(input);
-	const f_walkedDistance = pds$f32be.deserialize_bytes(input);
-	const f_costMalus = pds$f32be.deserialize_bytes(input);
-	const f_closed = pds$bool.deserialize_bytes(input);
-	const f_type = pds$Node_type.deserialize_bytes(input);
-	const f_f = pds$f32be.deserialize_bytes(input);
-	return {
-		position: f_position,
-		walkedDistance: f_walkedDistance,
-		costMalus: f_costMalus,
-		closed: f_closed,
-		type: f_type,
-		f: f_f,
+	const position = {
+		x: pds$i32be.deserialize_bytes(input),
+		y: pds$i32be.deserialize_bytes(input),
+		z: pds$i32be.deserialize_bytes(input),
 	};
+	const walkedDistance = pds$f32be.deserialize_bytes(input);
+	const costMalus = pds$f32be.deserialize_bytes(input);
+	const closed = pds$bool.deserialize_bytes(input);
+	const type = pds$Node_type.deserialize_bytes(input);
+	const f = pds$f32be.deserialize_bytes(input);
+	return { position, walkedDistance, costMalus, closed, type, f };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$vec3i32.size_of_bytes(_0.position) +
-		pds$f32be.size_of_bytes(_0.walkedDistance) +
-		pds$f32be.size_of_bytes(_0.costMalus) + pds$bool.size_of_bytes(_0.closed) +
-		pds$Node_type.size_of_bytes(_0.type) + pds$f32be.size_of_bytes(_0.f);
+export function size_of_bytes(value: Ty): number {
+	return 25 + pds$Node_type.size_of_bytes(value.type);
 }
 
 export {

@@ -8,26 +8,26 @@ pub struct PacketRemoveEntityEffect {
 	pub effect_id: super::super::super::EffectId,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	super::super::super::effect_id::serialize_bytes(&_0.effect_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	super::super::super::effect_id::serialize_bytes(&value.effect_id, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_effectId = super::super::super::effect_id::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let effect_id = super::super::super::effect_id::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		effect_id: f_effectId,
+		entity_id,
+		effect_id,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ super::super::super::effect_id::size_of_bytes(&_0.effect_id)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ super::super::super::effect_id::size_of_bytes(&value.effect_id)
 }
 
 pub use self::{

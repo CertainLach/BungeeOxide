@@ -11,20 +11,20 @@ export type Ty = {
 	rootIndex: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$command_node_array_inline_varint.serialize_bytes(_0.nodes, output);
-	pds$varint.serialize_bytes(_0.rootIndex, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$command_node_array_inline_varint.serialize_bytes(value.nodes, output);
+	pds$varint.serialize_bytes(value.rootIndex, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_nodes = pds$command_node_array_inline_varint.deserialize_bytes(input);
-	const f_rootIndex = pds$varint.deserialize_bytes(input);
-	return { nodes: f_nodes, rootIndex: f_rootIndex };
+	const nodes = pds$command_node_array_inline_varint.deserialize_bytes(input);
+	const rootIndex = pds$varint.deserialize_bytes(input);
+	return { nodes, rootIndex };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$command_node_array_inline_varint.size_of_bytes(_0.nodes) +
-		pds$varint.size_of_bytes(_0.rootIndex);
+export function size_of_bytes(value: Ty): number {
+	return pds$command_node_array_inline_varint.size_of_bytes(value.nodes) +
+		pds$varint.size_of_bytes(value.rootIndex);
 }
 
 export {

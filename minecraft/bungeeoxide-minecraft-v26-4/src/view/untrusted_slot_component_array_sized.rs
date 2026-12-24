@@ -8,43 +8,48 @@ pub struct Args<'a> {
 
 pub type Ty<'i> = Vec<super::UntrustedSlotComponent<'i>>;
 
-pub fn check_count<'i>(_0: &Ty<'i>, count: &::bungeeoxide_minecraft_v1_20_5::ComponentCount) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	if usize::try_from(*count).ok() != Some(_0.len()) {
+pub fn check_count<'i>(value: &Ty<'i>, count: &::bungeeoxide_minecraft_v1_20_5::ComponentCount) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	if usize::try_from(*count).ok() != Some(value.len()) {
 		return Err(::bungeeoxide_minecraft_root::LengthMismatch {}.into());
 	}
 	Ok(())
 }
 
-pub fn virtual_size<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
-	_0.len().try_into().unwrap_or_default()
+pub fn virtual_size<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
+	value.len().try_into().unwrap_or_default()
 }
 
-pub fn view<'i>(_0: &'i super::super::UntrustedSlotComponentArraySized) -> Ty<'i> {
-	_0.iter()
+pub fn view<'i>(value: &'i super::super::UntrustedSlotComponentArraySized) -> Ty<'i> {
+	value
+		.iter()
 		.map(|e| super::untrusted_slot_component::view(e))
 		.collect()
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	let _: ::bungeeoxide_minecraft_root::Varint = _0.len().try_into().map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?;
-	output.reserve(_0.len() * 2);
-	for e in _0.iter() {
-		super::untrusted_slot_component::serialize_bytes(e, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(value.len() * 2);
+	for item in value.iter() {
+		super::untrusted_slot_component::serialize_bytes(item, output)?;
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	let count: usize = (*args.count).try_into().map_err(|_| Error::from(InvalidLength {}))?;
-	input.list(count, 2, super::untrusted_slot_component::deserialize_bytes)
+	if (*args.count) < 0 {
+		return Err(Error::from(InvalidLength {}).into());
+	}
+	input.list(
+		usize::try_from(*args.count).map_err(|_| Error::from(InvalidLength {}))?,
+		2,
+		super::untrusted_slot_component::deserialize_bytes,
+	)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	let mut n = 0;
-	for e in _0.iter() {
-		n += super::untrusted_slot_component::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	value
+		.iter()
+		.map(|item| super::untrusted_slot_component::size_of_bytes(item))
+		.sum::<usize>()
 }
 
 pub use self::{

@@ -14,54 +14,50 @@ pub struct PacketSpawnEntityLiving {
 	pub metadata: Vec<super::super::super::EntityMetadataValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(20, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.pitch, output)?;
-	super::super::super::entity_metadata::serialize_bytes(&_0.metadata, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(20, || estimate_bytes(value));
+	output.fixed::<19>(|fixed| {
+		fixed.be(value.entity_id);
+		fixed.be(value.r#type);
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+		fixed.be(value.yaw);
+		fixed.be(value.pitch);
+	});
+	super::super::super::entity_metadata::serialize_bytes(&value.metadata, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(20)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_metadata = super::super::super::entity_metadata::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<19>()?;
+	let entity_id = fixed.be::<i32>();
+	let r#type = fixed.be::<u8>();
+	let x = fixed.be::<i32>();
+	let y = fixed.be::<i32>();
+	let z = fixed.be::<i32>();
+	let yaw = fixed.be::<i8>();
+	let pitch = fixed.be::<i8>();
+	let metadata = super::super::super::entity_metadata::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		r#type: f_type,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		yaw: f_yaw,
-		pitch: f_pitch,
-		metadata: f_metadata,
+		entity_id,
+		r#type,
+		x,
+		y,
+		z,
+		yaw,
+		pitch,
+		metadata,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	20 + _0.metadata.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	20 + value.metadata.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.pitch)
-		+ super::super::super::entity_metadata::size_of_bytes(&_0.metadata)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	19 + super::super::super::entity_metadata::size_of_bytes(&value.metadata)
 }
 
 pub use self::{

@@ -8,26 +8,29 @@ pub struct PacketGameTestHighlightPos {
 	pub relative_pos: ::bungeeoxide_minecraft_v1_14::Position,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(16);
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.absolute_pos, output)?;
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.relative_pos, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.try_fixed::<16, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		::bungeeoxide_minecraft_v1_14::position::serialize_fixed_bytes(&value.absolute_pos, fixed)?;
+		::bungeeoxide_minecraft_v1_14::position::serialize_fixed_bytes(&value.relative_pos, fixed)?;
+		Ok(())
+	})?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(16)?;
-	let f_absolutePos = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_relativePos = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<16>()?;
+	let absolute_pos =
+		::bungeeoxide_minecraft_v1_14::position::deserialize_fixed_bytes(&mut fixed)?;
+	let relative_pos =
+		::bungeeoxide_minecraft_v1_14::position::deserialize_fixed_bytes(&mut fixed)?;
 	Ok(Ty {
-		absolute_pos: f_absolutePos,
-		relative_pos: f_relativePos,
+		absolute_pos,
+		relative_pos,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.absolute_pos)
-		+ ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.relative_pos)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	16
 }
 
 pub use self::{

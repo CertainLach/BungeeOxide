@@ -16,38 +16,29 @@ export type Ty = {
 	hiddenEffect: pds$ItemEffectDetail.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.amplifier, output);
-	pds$varint.serialize_bytes(_0.duration, output);
-	pds$bool.serialize_bytes(_0.ambient, output);
-	pds$bool.serialize_bytes(_0.showParticles, output);
-	pds$bool.serialize_bytes(_0.showIcon, output);
-	pds$ItemEffectDetail_option.serialize_bytes(_0.hiddenEffect, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.amplifier, output);
+	pds$varint.serialize_bytes(value.duration, output);
+	pds$bool.serialize_bytes(value.ambient, output);
+	pds$bool.serialize_bytes(value.showParticles, output);
+	pds$bool.serialize_bytes(value.showIcon, output);
+	pds$ItemEffectDetail_option.serialize_bytes(value.hiddenEffect, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_amplifier = pds$varint.deserialize_bytes(input);
-	const f_duration = pds$varint.deserialize_bytes(input);
-	const f_ambient = pds$bool.deserialize_bytes(input);
-	const f_showParticles = pds$bool.deserialize_bytes(input);
-	const f_showIcon = pds$bool.deserialize_bytes(input);
-	const f_hiddenEffect = pds$ItemEffectDetail_option.deserialize_bytes(input);
-	return {
-		amplifier: f_amplifier,
-		duration: f_duration,
-		ambient: f_ambient,
-		showParticles: f_showParticles,
-		showIcon: f_showIcon,
-		hiddenEffect: f_hiddenEffect,
-	};
+	const amplifier = pds$varint.deserialize_bytes(input);
+	const duration = pds$varint.deserialize_bytes(input);
+	const ambient = pds$bool.deserialize_bytes(input);
+	const showParticles = pds$bool.deserialize_bytes(input);
+	const showIcon = pds$bool.deserialize_bytes(input);
+	const hiddenEffect = pds$ItemEffectDetail_option.deserialize_bytes(input);
+	return { amplifier, duration, ambient, showParticles, showIcon, hiddenEffect };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.amplifier) +
-		pds$varint.size_of_bytes(_0.duration) + pds$bool.size_of_bytes(_0.ambient) +
-		pds$bool.size_of_bytes(_0.showParticles) +
-		pds$bool.size_of_bytes(_0.showIcon) +
-		pds$ItemEffectDetail_option.size_of_bytes(_0.hiddenEffect);
+export function size_of_bytes(value: Ty): number {
+	return 3 + pds$varint.size_of_bytes(value.amplifier) +
+		pds$varint.size_of_bytes(value.duration) +
+		pds$ItemEffectDetail_option.size_of_bytes(value.hiddenEffect);
 }
 
 export {

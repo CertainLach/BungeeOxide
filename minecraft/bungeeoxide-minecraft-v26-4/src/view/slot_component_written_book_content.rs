@@ -12,76 +12,80 @@ pub struct SlotComponentWrittenBookContent<'i> {
 	pub resolved: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn view<'i>(_0: &'i super::super::SlotComponentWrittenBookContent) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::SlotComponentWrittenBookContent) -> Ty<'i> {
 	Ty {
-		raw_title: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.raw_title),
-		filtered_title: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&_0.filtered_title),
-		author: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.author),
-		generation: ::core::clone::Clone::clone(&_0.generation),
-		pages: ::bungeeoxide_minecraft_v1_20_5::view::item_written_book_page_array_inline_varint::view(&_0.pages),
-		resolved: ::core::clone::Clone::clone(&_0.resolved),
+		raw_title: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.raw_title),
+		filtered_title: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&value.filtered_title),
+		author: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.author),
+		generation: ::core::clone::Clone::clone(&value.generation),
+		pages: ::bungeeoxide_minecraft_v1_20_5::view::item_written_book_page_array_inline_varint::view(&value.pages),
+		resolved: ::core::clone::Clone::clone(&value.resolved),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentWrittenBookContent) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::SlotComponentWrittenBookContent) -> Ty<'i> {
 	Ty {
-		raw_title: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.raw_title),
-		filtered_title: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&mut _0.filtered_title),
-		author: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.author),
-		generation: ::core::clone::Clone::clone(&mut _0.generation),
-		pages: ::bungeeoxide_minecraft_v1_20_5::view::item_written_book_page_array_inline_varint::into_view(&mut _0.pages),
-		resolved: ::core::clone::Clone::clone(&mut _0.resolved),
+		raw_title: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.raw_title),
+		filtered_title: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&mut value.filtered_title),
+		author: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.author),
+		generation: ::core::clone::Clone::clone(&mut value.generation),
+		pages: ::bungeeoxide_minecraft_v1_20_5::view::item_written_book_page_array_inline_varint::into_view(&mut value.pages),
+		resolved: ::core::clone::Clone::clone(&mut value.resolved),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(6, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.raw_title, output)?;
-	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.filtered_title, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.author, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.generation, output)?;
-	::bungeeoxide_minecraft_v1_20_5::view::item_written_book_page_array_inline_varint::serialize_bytes(
-		&_0.pages,
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.raw_title, output)?;
+	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(
+		&value.filtered_title,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.resolved, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.author, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.generation, output)?;
+	::bungeeoxide_minecraft_v1_20_5::view::item_written_book_page_array_inline_varint::serialize_bytes(
+		&value.pages,
+		output,
+	)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.resolved, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(6)?;
-	let f_rawTitle = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_filteredTitle =
+	let raw_title = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let filtered_title =
 		::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
-	let f_author = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_generation = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_pages = ::bungeeoxide_minecraft_v1_20_5::view::item_written_book_page_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_resolved = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let author = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let generation = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let pages =
+		::bungeeoxide_minecraft_v1_20_5::view::item_written_book_page_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let resolved = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		raw_title: f_rawTitle,
-		filtered_title: f_filteredTitle,
-		author: f_author,
-		generation: f_generation,
-		pages: f_pages,
-		resolved: f_resolved,
+		raw_title,
+		filtered_title,
+		author,
+		generation,
+		pages,
+		resolved,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	6 + _0.raw_title.len() + _0.filtered_title.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.author.len() + _0.pages.len() * 2
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	6 + value.raw_title.len() + value.filtered_title.iter().map(|v| 1 + v.len()).sum::<usize>() + value.author.len() + value.pages.len() * 2
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.raw_title)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&_0.filtered_title)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.author)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.generation)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.raw_title)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&value.filtered_title)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.author)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.generation)
 		+ ::bungeeoxide_minecraft_v1_20_5::view::item_written_book_page_array_inline_varint::size_of_bytes(
-			&_0.pages,
+			&value.pages,
 		)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.resolved)
 }
 
 pub use self::{

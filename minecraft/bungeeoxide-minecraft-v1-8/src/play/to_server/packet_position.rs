@@ -10,34 +10,27 @@ pub struct PacketPosition {
 	pub on_ground: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(25);
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.on_ground, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<25>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+		fixed.bool(value.on_ground);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(25)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_onGround = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	Ok(Ty {
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		on_ground: f_onGround,
-	})
+	let mut fixed = input.fixed::<25>()?;
+	let x = fixed.be::<f64>();
+	let y = fixed.be::<f64>();
+	let z = fixed.be::<f64>();
+	let on_ground = fixed.bool();
+	Ok(Ty { x, y, z, on_ground })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.on_ground)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	25
 }
 
 pub use self::{

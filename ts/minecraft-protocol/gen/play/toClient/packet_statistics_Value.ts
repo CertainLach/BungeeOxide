@@ -10,23 +10,23 @@ export type Ty = {
 	value: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.categoryId, output);
-	pds$varint.serialize_bytes(_0.statisticId, output);
-	pds$varint.serialize_bytes(_0.value, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.categoryId, output);
+	pds$varint.serialize_bytes(value.statisticId, output);
+	pds$varint.serialize_bytes(value.value, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_categoryId = pds$varint.deserialize_bytes(input);
-	const f_statisticId = pds$varint.deserialize_bytes(input);
-	const f_value = pds$varint.deserialize_bytes(input);
-	return { categoryId: f_categoryId, statisticId: f_statisticId, value: f_value };
+	const categoryId = pds$varint.deserialize_bytes(input);
+	const statisticId = pds$varint.deserialize_bytes(input);
+	const value = pds$varint.deserialize_bytes(input);
+	return { categoryId, statisticId, value };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.categoryId) +
-		pds$varint.size_of_bytes(_0.statisticId) +
-		pds$varint.size_of_bytes(_0.value);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.categoryId) +
+		pds$varint.size_of_bytes(value.statisticId) +
+		pds$varint.size_of_bytes(value.value);
 }
 
 export {

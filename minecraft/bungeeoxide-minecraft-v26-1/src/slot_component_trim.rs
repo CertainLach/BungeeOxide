@@ -8,30 +8,27 @@ pub struct SlotComponentTrim {
 	pub pattern: super::SlotComponentTrimPattern,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::slot_component_trim_material::serialize_bytes(&_0.material, output)?;
-	super::slot_component_trim_pattern::serialize_bytes(&_0.pattern, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::slot_component_trim_material::serialize_bytes(&value.material, output)?;
+	super::slot_component_trim_pattern::serialize_bytes(&value.pattern, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_material = super::slot_component_trim_material::deserialize_bytes(input)?;
-	let f_pattern = super::slot_component_trim_pattern::deserialize_bytes(input)?;
-	Ok(Ty {
-		material: f_material,
-		pattern: f_pattern,
-	})
+	let material = super::slot_component_trim_material::deserialize_bytes(input)?;
+	let pattern = super::slot_component_trim_pattern::deserialize_bytes(input)?;
+	Ok(Ty { material, pattern })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
+pub fn estimate_bytes(_value: &Ty) -> usize {
 	2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::slot_component_trim_material::size_of_bytes(&_0.material)
-		+ super::slot_component_trim_pattern::size_of_bytes(&_0.pattern)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::slot_component_trim_material::size_of_bytes(&value.material)
+		+ super::slot_component_trim_pattern::size_of_bytes(&value.pattern)
 }
 
 pub use self::{

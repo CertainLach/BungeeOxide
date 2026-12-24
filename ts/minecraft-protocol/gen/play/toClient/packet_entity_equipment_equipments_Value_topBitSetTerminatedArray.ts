@@ -8,44 +8,55 @@ import { type Input, Output } from "../../../pds.ts";
 
 export type Ty = Array<pds$play$toClient$packet_entity_equipment_equipments_Value.Ty>;
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	if (_0.length === 0) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	if (value.length === 0) {
 		throw new pds$EmptyArray.Error();
 	}
-	for (let i = 0; i < _0.length; i++) {
-		const item = new Output();
-		pds$play$toClient$packet_entity_equipment_equipments_Value.serialize_bytes(_0[i], item);
-		const bytes = item.into_inner();
-		if (bytes.length === 0 || (bytes[0] & 0x80) !== 0) {
+	for (const [i, item] of value.entries()) {
+		const captured = new Output();
+		pds$play$toClient$packet_entity_equipment_equipments_Value.serialize_bytes(
+			item,
+			captured,
+		);
+		const buf = captured.into_inner();
+		if (buf.length === 0) {
 			throw new pds$ElementTopBitSet.Error();
 		}
-		if (i + 1 < _0.length) {
-			bytes[0] |= 0x80;
+		const first = buf[0];
+		if ((first & 0x80) !== 0) {
+			throw new pds$ElementTopBitSet.Error();
 		}
-		output.write(bytes);
+		if (i + 1 < value.length) {
+			buf[0] |= 0x80;
+		}
+		output.write(buf);
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const out: Array<pds$play$toClient$packet_entity_equipment_equipments_Value.Ty> = [];
-	while (true) {
+	const items: Array<pds$play$toClient$packet_entity_equipment_equipments_Value.Ty> = [];
+	for (;;) {
 		const more = (input.peek() & 0x80) !== 0;
 		input.mask_next(0x7f);
-		out.push(pds$play$toClient$packet_entity_equipment_equipments_Value.deserialize_bytes(
+		const item = pds$play$toClient$packet_entity_equipment_equipments_Value.deserialize_bytes(
 			input,
-		));
+		);
+		items.push(item);
 		if (!more) {
-			return out;
+			break;
 		}
 	}
+	return items;
 }
 
-export function size_of_bytes(_0: Ty): number {
-	let n = 0;
-	for (const e of _0) {
-		n += pds$play$toClient$packet_entity_equipment_equipments_Value.size_of_bytes(e);
+export function size_of_bytes(value: Ty): number {
+	let size = 0;
+	for (const item of value) {
+		size += pds$play$toClient$packet_entity_equipment_equipments_Value.size_of_bytes(
+			item,
+		);
 	}
-	return n;
+	return size;
 }
 
 export {

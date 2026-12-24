@@ -111,8 +111,8 @@ export type Ty =
 	| { kind: "axolotl_variant" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "custom_data":
 			return 0;
 		case "max_stack_size":
@@ -322,755 +322,758 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "axolotl_variant":
 			return 99;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "custom_data":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "max_stack_size":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "item_model":
-			return;
+			pds$varint.serialize_bytes(10, output);
+			break;
 		case "cat_variant":
-			return;
+			pds$varint.serialize_bytes(100, output);
+			break;
 		case "cat_collar":
-			return;
+			pds$varint.serialize_bytes(101, output);
+			break;
 		case "sheep_color":
-			return;
+			pds$varint.serialize_bytes(102, output);
+			break;
 		case "shulker_color":
-			return;
+			pds$varint.serialize_bytes(103, output);
+			break;
 		case "lore":
-			return;
+			pds$varint.serialize_bytes(11, output);
+			break;
 		case "rarity":
-			return;
+			pds$varint.serialize_bytes(12, output);
+			break;
 		case "enchantments":
-			return;
+			pds$varint.serialize_bytes(13, output);
+			break;
 		case "can_place_on":
-			return;
+			pds$varint.serialize_bytes(14, output);
+			break;
 		case "can_break":
-			return;
+			pds$varint.serialize_bytes(15, output);
+			break;
 		case "attribute_modifiers":
-			return;
+			pds$varint.serialize_bytes(16, output);
+			break;
 		case "custom_model_data":
-			return;
+			pds$varint.serialize_bytes(17, output);
+			break;
 		case "tooltip_display":
-			return;
+			pds$varint.serialize_bytes(18, output);
+			break;
 		case "repair_cost":
-			return;
+			pds$varint.serialize_bytes(19, output);
+			break;
 		case "max_damage":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "creative_slot_lock":
-			return;
+			pds$varint.serialize_bytes(20, output);
+			break;
 		case "enchantment_glint_override":
-			return;
+			pds$varint.serialize_bytes(21, output);
+			break;
 		case "intangible_projectile":
-			return;
+			pds$varint.serialize_bytes(22, output);
+			break;
 		case "food":
-			return;
+			pds$varint.serialize_bytes(23, output);
+			break;
 		case "consumable":
-			return;
+			pds$varint.serialize_bytes(24, output);
+			break;
 		case "use_remainder":
-			return;
+			pds$varint.serialize_bytes(25, output);
+			break;
 		case "use_cooldown":
-			return;
+			pds$varint.serialize_bytes(26, output);
+			break;
 		case "damage_resistant":
-			return;
+			pds$varint.serialize_bytes(27, output);
+			break;
 		case "tool":
-			return;
+			pds$varint.serialize_bytes(28, output);
+			break;
 		case "weapon":
-			return;
+			pds$varint.serialize_bytes(29, output);
+			break;
 		case "damage":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "attack_range":
-			return;
+			pds$varint.serialize_bytes(30, output);
+			break;
 		case "enchantable":
-			return;
+			pds$varint.serialize_bytes(31, output);
+			break;
 		case "equippable":
-			return;
+			pds$varint.serialize_bytes(32, output);
+			break;
 		case "repairable":
-			return;
+			pds$varint.serialize_bytes(33, output);
+			break;
 		case "glider":
-			return;
+			pds$varint.serialize_bytes(34, output);
+			break;
 		case "tooltip_style":
-			return;
+			pds$varint.serialize_bytes(35, output);
+			break;
 		case "death_protection":
-			return;
+			pds$varint.serialize_bytes(36, output);
+			break;
 		case "blocks_attacks":
-			return;
+			pds$varint.serialize_bytes(37, output);
+			break;
 		case "piercing_weapon":
-			return;
+			pds$varint.serialize_bytes(38, output);
+			break;
 		case "kinetic_weapon":
-			return;
+			pds$varint.serialize_bytes(39, output);
+			break;
 		case "unbreakable":
-			return;
+			pds$varint.serialize_bytes(4, output);
+			break;
 		case "swing_animation":
-			return;
+			pds$varint.serialize_bytes(40, output);
+			break;
 		case "stored_enchantments":
-			return;
+			pds$varint.serialize_bytes(41, output);
+			break;
 		case "dyed_color":
-			return;
+			pds$varint.serialize_bytes(42, output);
+			break;
 		case "map_color":
-			return;
+			pds$varint.serialize_bytes(43, output);
+			break;
 		case "map_id":
-			return;
+			pds$varint.serialize_bytes(44, output);
+			break;
 		case "map_decorations":
-			return;
+			pds$varint.serialize_bytes(45, output);
+			break;
 		case "map_post_processing":
-			return;
+			pds$varint.serialize_bytes(46, output);
+			break;
 		case "charged_projectiles":
-			return;
+			pds$varint.serialize_bytes(47, output);
+			break;
 		case "bundle_contents":
-			return;
+			pds$varint.serialize_bytes(48, output);
+			break;
 		case "potion_contents":
-			return;
+			pds$varint.serialize_bytes(49, output);
+			break;
 		case "use_effects":
-			return;
+			pds$varint.serialize_bytes(5, output);
+			break;
 		case "potion_duration_scale":
-			return;
+			pds$varint.serialize_bytes(50, output);
+			break;
 		case "suspicious_stew_effects":
-			return;
+			pds$varint.serialize_bytes(51, output);
+			break;
 		case "writable_book_content":
-			return;
+			pds$varint.serialize_bytes(52, output);
+			break;
 		case "written_book_content":
-			return;
+			pds$varint.serialize_bytes(53, output);
+			break;
 		case "trim":
-			return;
+			pds$varint.serialize_bytes(54, output);
+			break;
 		case "debug_stick_state":
-			return;
+			pds$varint.serialize_bytes(55, output);
+			break;
 		case "entity_data":
-			return;
+			pds$varint.serialize_bytes(56, output);
+			break;
 		case "bucket_entity_data":
-			return;
+			pds$varint.serialize_bytes(57, output);
+			break;
 		case "block_entity_data":
-			return;
+			pds$varint.serialize_bytes(58, output);
+			break;
 		case "instrument":
-			return;
+			pds$varint.serialize_bytes(59, output);
+			break;
 		case "custom_name":
-			return;
+			pds$varint.serialize_bytes(6, output);
+			break;
 		case "provides_trim_material":
-			return;
+			pds$varint.serialize_bytes(60, output);
+			break;
 		case "ominous_bottle_amplifier":
-			return;
+			pds$varint.serialize_bytes(61, output);
+			break;
 		case "jukebox_playable":
-			return;
+			pds$varint.serialize_bytes(62, output);
+			break;
 		case "provides_banner_patterns":
-			return;
+			pds$varint.serialize_bytes(63, output);
+			break;
 		case "recipes":
-			return;
+			pds$varint.serialize_bytes(64, output);
+			break;
 		case "lodestone_tracker":
-			return;
+			pds$varint.serialize_bytes(65, output);
+			break;
 		case "firework_explosion":
-			return;
+			pds$varint.serialize_bytes(66, output);
+			break;
 		case "fireworks":
-			return;
+			pds$varint.serialize_bytes(67, output);
+			break;
 		case "profile":
-			return;
+			pds$varint.serialize_bytes(68, output);
+			break;
 		case "note_block_sound":
-			return;
+			pds$varint.serialize_bytes(69, output);
+			break;
 		case "minimum_attack_charge":
-			return;
+			pds$varint.serialize_bytes(7, output);
+			break;
 		case "banner_patterns":
-			return;
+			pds$varint.serialize_bytes(70, output);
+			break;
 		case "base_color":
-			return;
+			pds$varint.serialize_bytes(71, output);
+			break;
 		case "pot_decorations":
-			return;
+			pds$varint.serialize_bytes(72, output);
+			break;
 		case "container":
-			return;
+			pds$varint.serialize_bytes(73, output);
+			break;
 		case "block_state":
-			return;
+			pds$varint.serialize_bytes(74, output);
+			break;
 		case "bees":
-			return;
+			pds$varint.serialize_bytes(75, output);
+			break;
 		case "lock":
-			return;
+			pds$varint.serialize_bytes(76, output);
+			break;
 		case "container_loot":
-			return;
+			pds$varint.serialize_bytes(77, output);
+			break;
 		case "break_sound":
-			return;
+			pds$varint.serialize_bytes(78, output);
+			break;
 		case "villager_variant":
-			return;
+			pds$varint.serialize_bytes(79, output);
+			break;
 		case "damage_type":
-			return;
+			pds$varint.serialize_bytes(8, output);
+			break;
 		case "wolf_variant":
-			return;
+			pds$varint.serialize_bytes(80, output);
+			break;
 		case "wolf_sound_variant":
-			return;
+			pds$varint.serialize_bytes(81, output);
+			break;
 		case "wolf_collar":
-			return;
+			pds$varint.serialize_bytes(82, output);
+			break;
 		case "fox_variant":
-			return;
+			pds$varint.serialize_bytes(83, output);
+			break;
 		case "salmon_size":
-			return;
+			pds$varint.serialize_bytes(84, output);
+			break;
 		case "parrot_variant":
-			return;
+			pds$varint.serialize_bytes(85, output);
+			break;
 		case "tropical_fish_pattern":
-			return;
+			pds$varint.serialize_bytes(86, output);
+			break;
 		case "tropical_fish_base_color":
-			return;
+			pds$varint.serialize_bytes(87, output);
+			break;
 		case "tropical_fish_pattern_color":
-			return;
+			pds$varint.serialize_bytes(88, output);
+			break;
 		case "mooshroom_variant":
-			return;
+			pds$varint.serialize_bytes(89, output);
+			break;
 		case "item_name":
-			return;
+			pds$varint.serialize_bytes(9, output);
+			break;
 		case "rabbit_variant":
-			return;
+			pds$varint.serialize_bytes(90, output);
+			break;
 		case "pig_variant":
-			return;
+			pds$varint.serialize_bytes(91, output);
+			break;
 		case "cow_variant":
-			return;
+			pds$varint.serialize_bytes(92, output);
+			break;
 		case "chicken_variant":
-			return;
+			pds$varint.serialize_bytes(93, output);
+			break;
 		case "zombie_nautilus_variant":
-			return;
+			pds$varint.serialize_bytes(94, output);
+			break;
 		case "frog_variant":
-			return;
+			pds$varint.serialize_bytes(95, output);
+			break;
 		case "horse_variant":
-			return;
+			pds$varint.serialize_bytes(96, output);
+			break;
 		case "painting_variant":
-			return;
+			pds$varint.serialize_bytes(97, output);
+			break;
 		case "llama_variant":
-			return;
+			pds$varint.serialize_bytes(98, output);
+			break;
 		case "axolotl_variant":
-			return;
+			pds$varint.serialize_bytes(99, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "custom_data" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "custom_data" };
+		case 1:
+			return { kind: "max_stack_size" };
+		case 10:
+			return { kind: "item_model" };
+		case 100:
+			return { kind: "cat_variant" };
+		case 101:
+			return { kind: "cat_collar" };
+		case 102:
+			return { kind: "sheep_color" };
+		case 103:
+			return { kind: "shulker_color" };
+		case 11:
+			return { kind: "lore" };
+		case 12:
+			return { kind: "rarity" };
+		case 13:
+			return { kind: "enchantments" };
+		case 14:
+			return { kind: "can_place_on" };
+		case 15:
+			return { kind: "can_break" };
+		case 16:
+			return { kind: "attribute_modifiers" };
+		case 17:
+			return { kind: "custom_model_data" };
+		case 18:
+			return { kind: "tooltip_display" };
+		case 19:
+			return { kind: "repair_cost" };
+		case 2:
+			return { kind: "max_damage" };
+		case 20:
+			return { kind: "creative_slot_lock" };
+		case 21:
+			return { kind: "enchantment_glint_override" };
+		case 22:
+			return { kind: "intangible_projectile" };
+		case 23:
+			return { kind: "food" };
+		case 24:
+			return { kind: "consumable" };
+		case 25:
+			return { kind: "use_remainder" };
+		case 26:
+			return { kind: "use_cooldown" };
+		case 27:
+			return { kind: "damage_resistant" };
+		case 28:
+			return { kind: "tool" };
+		case 29:
+			return { kind: "weapon" };
+		case 3:
+			return { kind: "damage" };
+		case 30:
+			return { kind: "attack_range" };
+		case 31:
+			return { kind: "enchantable" };
+		case 32:
+			return { kind: "equippable" };
+		case 33:
+			return { kind: "repairable" };
+		case 34:
+			return { kind: "glider" };
+		case 35:
+			return { kind: "tooltip_style" };
+		case 36:
+			return { kind: "death_protection" };
+		case 37:
+			return { kind: "blocks_attacks" };
+		case 38:
+			return { kind: "piercing_weapon" };
+		case 39:
+			return { kind: "kinetic_weapon" };
+		case 4:
+			return { kind: "unbreakable" };
+		case 40:
+			return { kind: "swing_animation" };
+		case 41:
+			return { kind: "stored_enchantments" };
+		case 42:
+			return { kind: "dyed_color" };
+		case 43:
+			return { kind: "map_color" };
+		case 44:
+			return { kind: "map_id" };
+		case 45:
+			return { kind: "map_decorations" };
+		case 46:
+			return { kind: "map_post_processing" };
+		case 47:
+			return { kind: "charged_projectiles" };
+		case 48:
+			return { kind: "bundle_contents" };
+		case 49:
+			return { kind: "potion_contents" };
+		case 5:
+			return { kind: "use_effects" };
+		case 50:
+			return { kind: "potion_duration_scale" };
+		case 51:
+			return { kind: "suspicious_stew_effects" };
+		case 52:
+			return { kind: "writable_book_content" };
+		case 53:
+			return { kind: "written_book_content" };
+		case 54:
+			return { kind: "trim" };
+		case 55:
+			return { kind: "debug_stick_state" };
+		case 56:
+			return { kind: "entity_data" };
+		case 57:
+			return { kind: "bucket_entity_data" };
+		case 58:
+			return { kind: "block_entity_data" };
+		case 59:
+			return { kind: "instrument" };
+		case 6:
+			return { kind: "custom_name" };
+		case 60:
+			return { kind: "provides_trim_material" };
+		case 61:
+			return { kind: "ominous_bottle_amplifier" };
+		case 62:
+			return { kind: "jukebox_playable" };
+		case 63:
+			return { kind: "provides_banner_patterns" };
+		case 64:
+			return { kind: "recipes" };
+		case 65:
+			return { kind: "lodestone_tracker" };
+		case 66:
+			return { kind: "firework_explosion" };
+		case 67:
+			return { kind: "fireworks" };
+		case 68:
+			return { kind: "profile" };
+		case 69:
+			return { kind: "note_block_sound" };
+		case 7:
+			return { kind: "minimum_attack_charge" };
+		case 70:
+			return { kind: "banner_patterns" };
+		case 71:
+			return { kind: "base_color" };
+		case 72:
+			return { kind: "pot_decorations" };
+		case 73:
+			return { kind: "container" };
+		case 74:
+			return { kind: "block_state" };
+		case 75:
+			return { kind: "bees" };
+		case 76:
+			return { kind: "lock" };
+		case 77:
+			return { kind: "container_loot" };
+		case 78:
+			return { kind: "break_sound" };
+		case 79:
+			return { kind: "villager_variant" };
+		case 8:
+			return { kind: "damage_type" };
+		case 80:
+			return { kind: "wolf_variant" };
+		case 81:
+			return { kind: "wolf_sound_variant" };
+		case 82:
+			return { kind: "wolf_collar" };
+		case 83:
+			return { kind: "fox_variant" };
+		case 84:
+			return { kind: "salmon_size" };
+		case 85:
+			return { kind: "parrot_variant" };
+		case 86:
+			return { kind: "tropical_fish_pattern" };
+		case 87:
+			return { kind: "tropical_fish_base_color" };
+		case 88:
+			return { kind: "tropical_fish_pattern_color" };
+		case 89:
+			return { kind: "mooshroom_variant" };
+		case 9:
+			return { kind: "item_name" };
+		case 90:
+			return { kind: "rabbit_variant" };
+		case 91:
+			return { kind: "pig_variant" };
+		case 92:
+			return { kind: "cow_variant" };
+		case 93:
+			return { kind: "chicken_variant" };
+		case 94:
+			return { kind: "zombie_nautilus_variant" };
+		case 95:
+			return { kind: "frog_variant" };
+		case 96:
+			return { kind: "horse_variant" };
+		case 97:
+			return { kind: "painting_variant" };
+		case 98:
+			return { kind: "llama_variant" };
+		case 99:
+			return { kind: "axolotl_variant" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "max_stack_size" };
-	}
-	if (__tag === 10) {
-		return { kind: "item_model" };
-	}
-	if (__tag === 100) {
-		return { kind: "cat_variant" };
-	}
-	if (__tag === 101) {
-		return { kind: "cat_collar" };
-	}
-	if (__tag === 102) {
-		return { kind: "sheep_color" };
-	}
-	if (__tag === 103) {
-		return { kind: "shulker_color" };
-	}
-	if (__tag === 11) {
-		return { kind: "lore" };
-	}
-	if (__tag === 12) {
-		return { kind: "rarity" };
-	}
-	if (__tag === 13) {
-		return { kind: "enchantments" };
-	}
-	if (__tag === 14) {
-		return { kind: "can_place_on" };
-	}
-	if (__tag === 15) {
-		return { kind: "can_break" };
-	}
-	if (__tag === 16) {
-		return { kind: "attribute_modifiers" };
-	}
-	if (__tag === 17) {
-		return { kind: "custom_model_data" };
-	}
-	if (__tag === 18) {
-		return { kind: "tooltip_display" };
-	}
-	if (__tag === 19) {
-		return { kind: "repair_cost" };
-	}
-	if (__tag === 2) {
-		return { kind: "max_damage" };
-	}
-	if (__tag === 20) {
-		return { kind: "creative_slot_lock" };
-	}
-	if (__tag === 21) {
-		return { kind: "enchantment_glint_override" };
-	}
-	if (__tag === 22) {
-		return { kind: "intangible_projectile" };
-	}
-	if (__tag === 23) {
-		return { kind: "food" };
-	}
-	if (__tag === 24) {
-		return { kind: "consumable" };
-	}
-	if (__tag === 25) {
-		return { kind: "use_remainder" };
-	}
-	if (__tag === 26) {
-		return { kind: "use_cooldown" };
-	}
-	if (__tag === 27) {
-		return { kind: "damage_resistant" };
-	}
-	if (__tag === 28) {
-		return { kind: "tool" };
-	}
-	if (__tag === 29) {
-		return { kind: "weapon" };
-	}
-	if (__tag === 3) {
-		return { kind: "damage" };
-	}
-	if (__tag === 30) {
-		return { kind: "attack_range" };
-	}
-	if (__tag === 31) {
-		return { kind: "enchantable" };
-	}
-	if (__tag === 32) {
-		return { kind: "equippable" };
-	}
-	if (__tag === 33) {
-		return { kind: "repairable" };
-	}
-	if (__tag === 34) {
-		return { kind: "glider" };
-	}
-	if (__tag === 35) {
-		return { kind: "tooltip_style" };
-	}
-	if (__tag === 36) {
-		return { kind: "death_protection" };
-	}
-	if (__tag === 37) {
-		return { kind: "blocks_attacks" };
-	}
-	if (__tag === 38) {
-		return { kind: "piercing_weapon" };
-	}
-	if (__tag === 39) {
-		return { kind: "kinetic_weapon" };
-	}
-	if (__tag === 4) {
-		return { kind: "unbreakable" };
-	}
-	if (__tag === 40) {
-		return { kind: "swing_animation" };
-	}
-	if (__tag === 41) {
-		return { kind: "stored_enchantments" };
-	}
-	if (__tag === 42) {
-		return { kind: "dyed_color" };
-	}
-	if (__tag === 43) {
-		return { kind: "map_color" };
-	}
-	if (__tag === 44) {
-		return { kind: "map_id" };
-	}
-	if (__tag === 45) {
-		return { kind: "map_decorations" };
-	}
-	if (__tag === 46) {
-		return { kind: "map_post_processing" };
-	}
-	if (__tag === 47) {
-		return { kind: "charged_projectiles" };
-	}
-	if (__tag === 48) {
-		return { kind: "bundle_contents" };
-	}
-	if (__tag === 49) {
-		return { kind: "potion_contents" };
-	}
-	if (__tag === 5) {
-		return { kind: "use_effects" };
-	}
-	if (__tag === 50) {
-		return { kind: "potion_duration_scale" };
-	}
-	if (__tag === 51) {
-		return { kind: "suspicious_stew_effects" };
-	}
-	if (__tag === 52) {
-		return { kind: "writable_book_content" };
-	}
-	if (__tag === 53) {
-		return { kind: "written_book_content" };
-	}
-	if (__tag === 54) {
-		return { kind: "trim" };
-	}
-	if (__tag === 55) {
-		return { kind: "debug_stick_state" };
-	}
-	if (__tag === 56) {
-		return { kind: "entity_data" };
-	}
-	if (__tag === 57) {
-		return { kind: "bucket_entity_data" };
-	}
-	if (__tag === 58) {
-		return { kind: "block_entity_data" };
-	}
-	if (__tag === 59) {
-		return { kind: "instrument" };
-	}
-	if (__tag === 6) {
-		return { kind: "custom_name" };
-	}
-	if (__tag === 60) {
-		return { kind: "provides_trim_material" };
-	}
-	if (__tag === 61) {
-		return { kind: "ominous_bottle_amplifier" };
-	}
-	if (__tag === 62) {
-		return { kind: "jukebox_playable" };
-	}
-	if (__tag === 63) {
-		return { kind: "provides_banner_patterns" };
-	}
-	if (__tag === 64) {
-		return { kind: "recipes" };
-	}
-	if (__tag === 65) {
-		return { kind: "lodestone_tracker" };
-	}
-	if (__tag === 66) {
-		return { kind: "firework_explosion" };
-	}
-	if (__tag === 67) {
-		return { kind: "fireworks" };
-	}
-	if (__tag === 68) {
-		return { kind: "profile" };
-	}
-	if (__tag === 69) {
-		return { kind: "note_block_sound" };
-	}
-	if (__tag === 7) {
-		return { kind: "minimum_attack_charge" };
-	}
-	if (__tag === 70) {
-		return { kind: "banner_patterns" };
-	}
-	if (__tag === 71) {
-		return { kind: "base_color" };
-	}
-	if (__tag === 72) {
-		return { kind: "pot_decorations" };
-	}
-	if (__tag === 73) {
-		return { kind: "container" };
-	}
-	if (__tag === 74) {
-		return { kind: "block_state" };
-	}
-	if (__tag === 75) {
-		return { kind: "bees" };
-	}
-	if (__tag === 76) {
-		return { kind: "lock" };
-	}
-	if (__tag === 77) {
-		return { kind: "container_loot" };
-	}
-	if (__tag === 78) {
-		return { kind: "break_sound" };
-	}
-	if (__tag === 79) {
-		return { kind: "villager_variant" };
-	}
-	if (__tag === 8) {
-		return { kind: "damage_type" };
-	}
-	if (__tag === 80) {
-		return { kind: "wolf_variant" };
-	}
-	if (__tag === 81) {
-		return { kind: "wolf_sound_variant" };
-	}
-	if (__tag === 82) {
-		return { kind: "wolf_collar" };
-	}
-	if (__tag === 83) {
-		return { kind: "fox_variant" };
-	}
-	if (__tag === 84) {
-		return { kind: "salmon_size" };
-	}
-	if (__tag === 85) {
-		return { kind: "parrot_variant" };
-	}
-	if (__tag === 86) {
-		return { kind: "tropical_fish_pattern" };
-	}
-	if (__tag === 87) {
-		return { kind: "tropical_fish_base_color" };
-	}
-	if (__tag === 88) {
-		return { kind: "tropical_fish_pattern_color" };
-	}
-	if (__tag === 89) {
-		return { kind: "mooshroom_variant" };
-	}
-	if (__tag === 9) {
-		return { kind: "item_name" };
-	}
-	if (__tag === 90) {
-		return { kind: "rabbit_variant" };
-	}
-	if (__tag === 91) {
-		return { kind: "pig_variant" };
-	}
-	if (__tag === 92) {
-		return { kind: "cow_variant" };
-	}
-	if (__tag === 93) {
-		return { kind: "chicken_variant" };
-	}
-	if (__tag === 94) {
-		return { kind: "zombie_nautilus_variant" };
-	}
-	if (__tag === 95) {
-		return { kind: "frog_variant" };
-	}
-	if (__tag === 96) {
-		return { kind: "horse_variant" };
-	}
-	if (__tag === 97) {
-		return { kind: "painting_variant" };
-	}
-	if (__tag === 98) {
-		return { kind: "llama_variant" };
-	}
-	if (__tag === 99) {
-		return { kind: "axolotl_variant" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "custom_data":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "max_stack_size":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "item_model":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "cat_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "cat_collar":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "sheep_color":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "shulker_color":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "lore":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "rarity":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "enchantments":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "can_place_on":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "can_break":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "attribute_modifiers":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "custom_model_data":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "tooltip_display":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "repair_cost":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "max_damage":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "creative_slot_lock":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "enchantment_glint_override":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "intangible_projectile":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "food":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "consumable":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "use_remainder":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "use_cooldown":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "damage_resistant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "tool":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "weapon":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "damage":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "attack_range":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "enchantable":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "equippable":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "repairable":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "glider":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "tooltip_style":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "death_protection":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "blocks_attacks":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "piercing_weapon":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "kinetic_weapon":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "unbreakable":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "swing_animation":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "stored_enchantments":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "dyed_color":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "map_color":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "map_id":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "map_decorations":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "map_post_processing":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "charged_projectiles":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "bundle_contents":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "potion_contents":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "use_effects":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "potion_duration_scale":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "suspicious_stew_effects":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "writable_book_content":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "written_book_content":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "trim":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "debug_stick_state":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "entity_data":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "bucket_entity_data":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "block_entity_data":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "instrument":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "custom_name":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "provides_trim_material":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "ominous_bottle_amplifier":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "jukebox_playable":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "provides_banner_patterns":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "recipes":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "lodestone_tracker":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "firework_explosion":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "fireworks":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "profile":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "note_block_sound":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minimum_attack_charge":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "banner_patterns":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "base_color":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "pot_decorations":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "container":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "block_state":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "bees":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "lock":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "container_loot":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "break_sound":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "villager_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "damage_type":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "wolf_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "wolf_sound_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "wolf_collar":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "fox_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "salmon_size":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "parrot_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "tropical_fish_pattern":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "tropical_fish_base_color":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "tropical_fish_pattern_color":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "mooshroom_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "item_name":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "rabbit_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "pig_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "cow_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "chicken_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "zombie_nautilus_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "frog_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "horse_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "painting_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "llama_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "axolotl_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

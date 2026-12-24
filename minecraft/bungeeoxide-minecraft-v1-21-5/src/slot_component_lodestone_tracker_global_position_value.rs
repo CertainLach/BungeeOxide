@@ -8,30 +8,29 @@ pub struct SlotComponentLodestoneTrackerGlobalPositionValue {
 	pub position: ::bungeeoxide_minecraft_v1_14::Position,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(9, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.dimension, output)?;
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.position, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.dimension, output)?;
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.position, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_dimension = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_position = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let dimension = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let position = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
 	Ok(Ty {
-		dimension: f_dimension,
-		position: f_position,
+		dimension,
+		position,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	9 + _0.dimension.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	9 + value.dimension.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.dimension)
-		+ ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.position)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.dimension)
 }
 
 pub use self::{

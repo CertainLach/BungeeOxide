@@ -35,9 +35,9 @@ export type Ty =
 	| { kind: "intArray"; value: Array<Int32Array> }
 	| { kind: "longArray"; value: Array<BigInt64Array> };
 
-export function assert_tag(_0: Ty, __tag: pds$u8.Ty): void {
+export function assert_tag(value: Ty, __tag: pds$u8.Ty): void {
 	let ok = true;
-	switch (_0.kind) {
+	switch (value.kind) {
 		case "end":
 			ok = __tag === 0;
 			break;
@@ -83,8 +83,8 @@ export function assert_tag(_0: Ty, __tag: pds$u8.Ty): void {
 	}
 }
 
-export function virtual_tag(_0: Ty): pds$u8.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$u8.Ty {
+	switch (value.kind) {
 		case "end":
 			return 0;
 		case "byte":
@@ -114,158 +114,153 @@ export function virtual_tag(_0: Ty): pds$u8.Ty {
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "end":
-			pds$i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$i32be.serialize_bytes(value.value, output);
+			break;
 		case "byte":
-			pds$i8_array_inline_i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$i8_array_inline_i32be.serialize_bytes(value.value, output);
+			break;
 		case "short":
-			pds$i16be_array_inline_i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$i16be_array_inline_i32be.serialize_bytes(value.value, output);
+			break;
 		case "int":
-			pds$i32be_array_inline_i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$i32be_array_inline_i32be.serialize_bytes(value.value, output);
+			break;
 		case "long":
-			pds$i64be_array_inline_i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$i64be_array_inline_i32be.serialize_bytes(value.value, output);
+			break;
 		case "float":
-			pds$f32be_array_inline_i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$f32be_array_inline_i32be.serialize_bytes(value.value, output);
+			break;
 		case "double":
-			pds$f64be_array_inline_i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$f64be_array_inline_i32be.serialize_bytes(value.value, output);
+			break;
 		case "byteArray":
-			pds$i8_array_inline_i32be_array_inline_i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$i8_array_inline_i32be_array_inline_i32be.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "string":
-			pds$string_array_inline_i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$string_array_inline_i32be.serialize_bytes(value.value, output);
+			break;
 		case "list":
-			pds$List_array_inline_i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$List_array_inline_i32be.serialize_bytes(value.value, output);
+			break;
 		case "compound":
-			pds$Compound_array_inline_i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$Compound_array_inline_i32be.serialize_bytes(value.value, output);
+			break;
 		case "intArray":
-			pds$i32be_array_inline_i32be_array_inline_i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$i32be_array_inline_i32be_array_inline_i32be.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "longArray":
-			pds$i64be_array_inline_i32be_array_inline_i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$i64be_array_inline_i32be_array_inline_i32be.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input, a_type: pds$u8.Ty): Ty {
-	const __tag = a_type;
-	if (__tag === 0) {
-		return { kind: "end", value: pds$i32be.deserialize_bytes(input) };
+	switch (a_type) {
+		case 0:
+			return { kind: "end", value: pds$i32be.deserialize_bytes(input) };
+		case 1:
+			return { kind: "byte", value: pds$i8_array_inline_i32be.deserialize_bytes(input) };
+		case 2:
+			return {
+				kind: "short",
+				value: pds$i16be_array_inline_i32be.deserialize_bytes(input),
+			};
+		case 3:
+			return {
+				kind: "int",
+				value: pds$i32be_array_inline_i32be.deserialize_bytes(input),
+			};
+		case 4:
+			return {
+				kind: "long",
+				value: pds$i64be_array_inline_i32be.deserialize_bytes(input),
+			};
+		case 5:
+			return {
+				kind: "float",
+				value: pds$f32be_array_inline_i32be.deserialize_bytes(input),
+			};
+		case 6:
+			return {
+				kind: "double",
+				value: pds$f64be_array_inline_i32be.deserialize_bytes(input),
+			};
+		case 7:
+			return {
+				kind: "byteArray",
+				value: pds$i8_array_inline_i32be_array_inline_i32be.deserialize_bytes(input),
+			};
+		case 8:
+			return {
+				kind: "string",
+				value: pds$string_array_inline_i32be.deserialize_bytes(input),
+			};
+		case 9:
+			return {
+				kind: "list",
+				value: pds$List_array_inline_i32be.deserialize_bytes(input),
+			};
+		case 10:
+			return {
+				kind: "compound",
+				value: pds$Compound_array_inline_i32be.deserialize_bytes(input),
+			};
+		case 11:
+			return {
+				kind: "intArray",
+				value: pds$i32be_array_inline_i32be_array_inline_i32be.deserialize_bytes(input),
+			};
+		case 12:
+			return {
+				kind: "longArray",
+				value: pds$i64be_array_inline_i32be_array_inline_i32be.deserialize_bytes(input),
+			};
+		default:
+			throw new errors.NoArmMatched.Error();
 	}
-	if (__tag === 1) {
-		return {
-			kind: "byte",
-			value: pds$i8_array_inline_i32be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 2) {
-		return {
-			kind: "short",
-			value: pds$i16be_array_inline_i32be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 3) {
-		return {
-			kind: "int",
-			value: pds$i32be_array_inline_i32be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 4) {
-		return {
-			kind: "long",
-			value: pds$i64be_array_inline_i32be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 5) {
-		return {
-			kind: "float",
-			value: pds$f32be_array_inline_i32be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 6) {
-		return {
-			kind: "double",
-			value: pds$f64be_array_inline_i32be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 7) {
-		return {
-			kind: "byteArray",
-			value: pds$i8_array_inline_i32be_array_inline_i32be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 8) {
-		return {
-			kind: "string",
-			value: pds$string_array_inline_i32be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 9) {
-		return {
-			kind: "list",
-			value: pds$List_array_inline_i32be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 10) {
-		return {
-			kind: "compound",
-			value: pds$Compound_array_inline_i32be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 11) {
-		return {
-			kind: "intArray",
-			value: pds$i32be_array_inline_i32be_array_inline_i32be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 12) {
-		return {
-			kind: "longArray",
-			value: pds$i64be_array_inline_i32be_array_inline_i32be.deserialize_bytes(input),
-		};
-	}
-	throw new errors.NoArmMatched.Error();
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "end":
-			return pds$i32be.size_of_bytes(_0.value);
+			return 4;
 		case "byte":
-			return pds$i8_array_inline_i32be.size_of_bytes(_0.value);
+			return pds$i8_array_inline_i32be.size_of_bytes(value.value);
 		case "short":
-			return pds$i16be_array_inline_i32be.size_of_bytes(_0.value);
+			return pds$i16be_array_inline_i32be.size_of_bytes(value.value);
 		case "int":
-			return pds$i32be_array_inline_i32be.size_of_bytes(_0.value);
+			return pds$i32be_array_inline_i32be.size_of_bytes(value.value);
 		case "long":
-			return pds$i64be_array_inline_i32be.size_of_bytes(_0.value);
+			return pds$i64be_array_inline_i32be.size_of_bytes(value.value);
 		case "float":
-			return pds$f32be_array_inline_i32be.size_of_bytes(_0.value);
+			return pds$f32be_array_inline_i32be.size_of_bytes(value.value);
 		case "double":
-			return pds$f64be_array_inline_i32be.size_of_bytes(_0.value);
+			return pds$f64be_array_inline_i32be.size_of_bytes(value.value);
 		case "byteArray":
-			return pds$i8_array_inline_i32be_array_inline_i32be.size_of_bytes(_0.value);
+			return pds$i8_array_inline_i32be_array_inline_i32be.size_of_bytes(value.value);
 		case "string":
-			return pds$string_array_inline_i32be.size_of_bytes(_0.value);
+			return pds$string_array_inline_i32be.size_of_bytes(value.value);
 		case "list":
-			return pds$List_array_inline_i32be.size_of_bytes(_0.value);
+			return pds$List_array_inline_i32be.size_of_bytes(value.value);
 		case "compound":
-			return pds$Compound_array_inline_i32be.size_of_bytes(_0.value);
+			return pds$Compound_array_inline_i32be.size_of_bytes(value.value);
 		case "intArray":
-			return pds$i32be_array_inline_i32be_array_inline_i32be.size_of_bytes(_0.value);
+			return pds$i32be_array_inline_i32be_array_inline_i32be.size_of_bytes(value.value);
 		case "longArray":
-			return pds$i64be_array_inline_i32be_array_inline_i32be.size_of_bytes(_0.value);
+			return pds$i64be_array_inline_i32be_array_inline_i32be.size_of_bytes(value.value);
 	}
 }
 

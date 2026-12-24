@@ -11,26 +11,28 @@ export type Ty = {
 	jumpBoost: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
 	pds$play$toServer$packet_entity_action_actionId.serialize_bytes(
-		_0.actionId,
+		value.actionId,
 		output,
 	);
-	pds$varint.serialize_bytes(_0.jumpBoost, output);
+	pds$varint.serialize_bytes(value.jumpBoost, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_actionId = pds$play$toServer$packet_entity_action_actionId.deserialize_bytes(input);
-	const f_jumpBoost = pds$varint.deserialize_bytes(input);
-	return { entityId: f_entityId, actionId: f_actionId, jumpBoost: f_jumpBoost };
+	const entityId = pds$varint.deserialize_bytes(input);
+	const actionId = pds$play$toServer$packet_entity_action_actionId.deserialize_bytes(input);
+	const jumpBoost = pds$varint.deserialize_bytes(input);
+	return { entityId, actionId, jumpBoost };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
-		pds$play$toServer$packet_entity_action_actionId.size_of_bytes(_0.actionId) +
-		pds$varint.size_of_bytes(_0.jumpBoost);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.entityId) +
+		pds$play$toServer$packet_entity_action_actionId.size_of_bytes(
+			value.actionId,
+		) +
+		pds$varint.size_of_bytes(value.jumpBoost);
 }
 
 export {

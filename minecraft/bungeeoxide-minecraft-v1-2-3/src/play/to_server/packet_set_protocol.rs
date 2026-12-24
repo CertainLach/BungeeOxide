@@ -7,26 +7,24 @@ pub struct PacketSetProtocol {
 	pub username_and_host: ::bungeeoxide_minecraft_root::String16,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.username_and_host, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.username_and_host, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(2)?;
-	let f_usernameAndHost = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
 	Ok(Ty {
-		username_and_host: f_usernameAndHost,
+		username_and_host: ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.username_and_host.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.username_and_host.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.username_and_host)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.username_and_host)
 }
 
 pub use self::{

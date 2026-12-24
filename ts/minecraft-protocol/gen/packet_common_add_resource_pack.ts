@@ -16,35 +16,28 @@ export type Ty = {
 	promptMessage: pds$anonymousNbt.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$UUID.serialize_bytes(_0.uuid, output);
-	pds$pstring_varint.serialize_bytes(_0.url, output);
-	pds$pstring_varint.serialize_bytes(_0.hash, output);
-	pds$bool.serialize_bytes(_0.forced, output);
-	pds$anonymousNbt_option.serialize_bytes(_0.promptMessage, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$UUID.serialize_bytes(value.uuid, output);
+	pds$pstring_varint.serialize_bytes(value.url, output);
+	pds$pstring_varint.serialize_bytes(value.hash, output);
+	pds$bool.serialize_bytes(value.forced, output);
+	pds$anonymousNbt_option.serialize_bytes(value.promptMessage, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_uuid = pds$UUID.deserialize_bytes(input);
-	const f_url = pds$pstring_varint.deserialize_bytes(input);
-	const f_hash = pds$pstring_varint.deserialize_bytes(input);
-	const f_forced = pds$bool.deserialize_bytes(input);
-	const f_promptMessage = pds$anonymousNbt_option.deserialize_bytes(input);
-	return {
-		uuid: f_uuid,
-		url: f_url,
-		hash: f_hash,
-		forced: f_forced,
-		promptMessage: f_promptMessage,
-	};
+	const uuid = pds$UUID.deserialize_bytes(input);
+	const url = pds$pstring_varint.deserialize_bytes(input);
+	const hash = pds$pstring_varint.deserialize_bytes(input);
+	const forced = pds$bool.deserialize_bytes(input);
+	const promptMessage = pds$anonymousNbt_option.deserialize_bytes(input);
+	return { uuid, url, hash, forced, promptMessage };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$UUID.size_of_bytes(_0.uuid) +
-		pds$pstring_varint.size_of_bytes(_0.url) +
-		pds$pstring_varint.size_of_bytes(_0.hash) +
-		pds$bool.size_of_bytes(_0.forced) +
-		pds$anonymousNbt_option.size_of_bytes(_0.promptMessage);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$UUID.size_of_bytes(value.uuid) +
+		pds$pstring_varint.size_of_bytes(value.url) +
+		pds$pstring_varint.size_of_bytes(value.hash) +
+		pds$anonymousNbt_option.size_of_bytes(value.promptMessage);
 }
 
 export {

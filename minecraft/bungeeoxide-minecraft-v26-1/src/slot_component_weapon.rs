@@ -8,27 +8,29 @@ pub struct SlotComponentWeapon {
 	pub disable_blocking_for_seconds: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(5);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_damage_per_attack, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.disable_blocking_for_seconds, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.item_damage_per_attack, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(
+		&value.disable_blocking_for_seconds,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_itemDamagePerAttack = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_disableBlockingForSeconds =
+	let item_damage_per_attack = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let disable_blocking_for_seconds =
 		::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
-		item_damage_per_attack: f_itemDamagePerAttack,
-		disable_blocking_for_seconds: f_disableBlockingForSeconds,
+		item_damage_per_attack,
+		disable_blocking_for_seconds,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.item_damage_per_attack)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.disable_blocking_for_seconds)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.item_damage_per_attack)
 }
 
 pub use self::{

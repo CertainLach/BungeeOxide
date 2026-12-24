@@ -10,31 +10,31 @@ pub struct PacketTabComplete<'i> {
 	pub matches: super::PacketTabCompleteMatchesValueArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTabComplete) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketTabComplete) -> Ty<'i> {
 	Ty {
-		transaction_id: ::core::clone::Clone::clone(&_0.transaction_id),
-		start: ::core::clone::Clone::clone(&_0.start),
-		length: ::core::clone::Clone::clone(&_0.length),
-		matches: super::packet_tab_complete_matches_value_array_inline_varint::view(&_0.matches),
+		transaction_id: ::core::clone::Clone::clone(&value.transaction_id),
+		start: ::core::clone::Clone::clone(&value.start),
+		length: ::core::clone::Clone::clone(&value.length),
+		matches: super::packet_tab_complete_matches_value_array_inline_varint::view(&value.matches),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketTabComplete) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketTabComplete) -> Ty<'i> {
 	Ty {
-		transaction_id: ::core::clone::Clone::clone(&mut _0.transaction_id),
-		start: ::core::clone::Clone::clone(&mut _0.start),
-		length: ::core::clone::Clone::clone(&mut _0.length),
-		matches: super::packet_tab_complete_matches_value_array_inline_varint::into_view(&mut _0.matches),
+		transaction_id: ::core::clone::Clone::clone(&mut value.transaction_id),
+		start: ::core::clone::Clone::clone(&mut value.start),
+		length: ::core::clone::Clone::clone(&mut value.length),
+		matches: super::packet_tab_complete_matches_value_array_inline_varint::into_view(&mut value.matches),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.transaction_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.start, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.length, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.transaction_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.start, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.length, output)?;
 	super::packet_tab_complete_matches_value_array_inline_varint::serialize_bytes(
-		&_0.matches,
+		&value.matches,
 		output,
 	)?;
 	Ok(())
@@ -42,28 +42,28 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(4)?;
-	let f_transactionId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_start = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_length = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_matches =
+	let transaction_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let start = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let length = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let matches =
 		super::packet_tab_complete_matches_value_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		transaction_id: f_transactionId,
-		start: f_start,
-		length: f_length,
-		matches: f_matches,
+		transaction_id,
+		start,
+		length,
+		matches,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	4 + _0.matches.len() * 2
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	4 + value.matches.len() * 2
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.transaction_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.start)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.length)
-		+ super::packet_tab_complete_matches_value_array_inline_varint::size_of_bytes(&_0.matches)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.transaction_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.start)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.length)
+		+ super::packet_tab_complete_matches_value_array_inline_varint::size_of_bytes(&value.matches)
 }
 
 pub use self::{

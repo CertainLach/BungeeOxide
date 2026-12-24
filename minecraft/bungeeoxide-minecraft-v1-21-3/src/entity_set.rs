@@ -8,48 +8,55 @@ pub enum EntitySet {
 	Ids(Vec<::bungeeoxide_minecraft_v1_14::EntityType>),
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::Named(v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
-			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)
-		}
-		Ty::Ids(ids) => {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Ids(v) => {
 			::bungeeoxide_minecraft_root::varint::serialize_bytes(
-				&(ids.len() + 1).try_into().map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
+				&::bungeeoxide_minecraft_root::Varint::try_from(v.len() + 1).map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
 				output,
 			)?;
-			for id in ids.iter() {
+			for id in v.iter() {
 				::bungeeoxide_minecraft_v1_14::entity_type::serialize_bytes(id, output)?;
 			}
-			Ok(())
+		}
+		Ty::Named(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)?;
 		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let n: usize = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?
-		.try_into()
-		.map_err(|_| Error::from(InvalidLength {}))?;
-	Ok(if n == 0 {
+	input.expect(1)?;
+	let n_raw = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	if n_raw < 0 {
+		return Err(Error::from(InvalidLength {}).into());
+	}
+	Ok(if n_raw == 0 {
 		Ty::Named(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?)
 	} else {
-		Ty::Ids(input.list(n - 1, 1, ::bungeeoxide_minecraft_v1_14::entity_type::deserialize_bytes)?)
+		let mut ids = Vec::new();
+		for _ in 0..usize::try_from((n_raw as i64) - 1).map_err(|_| Error::from(InvalidLength {}))? {
+			ids.push(::bungeeoxide_minecraft_v1_14::entity_type::deserialize_bytes(input)?);
+		}
+		Ty::Ids(ids)
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Named(v) => 1 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v),
-		Ty::Ids(ids) => {
-			let mut n = ::bungeeoxide_minecraft_root::varint::size_of_bytes(
-				&(ids.len() + 1).try_into().unwrap_or_default(),
-			);
-			for id in ids.iter() {
-				n += ::bungeeoxide_minecraft_v1_14::entity_type::size_of_bytes(id);
-			}
-			n
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Ids(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(
+			&::bungeeoxide_minecraft_root::Varint::try_from(v.len() + 1).unwrap_or_default(),
+		)
+			+ v.iter()
+				.map(|id| ::bungeeoxide_minecraft_v1_14::entity_type::size_of_bytes(id))
+				.sum::<usize>()
+		,
+		Ty::Named(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(&0)
+			+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v)
+		,
 	}
 }
 

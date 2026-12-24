@@ -13,54 +13,48 @@ pub struct PacketPlayerInput {
 	pub sprint: ::bungeeoxide_minecraft_root::Bool,
 }
 
-fn pack(_0: &Ty) -> u64 {
-	let mut acc: u64 = 0;
-	if _0.forward {
-		acc |= 0x1;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	let mut acc: u8 = 0;
+	if value.forward {
+		acc |= 1;
 	}
-	if _0.backward {
-		acc |= 0x2;
+	if value.backward {
+		acc |= 2;
 	}
-	if _0.left {
-		acc |= 0x4;
+	if value.left {
+		acc |= 4;
 	}
-	if _0.right {
-		acc |= 0x8;
+	if value.right {
+		acc |= 8;
 	}
-	if _0.jump {
-		acc |= 0x10;
+	if value.jump {
+		acc |= 16;
 	}
-	if _0.shift {
-		acc |= 0x20;
+	if value.shift {
+		acc |= 32;
 	}
-	if _0.sprint {
-		acc |= 0x40;
+	if value.sprint {
+		acc |= 64;
 	}
-	acc
-}
-
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(
-		&(pack(_0) as ::bungeeoxide_minecraft_root::U8),
-		output,
-	)
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&acc, output)?;
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let acc = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)? as u64;
+	let raw = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	Ok(Ty {
-		forward: acc & 0x1 != 0,
-		backward: acc & 0x2 != 0,
-		left: acc & 0x4 != 0,
-		right: acc & 0x8 != 0,
-		jump: acc & 0x10 != 0,
-		shift: acc & 0x20 != 0,
-		sprint: acc & 0x40 != 0,
+		forward: raw & 0x1 != 0,
+		backward: raw & 0x2 != 0,
+		left: raw & 0x4 != 0,
+		right: raw & 0x8 != 0,
+		jump: raw & 0x10 != 0,
+		shift: raw & 0x20 != 0,
+		sprint: raw & 0x40 != 0,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&(pack(_0) as ::bungeeoxide_minecraft_root::U8))
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	1
 }
 
 pub use self::{

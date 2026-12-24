@@ -9,30 +9,30 @@ pub struct PacketStatisticsValue {
 	pub value: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(3);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.category_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.statistic_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.value, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.category_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.statistic_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_categoryId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_statisticId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_value = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let category_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let statistic_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let value = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		category_id: f_categoryId,
-		statistic_id: f_statisticId,
-		value: f_value,
+		category_id,
+		statistic_id,
+		value,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.category_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.statistic_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.value)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.category_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.statistic_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.value)
 }
 
 pub use self::{

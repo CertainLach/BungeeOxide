@@ -9,30 +9,30 @@ pub struct PacketOpenWindow {
 	pub window_title: ::bungeeoxide_minecraft_root::AnonymousNbt,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(3);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.inventory_type, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.window_title, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.window_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.inventory_type, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.window_title, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_inventoryType = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_windowTitle = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let window_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let inventory_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let window_title = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		window_id: f_windowId,
-		inventory_type: f_inventoryType,
-		window_title: f_windowTitle,
+		window_id,
+		inventory_type,
+		window_title,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.inventory_type)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.window_title)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.window_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.inventory_type)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.window_title)
 }
 
 pub use self::{

@@ -8,44 +8,44 @@ pub struct PacketCraftRecipeResponse<'i> {
 	pub recipe_display: super::RecipeDisplay<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketCraftRecipeResponse) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketCraftRecipeResponse) -> Ty<'i> {
 	Ty {
-		window_id: ::core::clone::Clone::clone(&_0.window_id),
-		recipe_display: super::recipe_display::view(&_0.recipe_display),
+		window_id: ::core::clone::Clone::clone(&value.window_id),
+		recipe_display: super::recipe_display::view(&value.recipe_display),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketCraftRecipeResponse) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketCraftRecipeResponse) -> Ty<'i> {
 	Ty {
-		window_id: ::core::clone::Clone::clone(&mut _0.window_id),
-		recipe_display: super::recipe_display::into_view(&mut _0.recipe_display),
+		window_id: ::core::clone::Clone::clone(&mut value.window_id),
+		recipe_display: super::recipe_display::into_view(&mut value.recipe_display),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.window_id, output)?;
-	super::recipe_display::serialize_bytes(&_0.recipe_display, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.window_id, output)?;
+	super::recipe_display::serialize_bytes(&value.recipe_display, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_recipeDisplay = super::recipe_display::deserialize_bytes(input)?;
+	let window_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let recipe_display = super::recipe_display::deserialize_bytes(input)?;
 	Ok(Ty {
-		window_id: f_windowId,
-		recipe_display: f_recipeDisplay,
+		window_id,
+		recipe_display,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	1 + super::recipe_display::estimate_bytes(&_0.recipe_display)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + super::recipe_display::estimate_bytes(&value.recipe_display)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.window_id)
-		+ super::recipe_display::size_of_bytes(&_0.recipe_display)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.window_id)
+		+ super::recipe_display::size_of_bytes(&value.recipe_display)
 }
 
 pub use self::{

@@ -8,30 +8,27 @@ pub struct PacketStopSoundV3 {
 	pub sound: String,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.source, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.sound, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.source, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.sound, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_source = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_sound = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		source: f_source,
-		sound: f_sound,
-	})
+	let source = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let sound = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	Ok(Ty { source, sound })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.sound.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.sound.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.source)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.sound)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.source)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.sound)
 }
 
 pub use self::{

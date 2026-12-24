@@ -10,20 +10,19 @@ export type Ty = {
 	entityEyeHeight: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
-	pds$f32be.serialize_bytes(_0.entityEyeHeight, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
+	pds$f32be.serialize_bytes(value.entityEyeHeight, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_entityEyeHeight = pds$f32be.deserialize_bytes(input);
-	return { entityId: f_entityId, entityEyeHeight: f_entityEyeHeight };
+	const entityId = pds$varint.deserialize_bytes(input);
+	const entityEyeHeight = pds$f32be.deserialize_bytes(input);
+	return { entityId, entityEyeHeight };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
-		pds$f32be.size_of_bytes(_0.entityEyeHeight);
+export function size_of_bytes(value: Ty): number {
+	return 4 + pds$varint.size_of_bytes(value.entityId);
 }
 
 export {

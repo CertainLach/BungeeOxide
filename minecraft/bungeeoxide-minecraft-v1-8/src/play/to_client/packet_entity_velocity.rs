@@ -8,26 +8,34 @@ pub struct PacketEntityVelocity {
 	pub velocity: ::bungeeoxide_minecraft_v1_0_1::Vec3i16,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(7);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_v1_0_1::vec3i16::serialize_bytes(&_0.velocity, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	output.fixed::<6>(|fixed| {
+		fixed.be(value.velocity.x);
+		fixed.be(value.velocity.y);
+		fixed.be(value.velocity.z);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(7)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_velocity = ::bungeeoxide_minecraft_v1_0_1::vec3i16::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<6>()?;
+	let velocity = ::bungeeoxide_minecraft_v1_0_1::Vec3i16 {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
 	Ok(Ty {
-		entity_id: f_entityId,
-		velocity: f_velocity,
+		entity_id,
+		velocity,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_v1_0_1::vec3i16::size_of_bytes(&_0.velocity)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	6 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
 }
 
 pub use self::{

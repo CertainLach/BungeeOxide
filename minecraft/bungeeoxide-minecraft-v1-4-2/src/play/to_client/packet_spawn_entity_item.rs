@@ -14,54 +14,50 @@ pub struct PacketSpawnEntityItem {
 	pub velocity_z: ::bungeeoxide_minecraft_root::I8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(21, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_v1_3_2::slot::serialize_bytes(&_0.item, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.velocity_x, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.velocity_y, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.velocity_z, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(21, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_v1_3_2::slot::serialize_bytes(&value.item, output)?;
+	output.fixed::<15>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+		fixed.be(value.velocity_x);
+		fixed.be(value.velocity_y);
+		fixed.be(value.velocity_z);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(21)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_item = ::bungeeoxide_minecraft_v1_3_2::slot::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_velocityX = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_velocityY = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_velocityZ = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let item = ::bungeeoxide_minecraft_v1_3_2::slot::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<15>()?;
+	let x = fixed.be::<i32>();
+	let y = fixed.be::<i32>();
+	let z = fixed.be::<i32>();
+	let velocity_x = fixed.be::<i8>();
+	let velocity_y = fixed.be::<i8>();
+	let velocity_z = fixed.be::<i8>();
 	Ok(Ty {
-		entity_id: f_entityId,
-		item: f_item,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		velocity_x: f_velocityX,
-		velocity_y: f_velocityY,
-		velocity_z: f_velocityZ,
+		entity_id,
+		item,
+		x,
+		y,
+		z,
+		velocity_x,
+		velocity_y,
+		velocity_z,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	19 + ::bungeeoxide_minecraft_v1_3_2::slot::estimate_bytes(&_0.item)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	19 + ::bungeeoxide_minecraft_v1_3_2::slot::estimate_bytes(&value.item)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_v1_3_2::slot::size_of_bytes(&_0.item)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.velocity_x)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.velocity_y)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.velocity_z)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	19 + ::bungeeoxide_minecraft_v1_3_2::slot::size_of_bytes(&value.item)
 }
 
 pub use self::{

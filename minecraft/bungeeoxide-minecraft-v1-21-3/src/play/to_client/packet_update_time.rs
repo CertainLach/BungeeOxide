@@ -9,30 +9,29 @@ pub struct PacketUpdateTime {
 	pub tick_day_time: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(17);
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.age, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.time, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.tick_day_time, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<17>(|fixed| {
+		fixed.be(value.age);
+		fixed.be(value.time);
+		fixed.bool(value.tick_day_time);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(17)?;
-	let f_age = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_time = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_tickDayTime = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<17>()?;
+	let age = fixed.be::<i64>();
+	let time = fixed.be::<i64>();
+	let tick_day_time = fixed.bool();
 	Ok(Ty {
-		age: f_age,
-		time: f_time,
-		tick_day_time: f_tickDayTime,
+		age,
+		time,
+		tick_day_time,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.age)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.time)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.tick_day_time)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	17
 }
 
 pub use self::{

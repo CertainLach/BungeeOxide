@@ -8,26 +8,26 @@ pub struct PacketNbtQueryResponse {
 	pub nbt: ::bungeeoxide_minecraft_root::OptionalNbt,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.transaction_id, output)?;
-	::bungeeoxide_minecraft_root::optional_nbt::serialize_bytes(&_0.nbt, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.transaction_id, output)?;
+	::bungeeoxide_minecraft_root::optional_nbt::serialize_bytes(&value.nbt, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_transactionId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_nbt = ::bungeeoxide_minecraft_root::optional_nbt::deserialize_bytes(input)?;
+	let transaction_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let nbt = ::bungeeoxide_minecraft_root::optional_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		transaction_id: f_transactionId,
-		nbt: f_nbt,
+		transaction_id,
+		nbt,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.transaction_id)
-		+ ::bungeeoxide_minecraft_root::optional_nbt::size_of_bytes(&_0.nbt)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.transaction_id)
+		+ ::bungeeoxide_minecraft_root::optional_nbt::size_of_bytes(&value.nbt)
 }
 
 pub use self::{

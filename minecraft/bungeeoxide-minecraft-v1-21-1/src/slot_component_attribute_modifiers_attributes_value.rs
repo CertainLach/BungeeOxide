@@ -11,17 +11,17 @@ pub struct SlotComponentAttributeModifiersAttributesValue {
 	pub slot: super::SlotComponentAttributeModifiersAttributesValueSlot,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(12, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_20_5::attribute_id::serialize_bytes(&_0.type_id, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(12, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_20_5::attribute_id::serialize_bytes(&value.type_id, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.name, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&value.value, output)?;
 	super::slot_component_attribute_modifiers_attributes_value_operation::serialize_bytes(
-		&_0.operation,
+		&value.operation,
 		output,
 	)?;
 	super::slot_component_attribute_modifiers_attributes_value_slot::serialize_bytes(
-		&_0.slot,
+		&value.slot,
 		output,
 	)?;
 	Ok(())
@@ -29,35 +29,34 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(12)?;
-	let f_typeId = ::bungeeoxide_minecraft_v1_20_5::attribute_id::deserialize_bytes(input)?;
-	let f_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_value = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_operation = super::slot_component_attribute_modifiers_attributes_value_operation::deserialize_bytes(
-		input,
-	)?;
-	let f_slot =
+	let type_id = ::bungeeoxide_minecraft_v1_20_5::attribute_id::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let value = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let operation =
+		super::slot_component_attribute_modifiers_attributes_value_operation::deserialize_bytes(input)?;
+	let slot =
 		super::slot_component_attribute_modifiers_attributes_value_slot::deserialize_bytes(input)?;
 	Ok(Ty {
-		type_id: f_typeId,
-		name: f_name,
-		value: f_value,
-		operation: f_operation,
-		slot: f_slot,
+		type_id,
+		name,
+		value,
+		operation,
+		slot,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	10 + _0.name.len() + super::slot_component_attribute_modifiers_attributes_value_operation::estimate_bytes(&_0.operation) + super::slot_component_attribute_modifiers_attributes_value_slot::estimate_bytes(&_0.slot)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	10 + value.name.len() + super::slot_component_attribute_modifiers_attributes_value_operation::estimate_bytes(&value.operation) + super::slot_component_attribute_modifiers_attributes_value_slot::estimate_bytes(&value.slot)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_20_5::attribute_id::size_of_bytes(&_0.type_id)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.value)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_v1_20_5::attribute_id::size_of_bytes(&value.type_id)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.name)
 		+ super::slot_component_attribute_modifiers_attributes_value_operation::size_of_bytes(
-			&_0.operation,
+			&value.operation,
 		)
-		+ super::slot_component_attribute_modifiers_attributes_value_slot::size_of_bytes(&_0.slot)
+		+ super::slot_component_attribute_modifiers_attributes_value_slot::size_of_bytes(&value.slot)
 }
 
 pub use self::{

@@ -12,40 +12,44 @@ pub struct PacketExplosion<'i> {
 	pub block_particles: super::ExplosionParticleEntryArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketExplosion) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketExplosion) -> Ty<'i> {
 	Ty {
-		center: ::core::clone::Clone::clone(&_0.center),
-		radius: ::core::clone::Clone::clone(&_0.radius),
-		block_count: ::core::clone::Clone::clone(&_0.block_count),
-		explosion_particle: super::super::super::particle_option::view(&_0.explosion_particle),
-		sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&_0.sound),
-		block_particles: super::explosion_particle_entry_array_inline_varint::view(&_0.block_particles),
+		center: ::core::clone::Clone::clone(&value.center),
+		radius: ::core::clone::Clone::clone(&value.radius),
+		block_count: ::core::clone::Clone::clone(&value.block_count),
+		explosion_particle: super::super::super::particle_option::view(&value.explosion_particle),
+		sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&value.sound),
+		block_particles: super::explosion_particle_entry_array_inline_varint::view(&value.block_particles),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketExplosion) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketExplosion) -> Ty<'i> {
 	Ty {
-		center: ::core::clone::Clone::clone(&mut _0.center),
-		radius: ::core::clone::Clone::clone(&mut _0.radius),
-		block_count: ::core::clone::Clone::clone(&mut _0.block_count),
-		explosion_particle: super::super::super::particle_option::into_view(&mut _0.explosion_particle),
-		sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&mut _0.sound),
-		block_particles: super::explosion_particle_entry_array_inline_varint::into_view(&mut _0.block_particles),
+		center: ::core::clone::Clone::clone(&mut value.center),
+		radius: ::core::clone::Clone::clone(&mut value.radius),
+		block_count: ::core::clone::Clone::clone(&mut value.block_count),
+		explosion_particle: super::super::super::particle_option::into_view(&mut value.explosion_particle),
+		sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&mut value.sound),
+		block_particles: super::explosion_particle_entry_array_inline_varint::into_view(&mut value.block_particles),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(35, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_19_4::vec3f64::serialize_bytes(&_0.center, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.radius, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.block_count, output)?;
-	super::super::super::particle_option::serialize_bytes(&_0.explosion_particle, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(35, || estimate_bytes(value));
+	output.fixed::<32>(|fixed| {
+		fixed.be(value.center.x);
+		fixed.be(value.center.y);
+		fixed.be(value.center.z);
+		fixed.be(value.radius);
+		fixed.be(value.block_count);
+	});
+	super::super::super::particle_option::serialize_bytes(&value.explosion_particle, output)?;
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::serialize_bytes(
-		&_0.sound,
+		&value.sound,
 		output,
 	)?;
 	super::explosion_particle_entry_array_inline_varint::serialize_bytes(
-		&_0.block_particles,
+		&value.block_particles,
 		output,
 	)?;
 	Ok(())
@@ -53,35 +57,38 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(35)?;
-	let f_center = ::bungeeoxide_minecraft_v1_19_4::vec3f64::deserialize_bytes(input)?;
-	let f_radius = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_blockCount = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_explosionParticle = super::super::super::particle_option::deserialize_bytes(input)?;
-	let f_sound =
+	let mut fixed = input.fixed::<32>()?;
+	let center = ::bungeeoxide_minecraft_v1_19_4::Vec3f64 {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
+	let radius = fixed.be::<f32>();
+	let block_count = fixed.be::<i32>();
+	let explosion_particle = super::super::super::particle_option::deserialize_bytes(input)?;
+	let sound =
 		::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::deserialize_bytes(input)?;
-	let f_blockParticles =
+	let block_particles =
 		super::explosion_particle_entry_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		center: f_center,
-		radius: f_radius,
-		block_count: f_blockCount,
-		explosion_particle: f_explosionParticle,
-		sound: f_sound,
-		block_particles: f_blockParticles,
+		center,
+		radius,
+		block_count,
+		explosion_particle,
+		sound,
+		block_particles,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	35 + _0.explosion_particle.iter().map(|v| super::super::super::particle::estimate_bytes(v)).sum::<usize>() + _0.sound.iter().map(|v| 1).sum::<usize>() + _0.block_particles.len() * 10
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	35 + value.explosion_particle.iter().map(|v| super::super::super::particle::estimate_bytes(v)).sum::<usize>() + value.sound.iter().map(|v| 1).sum::<usize>() + value.block_particles.len() * 10
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_19_4::vec3f64::size_of_bytes(&_0.center)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.radius)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.block_count)
-		+ super::super::super::particle_option::size_of_bytes(&_0.explosion_particle)
-		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(&_0.sound)
-		+ super::explosion_particle_entry_array_inline_varint::size_of_bytes(&_0.block_particles)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	32
+		+ super::super::super::particle_option::size_of_bytes(&value.explosion_particle)
+		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(&value.sound)
+		+ super::explosion_particle_entry_array_inline_varint::size_of_bytes(&value.block_particles)
 }
 
 pub use self::{

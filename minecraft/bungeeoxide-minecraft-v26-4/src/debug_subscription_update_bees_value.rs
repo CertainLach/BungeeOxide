@@ -10,13 +10,13 @@ pub struct DebugSubscriptionUpdateBeesValue {
 	pub blacklisted_hives: Vec<::bungeeoxide_minecraft_v1_14::Position>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_14::position_option::serialize_bytes(&_0.hive_pos, output)?;
-	::bungeeoxide_minecraft_v1_14::position_option::serialize_bytes(&_0.flower_pos, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.travel_ticks, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_14::position_option::serialize_bytes(&value.hive_pos, output)?;
+	::bungeeoxide_minecraft_v1_14::position_option::serialize_bytes(&value.flower_pos, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.travel_ticks, output)?;
 	::bungeeoxide_minecraft_v1_14::position_array_inline_varint::serialize_bytes(
-		&_0.blacklisted_hives,
+		&value.blacklisted_hives,
 		output,
 	)?;
 	Ok(())
@@ -24,29 +24,29 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_hivePos = ::bungeeoxide_minecraft_v1_14::position_option::deserialize_bytes(input)?;
-	let f_flowerPos = ::bungeeoxide_minecraft_v1_14::position_option::deserialize_bytes(input)?;
-	let f_travelTicks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_blacklistedHives =
+	let hive_pos = ::bungeeoxide_minecraft_v1_14::position_option::deserialize_bytes(input)?;
+	let flower_pos = ::bungeeoxide_minecraft_v1_14::position_option::deserialize_bytes(input)?;
+	let travel_ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let blacklisted_hives =
 		::bungeeoxide_minecraft_v1_14::position_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		hive_pos: f_hivePos,
-		flower_pos: f_flowerPos,
-		travel_ticks: f_travelTicks,
-		blacklisted_hives: f_blacklistedHives,
+		hive_pos,
+		flower_pos,
+		travel_ticks,
+		blacklisted_hives,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	4 + _0.hive_pos.iter().map(|v| 8).sum::<usize>() + _0.flower_pos.iter().map(|v| 8).sum::<usize>() + _0.blacklisted_hives.len() * 8
+pub fn estimate_bytes(value: &Ty) -> usize {
+	4 + value.hive_pos.iter().map(|v| 8).sum::<usize>() + value.flower_pos.iter().map(|v| 8).sum::<usize>() + value.blacklisted_hives.len() * 8
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position_option::size_of_bytes(&_0.hive_pos)
-		+ ::bungeeoxide_minecraft_v1_14::position_option::size_of_bytes(&_0.flower_pos)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.travel_ticks)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_v1_14::position_option::size_of_bytes(&value.hive_pos)
+		+ ::bungeeoxide_minecraft_v1_14::position_option::size_of_bytes(&value.flower_pos)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.travel_ticks)
 		+ ::bungeeoxide_minecraft_v1_14::position_array_inline_varint::size_of_bytes(
-			&_0.blacklisted_hives,
+			&value.blacklisted_hives,
 		)
 }
 

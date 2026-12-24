@@ -8,26 +8,23 @@ pub struct PacketDeathCombatEvent {
 	pub message: ::bungeeoxide_minecraft_root::AnonymousNbt,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.player_id, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.message, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.player_id, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.message, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_playerId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_message = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	Ok(Ty {
-		player_id: f_playerId,
-		message: f_message,
-	})
+	let player_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let message = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	Ok(Ty { player_id, message })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.player_id)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.message)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.player_id)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.message)
 }
 
 pub use self::{

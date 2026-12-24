@@ -9,38 +9,38 @@ pub struct PacketDeclareRecipesValueDataMinecraftStonecutting {
 	pub result: ::bungeeoxide_minecraft_v1_13_2::Slot,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.group, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.group, output)?;
 	::bungeeoxide_minecraft_v1_13_2::slot_array_inline_varint::serialize_bytes(
-		&_0.ingredient,
+		&value.ingredient,
 		output,
 	)?;
-	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&_0.result, output)?;
+	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&value.result, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_group = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_ingredient =
+	let group = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let ingredient =
 		::bungeeoxide_minecraft_v1_13_2::slot_array_inline_varint::deserialize_bytes(input)?;
-	let f_result = ::bungeeoxide_minecraft_v1_13_2::slot::deserialize_bytes(input)?;
+	let result = ::bungeeoxide_minecraft_v1_13_2::slot::deserialize_bytes(input)?;
 	Ok(Ty {
-		group: f_group,
-		ingredient: f_ingredient,
-		result: f_result,
+		group,
+		ingredient,
+		result,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.group.len() + _0.ingredient.len() + ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(&_0.result)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.group.len() + value.ingredient.len() + ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(&value.result)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.group)
-		+ ::bungeeoxide_minecraft_v1_13_2::slot_array_inline_varint::size_of_bytes(&_0.ingredient)
-		+ ::bungeeoxide_minecraft_v1_13_2::slot::size_of_bytes(&_0.result)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.group)
+		+ ::bungeeoxide_minecraft_v1_13_2::slot_array_inline_varint::size_of_bytes(&value.ingredient)
+		+ ::bungeeoxide_minecraft_v1_13_2::slot::size_of_bytes(&value.result)
 }
 
 pub use self::{

@@ -12,46 +12,50 @@ pub struct Node {
 	pub f: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(26, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_21_9::vec3i32::serialize_bytes(&_0.position, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.walked_distance, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.cost_malus, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.closed, output)?;
-	super::node_type::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.f, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(26, || estimate_bytes(value));
+	output.fixed::<21>(|fixed| {
+		fixed.be(value.position.x);
+		fixed.be(value.position.y);
+		fixed.be(value.position.z);
+		fixed.be(value.walked_distance);
+		fixed.be(value.cost_malus);
+		fixed.bool(value.closed);
+	});
+	super::node_type::serialize_bytes(&value.r#type, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.f, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(26)?;
-	let f_position = ::bungeeoxide_minecraft_v1_21_9::vec3i32::deserialize_bytes(input)?;
-	let f_walkedDistance = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_costMalus = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_closed = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_type = super::node_type::deserialize_bytes(input)?;
-	let f_f = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<21>()?;
+	let position = ::bungeeoxide_minecraft_v1_21_9::Vec3i32 {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
+	let walked_distance = fixed.be::<f32>();
+	let cost_malus = fixed.be::<f32>();
+	let closed = fixed.bool();
+	let r#type = super::node_type::deserialize_bytes(input)?;
+	let f = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
-		position: f_position,
-		walked_distance: f_walkedDistance,
-		cost_malus: f_costMalus,
-		closed: f_closed,
-		r#type: f_type,
-		f: f_f,
+		position,
+		walked_distance,
+		cost_malus,
+		closed,
+		r#type,
+		f,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	25 + super::node_type::estimate_bytes(&_0.r#type)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	25 + super::node_type::estimate_bytes(&value.r#type)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_21_9::vec3i32::size_of_bytes(&_0.position)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.walked_distance)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.cost_malus)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.closed)
-		+ super::node_type::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.f)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	25 + super::node_type::size_of_bytes(&value.r#type)
 }
 
 pub use self::{

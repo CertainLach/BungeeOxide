@@ -11,23 +11,21 @@ export type Ty = {
 	speed: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f64be.serialize_bytes(_0.oldDiameter, output);
-	pds$f64be.serialize_bytes(_0.newDiameter, output);
-	pds$varint.serialize_bytes(_0.speed, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f64be.serialize_bytes(value.oldDiameter, output);
+	pds$f64be.serialize_bytes(value.newDiameter, output);
+	pds$varint.serialize_bytes(value.speed, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_oldDiameter = pds$f64be.deserialize_bytes(input);
-	const f_newDiameter = pds$f64be.deserialize_bytes(input);
-	const f_speed = pds$varint.deserialize_bytes(input);
-	return { oldDiameter: f_oldDiameter, newDiameter: f_newDiameter, speed: f_speed };
+	const oldDiameter = pds$f64be.deserialize_bytes(input);
+	const newDiameter = pds$f64be.deserialize_bytes(input);
+	const speed = pds$varint.deserialize_bytes(input);
+	return { oldDiameter, newDiameter, speed };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f64be.size_of_bytes(_0.oldDiameter) +
-		pds$f64be.size_of_bytes(_0.newDiameter) +
-		pds$varint.size_of_bytes(_0.speed);
+export function size_of_bytes(value: Ty): number {
+	return 16 + pds$varint.size_of_bytes(value.speed);
 }
 
 export {

@@ -12,16 +12,16 @@ pub enum PacketPlayerInfoDataValueChatSession {
 	Default(::bungeeoxide_minecraft_root::Bool),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::True(_) => "true",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::Bool) {
+pub fn debug_assert_tag(value: &Ty, __tag: &::bungeeoxide_minecraft_root::Bool) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::True(_) => *__tag == true,
 			Ty::Default(_) => true,
 		},
@@ -29,39 +29,33 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::Bool) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::True(__v) => {
-			::bungeeoxide_minecraft_v1_19_3::chat_session_value_option::serialize_bytes(__v, output)
-		}
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::True(v) => ::bungeeoxide_minecraft_v1_19_3::chat_session_value_option::serialize_bytes(v, output)?,
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.action_initialize_chat;
-	match *__tag {
-		true => {
-			Ok(Ty::True(Box::new(::bungeeoxide_minecraft_v1_19_3::chat_session_value_option::deserialize_bytes(
-				input,
-			)?)))
-		}
-		_ => Ok(Ty::Default(*__tag)),
-	}
+	Ok(match *args.action_initialize_chat {
+		true => Ty::True(
+			Box::new(::bungeeoxide_minecraft_v1_19_3::chat_session_value_option::deserialize_bytes(input)?),
+		),
+		_ => Ty::Default(*args.action_initialize_chat),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::True(__v) => 1 + __v.iter().map(|v| ::bungeeoxide_minecraft_v1_19_3::chat_session_value::estimate_bytes(v)).sum::<usize>(),
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::True(v) => 1 + v.iter().map(|v| ::bungeeoxide_minecraft_v1_19_3::chat_session_value::estimate_bytes(v)).sum::<usize>(),
 		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::True(__v) => {
-			::bungeeoxide_minecraft_v1_19_3::chat_session_value_option::size_of_bytes(__v)
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::True(v) => ::bungeeoxide_minecraft_v1_19_3::chat_session_value_option::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

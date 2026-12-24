@@ -4,22 +4,22 @@ use crate::pds::{Input, Output, try_array};
 
 pub type Ty<'i> = [super::AnonymousNbt<'i>; 4];
 
-pub fn virtual_size<'i>(_0: &Ty<'i>) -> super::super::Varint {
-	_0.len().try_into().unwrap_or_default()
+pub fn virtual_size<'i>(value: &Ty<'i>) -> super::super::Varint {
+	value.len().try_into().unwrap_or_default()
 }
 
-pub fn view<'i>(_0: &'i super::super::AnonymousNbtArraySized4) -> Ty<'i> {
-	::core::array::from_fn(|i| super::anonymous_nbt::view(&_0[i]))
+pub fn view<'i>(value: &'i super::super::AnonymousNbtArraySized4) -> Ty<'i> {
+	::core::array::from_fn(|i| super::anonymous_nbt::view(&value[i]))
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::AnonymousNbtArraySized4) -> Ty<'i> {
-	_0.each_mut().map(|e| super::anonymous_nbt::into_view(e))
+pub fn into_view<'i>(value: &'i mut super::super::AnonymousNbtArraySized4) -> Ty<'i> {
+	value.each_mut().map(|e| super::anonymous_nbt::into_view(e))
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
-	output.reserve(_0.len());
-	for e in _0.iter() {
-		super::anonymous_nbt::serialize_bytes(e, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve(4);
+	for item in value.iter() {
+		super::anonymous_nbt::serialize_bytes(item, output)?;
 	}
 	Ok(())
 }
@@ -29,12 +29,11 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult
 	try_array(|| super::anonymous_nbt::deserialize_bytes(input))
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	let mut n = 0;
-	for e in _0.iter() {
-		n += super::anonymous_nbt::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	value
+		.iter()
+		.map(|item| super::anonymous_nbt::size_of_bytes(item))
+		.sum::<usize>()
 }
 
 pub use self::{

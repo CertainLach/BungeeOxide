@@ -8,38 +8,40 @@ pub struct SlotComponentUseCooldown<'i> {
 	pub cooldown_group: ::bungeeoxide_minecraft_v1_7::view::StringOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::SlotComponentUseCooldown) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::SlotComponentUseCooldown) -> Ty<'i> {
 	Ty {
-		seconds: ::core::clone::Clone::clone(&_0.seconds),
-		cooldown_group: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&_0.cooldown_group),
+		seconds: ::core::clone::Clone::clone(&value.seconds),
+		cooldown_group: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&value.cooldown_group),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.seconds, output)?;
-	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.cooldown_group, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.seconds, output)?;
+	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(
+		&value.cooldown_group,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(5)?;
-	let f_seconds = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_cooldownGroup =
+	let seconds = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let cooldown_group =
 		::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		seconds: f_seconds,
-		cooldown_group: f_cooldownGroup,
+		seconds,
+		cooldown_group,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	5 + _0.cooldown_group.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	5 + value.cooldown_group.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.seconds)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&_0.cooldown_group)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	4 + ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&value.cooldown_group)
 }
 
 pub use self::{

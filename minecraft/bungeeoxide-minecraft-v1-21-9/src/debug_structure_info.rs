@@ -9,12 +9,15 @@ pub struct DebugStructureInfo {
 	pub pieces: Vec<super::DebugStructureInfoPiecesValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(17, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.bounding_box_min, output)?;
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.bounding_box_max, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(value));
+	output.try_fixed::<16, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		::bungeeoxide_minecraft_v1_14::position::serialize_fixed_bytes(&value.bounding_box_min, fixed)?;
+		::bungeeoxide_minecraft_v1_14::position::serialize_fixed_bytes(&value.bounding_box_max, fixed)?;
+		Ok(())
+	})?;
 	super::debug_structure_info_pieces_value_array_inline_varint::serialize_bytes(
-		&_0.pieces,
+		&value.pieces,
 		output,
 	)?;
 	Ok(())
@@ -22,25 +25,27 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
-	let f_boundingBoxMin = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_boundingBoxMax = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_pieces =
+	let mut fixed = input.fixed::<16>()?;
+	let bounding_box_min =
+		::bungeeoxide_minecraft_v1_14::position::deserialize_fixed_bytes(&mut fixed)?;
+	let bounding_box_max =
+		::bungeeoxide_minecraft_v1_14::position::deserialize_fixed_bytes(&mut fixed)?;
+	let pieces =
 		super::debug_structure_info_pieces_value_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		bounding_box_min: f_boundingBoxMin,
-		bounding_box_max: f_boundingBoxMax,
-		pieces: f_pieces,
+		bounding_box_min,
+		bounding_box_max,
+		pieces,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	17 + _0.pieces.len() * 17
+pub fn estimate_bytes(value: &Ty) -> usize {
+	17 + value.pieces.len() * 17
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.bounding_box_min)
-		+ ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.bounding_box_max)
-		+ super::debug_structure_info_pieces_value_array_inline_varint::size_of_bytes(&_0.pieces)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	16
+		+ super::debug_structure_info_pieces_value_array_inline_varint::size_of_bytes(&value.pieces)
 }
 
 pub use self::{

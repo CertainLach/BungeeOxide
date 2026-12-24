@@ -8,18 +8,18 @@ pub struct PacketEntityUpdateAttributes<'i> {
 	pub properties: super::PacketEntityUpdateAttributesPropertiesValueArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketEntityUpdateAttributes) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketEntityUpdateAttributes) -> Ty<'i> {
 	Ty {
-		entity_id: ::core::clone::Clone::clone(&_0.entity_id),
-		properties: super::packet_entity_update_attributes_properties_value_array_inline_varint::view(&_0.properties),
+		entity_id: ::core::clone::Clone::clone(&value.entity_id),
+		properties: super::packet_entity_update_attributes_properties_value_array_inline_varint::view(&value.properties),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
 	super::packet_entity_update_attributes_properties_value_array_inline_varint::serialize_bytes(
-		&_0.properties,
+		&value.properties,
 		output,
 	)?;
 	Ok(())
@@ -27,24 +27,25 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_properties = super::packet_entity_update_attributes_properties_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let properties =
+		super::packet_entity_update_attributes_properties_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		properties: f_properties,
+		entity_id,
+		properties,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.properties.len() * 10
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.properties.len() * 10
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
 		+ super::packet_entity_update_attributes_properties_value_array_inline_varint::size_of_bytes(
-			&_0.properties,
+			&value.properties,
 		)
 }
 

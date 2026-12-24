@@ -10,8 +10,8 @@ pub enum PacketClientCommand {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::PerformRespawn => "perform_respawn",
 		Ty::RequestStats => "request_stats",
 		Ty::OpenInventoryAchievement => "open_inventory_achievement",
@@ -19,8 +19,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::PerformRespawn => 0_i32,
 		Ty::RequestStats => 1_i32,
 		Ty::OpenInventoryAchievement => 2_i32,
@@ -28,41 +28,34 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::PerformRespawn => Ok(()),
-		Ty::RequestStats => Ok(()),
-		Ty::OpenInventoryAchievement => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::PerformRespawn => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::RequestStats => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::OpenInventoryAchievement => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::PerformRespawn),
-		1_i32 => Ok(Ty::RequestStats),
-		2_i32 => Ok(Ty::OpenInventoryAchievement),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::PerformRespawn,
+		1 => Ty::RequestStats,
+		2 => Ty::OpenInventoryAchievement,
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::PerformRespawn | Ty::RequestStats | Ty::OpenInventoryAchievement | Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::PerformRespawn => 1,
+		Ty::RequestStats => 1,
+		Ty::OpenInventoryAchievement => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::PerformRespawn => 0,
-			Ty::RequestStats => 0,
-			Ty::OpenInventoryAchievement => 0,
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

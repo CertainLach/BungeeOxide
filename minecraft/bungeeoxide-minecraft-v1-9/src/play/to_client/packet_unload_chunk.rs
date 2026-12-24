@@ -8,26 +8,23 @@ pub struct PacketUnloadChunk {
 	pub chunk_z: ::bungeeoxide_minecraft_root::I32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(8);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.chunk_x, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.chunk_z, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.chunk_x);
+		fixed.be(value.chunk_z);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(8)?;
-	let f_chunkX = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_chunkZ = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	Ok(Ty {
-		chunk_x: f_chunkX,
-		chunk_z: f_chunkZ,
-	})
+	let mut fixed = input.fixed::<8>()?;
+	let chunk_x = fixed.be::<i32>();
+	let chunk_z = fixed.be::<i32>();
+	Ok(Ty { chunk_x, chunk_z })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.chunk_x)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.chunk_z)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	8
 }
 
 pub use self::{

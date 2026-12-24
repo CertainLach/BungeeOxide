@@ -9,34 +9,34 @@ pub struct PartialResolvableProfile {
 	pub properties: Vec<super::GameProfileProperty>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::uuid_option::serialize_bytes(&_0.uuid, output)?;
-	super::game_profile_property_array_inline_varint::serialize_bytes(&_0.properties, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.name, output)?;
+	::bungeeoxide_minecraft_root::uuid_option::serialize_bytes(&value.uuid, output)?;
+	super::game_profile_property_array_inline_varint::serialize_bytes(&value.properties, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_name = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
-	let f_uuid = ::bungeeoxide_minecraft_root::uuid_option::deserialize_bytes(input)?;
-	let f_properties = super::game_profile_property_array_inline_varint::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	let uuid = ::bungeeoxide_minecraft_root::uuid_option::deserialize_bytes(input)?;
+	let properties = super::game_profile_property_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		name: f_name,
-		uuid: f_uuid,
-		properties: f_properties,
+		name,
+		uuid,
+		properties,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.name.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.uuid.iter().map(|v| 16).sum::<usize>() + _0.properties.len() * 3
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.name.iter().map(|v| 1 + v.len()).sum::<usize>() + value.uuid.iter().map(|v| 16).sum::<usize>() + value.properties.len() * 3
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::uuid_option::size_of_bytes(&_0.uuid)
-		+ super::game_profile_property_array_inline_varint::size_of_bytes(&_0.properties)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.name)
+		+ ::bungeeoxide_minecraft_root::uuid_option::size_of_bytes(&value.uuid)
+		+ super::game_profile_property_array_inline_varint::size_of_bytes(&value.properties)
 }
 
 pub use self::{

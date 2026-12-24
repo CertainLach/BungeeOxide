@@ -18,8 +18,8 @@ export type Ty =
 	| { kind: "voice" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "master":
 			return 0;
 		case "music":
@@ -43,104 +43,107 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "voice":
 			return 9;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "master":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "music":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "ui":
-			return;
+			pds$varint.serialize_bytes(10, output);
+			break;
 		case "record":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "weather":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "block":
-			return;
+			pds$varint.serialize_bytes(4, output);
+			break;
 		case "hostile":
-			return;
+			pds$varint.serialize_bytes(5, output);
+			break;
 		case "neutral":
-			return;
+			pds$varint.serialize_bytes(6, output);
+			break;
 		case "player":
-			return;
+			pds$varint.serialize_bytes(7, output);
+			break;
 		case "ambient":
-			return;
+			pds$varint.serialize_bytes(8, output);
+			break;
 		case "voice":
-			return;
+			pds$varint.serialize_bytes(9, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "master" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "master" };
+		case 1:
+			return { kind: "music" };
+		case 10:
+			return { kind: "ui" };
+		case 2:
+			return { kind: "record" };
+		case 3:
+			return { kind: "weather" };
+		case 4:
+			return { kind: "block" };
+		case 5:
+			return { kind: "hostile" };
+		case 6:
+			return { kind: "neutral" };
+		case 7:
+			return { kind: "player" };
+		case 8:
+			return { kind: "ambient" };
+		case 9:
+			return { kind: "voice" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "music" };
-	}
-	if (__tag === 10) {
-		return { kind: "ui" };
-	}
-	if (__tag === 2) {
-		return { kind: "record" };
-	}
-	if (__tag === 3) {
-		return { kind: "weather" };
-	}
-	if (__tag === 4) {
-		return { kind: "block" };
-	}
-	if (__tag === 5) {
-		return { kind: "hostile" };
-	}
-	if (__tag === 6) {
-		return { kind: "neutral" };
-	}
-	if (__tag === 7) {
-		return { kind: "player" };
-	}
-	if (__tag === 8) {
-		return { kind: "ambient" };
-	}
-	if (__tag === 9) {
-		return { kind: "voice" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "master":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "music":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "ui":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "record":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "weather":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "block":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "hostile":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "neutral":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "player":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "ambient":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "voice":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

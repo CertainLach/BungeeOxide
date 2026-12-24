@@ -9,34 +9,35 @@ pub struct PacketPrepareCraftingGridPrepareEntryValue {
 	pub player_slot: ::bungeeoxide_minecraft_root::U8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_8::slot::serialize_bytes(&_0.item, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.crafting_slot, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.player_slot, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_8::slot::serialize_bytes(&value.item, output)?;
+	output.fixed::<2>(|fixed| {
+		fixed.be(value.crafting_slot);
+		fixed.be(value.player_slot);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_item = ::bungeeoxide_minecraft_v1_8::slot::deserialize_bytes(input)?;
-	let f_craftingSlot = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_playerSlot = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	let item = ::bungeeoxide_minecraft_v1_8::slot::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let crafting_slot = fixed.be::<u8>();
+	let player_slot = fixed.be::<u8>();
 	Ok(Ty {
-		item: f_item,
-		crafting_slot: f_craftingSlot,
-		player_slot: f_playerSlot,
+		item,
+		crafting_slot,
+		player_slot,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + ::bungeeoxide_minecraft_v1_8::slot::estimate_bytes(&_0.item)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + ::bungeeoxide_minecraft_v1_8::slot::estimate_bytes(&value.item)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_8::slot::size_of_bytes(&_0.item)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.crafting_slot)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.player_slot)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2 + ::bungeeoxide_minecraft_v1_8::slot::size_of_bytes(&value.item)
 }
 
 pub use self::{

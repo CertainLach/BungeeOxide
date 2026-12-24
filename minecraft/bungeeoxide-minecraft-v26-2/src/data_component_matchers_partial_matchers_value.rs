@@ -8,31 +8,31 @@ pub struct DataComponentMatchersPartialMatchersValue {
 	pub predicate: ::bungeeoxide_minecraft_root::AnonymousNbt,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::data_component_matchers_partial_matchers_value_type::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.predicate, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::data_component_matchers_partial_matchers_value_type::serialize_bytes(
+		&value.r#type,
+		output,
+	)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.predicate, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_type =
+	let r#type =
 		super::data_component_matchers_partial_matchers_value_type::deserialize_bytes(input)?;
-	let f_predicate = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	Ok(Ty {
-		r#type: f_type,
-		predicate: f_predicate,
-	})
+	let predicate = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	Ok(Ty { r#type, predicate })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::data_component_matchers_partial_matchers_value_type::estimate_bytes(&_0.r#type)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::data_component_matchers_partial_matchers_value_type::estimate_bytes(&value.r#type)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::data_component_matchers_partial_matchers_value_type::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.predicate)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::data_component_matchers_partial_matchers_value_type::size_of_bytes(&value.r#type)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.predicate)
 }
 
 pub use self::{

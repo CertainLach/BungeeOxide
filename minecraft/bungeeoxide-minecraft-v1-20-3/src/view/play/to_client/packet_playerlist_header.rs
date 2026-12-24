@@ -8,40 +8,37 @@ pub struct PacketPlayerlistHeader<'i> {
 	pub footer: ::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketPlayerlistHeader) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketPlayerlistHeader) -> Ty<'i> {
 	Ty {
-		header: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.header),
-		footer: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.footer),
+		header: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.header),
+		footer: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.footer),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketPlayerlistHeader) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketPlayerlistHeader) -> Ty<'i> {
 	Ty {
-		header: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.header),
-		footer: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.footer),
+		header: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.header),
+		footer: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.footer),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.header, output)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.footer, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.header, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.footer, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_header = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	let f_footer = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	Ok(Ty {
-		header: f_header,
-		footer: f_footer,
-	})
+	let header = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let footer = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	Ok(Ty { header, footer })
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.header)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.footer)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.header)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.footer)
 }
 
 pub use self::{

@@ -10,20 +10,20 @@ export type Ty = {
 	cooldownTicks: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.cooldownGroup, output);
-	pds$varint.serialize_bytes(_0.cooldownTicks, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.cooldownGroup, output);
+	pds$varint.serialize_bytes(value.cooldownTicks, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_cooldownGroup = pds$pstring_varint.deserialize_bytes(input);
-	const f_cooldownTicks = pds$varint.deserialize_bytes(input);
-	return { cooldownGroup: f_cooldownGroup, cooldownTicks: f_cooldownTicks };
+	const cooldownGroup = pds$pstring_varint.deserialize_bytes(input);
+	const cooldownTicks = pds$varint.deserialize_bytes(input);
+	return { cooldownGroup, cooldownTicks };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.cooldownGroup) +
-		pds$varint.size_of_bytes(_0.cooldownTicks);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.cooldownGroup) +
+		pds$varint.size_of_bytes(value.cooldownTicks);
 }
 
 export {

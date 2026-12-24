@@ -8,11 +8,11 @@ pub struct ItemWrittenBookPage {
 	pub filtered_content: Option<::bungeeoxide_minecraft_root::AnonymousNbt>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.content, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.content, output)?;
 	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(
-		&_0.filtered_content,
+		&value.filtered_content,
 		output,
 	)?;
 	Ok(())
@@ -20,22 +20,22 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_content = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	let f_filteredContent =
+	let content = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let filtered_content =
 		::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		content: f_content,
-		filtered_content: f_filteredContent,
+		content,
+		filtered_content,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.filtered_content.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.filtered_content.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.content)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&_0.filtered_content)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.content)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&value.filtered_content)
 }
 
 pub use self::{

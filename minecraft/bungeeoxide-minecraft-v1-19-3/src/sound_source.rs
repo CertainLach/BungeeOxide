@@ -17,8 +17,8 @@ pub enum SoundSource {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Master => "master",
 		Ty::Music => "music",
 		Ty::Record => "record",
@@ -33,8 +33,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::Master => 0_i32,
 		Ty::Music => 1_i32,
 		Ty::Record => 2_i32,
@@ -49,62 +49,71 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::Master => Ok(()),
-		Ty::Music => Ok(()),
-		Ty::Record => Ok(()),
-		Ty::Weather => Ok(()),
-		Ty::Block => Ok(()),
-		Ty::Hostile => Ok(()),
-		Ty::Neutral => Ok(()),
-		Ty::Player => Ok(()),
-		Ty::Ambient => Ok(()),
-		Ty::Voice => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Master => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::Music => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::Record => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::Weather => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?,
+		Ty::Block => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?,
+		Ty::Hostile => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?,
+		Ty::Neutral => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?,
+		Ty::Player => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?,
+		Ty::Ambient => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?,
+		Ty::Voice => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::Master),
-		1_i32 => Ok(Ty::Music),
-		2_i32 => Ok(Ty::Record),
-		3_i32 => Ok(Ty::Weather),
-		4_i32 => Ok(Ty::Block),
-		5_i32 => Ok(Ty::Hostile),
-		6_i32 => Ok(Ty::Neutral),
-		7_i32 => Ok(Ty::Player),
-		8_i32 => Ok(Ty::Ambient),
-		9_i32 => Ok(Ty::Voice),
-		__tagv => Ok(Ty::Default(__tagv)),
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::Master,
+		1 => Ty::Music,
+		2 => Ty::Record,
+		3 => Ty::Weather,
+		4 => Ty::Block,
+		5 => Ty::Hostile,
+		6 => Ty::Neutral,
+		7 => Ty::Player,
+		8 => Ty::Ambient,
+		9 => Ty::Voice,
+		_ => Ty::Default(tag),
+	})
+}
+
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Master => 1,
+		Ty::Music => 1,
+		Ty::Record => 1,
+		Ty::Weather => 1,
+		Ty::Block => 1,
+		Ty::Hostile => 1,
+		Ty::Neutral => 1,
+		Ty::Player => 1,
+		Ty::Ambient => 1,
+		Ty::Voice => 1,
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Master | Ty::Music | Ty::Record | Ty::Weather | Ty::Block | Ty::Hostile | Ty::Neutral | Ty::Player | Ty::Ambient | Ty::Voice | Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Master => 1,
+		Ty::Music => 1,
+		Ty::Record => 1,
+		Ty::Weather => 1,
+		Ty::Block => 1,
+		Ty::Hostile => 1,
+		Ty::Neutral => 1,
+		Ty::Player => 1,
+		Ty::Ambient => 1,
+		Ty::Voice => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::Master => 0,
-			Ty::Music => 0,
-			Ty::Record => 0,
-			Ty::Weather => 0,
-			Ty::Block => 0,
-			Ty::Hostile => 0,
-			Ty::Neutral => 0,
-			Ty::Player => 0,
-			Ty::Ambient => 0,
-			Ty::Voice => 0,
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

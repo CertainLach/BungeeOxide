@@ -5,8 +5,8 @@ use crate::pds_native::pds_string;
 
 pub use pds_string::*;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
-	Ok(serialize(_0, output)?)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	Ok(serialize(value, output)?)
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {

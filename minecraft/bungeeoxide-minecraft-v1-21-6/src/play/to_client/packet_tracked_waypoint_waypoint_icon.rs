@@ -8,11 +8,11 @@ pub struct PacketTrackedWaypointWaypointIcon {
 	pub color: Option<super::PacketTrackedWaypointWaypointIconColorValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.style, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.style, output)?;
 	super::packet_tracked_waypoint_waypoint_icon_color_value_option::serialize_bytes(
-		&_0.color,
+		&value.color,
 		output,
 	)?;
 	Ok(())
@@ -20,22 +20,19 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_style = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_color =
+	let style = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let color =
 		super::packet_tracked_waypoint_waypoint_icon_color_value_option::deserialize_bytes(input)?;
-	Ok(Ty {
-		style: f_style,
-		color: f_color,
-	})
+	Ok(Ty { style, color })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.style.len() + _0.color.iter().map(|v| 3).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.style.len() + value.color.iter().map(|v| 3).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.style)
-		+ super::packet_tracked_waypoint_waypoint_icon_color_value_option::size_of_bytes(&_0.color)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.style)
+		+ super::packet_tracked_waypoint_waypoint_icon_color_value_option::size_of_bytes(&value.color)
 }
 
 pub use self::{

@@ -13,30 +13,24 @@ export type Ty = {
 	sequence: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.status, output);
-	pds$position.serialize_bytes(_0.location, output);
-	pds$i8.serialize_bytes(_0.face, output);
-	pds$varint.serialize_bytes(_0.sequence, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.status, output);
+	pds$position.serialize_bytes(value.location, output);
+	pds$i8.serialize_bytes(value.face, output);
+	pds$varint.serialize_bytes(value.sequence, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_status = pds$varint.deserialize_bytes(input);
-	const f_location = pds$position.deserialize_bytes(input);
-	const f_face = pds$i8.deserialize_bytes(input);
-	const f_sequence = pds$varint.deserialize_bytes(input);
-	return {
-		status: f_status,
-		location: f_location,
-		face: f_face,
-		sequence: f_sequence,
-	};
+	const status = pds$varint.deserialize_bytes(input);
+	const location = pds$position.deserialize_bytes(input);
+	const face = pds$i8.deserialize_bytes(input);
+	const sequence = pds$varint.deserialize_bytes(input);
+	return { status, location, face, sequence };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.status) +
-		pds$position.size_of_bytes(_0.location) + pds$i8.size_of_bytes(_0.face) +
-		pds$varint.size_of_bytes(_0.sequence);
+export function size_of_bytes(value: Ty): number {
+	return 9 + pds$varint.size_of_bytes(value.status) +
+		pds$varint.size_of_bytes(value.sequence);
 }
 
 export {

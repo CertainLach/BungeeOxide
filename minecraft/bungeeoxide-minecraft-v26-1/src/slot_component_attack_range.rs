@@ -12,47 +12,36 @@ pub struct SlotComponentAttackRange {
 	pub mob_factor: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(24);
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.min_range, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.max_range, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.min_creative_range, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.max_creative_range, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.hitbox_margin, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.mob_factor, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<24>(|fixed| {
+		fixed.be(value.min_range);
+		fixed.be(value.max_range);
+		fixed.be(value.min_creative_range);
+		fixed.be(value.max_creative_range);
+		fixed.be(value.hitbox_margin);
+		fixed.be(value.mob_factor);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(24)?;
-	let f_minRange = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_maxRange = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_minCreativeRange = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_maxCreativeRange = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_hitboxMargin = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_mobFactor = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<24>()?;
+	let min_range = fixed.be::<f32>();
+	let max_range = fixed.be::<f32>();
+	let min_creative_range = fixed.be::<f32>();
+	let max_creative_range = fixed.be::<f32>();
+	let hitbox_margin = fixed.be::<f32>();
+	let mob_factor = fixed.be::<f32>();
 	Ok(Ty {
-		min_range: f_minRange,
-		max_range: f_maxRange,
-		min_creative_range: f_minCreativeRange,
-		max_creative_range: f_maxCreativeRange,
-		hitbox_margin: f_hitboxMargin,
-		mob_factor: f_mobFactor,
+		min_range,
+		max_range,
+		min_creative_range,
+		max_creative_range,
+		hitbox_margin,
+		mob_factor,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.min_range)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.max_range)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.min_creative_range)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.max_creative_range)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.hitbox_margin)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.mob_factor)
-}
-
-pub use self::{
-	deserialize_bytes as deserialize, serialize_bytes as serialize,
-	size_of_bytes as size_of,
-};
+pub use self::{deserialize_bytes as deserialize, serialize_bytes as serialize};
 
 pub type Ty = SlotComponentAttackRange;

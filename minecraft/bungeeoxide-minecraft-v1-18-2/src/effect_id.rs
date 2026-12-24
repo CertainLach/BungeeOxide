@@ -5,16 +5,16 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq, Copy, Eq, Hash)]
 pub struct EffectId(pub ::bungeeoxide_minecraft_root::Varint);
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.0, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.0, output)
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	Ok(EffectId(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.0)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.0)
 }
 
 pub use self::{

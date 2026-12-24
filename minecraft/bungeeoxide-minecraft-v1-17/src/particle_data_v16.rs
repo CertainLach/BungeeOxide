@@ -13,51 +13,39 @@ pub struct ParticleDataV16 {
 	pub to_blue: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(28);
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.from_red, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.from_green, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.from_blue, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.scale, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.to_red, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.to_green, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.to_blue, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<28>(|fixed| {
+		fixed.be(value.from_red);
+		fixed.be(value.from_green);
+		fixed.be(value.from_blue);
+		fixed.be(value.scale);
+		fixed.be(value.to_red);
+		fixed.be(value.to_green);
+		fixed.be(value.to_blue);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(28)?;
-	let f_fromRed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_fromGreen = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_fromBlue = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_scale = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_toRed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_toGreen = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_toBlue = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<28>()?;
+	let from_red = fixed.be::<f32>();
+	let from_green = fixed.be::<f32>();
+	let from_blue = fixed.be::<f32>();
+	let scale = fixed.be::<f32>();
+	let to_red = fixed.be::<f32>();
+	let to_green = fixed.be::<f32>();
+	let to_blue = fixed.be::<f32>();
 	Ok(Ty {
-		from_red: f_fromRed,
-		from_green: f_fromGreen,
-		from_blue: f_fromBlue,
-		scale: f_scale,
-		to_red: f_toRed,
-		to_green: f_toGreen,
-		to_blue: f_toBlue,
+		from_red,
+		from_green,
+		from_blue,
+		scale,
+		to_red,
+		to_green,
+		to_blue,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.from_red)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.from_green)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.from_blue)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.scale)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.to_red)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.to_green)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.to_blue)
-}
-
-pub use self::{
-	deserialize_bytes as deserialize, serialize_bytes as serialize,
-	size_of_bytes as size_of,
-};
+pub use self::{deserialize_bytes as deserialize, serialize_bytes as serialize};
 
 pub type Ty = ParticleDataV16;

@@ -10,20 +10,19 @@ export type Ty = {
 	item: pds$UntrustedSlot.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i16be.serialize_bytes(_0.slot, output);
-	pds$UntrustedSlot.serialize_bytes(_0.item, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i16be.serialize_bytes(value.slot, output);
+	pds$UntrustedSlot.serialize_bytes(value.item, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_slot = pds$i16be.deserialize_bytes(input);
-	const f_item = pds$UntrustedSlot.deserialize_bytes(input);
-	return { slot: f_slot, item: f_item };
+	const slot = pds$i16be.deserialize_bytes(input);
+	const item = pds$UntrustedSlot.deserialize_bytes(input);
+	return { slot, item };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$i16be.size_of_bytes(_0.slot) +
-		pds$UntrustedSlot.size_of_bytes(_0.item);
+export function size_of_bytes(value: Ty): number {
+	return 2 + pds$UntrustedSlot.size_of_bytes(value.item);
 }
 
 export {

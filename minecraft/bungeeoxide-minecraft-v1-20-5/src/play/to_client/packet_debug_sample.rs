@@ -8,31 +8,27 @@ pub struct PacketDebugSample {
 	pub r#type: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes(&_0.sample, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes(&value.sample, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.r#type, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_sample =
-		::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		sample: f_sample,
-		r#type: f_type,
-	})
+	let sample = ::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes(input)?;
+	let r#type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(Ty { sample, r#type })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.sample.len() * 8
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.sample.len() * 8
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(&_0.sample)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.r#type)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(&value.sample)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.r#type)
 }
 
 pub use self::{

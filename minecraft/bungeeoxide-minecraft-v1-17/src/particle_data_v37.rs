@@ -10,44 +10,42 @@ pub struct ParticleDataV37 {
 	pub ticks: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(10, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.origin, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.position_type, output)?;
-	super::particle_data_v37_destination::debug_assert_tag(&_0.destination, &_0.position_type);
-	super::particle_data_v37_destination::serialize_bytes(&_0.destination, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.ticks, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.origin, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.position_type, output)?;
+	super::particle_data_v37_destination::debug_assert_tag(&value.destination, &value.position_type);
+	super::particle_data_v37_destination::serialize_bytes(&value.destination, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.ticks, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_origin = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_positionType = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_destination = super::particle_data_v37_destination::deserialize_bytes(
+	let origin = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let position_type = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let destination = super::particle_data_v37_destination::deserialize_bytes(
 		input,
-		super::particle_data_v37_destination::Args {
-			position_type: &f_positionType,
-		},
+		super::particle_data_v37_destination::Args { position_type: &position_type },
 	)?;
-	let f_ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		origin: f_origin,
-		position_type: f_positionType,
-		destination: f_destination,
-		ticks: f_ticks,
+		origin,
+		position_type,
+		destination,
+		ticks,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	10 + _0.position_type.len() + super::particle_data_v37_destination::estimate_bytes(&_0.destination)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	10 + value.position_type.len() + super::particle_data_v37_destination::estimate_bytes(&value.destination)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.origin)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.position_type)
-		+ super::particle_data_v37_destination::size_of_bytes(&_0.destination)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.ticks)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.position_type)
+		+ super::particle_data_v37_destination::size_of_bytes(&value.destination)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.ticks)
 }
 
 pub use self::{

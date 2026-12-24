@@ -10,76 +10,79 @@ pub struct CommandNode<'i> {
 	pub extra_node_data: super::CommandNodeExtraNodeData<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::CommandNode) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::CommandNode) -> Ty<'i> {
 	Ty {
-		flags: ::core::clone::Clone::clone(&_0.flags),
-		children: ::core::clone::Clone::clone(&_0.children),
-		redirect_node: ::core::clone::Clone::clone(&_0.redirect_node),
-		extra_node_data: super::command_node_extra_node_data::view(&_0.extra_node_data),
+		flags: ::core::clone::Clone::clone(&value.flags),
+		children: ::core::clone::Clone::clone(&value.children),
+		redirect_node: ::core::clone::Clone::clone(&value.redirect_node),
+		extra_node_data: super::command_node_extra_node_data::view(&value.extra_node_data),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::CommandNode) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::CommandNode) -> Ty<'i> {
 	Ty {
-		flags: ::core::clone::Clone::clone(&mut _0.flags),
-		children: ::core::mem::take(&mut _0.children),
-		redirect_node: ::core::clone::Clone::clone(&mut _0.redirect_node),
-		extra_node_data: super::command_node_extra_node_data::into_view(&mut _0.extra_node_data),
+		flags: ::core::clone::Clone::clone(&mut value.flags),
+		children: ::core::mem::take(&mut value.children),
+		redirect_node: ::core::clone::Clone::clone(&mut value.redirect_node),
+		extra_node_data: super::command_node_extra_node_data::into_view(&mut value.extra_node_data),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::super::command_node_flags::serialize_bytes(&_0.flags, output)?;
-	::bungeeoxide_minecraft_root::varint_array_inline_varint::serialize_bytes(&_0.children, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::super::command_node_flags::serialize_bytes(&value.flags, output)?;
+	::bungeeoxide_minecraft_root::varint_array_inline_varint::serialize_bytes(
+		&value.children,
+		output,
+	)?;
 	super::super::command_node_redirect_node::debug_assert_tag(
-		&_0.redirect_node,
-		&_0.flags.has_redirect_node,
+		&value.redirect_node,
+		&value.flags.has_redirect_node,
 	);
-	super::super::command_node_redirect_node::serialize_bytes(&_0.redirect_node, output)?;
+	super::super::command_node_redirect_node::serialize_bytes(&value.redirect_node, output)?;
 	super::command_node_extra_node_data::debug_assert_tag(
-		&_0.extra_node_data,
-		&_0.flags.command_node_type,
+		&value.extra_node_data,
+		&value.flags.command_node_type,
 	);
-	super::command_node_extra_node_data::serialize_bytes(&_0.extra_node_data, output)?;
+	super::command_node_extra_node_data::serialize_bytes(&value.extra_node_data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_flags = super::super::command_node_flags::deserialize_bytes(input)?;
-	let f_children =
+	let flags = super::super::command_node_flags::deserialize_bytes(input)?;
+	let children =
 		::bungeeoxide_minecraft_root::varint_array_inline_varint::deserialize_bytes(input)?;
-	let f_redirectNode = super::super::command_node_redirect_node::deserialize_bytes(
+	let redirect_node = super::super::command_node_redirect_node::deserialize_bytes(
 		input,
 		super::super::command_node_redirect_node::Args {
-			flags_has_redirect_node: &f_flags.has_redirect_node,
+			flags_has_redirect_node: &flags.has_redirect_node,
 		},
 	)?;
-	let f_extraNodeData = super::command_node_extra_node_data::deserialize_bytes(
+	let extra_node_data = super::command_node_extra_node_data::deserialize_bytes(
 		input,
 		super::command_node_extra_node_data::Args {
-			flags_has_custom_suggestions: &f_flags.has_custom_suggestions,
-			flags_command_node_type: &f_flags.command_node_type,
+			flags_has_custom_suggestions: &flags.has_custom_suggestions,
+			flags_command_node_type: &flags.command_node_type,
 		},
 	)?;
 	Ok(Ty {
-		flags: f_flags,
-		children: f_children,
-		redirect_node: f_redirectNode,
-		extra_node_data: f_extraNodeData,
+		flags,
+		children,
+		redirect_node,
+		extra_node_data,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.children.len() + super::super::command_node_redirect_node::estimate_bytes(&_0.redirect_node) + super::command_node_extra_node_data::estimate_bytes(&_0.extra_node_data)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.children.len() + super::super::command_node_redirect_node::estimate_bytes(&value.redirect_node) + super::command_node_extra_node_data::estimate_bytes(&value.extra_node_data)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::super::command_node_flags::size_of_bytes(&_0.flags)
-		+ ::bungeeoxide_minecraft_root::varint_array_inline_varint::size_of_bytes(&_0.children)
-		+ super::super::command_node_redirect_node::size_of_bytes(&_0.redirect_node)
-		+ super::command_node_extra_node_data::size_of_bytes(&_0.extra_node_data)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::varint_array_inline_varint::size_of_bytes(&value.children)
+		+ super::super::command_node_redirect_node::size_of_bytes(&value.redirect_node)
+		+ super::command_node_extra_node_data::size_of_bytes(&value.extra_node_data)
 }
 
 pub use self::{

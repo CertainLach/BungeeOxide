@@ -10,52 +10,51 @@ pub struct PacketUseEntity<'i> {
 	pub sneaking: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_server::PacketUseEntity) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_server::PacketUseEntity) -> Ty<'i> {
 	Ty {
-		target: ::core::clone::Clone::clone(&_0.target),
-		hand: ::core::clone::Clone::clone(&_0.hand),
-		location: ::bungeeoxide_minecraft_root::view::lp_vec3::view(&_0.location),
-		sneaking: ::core::clone::Clone::clone(&_0.sneaking),
+		target: ::core::clone::Clone::clone(&value.target),
+		hand: ::core::clone::Clone::clone(&value.hand),
+		location: ::bungeeoxide_minecraft_root::view::lp_vec3::view(&value.location),
+		sneaking: ::core::clone::Clone::clone(&value.sneaking),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.target, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.target, output)?;
 	super::super::super::super::play::to_server::packet_use_entity_hand::serialize_bytes(
-		&_0.hand,
+		&value.hand,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::view::lp_vec3::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.sneaking, output)?;
+	::bungeeoxide_minecraft_root::view::lp_vec3::serialize_bytes(&value.location, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.sneaking, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(4)?;
-	let f_target = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_hand = super::super::super::super::play::to_server::packet_use_entity_hand::deserialize_bytes(
-		input,
-	)?;
-	let f_location = ::bungeeoxide_minecraft_root::view::lp_vec3::deserialize_bytes(input)?;
-	let f_sneaking = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let target = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let hand =
+		super::super::super::super::play::to_server::packet_use_entity_hand::deserialize_bytes(input)?;
+	let location = ::bungeeoxide_minecraft_root::view::lp_vec3::deserialize_bytes(input)?;
+	let sneaking = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		target: f_target,
-		hand: f_hand,
-		location: f_location,
-		sneaking: f_sneaking,
+		target,
+		hand,
+		location,
+		sneaking,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	3 + super::super::super::super::play::to_server::packet_use_entity_hand::estimate_bytes(&_0.hand)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	3 + super::super::super::super::play::to_server::packet_use_entity_hand::estimate_bytes(&value.hand)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.target)
-		+ super::super::super::super::play::to_server::packet_use_entity_hand::size_of_bytes(&_0.hand)
-		+ ::bungeeoxide_minecraft_root::view::lp_vec3::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.sneaking)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.target)
+		+ super::super::super::super::play::to_server::packet_use_entity_hand::size_of_bytes(&value.hand)
+		+ ::bungeeoxide_minecraft_root::view::lp_vec3::size_of_bytes(&value.location)
 }
 
 pub use self::{

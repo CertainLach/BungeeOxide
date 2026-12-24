@@ -9,30 +9,30 @@ pub struct PacketTileEntityData {
 	pub nbt_data: ::bungeeoxide_minecraft_root::OptionalNbt,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(10);
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
-	super::super::super::block_entity_type::serialize_bytes(&_0.action, output)?;
-	::bungeeoxide_minecraft_root::optional_nbt::serialize_bytes(&_0.nbt_data, output)?;
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.location, output)?;
+	super::super::super::block_entity_type::serialize_bytes(&value.action, output)?;
+	::bungeeoxide_minecraft_root::optional_nbt::serialize_bytes(&value.nbt_data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_action = super::super::super::block_entity_type::deserialize_bytes(input)?;
-	let f_nbtData = ::bungeeoxide_minecraft_root::optional_nbt::deserialize_bytes(input)?;
+	let location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let action = super::super::super::block_entity_type::deserialize_bytes(input)?;
+	let nbt_data = ::bungeeoxide_minecraft_root::optional_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		location: f_location,
-		action: f_action,
-		nbt_data: f_nbtData,
+		location,
+		action,
+		nbt_data,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
-		+ super::super::super::block_entity_type::size_of_bytes(&_0.action)
-		+ ::bungeeoxide_minecraft_root::optional_nbt::size_of_bytes(&_0.nbt_data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ super::super::super::block_entity_type::size_of_bytes(&value.action)
+		+ ::bungeeoxide_minecraft_root::optional_nbt::size_of_bytes(&value.nbt_data)
 }
 
 pub use self::{

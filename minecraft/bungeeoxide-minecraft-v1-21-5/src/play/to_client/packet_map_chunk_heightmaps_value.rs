@@ -8,30 +8,27 @@ pub struct PacketMapChunkHeightmapsValue {
 	pub data: Vec<::bungeeoxide_minecraft_root::I64be>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes(&_0.data, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.r#type, output)?;
+	::bungeeoxide_minecraft_root::i64be_array_inline_varint::serialize_bytes(&value.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_data = ::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		r#type: f_type,
-		data: f_data,
-	})
+	let r#type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let data = ::bungeeoxide_minecraft_root::i64be_array_inline_varint::deserialize_bytes(input)?;
+	Ok(Ty { r#type, data })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.data.len() * 8
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.data.len() * 8
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(&_0.data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.r#type)
+		+ ::bungeeoxide_minecraft_root::i64be_array_inline_varint::size_of_bytes(&value.data)
 }
 
 pub use self::{

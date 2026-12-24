@@ -8,44 +8,44 @@ pub struct PacketDeclareRecipesStoneCutterRecipesValue<'i> {
 	pub slot_display: super::SlotDisplay<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketDeclareRecipesStoneCutterRecipesValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketDeclareRecipesStoneCutterRecipesValue) -> Ty<'i> {
 	Ty {
-		input: ::bungeeoxide_minecraft_v1_21_3::view::item_set::view(&_0.input),
-		slot_display: super::slot_display::view(&_0.slot_display),
+		input: ::bungeeoxide_minecraft_v1_21_3::view::item_set::view(&value.input),
+		slot_display: super::slot_display::view(&value.slot_display),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketDeclareRecipesStoneCutterRecipesValue) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketDeclareRecipesStoneCutterRecipesValue) -> Ty<'i> {
 	Ty {
-		input: ::bungeeoxide_minecraft_v1_21_3::view::item_set::into_view(&mut _0.input),
-		slot_display: super::slot_display::into_view(&mut _0.slot_display),
+		input: ::bungeeoxide_minecraft_v1_21_3::view::item_set::into_view(&mut value.input),
+		slot_display: super::slot_display::into_view(&mut value.slot_display),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_21_3::view::item_set::serialize_bytes(&_0.input, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.slot_display, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_21_3::view::item_set::serialize_bytes(&value.input, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.slot_display, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_input = ::bungeeoxide_minecraft_v1_21_3::view::item_set::deserialize_bytes(input)?;
-	let f_slotDisplay = super::slot_display::deserialize_guarded_bytes(input)?;
+	let input_2 = ::bungeeoxide_minecraft_v1_21_3::view::item_set::deserialize_bytes(input)?;
+	let slot_display = super::slot_display::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
-		input: f_input,
-		slot_display: f_slotDisplay,
+		input: input_2,
+		slot_display,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+pub fn estimate_bytes<'i>(_value: &Ty<'i>) -> usize {
 	2
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_21_3::view::item_set::size_of_bytes(&_0.input)
-		+ super::slot_display::size_of_bytes(&_0.slot_display)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_v1_21_3::view::item_set::size_of_bytes(&value.input)
+		+ super::slot_display::size_of_bytes(&value.slot_display)
 }
 
 pub use self::{

@@ -14,26 +14,26 @@ export type Ty = {
 	properties: Array<pds$GameProfileProperty.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$string_option.serialize_bytes(_0.name, output);
-	pds$UUID_option.serialize_bytes(_0.uuid, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$string_option.serialize_bytes(value.name, output);
+	pds$UUID_option.serialize_bytes(value.uuid, output);
 	pds$GameProfileProperty_array_inline_varint.serialize_bytes(
-		_0.properties,
+		value.properties,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_name = pds$string_option.deserialize_bytes(input);
-	const f_uuid = pds$UUID_option.deserialize_bytes(input);
-	const f_properties = pds$GameProfileProperty_array_inline_varint.deserialize_bytes(input);
-	return { name: f_name, uuid: f_uuid, properties: f_properties };
+	const name = pds$string_option.deserialize_bytes(input);
+	const uuid = pds$UUID_option.deserialize_bytes(input);
+	const properties = pds$GameProfileProperty_array_inline_varint.deserialize_bytes(input);
+	return { name, uuid, properties };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$string_option.size_of_bytes(_0.name) +
-		pds$UUID_option.size_of_bytes(_0.uuid) +
-		pds$GameProfileProperty_array_inline_varint.size_of_bytes(_0.properties);
+export function size_of_bytes(value: Ty): number {
+	return pds$string_option.size_of_bytes(value.name) +
+		pds$UUID_option.size_of_bytes(value.uuid) +
+		pds$GameProfileProperty_array_inline_varint.size_of_bytes(value.properties);
 }
 
 export {

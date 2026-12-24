@@ -12,23 +12,26 @@ export type Ty = {
 	components: Array<pds$SlotComponent.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.itemId, output);
-	pds$varint.serialize_bytes(_0.itemCount, output);
-	pds$SlotComponent_array_inline_varint.serialize_bytes(_0.components, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.itemId, output);
+	pds$varint.serialize_bytes(value.itemCount, output);
+	pds$SlotComponent_array_inline_varint.serialize_bytes(
+		value.components,
+		output,
+	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_itemId = pds$varint.deserialize_bytes(input);
-	const f_itemCount = pds$varint.deserialize_bytes(input);
-	const f_components = pds$SlotComponent_array_inline_varint.deserialize_bytes(input);
-	return { itemId: f_itemId, itemCount: f_itemCount, components: f_components };
+	const itemId = pds$varint.deserialize_bytes(input);
+	const itemCount = pds$varint.deserialize_bytes(input);
+	const components = pds$SlotComponent_array_inline_varint.deserialize_bytes(input);
+	return { itemId, itemCount, components };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.itemId) +
-		pds$varint.size_of_bytes(_0.itemCount) +
-		pds$SlotComponent_array_inline_varint.size_of_bytes(_0.components);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.itemId) +
+		pds$varint.size_of_bytes(value.itemCount) +
+		pds$SlotComponent_array_inline_varint.size_of_bytes(value.components);
 }
 
 export {

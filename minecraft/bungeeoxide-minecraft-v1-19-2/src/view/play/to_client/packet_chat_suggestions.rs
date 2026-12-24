@@ -8,18 +8,18 @@ pub struct PacketChatSuggestions<'i> {
 	pub entries: ::bungeeoxide_minecraft_v1_7::view::StringArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketChatSuggestions) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketChatSuggestions) -> Ty<'i> {
 	Ty {
-		action: ::core::clone::Clone::clone(&_0.action),
-		entries: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&_0.entries),
+		action: ::core::clone::Clone::clone(&value.action),
+		entries: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&value.entries),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.action, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.action, output)?;
 	::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(
-		&_0.entries,
+		&value.entries,
 		output,
 	)?;
 	Ok(())
@@ -27,22 +27,19 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_action = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_entries =
+	let action = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let entries =
 		::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		action: f_action,
-		entries: f_entries,
-	})
+	Ok(Ty { action, entries })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.entries.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.entries.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.action)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&_0.entries)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.action)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&value.entries)
 }
 
 pub use self::{

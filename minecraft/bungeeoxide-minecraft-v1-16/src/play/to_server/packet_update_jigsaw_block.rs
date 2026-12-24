@@ -12,46 +12,46 @@ pub struct PacketUpdateJigsawBlock {
 	pub joint_type: String,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(13, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.target, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.pool, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.final_state, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.joint_type, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(13, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.location, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.name, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.target, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.pool, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.final_state, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.joint_type, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(13)?;
-	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_target = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_pool = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_finalState = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_jointType = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let target = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let pool = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let final_state = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let joint_type = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		location: f_location,
-		name: f_name,
-		target: f_target,
-		pool: f_pool,
-		final_state: f_finalState,
-		joint_type: f_jointType,
+		location,
+		name,
+		target,
+		pool,
+		final_state,
+		joint_type,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	13 + _0.name.len() + _0.target.len() + _0.pool.len() + _0.final_state.len() + _0.joint_type.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	13 + value.name.len() + value.target.len() + value.pool.len() + value.final_state.len() + value.joint_type.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.target)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.pool)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.final_state)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.joint_type)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.name)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.target)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.pool)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.final_state)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.joint_type)
 }
 
 pub use self::{

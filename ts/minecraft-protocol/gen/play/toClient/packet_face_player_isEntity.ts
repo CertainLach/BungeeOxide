@@ -12,44 +12,50 @@ export type Ty =
 	}
 	| { kind: "default"; tag: pds$bool.Ty };
 
-export function virtual_tag(_0: Ty): pds$bool.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$bool.Ty {
+	switch (value.kind) {
 		case "true":
 			return true;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$bool.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "true":
-			pds$play$toClient$packet_face_player_isEntity_true.serialize_bytes(_0.value, output);
-			return;
+			pds$bool.serialize_bytes(true, output);
+			pds$play$toClient$packet_face_player_isEntity_true.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "default":
-			return;
+			pds$bool.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$bool.deserialize_bytes(input);
-	if (__tag === true) {
+	const tag = pds$bool.deserialize_bytes(input);
+	if (tag) {
 		return {
 			kind: "true",
 			value: pds$play$toClient$packet_face_player_isEntity_true.deserialize_bytes(input),
 		};
 	}
-	return { kind: "default", tag: __tag };
+	return { kind: "default", tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "true":
-			return pds$bool.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_face_player_isEntity_true.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_face_player_isEntity_true.size_of_bytes(
+					value.value,
+				);
 		case "default":
-			return pds$bool.size_of_bytes(virtual_tag(_0));
+			return 1;
 	}
 }
 

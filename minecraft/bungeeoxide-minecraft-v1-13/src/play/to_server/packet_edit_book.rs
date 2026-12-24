@@ -8,30 +8,26 @@ pub struct PacketEditBook {
 	pub signing: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	super::super::super::slot::serialize_bytes(&_0.new_book, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.signing, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	super::super::super::slot::serialize_bytes(&value.new_book, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.signing, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_new_book = super::super::super::slot::deserialize_bytes(input)?;
-	let f_signing = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	Ok(Ty {
-		new_book: f_new_book,
-		signing: f_signing,
-	})
+	let new_book = super::super::super::slot::deserialize_bytes(input)?;
+	let signing = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	Ok(Ty { new_book, signing })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::super::super::slot::estimate_bytes(&_0.new_book)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::super::super::slot::estimate_bytes(&value.new_book)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::slot::size_of_bytes(&_0.new_book)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.signing)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1 + super::super::super::slot::size_of_bytes(&value.new_book)
 }
 
 pub use self::{

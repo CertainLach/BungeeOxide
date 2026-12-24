@@ -8,34 +8,34 @@ pub struct PacketCommonServerLinksValue {
 	pub link: String,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
 	super::packet_common_server_links_value_has_known_type::serialize_bytes(
-		&_0.has_known_type,
+		&value.has_known_type,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.link, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.link, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_hasKnownType =
+	let has_known_type =
 		super::packet_common_server_links_value_has_known_type::deserialize_bytes(input)?;
-	let f_link = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let link = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		has_known_type: f_hasKnownType,
-		link: f_link,
+		has_known_type,
+		link,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::packet_common_server_links_value_has_known_type::estimate_bytes(&_0.has_known_type) + _0.link.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::packet_common_server_links_value_has_known_type::estimate_bytes(&value.has_known_type) + value.link.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::packet_common_server_links_value_has_known_type::size_of_bytes(&_0.has_known_type)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.link)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::packet_common_server_links_value_has_known_type::size_of_bytes(&value.has_known_type)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.link)
 }
 
 pub use self::{

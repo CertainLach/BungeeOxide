@@ -9,34 +9,34 @@ pub struct PacketChat {
 	pub sender: ::bungeeoxide_minecraft_root::Uuid,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(18, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.message, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.position, output)?;
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.sender, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(18, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.message, output)?;
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.position, output)?;
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.sender, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(18)?;
-	let f_message = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_position = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_sender = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let message = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let position = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let sender = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
 	Ok(Ty {
-		message: f_message,
-		position: f_position,
-		sender: f_sender,
+		message,
+		position,
+		sender,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	18 + _0.message.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	18 + value.message.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.message)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.position)
-		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.sender)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.message)
+		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.sender)
 }
 
 pub use self::{

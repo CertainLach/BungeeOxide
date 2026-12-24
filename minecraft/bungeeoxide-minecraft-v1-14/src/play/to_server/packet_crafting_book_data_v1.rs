@@ -14,50 +14,44 @@ pub struct PacketCraftingBookDataV1 {
 	pub smoking_filter: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(8);
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.crafting_book_open, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.crafting_filter, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.smelting_book_open, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.smelting_filter, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.blasting_book_open, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.blasting_filter, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.smoking_book_open, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.smoking_filter, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<8>(|fixed| {
+		fixed.bool(value.crafting_book_open);
+		fixed.bool(value.crafting_filter);
+		fixed.bool(value.smelting_book_open);
+		fixed.bool(value.smelting_filter);
+		fixed.bool(value.blasting_book_open);
+		fixed.bool(value.blasting_filter);
+		fixed.bool(value.smoking_book_open);
+		fixed.bool(value.smoking_filter);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(8)?;
-	let f_craftingBookOpen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_craftingFilter = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_smeltingBookOpen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_smeltingFilter = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_blastingBookOpen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_blastingFilter = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_smokingBookOpen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_smokingFilter = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let crafting_book_open = fixed.bool();
+	let crafting_filter = fixed.bool();
+	let smelting_book_open = fixed.bool();
+	let smelting_filter = fixed.bool();
+	let blasting_book_open = fixed.bool();
+	let blasting_filter = fixed.bool();
+	let smoking_book_open = fixed.bool();
+	let smoking_filter = fixed.bool();
 	Ok(Ty {
-		crafting_book_open: f_craftingBookOpen,
-		crafting_filter: f_craftingFilter,
-		smelting_book_open: f_smeltingBookOpen,
-		smelting_filter: f_smeltingFilter,
-		blasting_book_open: f_blastingBookOpen,
-		blasting_filter: f_blastingFilter,
-		smoking_book_open: f_smokingBookOpen,
-		smoking_filter: f_smokingFilter,
+		crafting_book_open,
+		crafting_filter,
+		smelting_book_open,
+		smelting_filter,
+		blasting_book_open,
+		blasting_filter,
+		smoking_book_open,
+		smoking_filter,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.crafting_book_open)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.crafting_filter)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.smelting_book_open)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.smelting_filter)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.blasting_book_open)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.blasting_filter)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.smoking_book_open)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.smoking_filter)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	8
 }
 
 pub use self::{

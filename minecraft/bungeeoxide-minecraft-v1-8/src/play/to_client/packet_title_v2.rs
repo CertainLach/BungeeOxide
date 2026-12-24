@@ -9,30 +9,29 @@ pub struct PacketTitleV2 {
 	pub fade_out: ::bungeeoxide_minecraft_root::I32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(12);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.fade_in, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.stay, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.fade_out, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<12>(|fixed| {
+		fixed.be(value.fade_in);
+		fixed.be(value.stay);
+		fixed.be(value.fade_out);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(12)?;
-	let f_fadeIn = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_stay = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_fadeOut = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<12>()?;
+	let fade_in = fixed.be::<i32>();
+	let stay = fixed.be::<i32>();
+	let fade_out = fixed.be::<i32>();
 	Ok(Ty {
-		fade_in: f_fadeIn,
-		stay: f_stay,
-		fade_out: f_fadeOut,
+		fade_in,
+		stay,
+		fade_out,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.fade_in)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.stay)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.fade_out)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	12
 }
 
 pub use self::{

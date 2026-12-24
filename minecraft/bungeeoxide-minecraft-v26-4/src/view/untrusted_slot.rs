@@ -8,50 +8,45 @@ pub struct UntrustedSlot<'i> {
 	pub anon: super::UntrustedSlotAnon<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::UntrustedSlot) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::UntrustedSlot) -> Ty<'i> {
 	Ty {
-		item_count: ::core::clone::Clone::clone(&_0.item_count),
-		anon: super::untrusted_slot_anon::view(&_0.anon),
+		item_count: ::core::clone::Clone::clone(&value.item_count),
+		anon: super::untrusted_slot_anon::view(&value.anon),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::UntrustedSlot) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::UntrustedSlot) -> Ty<'i> {
 	Ty {
-		item_count: ::core::clone::Clone::clone(&mut _0.item_count),
-		anon: super::untrusted_slot_anon::into_view(&mut _0.anon),
+		item_count: ::core::clone::Clone::clone(&mut value.item_count),
+		anon: super::untrusted_slot_anon::into_view(&mut value.anon),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_count, output)?;
-	super::untrusted_slot_anon::debug_assert_tag(&_0.anon, &_0.item_count);
-	super::untrusted_slot_anon::serialize_bytes(&_0.anon, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.item_count, output)?;
+	super::untrusted_slot_anon::debug_assert_tag(&value.anon, &value.item_count);
+	super::untrusted_slot_anon::serialize_bytes(&value.anon, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	let f_itemCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_ANON = super::untrusted_slot_anon::deserialize_bytes(
+	let item_count = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let anon = super::untrusted_slot_anon::deserialize_bytes(
 		input,
-		super::untrusted_slot_anon::Args {
-			item_count: &f_itemCount,
-		},
+		super::untrusted_slot_anon::Args { item_count: &item_count },
 	)?;
-	Ok(Ty {
-		item_count: f_itemCount,
-		anon: f_ANON,
-	})
+	Ok(Ty { item_count, anon })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	1 + super::untrusted_slot_anon::estimate_bytes(&_0.anon)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + super::untrusted_slot_anon::estimate_bytes(&value.anon)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.item_count)
-		+ super::untrusted_slot_anon::size_of_bytes(&_0.anon)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.item_count)
+		+ super::untrusted_slot_anon::size_of_bytes(&value.anon)
 }
 
 pub use self::{

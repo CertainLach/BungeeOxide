@@ -17,34 +17,29 @@ export type Ty = {
 	customName: string | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint_option.serialize_bytes(_0.potionId, output);
-	pds$i32be_option.serialize_bytes(_0.customColor, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint_option.serialize_bytes(value.potionId, output);
+	pds$i32be_option.serialize_bytes(value.customColor, output);
 	pds$ItemPotionEffect_array_inline_varint.serialize_bytes(
-		_0.customEffects,
+		value.customEffects,
 		output,
 	);
-	pds$string_option.serialize_bytes(_0.customName, output);
+	pds$string_option.serialize_bytes(value.customName, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_potionId = pds$varint_option.deserialize_bytes(input);
-	const f_customColor = pds$i32be_option.deserialize_bytes(input);
-	const f_customEffects = pds$ItemPotionEffect_array_inline_varint.deserialize_bytes(input);
-	const f_customName = pds$string_option.deserialize_bytes(input);
-	return {
-		potionId: f_potionId,
-		customColor: f_customColor,
-		customEffects: f_customEffects,
-		customName: f_customName,
-	};
+	const potionId = pds$varint_option.deserialize_bytes(input);
+	const customColor = pds$i32be_option.deserialize_bytes(input);
+	const customEffects = pds$ItemPotionEffect_array_inline_varint.deserialize_bytes(input);
+	const customName = pds$string_option.deserialize_bytes(input);
+	return { potionId, customColor, customEffects, customName };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint_option.size_of_bytes(_0.potionId) +
-		pds$i32be_option.size_of_bytes(_0.customColor) +
-		pds$ItemPotionEffect_array_inline_varint.size_of_bytes(_0.customEffects) +
-		pds$string_option.size_of_bytes(_0.customName);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint_option.size_of_bytes(value.potionId) +
+		pds$i32be_option.size_of_bytes(value.customColor) +
+		pds$ItemPotionEffect_array_inline_varint.size_of_bytes(value.customEffects) +
+		pds$string_option.size_of_bytes(value.customName);
 }
 
 export {

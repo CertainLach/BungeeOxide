@@ -13,29 +13,29 @@ export type Ty = {
 	properties: Array<pds$login$toClient$packet_success_properties_Value.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$UUID.serialize_bytes(_0.uuid, output);
-	pds$pstring_varint.serialize_bytes(_0.username, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$UUID.serialize_bytes(value.uuid, output);
+	pds$pstring_varint.serialize_bytes(value.username, output);
 	pds$login$toClient$packet_success_properties_Value_array_inline_varint.serialize_bytes(
-		_0.properties,
+		value.properties,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_uuid = pds$UUID.deserialize_bytes(input);
-	const f_username = pds$pstring_varint.deserialize_bytes(input);
-	const f_properties = pds$login$toClient$packet_success_properties_Value_array_inline_varint.deserialize_bytes(
+	const uuid = pds$UUID.deserialize_bytes(input);
+	const username = pds$pstring_varint.deserialize_bytes(input);
+	const properties = pds$login$toClient$packet_success_properties_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	return { uuid: f_uuid, username: f_username, properties: f_properties };
+	return { uuid, username, properties };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$UUID.size_of_bytes(_0.uuid) +
-		pds$pstring_varint.size_of_bytes(_0.username) +
+export function size_of_bytes(value: Ty): number {
+	return pds$UUID.size_of_bytes(value.uuid) +
+		pds$pstring_varint.size_of_bytes(value.username) +
 		pds$login$toClient$packet_success_properties_Value_array_inline_varint.size_of_bytes(
-			_0.properties,
+			value.properties,
 		);
 }
 

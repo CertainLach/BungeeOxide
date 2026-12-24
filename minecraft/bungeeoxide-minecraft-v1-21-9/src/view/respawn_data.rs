@@ -9,42 +9,43 @@ pub struct RespawnData<'i> {
 	pub pitch: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn view<'i>(_0: &'i super::super::RespawnData) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::RespawnData) -> Ty<'i> {
 	Ty {
-		global_pos: super::global_pos::view(&_0.global_pos),
-		yaw: ::core::clone::Clone::clone(&_0.yaw),
-		pitch: ::core::clone::Clone::clone(&_0.pitch),
+		global_pos: super::global_pos::view(&value.global_pos),
+		yaw: ::core::clone::Clone::clone(&value.yaw),
+		pitch: ::core::clone::Clone::clone(&value.pitch),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(17, || estimate_bytes(_0));
-	super::global_pos::serialize_bytes(&_0.global_pos, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(value));
+	super::global_pos::serialize_bytes(&value.global_pos, output)?;
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.yaw);
+		fixed.be(value.pitch);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(17)?;
-	let f_globalPos = super::global_pos::deserialize_bytes(input)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let global_pos = super::global_pos::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let yaw = fixed.be::<f32>();
+	let pitch = fixed.be::<f32>();
 	Ok(Ty {
-		global_pos: f_globalPos,
-		yaw: f_yaw,
-		pitch: f_pitch,
+		global_pos,
+		yaw,
+		pitch,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	8 + super::global_pos::estimate_bytes(&_0.global_pos)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	8 + super::global_pos::estimate_bytes(&value.global_pos)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::global_pos::size_of_bytes(&_0.global_pos)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.pitch)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	8 + super::global_pos::size_of_bytes(&value.global_pos)
 }
 
 pub use self::{

@@ -9,68 +9,80 @@ pub enum PacketSyncEntityPositionAnon {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Linear(_) => "linear",
 		Ty::Stepped(_) => "stepped",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::Linear(_) => 0_i32,
 		Ty::Stepped(_) => 1_i32,
 		Ty::Default(__t) => *__t,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::Linear(__v) => {
-			super::packet_sync_entity_position_anon_linear::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Linear(v) => {
+			output.reserve(25);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			super::packet_sync_entity_position_anon_linear::serialize_bytes(v, output)?;
 		}
-		Ty::Stepped(__v) => {
-			super::packet_sync_entity_position_anon_stepped_value_array_inline_varint::serialize_bytes(__v, output)
+		Ty::Stepped(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			super::packet_sync_entity_position_anon_stepped_value_array_inline_varint::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::Default(_) => Ok(()),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::Linear(super::packet_sync_entity_position_anon_linear::deserialize_bytes(
-			input,
-		)?)),
-		1_i32 => Ok(Ty::Stepped(
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => {
+			let mut fixed = input.fixed::<24>()?;
+			let linear = super::PacketSyncEntityPositionAnonLinear {
+				x: fixed.be(),
+				y: fixed.be(),
+				z: fixed.be(),
+			};
+			Ty::Linear(linear)
+		}
+		1 => Ty::Stepped(
 			super::packet_sync_entity_position_anon_stepped_value_array_inline_varint::deserialize_bytes(
 				input,
 			)?,
-		)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+		),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Stepped(__v) => 2 + __v.len() * 25,
-		Ty::Default(_) => 1,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::Linear(_) => 25,
+		Ty::Stepped(v) => 2 + v.len() * 25,
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::Linear(__v) => super::packet_sync_entity_position_anon_linear::size_of_bytes(__v),
-			Ty::Stepped(__v) => {
-				super::packet_sync_entity_position_anon_stepped_value_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::Default(_) => 0,
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Linear(_) => 25,
+		Ty::Stepped(v) => 1
+			+ super::packet_sync_entity_position_anon_stepped_value_array_inline_varint::size_of_bytes(v)
+		,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+	}
 }
 
 pub use self::{

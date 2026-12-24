@@ -10,19 +10,19 @@ pub struct PacketAdvancementsAdvancementMappingValueValue {
 	pub requirements: Vec<Vec<String>>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.parent_id, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.parent_id, output)?;
 	super::packet_advancements_advancement_mapping_value_value_display_data_value_option::serialize_bytes(
-		&_0.display_data,
+		&value.display_data,
 		output,
 	)?;
 	super::packet_advancements_advancement_mapping_value_value_criteria_value_array_inline_varint::serialize_bytes(
-		&_0.criteria,
+		&value.criteria,
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_7::string_array_inline_varint_array_inline_varint::serialize_bytes(
-		&_0.requirements,
+		&value.requirements,
 		output,
 	)?;
 	Ok(())
@@ -30,38 +30,41 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_parentId = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
-	let f_displayData = super::packet_advancements_advancement_mapping_value_value_display_data_value_option::deserialize_bytes(
-		input,
-	)?;
-	let f_criteria = super::packet_advancements_advancement_mapping_value_value_criteria_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_requirements = ::bungeeoxide_minecraft_v1_7::string_array_inline_varint_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
+	let parent_id = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	let display_data =
+		super::packet_advancements_advancement_mapping_value_value_display_data_value_option::deserialize_bytes(
+			input,
+		)?;
+	let criteria =
+		super::packet_advancements_advancement_mapping_value_value_criteria_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let requirements =
+		::bungeeoxide_minecraft_v1_7::string_array_inline_varint_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		parent_id: f_parentId,
-		display_data: f_displayData,
-		criteria: f_criteria,
-		requirements: f_requirements,
+		parent_id,
+		display_data,
+		criteria,
+		requirements,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	4 + _0.parent_id.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.display_data.iter().map(|v| super::packet_advancements_advancement_mapping_value_value_display_data_value::estimate_bytes(v)).sum::<usize>() + _0.criteria.len() + _0.requirements.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	4 + value.parent_id.iter().map(|v| 1 + v.len()).sum::<usize>() + value.display_data.iter().map(|v| super::packet_advancements_advancement_mapping_value_value_display_data_value::estimate_bytes(v)).sum::<usize>() + value.criteria.len() + value.requirements.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.parent_id)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.parent_id)
 		+ super::packet_advancements_advancement_mapping_value_value_display_data_value_option::size_of_bytes(
-			&_0.display_data,
+			&value.display_data,
 		)
 		+ super::packet_advancements_advancement_mapping_value_value_criteria_value_array_inline_varint::size_of_bytes(
-			&_0.criteria,
+			&value.criteria,
 		)
 		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint_array_inline_varint::size_of_bytes(
-			&_0.requirements,
+			&value.requirements,
 		)
 }
 

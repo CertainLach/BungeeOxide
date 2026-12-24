@@ -8,26 +8,22 @@ pub struct PacketSetCreativeSlot {
 	pub item: ::bungeeoxide_minecraft_root::LegacySlot,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(4);
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.slot, output)?;
-	::bungeeoxide_minecraft_root::legacy_slot::serialize_bytes(&_0.item, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&value.slot, output)?;
+	::bungeeoxide_minecraft_root::legacy_slot::serialize_bytes(&value.item, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_slot = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_item = ::bungeeoxide_minecraft_root::legacy_slot::deserialize_bytes(input)?;
-	Ok(Ty {
-		slot: f_slot,
-		item: f_item,
-	})
+	let slot = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let item = ::bungeeoxide_minecraft_root::legacy_slot::deserialize_bytes(input)?;
+	Ok(Ty { slot, item })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.slot)
-		+ ::bungeeoxide_minecraft_root::legacy_slot::size_of_bytes(&_0.item)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2 + ::bungeeoxide_minecraft_root::legacy_slot::size_of_bytes(&value.item)
 }
 
 pub use self::{

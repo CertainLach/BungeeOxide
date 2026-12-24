@@ -8,26 +8,22 @@ pub struct SlotDisplayOnlyWithComponent {
 	pub component: super::super::super::SlotComponentType,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(2);
-	super::slot_display::serialize_guarded_bytes(&_0.source, output)?;
-	super::super::super::slot_component_type::serialize_bytes(&_0.component, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	super::slot_display::serialize_guarded_bytes(&value.source, output)?;
+	super::super::super::slot_component_type::serialize_bytes(&value.component, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(2)?;
-	let f_source = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_component = super::super::super::slot_component_type::deserialize_bytes(input)?;
-	Ok(Ty {
-		source: f_source,
-		component: f_component,
-	})
+	input.expect(1)?;
+	let source = super::slot_display::deserialize_guarded_bytes(input)?;
+	let component = super::super::super::slot_component_type::deserialize_bytes(input)?;
+	Ok(Ty { source, component })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::slot_display::size_of_bytes(&_0.source)
-		+ super::super::super::slot_component_type::size_of_bytes(&_0.component)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::slot_display::size_of_bytes(&value.source)
+		+ super::super::super::slot_component_type::size_of_bytes(&value.component)
 }
 
 pub use self::{

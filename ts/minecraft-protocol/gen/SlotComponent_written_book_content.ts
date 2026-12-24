@@ -18,42 +18,34 @@ export type Ty = {
 	resolved: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.rawTitle, output);
-	pds$string_option.serialize_bytes(_0.filteredTitle, output);
-	pds$pstring_varint.serialize_bytes(_0.author, output);
-	pds$varint.serialize_bytes(_0.generation, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.rawTitle, output);
+	pds$string_option.serialize_bytes(value.filteredTitle, output);
+	pds$pstring_varint.serialize_bytes(value.author, output);
+	pds$varint.serialize_bytes(value.generation, output);
 	pds$ItemWrittenBookPage_array_inline_varint.serialize_bytes(
-		_0.pages,
+		value.pages,
 		output,
 	);
-	pds$bool.serialize_bytes(_0.resolved, output);
+	pds$bool.serialize_bytes(value.resolved, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_rawTitle = pds$pstring_varint.deserialize_bytes(input);
-	const f_filteredTitle = pds$string_option.deserialize_bytes(input);
-	const f_author = pds$pstring_varint.deserialize_bytes(input);
-	const f_generation = pds$varint.deserialize_bytes(input);
-	const f_pages = pds$ItemWrittenBookPage_array_inline_varint.deserialize_bytes(input);
-	const f_resolved = pds$bool.deserialize_bytes(input);
-	return {
-		rawTitle: f_rawTitle,
-		filteredTitle: f_filteredTitle,
-		author: f_author,
-		generation: f_generation,
-		pages: f_pages,
-		resolved: f_resolved,
-	};
+	const rawTitle = pds$pstring_varint.deserialize_bytes(input);
+	const filteredTitle = pds$string_option.deserialize_bytes(input);
+	const author = pds$pstring_varint.deserialize_bytes(input);
+	const generation = pds$varint.deserialize_bytes(input);
+	const pages = pds$ItemWrittenBookPage_array_inline_varint.deserialize_bytes(input);
+	const resolved = pds$bool.deserialize_bytes(input);
+	return { rawTitle, filteredTitle, author, generation, pages, resolved };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.rawTitle) +
-		pds$string_option.size_of_bytes(_0.filteredTitle) +
-		pds$pstring_varint.size_of_bytes(_0.author) +
-		pds$varint.size_of_bytes(_0.generation) +
-		pds$ItemWrittenBookPage_array_inline_varint.size_of_bytes(_0.pages) +
-		pds$bool.size_of_bytes(_0.resolved);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$pstring_varint.size_of_bytes(value.rawTitle) +
+		pds$string_option.size_of_bytes(value.filteredTitle) +
+		pds$pstring_varint.size_of_bytes(value.author) +
+		pds$varint.size_of_bytes(value.generation) +
+		pds$ItemWrittenBookPage_array_inline_varint.size_of_bytes(value.pages);
 }
 
 export {

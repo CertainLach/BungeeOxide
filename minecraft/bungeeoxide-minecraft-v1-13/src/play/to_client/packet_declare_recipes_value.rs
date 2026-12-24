@@ -9,38 +9,38 @@ pub struct PacketDeclareRecipesValue {
 	pub data: super::PacketDeclareRecipesValueData,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.recipe_id, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.r#type, output)?;
-	super::packet_declare_recipes_value_data::debug_assert_tag(&_0.data, &_0.r#type);
-	super::packet_declare_recipes_value_data::serialize_bytes(&_0.data, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.recipe_id, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.r#type, output)?;
+	super::packet_declare_recipes_value_data::debug_assert_tag(&value.data, &value.r#type);
+	super::packet_declare_recipes_value_data::serialize_bytes(&value.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_recipeId = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_data = super::packet_declare_recipes_value_data::deserialize_bytes(
+	let recipe_id = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let r#type = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let data = super::packet_declare_recipes_value_data::deserialize_bytes(
 		input,
-		super::packet_declare_recipes_value_data::Args { r#type: &f_type },
+		super::packet_declare_recipes_value_data::Args { r#type: &r#type },
 	)?;
 	Ok(Ty {
-		recipe_id: f_recipeId,
-		r#type: f_type,
-		data: f_data,
+		recipe_id,
+		r#type,
+		data,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.recipe_id.len() + _0.r#type.len() + super::packet_declare_recipes_value_data::estimate_bytes(&_0.data)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.recipe_id.len() + (&value.r#type).len() + super::packet_declare_recipes_value_data::estimate_bytes(&value.data)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.recipe_id)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.r#type)
-		+ super::packet_declare_recipes_value_data::size_of_bytes(&_0.data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.recipe_id)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.r#type)
+		+ super::packet_declare_recipes_value_data::size_of_bytes(&value.data)
 }
 
 pub use self::{

@@ -9,9 +9,9 @@ export type Ty =
 	| { kind: "v1"; value: pds$i64be.Ty }
 	| { kind: "default"; tag: pds$u8.Ty };
 
-export function assert_tag(_0: Ty, __tag: pds$u8.Ty): void {
+export function assert_tag(value: Ty, __tag: pds$u8.Ty): void {
 	let ok = true;
-	switch (_0.kind) {
+	switch (value.kind) {
 		case "v1":
 			ok = __tag === 1;
 			break;
@@ -21,28 +21,27 @@ export function assert_tag(_0: Ty, __tag: pds$u8.Ty): void {
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "v1":
-			pds$i64be.serialize_bytes(_0.value, output);
-			return;
+			pds$i64be.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input, a_flags_min_present: pds$u8.Ty): Ty {
-	const __tag = a_flags_min_present;
-	if (__tag === 1) {
+	if (a_flags_min_present === 1) {
 		return { kind: "v1", value: pds$i64be.deserialize_bytes(input) };
 	}
-	return { kind: "default", tag: __tag };
+	return { kind: "default", tag: a_flags_min_present };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "v1":
-			return pds$i64be.size_of_bytes(_0.value);
+			return 8;
 		case "default":
 			return 0;
 	}

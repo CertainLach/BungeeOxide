@@ -12,42 +12,40 @@ pub struct PacketTeleportConfirm {
 	pub x_rot: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(33);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.teleport_id, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.y_rot, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.x_rot, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.teleport_id, output)?;
+	output.fixed::<32>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+		fixed.be(value.y_rot);
+		fixed.be(value.x_rot);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(33)?;
-	let f_teleportId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_yRot = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_xRot = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let teleport_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<32>()?;
+	let x = fixed.be::<f64>();
+	let y = fixed.be::<f64>();
+	let z = fixed.be::<f64>();
+	let y_rot = fixed.be::<f32>();
+	let x_rot = fixed.be::<f32>();
 	Ok(Ty {
-		teleport_id: f_teleportId,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		y_rot: f_yRot,
-		x_rot: f_xRot,
+		teleport_id,
+		x,
+		y,
+		z,
+		y_rot,
+		x_rot,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.teleport_id)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.y_rot)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.x_rot)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	32 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.teleport_id)
 }
 
 pub use self::{

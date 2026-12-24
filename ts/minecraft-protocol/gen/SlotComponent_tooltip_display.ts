@@ -10,20 +10,23 @@ export type Ty = {
 	hiddenComponents: Int32Array;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$bool.serialize_bytes(_0.hideTooltip, output);
-	pds$varint_array_inline_varint.serialize_bytes(_0.hiddenComponents, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$bool.serialize_bytes(value.hideTooltip, output);
+	pds$varint_array_inline_varint.serialize_bytes(
+		value.hiddenComponents,
+		output,
+	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_hideTooltip = pds$bool.deserialize_bytes(input);
-	const f_hiddenComponents = pds$varint_array_inline_varint.deserialize_bytes(input);
-	return { hideTooltip: f_hideTooltip, hiddenComponents: f_hiddenComponents };
+	const hideTooltip = pds$bool.deserialize_bytes(input);
+	const hiddenComponents = pds$varint_array_inline_varint.deserialize_bytes(input);
+	return { hideTooltip, hiddenComponents };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$bool.size_of_bytes(_0.hideTooltip) +
-		pds$varint_array_inline_varint.size_of_bytes(_0.hiddenComponents);
+export function size_of_bytes(value: Ty): number {
+	return 1 +
+		pds$varint_array_inline_varint.size_of_bytes(value.hiddenComponents);
 }
 
 export {

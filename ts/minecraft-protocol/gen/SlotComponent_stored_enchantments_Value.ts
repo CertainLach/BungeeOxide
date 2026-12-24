@@ -9,19 +9,20 @@ export type Ty = {
 	level: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.id, output);
-	pds$varint.serialize_bytes(_0.level, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.id, output);
+	pds$varint.serialize_bytes(value.level, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_id = pds$varint.deserialize_bytes(input);
-	const f_level = pds$varint.deserialize_bytes(input);
-	return { id: f_id, level: f_level };
+	const id = pds$varint.deserialize_bytes(input);
+	const level = pds$varint.deserialize_bytes(input);
+	return { id, level };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.id) + pds$varint.size_of_bytes(_0.level);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.id) +
+		pds$varint.size_of_bytes(value.level);
 }
 
 export {

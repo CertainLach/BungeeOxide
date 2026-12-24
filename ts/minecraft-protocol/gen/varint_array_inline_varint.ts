@@ -6,34 +6,32 @@ import { errors, type Input, type Output } from "../pds.ts";
 
 export type Ty = Int32Array;
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.length, output);
-	for (const e of _0) {
-		pds$varint.serialize_bytes(e, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.length, output);
+	for (const item of value) {
+		pds$varint.serialize_bytes(item, output);
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const count = Number(pds$varint.deserialize_bytes(input));
-	if (!Number.isSafeInteger(count) || count < 0) {
+	const count = pds$varint.deserialize_bytes(input);
+	if (count < 0) {
 		throw new errors.InvalidLength.Error();
 	}
-	if (count > input.remaining()) {
-		throw new errors.NotEnoughData.Error();
-	}
-	const out = new Int32Array(count);
+	input.expect(count);
+	const items = new Int32Array(count);
 	for (let i = 0; i < count; i++) {
-		out[i] = pds$varint.deserialize_bytes(input);
+		items[i] = pds$varint.deserialize_bytes(input);
 	}
-	return out;
+	return items;
 }
 
-export function size_of_bytes(_0: Ty): number {
-	let n = pds$varint.size_of_bytes(_0.length);
-	for (const e of _0) {
-		n += pds$varint.size_of_bytes(e);
+export function size_of_bytes(value: Ty): number {
+	let size = pds$varint.size_of_bytes(value.length);
+	for (const item of value) {
+		size += pds$varint.size_of_bytes(item);
 	}
-	return n;
+	return size;
 }
 
 export {

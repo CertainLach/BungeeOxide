@@ -8,38 +8,40 @@ pub struct GlobalPos<'i> {
 	pub location: ::bungeeoxide_minecraft_v1_14::Position,
 }
 
-pub fn view<'i>(_0: &'i super::super::GlobalPos) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::GlobalPos) -> Ty<'i> {
 	Ty {
-		dimension_name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.dimension_name),
-		location: ::core::clone::Clone::clone(&_0.location),
+		dimension_name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.dimension_name),
+		location: ::core::clone::Clone::clone(&value.location),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(9, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.dimension_name, output)?;
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(
+		&value.dimension_name,
+		output,
+	)?;
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.location, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(9)?;
-	let f_dimensionName =
+	let dimension_name =
 		::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
 	Ok(Ty {
-		dimension_name: f_dimensionName,
-		location: f_location,
+		dimension_name,
+		location,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	9 + _0.dimension_name.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	9 + value.dimension_name.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.dimension_name)
-		+ ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	8 + ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.dimension_name)
 }
 
 pub use self::{

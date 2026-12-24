@@ -8,44 +8,38 @@ pub struct Tag<'i> {
 	pub value: super::Payload<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::Tag) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::Tag) -> Ty<'i> {
 	Ty {
-		value: super::payload::view(&_0.value),
+		value: super::payload::view(&value.value),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::Tag) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::Tag) -> Ty<'i> {
 	Ty {
-		value: super::payload::into_view(&mut _0.value),
+		value: super::payload::into_view(&mut value.value),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	super::super::u8::serialize_bytes(&super::payload::virtual_tag(&_0.value), output)?;
-	super::payload::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(value));
+	super::super::u8::serialize_bytes(&super::payload::virtual_tag(&value.value), output)?;
+	super::payload::serialize_bytes(&value.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	let f_type = super::super::u8::deserialize_bytes(input)?;
-	let f_value =
-		super::payload::deserialize_bytes(input, super::payload::Args { r#type: &f_type })?;
-	debug_assert!(
-		f_type == super::payload::virtual_tag(&f_value),
-		"virtual field type does not match its value source",
-	);
-	Ok(Ty { value: f_value })
+	let r#type = super::super::u8::deserialize_bytes(input)?;
+	let value = super::payload::deserialize_bytes(input, super::payload::Args { r#type: &r#type })?;
+	Ok(Ty { value })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	1 + super::payload::estimate_bytes(&_0.value)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + super::payload::estimate_bytes(&value.value)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::super::u8::size_of_bytes(&super::payload::virtual_tag(&_0.value))
-		+ super::payload::size_of_bytes(&_0.value)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + super::payload::size_of_bytes(&value.value)
 }
 
 pub use self::{

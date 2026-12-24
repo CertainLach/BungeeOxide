@@ -9,20 +9,20 @@ export type Ty = {
 	maxValue: string;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.minValue, output);
-	pds$pstring_varint.serialize_bytes(_0.maxValue, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.minValue, output);
+	pds$pstring_varint.serialize_bytes(value.maxValue, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_minValue = pds$pstring_varint.deserialize_bytes(input);
-	const f_maxValue = pds$pstring_varint.deserialize_bytes(input);
-	return { minValue: f_minValue, maxValue: f_maxValue };
+	const minValue = pds$pstring_varint.deserialize_bytes(input);
+	const maxValue = pds$pstring_varint.deserialize_bytes(input);
+	return { minValue, maxValue };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.minValue) +
-		pds$pstring_varint.size_of_bytes(_0.maxValue);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.minValue) +
+		pds$pstring_varint.size_of_bytes(value.maxValue);
 }
 
 export {

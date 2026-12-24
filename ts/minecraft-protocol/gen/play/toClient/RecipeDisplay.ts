@@ -26,8 +26,8 @@ export type Ty =
 	| { kind: "smithing"; value: pds$play$toClient$RecipeDisplay_smithing.Ty }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "crafting_shapeless":
 			return 0;
 		case "crafting_shaped":
@@ -39,87 +39,104 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "smithing":
 			return 4;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "crafting_shapeless":
-			pds$play$toClient$RecipeDisplay_crafting_shapeless.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(0, output);
+			pds$play$toClient$RecipeDisplay_crafting_shapeless.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "crafting_shaped":
-			pds$play$toClient$RecipeDisplay_crafting_shaped.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(1, output);
+			pds$play$toClient$RecipeDisplay_crafting_shaped.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "furnace":
-			pds$play$toClient$RecipeDisplay_furnace.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(2, output);
+			pds$play$toClient$RecipeDisplay_furnace.serialize_bytes(value.value, output);
+			break;
 		case "stonecutter":
-			pds$play$toClient$RecipeDisplay_stonecutter.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(3, output);
+			pds$play$toClient$RecipeDisplay_stonecutter.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "smithing":
-			pds$play$toClient$RecipeDisplay_smithing.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(4, output);
+			pds$play$toClient$RecipeDisplay_smithing.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return {
-			kind: "crafting_shapeless",
-			value: pds$play$toClient$RecipeDisplay_crafting_shapeless.deserialize_bytes(input),
-		};
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return {
+				kind: "crafting_shapeless",
+				value: pds$play$toClient$RecipeDisplay_crafting_shapeless.deserialize_bytes(input),
+			};
+		case 1:
+			return {
+				kind: "crafting_shaped",
+				value: pds$play$toClient$RecipeDisplay_crafting_shaped.deserialize_bytes(input),
+			};
+		case 2:
+			return {
+				kind: "furnace",
+				value: pds$play$toClient$RecipeDisplay_furnace.deserialize_bytes(input),
+			};
+		case 3:
+			return {
+				kind: "stonecutter",
+				value: pds$play$toClient$RecipeDisplay_stonecutter.deserialize_bytes(input),
+			};
+		case 4:
+			return {
+				kind: "smithing",
+				value: pds$play$toClient$RecipeDisplay_smithing.deserialize_bytes(input),
+			};
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return {
-			kind: "crafting_shaped",
-			value: pds$play$toClient$RecipeDisplay_crafting_shaped.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 2) {
-		return {
-			kind: "furnace",
-			value: pds$play$toClient$RecipeDisplay_furnace.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 3) {
-		return {
-			kind: "stonecutter",
-			value: pds$play$toClient$RecipeDisplay_stonecutter.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 4) {
-		return {
-			kind: "smithing",
-			value: pds$play$toClient$RecipeDisplay_smithing.deserialize_bytes(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "crafting_shapeless":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$RecipeDisplay_crafting_shapeless.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$RecipeDisplay_crafting_shapeless.size_of_bytes(
+					value.value,
+				);
 		case "crafting_shaped":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$RecipeDisplay_crafting_shaped.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$RecipeDisplay_crafting_shaped.size_of_bytes(value.value);
 		case "furnace":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$RecipeDisplay_furnace.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$RecipeDisplay_furnace.size_of_bytes(value.value);
 		case "stonecutter":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$RecipeDisplay_stonecutter.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$RecipeDisplay_stonecutter.size_of_bytes(value.value);
 		case "smithing":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$RecipeDisplay_smithing.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$RecipeDisplay_smithing.size_of_bytes(value.value);
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

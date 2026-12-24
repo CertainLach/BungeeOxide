@@ -14,8 +14,8 @@ pub enum PacketWorldParticlesData {
 	Default(::bungeeoxide_minecraft_root::I32be),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::V36(_) => "v36",
 		Ty::V37(_) => "v37",
 		Ty::V38(_) => "v38",
@@ -23,9 +23,9 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::I32be) {
+pub fn debug_assert_tag(value: &Ty, __tag: &::bungeeoxide_minecraft_root::I32be) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::V36(_) => *__tag == 36_i32,
 			Ty::V37(_) => *__tag == 37_i32,
 			Ty::V38(_) => *__tag == 38_i32,
@@ -35,8 +35,8 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::I32be) {
 	);
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I32be {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::I32be {
+	match value {
 		Ty::V36(_) => 36_i32,
 		Ty::V37(_) => 37_i32,
 		Ty::V38(_) => 38_i32,
@@ -44,50 +44,42 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I32be {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::V36(__v) => {
-			::bungeeoxide_minecraft_root::varint_array_sized_2::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V36(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint_array_sized_2::serialize_bytes(v, output)?;
 		}
-		Ty::V37(__v) => {
-			::bungeeoxide_minecraft_root::varint_array_sized_1::serialize_bytes(__v, output)
-		}
-		Ty::V38(__v) => {
-			::bungeeoxide_minecraft_root::varint_array_sized_1::serialize_bytes(__v, output)
-		}
-		Ty::Default(_) => Ok(()),
+		Ty::V37(v) => ::bungeeoxide_minecraft_root::varint_array_sized_1::serialize_bytes(v, output)?,
+		Ty::V38(v) => ::bungeeoxide_minecraft_root::varint_array_sized_1::serialize_bytes(v, output)?,
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.particle_id;
-	match *__tag {
-		36_i32 => Ok(Ty::V36(::bungeeoxide_minecraft_root::varint_array_sized_2::deserialize_bytes(
-			input,
-		)?)),
-		37_i32 => Ok(Ty::V37(::bungeeoxide_minecraft_root::varint_array_sized_1::deserialize_bytes(
-			input,
-		)?)),
-		38_i32 => Ok(Ty::V38(::bungeeoxide_minecraft_root::varint_array_sized_1::deserialize_bytes(
-			input,
-		)?)),
-		_ => Ok(Ty::Default(*__tag)),
-	}
+	Ok(match *args.particle_id {
+		36 => Ty::V36(::bungeeoxide_minecraft_root::varint_array_sized_2::deserialize_bytes(input)?),
+		37 => Ty::V37(::bungeeoxide_minecraft_root::varint_array_sized_1::deserialize_bytes(input)?),
+		38 => Ty::V38(::bungeeoxide_minecraft_root::varint_array_sized_1::deserialize_bytes(input)?),
+		_ => Ty::Default(*args.particle_id),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Default(_) => 0,
-		Ty::V37(_) | Ty::V38(_) => 1,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::V36(_) => 2,
+		Ty::V37(_) => 1,
+		Ty::V38(_) => 1,
+		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::V36(__v) => ::bungeeoxide_minecraft_root::varint_array_sized_2::size_of_bytes(__v),
-		Ty::V37(__v) => ::bungeeoxide_minecraft_root::varint_array_sized_1::size_of_bytes(__v),
-		Ty::V38(__v) => ::bungeeoxide_minecraft_root::varint_array_sized_1::size_of_bytes(__v),
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::V36(v) => ::bungeeoxide_minecraft_root::varint_array_sized_2::size_of_bytes(v),
+		Ty::V37(v) => ::bungeeoxide_minecraft_root::varint_array_sized_1::size_of_bytes(v),
+		Ty::V38(v) => ::bungeeoxide_minecraft_root::varint_array_sized_1::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

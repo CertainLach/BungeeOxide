@@ -9,30 +9,25 @@ pub struct PacketPreChunk {
 	pub mode: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(9);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.mode, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<9>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.z);
+		fixed.bool(value.mode);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(9)?;
-	let f_x = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_mode = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	Ok(Ty {
-		x: f_x,
-		z: f_z,
-		mode: f_mode,
-	})
+	let mut fixed = input.fixed::<9>()?;
+	let x = fixed.be::<i32>();
+	let z = fixed.be::<i32>();
+	let mode = fixed.bool();
+	Ok(Ty { x, z, mode })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.mode)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	9
 }
 
 pub use self::{

@@ -9,38 +9,38 @@ pub struct PacketServerData {
 	pub enforces_secure_chat: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.motd, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.motd, output)?;
 	::bungeeoxide_minecraft_root::buffer_inline_varint_option::serialize_bytes(
-		&_0.icon_bytes,
+		&value.icon_bytes,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.enforces_secure_chat, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.enforces_secure_chat, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_motd = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_iconBytes =
+	let motd = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let icon_bytes =
 		::bungeeoxide_minecraft_root::buffer_inline_varint_option::deserialize_bytes(input)?;
-	let f_enforcesSecureChat = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let enforces_secure_chat = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		motd: f_motd,
-		icon_bytes: f_iconBytes,
-		enforces_secure_chat: f_enforcesSecureChat,
+		motd,
+		icon_bytes,
+		enforces_secure_chat,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.motd.len() + _0.icon_bytes.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.motd.len() + value.icon_bytes.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.motd)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint_option::size_of_bytes(&_0.icon_bytes)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.enforces_secure_chat)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.motd)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint_option::size_of_bytes(&value.icon_bytes)
 }
 
 pub use self::{

@@ -11,23 +11,25 @@ export type Ty = {
 	explosions: Array<pds$ItemFireworkExplosion.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.flightDuration, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.flightDuration, output);
 	pds$ItemFireworkExplosion_array_inline_varint.serialize_bytes(
-		_0.explosions,
+		value.explosions,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_flightDuration = pds$varint.deserialize_bytes(input);
-	const f_explosions = pds$ItemFireworkExplosion_array_inline_varint.deserialize_bytes(input);
-	return { flightDuration: f_flightDuration, explosions: f_explosions };
+	const flightDuration = pds$varint.deserialize_bytes(input);
+	const explosions = pds$ItemFireworkExplosion_array_inline_varint.deserialize_bytes(input);
+	return { flightDuration, explosions };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.flightDuration) +
-		pds$ItemFireworkExplosion_array_inline_varint.size_of_bytes(_0.explosions);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.flightDuration) +
+		pds$ItemFireworkExplosion_array_inline_varint.size_of_bytes(
+			value.explosions,
+		);
 }
 
 export {

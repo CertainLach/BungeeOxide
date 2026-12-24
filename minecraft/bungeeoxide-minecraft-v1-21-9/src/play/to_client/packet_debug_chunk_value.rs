@@ -8,30 +8,33 @@ pub struct PacketDebugChunkValue {
 	pub update: super::super::super::DebugSubscriptionUpdate,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(9, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_19_4::packed_chunk_pos::serialize_bytes(&_0.chunk_pos, output)?;
-	super::super::super::debug_subscription_update::serialize_bytes(&_0.update, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(value));
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.chunk_pos.z);
+		fixed.be(value.chunk_pos.x);
+	});
+	super::super::super::debug_subscription_update::serialize_bytes(&value.update, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_chunkPos = ::bungeeoxide_minecraft_v1_19_4::packed_chunk_pos::deserialize_bytes(input)?;
-	let f_update = super::super::super::debug_subscription_update::deserialize_bytes(input)?;
-	Ok(Ty {
-		chunk_pos: f_chunkPos,
-		update: f_update,
-	})
+	let mut fixed = input.fixed::<8>()?;
+	let chunk_pos = ::bungeeoxide_minecraft_v1_19_4::PackedChunkPos {
+		z: fixed.be(),
+		x: fixed.be(),
+	};
+	let update = super::super::super::debug_subscription_update::deserialize_bytes(input)?;
+	Ok(Ty { chunk_pos, update })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	8 + super::super::super::debug_subscription_update::estimate_bytes(&_0.update)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	8 + super::super::super::debug_subscription_update::estimate_bytes(&value.update)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_19_4::packed_chunk_pos::size_of_bytes(&_0.chunk_pos)
-		+ super::super::super::debug_subscription_update::size_of_bytes(&_0.update)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8 + super::super::super::debug_subscription_update::size_of_bytes(&value.update)
 }
 
 pub use self::{

@@ -13,8 +13,8 @@ pub enum PacketMapChunkHeightmapsValueType {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::WorldSurfaceWg => "world_surface_wg",
 		Ty::WorldSurface => "world_surface",
 		Ty::OceanFloorWg => "ocean_floor_wg",
@@ -25,8 +25,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::WorldSurfaceWg => 0_i32,
 		Ty::WorldSurface => 1_i32,
 		Ty::OceanFloorWg => 2_i32,
@@ -37,50 +37,55 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::WorldSurfaceWg => Ok(()),
-		Ty::WorldSurface => Ok(()),
-		Ty::OceanFloorWg => Ok(()),
-		Ty::OceanFloor => Ok(()),
-		Ty::MotionBlocking => Ok(()),
-		Ty::MotionBlockingNoLeaves => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::WorldSurfaceWg => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::WorldSurface => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::OceanFloorWg => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::OceanFloor => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?,
+		Ty::MotionBlocking => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?,
+		Ty::MotionBlockingNoLeaves => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::WorldSurfaceWg),
-		1_i32 => Ok(Ty::WorldSurface),
-		2_i32 => Ok(Ty::OceanFloorWg),
-		3_i32 => Ok(Ty::OceanFloor),
-		4_i32 => Ok(Ty::MotionBlocking),
-		5_i32 => Ok(Ty::MotionBlockingNoLeaves),
-		__tagv => Ok(Ty::Default(__tagv)),
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::WorldSurfaceWg,
+		1 => Ty::WorldSurface,
+		2 => Ty::OceanFloorWg,
+		3 => Ty::OceanFloor,
+		4 => Ty::MotionBlocking,
+		5 => Ty::MotionBlockingNoLeaves,
+		_ => Ty::Default(tag),
+	})
+}
+
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::WorldSurfaceWg => 1,
+		Ty::WorldSurface => 1,
+		Ty::OceanFloorWg => 1,
+		Ty::OceanFloor => 1,
+		Ty::MotionBlocking => 1,
+		Ty::MotionBlockingNoLeaves => 1,
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::WorldSurfaceWg | Ty::WorldSurface | Ty::OceanFloorWg | Ty::OceanFloor | Ty::MotionBlocking | Ty::MotionBlockingNoLeaves | Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::WorldSurfaceWg => 1,
+		Ty::WorldSurface => 1,
+		Ty::OceanFloorWg => 1,
+		Ty::OceanFloor => 1,
+		Ty::MotionBlocking => 1,
+		Ty::MotionBlockingNoLeaves => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::WorldSurfaceWg => 0,
-			Ty::WorldSurface => 0,
-			Ty::OceanFloorWg => 0,
-			Ty::OceanFloor => 0,
-			Ty::MotionBlocking => 0,
-			Ty::MotionBlockingNoLeaves => 0,
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

@@ -10,34 +10,34 @@ pub struct SlotComponentBeesValue {
 	pub min_ticks_in_hive: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(4);
-	::bungeeoxide_minecraft_v1_14::entity_type::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.nbt_data, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.ticks_in_hive, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.min_ticks_in_hive, output)?;
+	::bungeeoxide_minecraft_v1_14::entity_type::serialize_bytes(&value.r#type, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.nbt_data, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.ticks_in_hive, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.min_ticks_in_hive, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_type = ::bungeeoxide_minecraft_v1_14::entity_type::deserialize_bytes(input)?;
-	let f_nbtData = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	let f_ticksInHive = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_minTicksInHive = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let r#type = ::bungeeoxide_minecraft_v1_14::entity_type::deserialize_bytes(input)?;
+	let nbt_data = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let ticks_in_hive = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let min_ticks_in_hive = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		r#type: f_type,
-		nbt_data: f_nbtData,
-		ticks_in_hive: f_ticksInHive,
-		min_ticks_in_hive: f_minTicksInHive,
+		r#type,
+		nbt_data,
+		ticks_in_hive,
+		min_ticks_in_hive,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::entity_type::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.nbt_data)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.ticks_in_hive)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.min_ticks_in_hive)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_v1_14::entity_type::size_of_bytes(&value.r#type)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.nbt_data)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.ticks_in_hive)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.min_ticks_in_hive)
 }
 
 pub use self::{

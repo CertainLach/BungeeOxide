@@ -11,23 +11,26 @@ export type Ty = {
 	partialMatchers: Int32Array;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$SlotComponent_array_inline_varint.serialize_bytes(
-		_0.exactMatchers,
+		value.exactMatchers,
 		output,
 	);
-	pds$varint_array_inline_varint.serialize_bytes(_0.partialMatchers, output);
+	pds$varint_array_inline_varint.serialize_bytes(
+		value.partialMatchers,
+		output,
+	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_exactMatchers = pds$SlotComponent_array_inline_varint.deserialize_bytes(input);
-	const f_partialMatchers = pds$varint_array_inline_varint.deserialize_bytes(input);
-	return { exactMatchers: f_exactMatchers, partialMatchers: f_partialMatchers };
+	const exactMatchers = pds$SlotComponent_array_inline_varint.deserialize_bytes(input);
+	const partialMatchers = pds$varint_array_inline_varint.deserialize_bytes(input);
+	return { exactMatchers, partialMatchers };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$SlotComponent_array_inline_varint.size_of_bytes(_0.exactMatchers) +
-		pds$varint_array_inline_varint.size_of_bytes(_0.partialMatchers);
+export function size_of_bytes(value: Ty): number {
+	return pds$SlotComponent_array_inline_varint.size_of_bytes(value.exactMatchers) +
+		pds$varint_array_inline_varint.size_of_bytes(value.partialMatchers);
 }
 
 export {

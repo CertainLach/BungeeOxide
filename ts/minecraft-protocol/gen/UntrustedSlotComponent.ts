@@ -10,20 +10,20 @@ export type Ty = {
 	data: Uint8Array;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$SlotComponentType.serialize_bytes(_0.type, output);
-	pds$buffer_inline_varint.serialize_bytes(_0.data, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$SlotComponentType.serialize_bytes(value.type, output);
+	pds$buffer_inline_varint.serialize_bytes(value.data, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_type = pds$SlotComponentType.deserialize_bytes(input);
-	const f_data = pds$buffer_inline_varint.deserialize_bytes(input);
-	return { type: f_type, data: f_data };
+	const type = pds$SlotComponentType.deserialize_bytes(input);
+	const data = pds$buffer_inline_varint.deserialize_bytes(input);
+	return { type, data };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$SlotComponentType.size_of_bytes(_0.type) +
-		pds$buffer_inline_varint.size_of_bytes(_0.data);
+export function size_of_bytes(value: Ty): number {
+	return pds$SlotComponentType.size_of_bytes(value.type) +
+		pds$buffer_inline_varint.size_of_bytes(value.data);
 }
 
 export {

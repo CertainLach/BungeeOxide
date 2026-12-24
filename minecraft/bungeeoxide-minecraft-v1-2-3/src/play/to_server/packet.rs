@@ -31,8 +31,8 @@ pub enum Packet {
 	Default(::bungeeoxide_minecraft_root::U8),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::KeepAlive(_) => "keep_alive",
 		Ty::Login(_) => "login",
 		Ty::SetProtocol(_) => "set_protocol",
@@ -61,8 +61,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::U8 {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::U8 {
+	match value {
 		Ty::KeepAlive(_) => 0_u8,
 		Ty::Login(_) => 1_u8,
 		Ty::SetProtocol(_) => 2_u8,
@@ -91,222 +91,276 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::U8 {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::Login(__v) => super::packet_login::serialize_bytes(__v, output),
-		Ty::SetProtocol(__v) => super::packet_set_protocol::serialize_bytes(__v, output),
-		Ty::Chat(__v) => ::bungeeoxide_minecraft_root::string16::serialize_bytes(__v, output),
-		Ty::UseEntity(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_use_entity::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::KeepAlive(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&0, output)?;
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
 		}
-		Ty::Respawn(__v) => super::packet_respawn::serialize_bytes(__v, output),
-		Ty::Flying(__v) => ::bungeeoxide_minecraft_root::bool::serialize_bytes(__v, output),
-		Ty::Position(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_position::serialize_bytes(__v, output)
+		Ty::Login(v) => {
+			output.reserve(20);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&1, output)?;
+			super::packet_login::serialize_bytes(v, output)?;
 		}
-		Ty::Look(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_look::serialize_bytes(__v, output)
+		Ty::SetProtocol(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&2, output)?;
+			super::packet_set_protocol::serialize_bytes(v, output)?;
 		}
-		Ty::PositionLook(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_position_look::serialize_bytes(__v, output)
+		Ty::Chat(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&3, output)?;
+			::bungeeoxide_minecraft_root::string16::serialize_bytes(v, output)?;
 		}
-		Ty::BlockDig(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_block_dig::serialize_bytes(__v, output)
+		Ty::UseEntity(v) => {
+			output.reserve(10);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&7, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_use_entity::serialize_bytes(v, output)?;
 		}
-		Ty::BlockPlace(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_block_place::serialize_bytes(__v, output)
+		Ty::Respawn(v) => {
+			output.reserve(11);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&9, output)?;
+			super::packet_respawn::serialize_bytes(v, output)?;
 		}
-		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::serialize_bytes(__v, output),
-		Ty::ArmAnimation(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_arm_animation::serialize_bytes(__v, output)
+		Ty::Flying(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&10, output)?;
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(v, output)?;
 		}
-		Ty::EntityAction(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_entity_action::serialize_bytes(__v, output)
+		Ty::Position(v) => {
+			output.reserve(34);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&11, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_position::serialize_bytes(v, output)?;
 		}
-		Ty::CloseWindow(__v) => ::bungeeoxide_minecraft_root::u8::serialize_bytes(__v, output),
-		Ty::WindowClick(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_window_click::serialize_bytes(__v, output)
+		Ty::Look(v) => {
+			output.reserve(10);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&12, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_look::serialize_bytes(v, output)?;
 		}
-		Ty::Transaction(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_transaction::serialize_bytes(__v, output)
+		Ty::PositionLook(v) => {
+			output.reserve(42);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&13, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_position_look::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::SetCreativeSlot(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_set_creative_slot::serialize_bytes(__v, output)
+		Ty::BlockDig(v) => {
+			output.reserve(12);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&14, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_block_dig::serialize_bytes(v, output)?;
 		}
-		Ty::EnchantItem(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_enchant_item::serialize_bytes(__v, output)
+		Ty::BlockPlace(v) => {
+			output.reserve(13);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&15, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_block_place::serialize_bytes(v, output)?;
 		}
-		Ty::UpdateSign(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_update_sign::serialize_bytes(__v, output)
+		Ty::HeldItemSlot(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&16, output)?;
+			::bungeeoxide_minecraft_root::i16be::serialize_bytes(v, output)?;
 		}
-		Ty::CustomPayload(__v) => {
-			::bungeeoxide_minecraft_v1_1::play::to_server::packet_custom_payload::serialize_bytes(__v, output)
+		Ty::ArmAnimation(v) => {
+			output.reserve(6);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&18, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_arm_animation::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::LegacyServerListPing(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_legacy_server_list_ping::serialize_bytes(__v, output)
+		Ty::EntityAction(v) => {
+			output.reserve(6);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&19, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_entity_action::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::KickDisconnect(__v) => {
-			::bungeeoxide_minecraft_root::string16::serialize_bytes(__v, output)
+		Ty::CloseWindow(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&101, output)?;
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(v, output)?;
 		}
-		Ty::Default(_) => Ok(()),
+		Ty::WindowClick(v) => {
+			output.reserve(10);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&102, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_window_click::serialize_bytes(v, output)?;
+		}
+		Ty::Transaction(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&106, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_transaction::serialize_bytes(v, output)?;
+		}
+		Ty::SetCreativeSlot(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&107, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_set_creative_slot::serialize_bytes(
+				v,
+				output,
+			)?;
+		}
+		Ty::EnchantItem(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&108, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_enchant_item::serialize_bytes(v, output)?;
+		}
+		Ty::UpdateSign(v) => {
+			output.reserve(19);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&130, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_update_sign::serialize_bytes(v, output)?;
+		}
+		Ty::CustomPayload(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&250, output)?;
+			::bungeeoxide_minecraft_v1_1::play::to_server::packet_custom_payload::serialize_bytes(v, output)?;
+		}
+		Ty::LegacyServerListPing(v) => {
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&254, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_legacy_server_list_ping::serialize_bytes(
+				v,
+				output,
+			)?;
+		}
+		Ty::KickDisconnect(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(&255, output)?;
+			::bungeeoxide_minecraft_root::string16::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::u8::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)? {
-		0_u8 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
-		1_u8 => Ok(Ty::Login(super::packet_login::deserialize_bytes(input)?)),
-		2_u8 => Ok(Ty::SetProtocol(super::packet_set_protocol::deserialize_bytes(input)?)),
-		3_u8 => Ok(Ty::Chat(::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?)),
-		7_u8 => Ok(Ty::UseEntity(
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_use_entity::deserialize_bytes(input)?,
-		)),
-		9_u8 => Ok(Ty::Respawn(super::packet_respawn::deserialize_bytes(input)?)),
-		10_u8 => Ok(Ty::Flying(::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?)),
-		11_u8 => Ok(Ty::Position(
+	let tag = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::KeepAlive(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		1 => Ty::Login(super::packet_login::deserialize_bytes(input)?),
+		2 => Ty::SetProtocol(super::packet_set_protocol::deserialize_bytes(input)?),
+		3 => Ty::Chat(::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?),
+		7 => {
+			let mut fixed = input.fixed::<9>()?;
+			let use_entity = ::bungeeoxide_minecraft_v1_0_1::play::to_server::PacketUseEntity {
+				user: fixed.be(),
+				target: fixed.be(),
+				mouse: fixed.be(),
+			};
+			Ty::UseEntity(use_entity)
+		}
+		9 => Ty::Respawn(super::packet_respawn::deserialize_bytes(input)?),
+		10 => Ty::Flying(::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?),
+		11 => Ty::Position(
 			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_position::deserialize_bytes(input)?,
-		)),
-		12_u8 => {
-			Ok(Ty::Look(::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_look::deserialize_bytes(
-				input,
-			)?))
+		),
+		12 => {
+			let mut fixed = input.fixed::<9>()?;
+			let look = ::bungeeoxide_minecraft_v1_0_1::play::to_server::PacketLook {
+				yaw: fixed.be(),
+				pitch: fixed.be(),
+				on_ground: fixed.bool(),
+			};
+			Ty::Look(look)
 		}
-		13_u8 => Ok(Ty::PositionLook(
+		13 => Ty::PositionLook(
 			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_position_look::deserialize_bytes(input)?,
-		)),
-		14_u8 => Ok(Ty::BlockDig(
+		),
+		14 => Ty::BlockDig(
 			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_block_dig::deserialize_bytes(input)?,
-		)),
-		15_u8 => Ok(Ty::BlockPlace(
+		),
+		15 => Ty::BlockPlace(
 			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_block_place::deserialize_bytes(input)?,
-		)),
-		16_u8 => {
-			Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?))
+		),
+		16 => Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?),
+		18 => {
+			let mut fixed = input.fixed::<5>()?;
+			let arm_animation = ::bungeeoxide_minecraft_v1_0_1::play::to_server::PacketArmAnimation {
+				entity_id: fixed.be(),
+				animation: fixed.be(),
+			};
+			Ty::ArmAnimation(arm_animation)
 		}
-		18_u8 => Ok(Ty::ArmAnimation(
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_arm_animation::deserialize_bytes(input)?,
-		)),
-		19_u8 => Ok(Ty::EntityAction(
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_entity_action::deserialize_bytes(input)?,
-		)),
-		101_u8 => Ok(Ty::CloseWindow(::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?)),
-		102_u8 => Ok(Ty::WindowClick(
+		19 => {
+			let mut fixed = input.fixed::<5>()?;
+			let entity_action = ::bungeeoxide_minecraft_v1_0_1::play::to_server::PacketEntityAction {
+				entity_id: fixed.be(),
+				action_id: fixed.be(),
+			};
+			Ty::EntityAction(entity_action)
+		}
+		101 => Ty::CloseWindow(::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?),
+		102 => Ty::WindowClick(
 			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_window_click::deserialize_bytes(input)?,
-		)),
-		106_u8 => Ok(Ty::Transaction(
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_transaction::deserialize_bytes(input)?,
-		)),
-		107_u8 => Ok(Ty::SetCreativeSlot(
+		),
+		106 => {
+			let mut fixed = input.fixed::<4>()?;
+			let transaction = ::bungeeoxide_minecraft_v1_0_1::play::to_server::PacketTransaction {
+				window_id: fixed.be(),
+				action: fixed.be(),
+				accepted: fixed.bool(),
+			};
+			Ty::Transaction(transaction)
+		}
+		107 => Ty::SetCreativeSlot(
 			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_set_creative_slot::deserialize_bytes(
 				input,
 			)?,
-		)),
-		108_u8 => Ok(Ty::EnchantItem(
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_enchant_item::deserialize_bytes(input)?,
-		)),
-		130_u8 => Ok(Ty::UpdateSign(
+		),
+		108 => {
+			let mut fixed = input.fixed::<2>()?;
+			let enchant_item = ::bungeeoxide_minecraft_v1_0_1::play::to_server::PacketEnchantItem {
+				window_id: fixed.be(),
+				enchantment: fixed.be(),
+			};
+			Ty::EnchantItem(enchant_item)
+		}
+		130 => Ty::UpdateSign(
 			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_update_sign::deserialize_bytes(input)?,
-		)),
-		250_u8 => Ok(Ty::CustomPayload(
+		),
+		250 => Ty::CustomPayload(
 			::bungeeoxide_minecraft_v1_1::play::to_server::packet_custom_payload::deserialize_bytes(input)?,
-		)),
-		254_u8 => Ok(Ty::LegacyServerListPing(
+		),
+		254 => Ty::LegacyServerListPing(
 			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_legacy_server_list_ping::deserialize_bytes(
 				input,
 			)?,
-		)),
-		255_u8 => Ok(Ty::KickDisconnect(
-			::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?,
-		)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+		),
+		255 => Ty::KickDisconnect(::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Login(__v) => 1 + super::packet_login::estimate_bytes(__v),
-		Ty::SetProtocol(__v) => 1 + super::packet_set_protocol::estimate_bytes(__v),
-		Ty::Chat(__v) => 3 + __v.len(),
-		Ty::Respawn(__v) => 1 + super::packet_respawn::estimate_bytes(__v),
-		Ty::UpdateSign(__v) => 1 + ::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_update_sign::estimate_bytes(__v),
-		Ty::CustomPayload(__v) => 1 + ::bungeeoxide_minecraft_v1_1::play::to_server::packet_custom_payload::estimate_bytes(__v),
-		Ty::KickDisconnect(__v) => 3 + __v.len(),
-		Ty::LegacyServerListPing(_) | Ty::Default(_) => 1,
-		Ty::Flying(_) | Ty::CloseWindow(_) => 2,
-		Ty::HeldItemSlot(_) | Ty::EnchantItem(_) => 3,
-		Ty::KeepAlive(_) | Ty::Transaction(_) | Ty::SetCreativeSlot(_) => 5,
-		Ty::ArmAnimation(_) | Ty::EntityAction(_) => 6,
-		Ty::UseEntity(_) | Ty::Look(_) | Ty::WindowClick(_) => 10,
-		Ty::BlockDig(_) => 12,
-		Ty::BlockPlace(_) => 13,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::KeepAlive(_) => 5,
+		Ty::Login(v) => 1 + super::packet_login::size_of_bytes(v),
+		Ty::SetProtocol(v) => 1 + super::packet_set_protocol::size_of_bytes(v),
+		Ty::Chat(v) => 1 + ::bungeeoxide_minecraft_root::string16::size_of_bytes(v),
+		Ty::UseEntity(_) => 10,
+		Ty::Respawn(v) => 1 + super::packet_respawn::size_of_bytes(v),
+		Ty::Flying(_) => 2,
 		Ty::Position(_) => 34,
+		Ty::Look(_) => 10,
 		Ty::PositionLook(_) => 42,
+		Ty::BlockDig(_) => 12,
+		Ty::BlockPlace(v) => 1 + ::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_block_place::size_of_bytes(v),
+		Ty::HeldItemSlot(_) => 3,
+		Ty::ArmAnimation(_) => 6,
+		Ty::EntityAction(_) => 6,
+		Ty::CloseWindow(_) => 2,
+		Ty::WindowClick(v) => 1 + ::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_window_click::size_of_bytes(v),
+		Ty::Transaction(_) => 5,
+		Ty::SetCreativeSlot(v) => 1
+			+ ::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_set_creative_slot::size_of_bytes(v)
+		,
+		Ty::EnchantItem(_) => 3,
+		Ty::UpdateSign(v) => 1 + ::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_update_sign::size_of_bytes(v),
+		Ty::CustomPayload(v) => 1 + ::bungeeoxide_minecraft_v1_1::play::to_server::packet_custom_payload::size_of_bytes(v),
+		Ty::LegacyServerListPing(_) => 1,
+		Ty::KickDisconnect(v) => 1 + ::bungeeoxide_minecraft_root::string16::size_of_bytes(v),
+		Ty::Default(_) => 1,
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
-			Ty::Login(__v) => super::packet_login::size_of_bytes(__v),
-			Ty::SetProtocol(__v) => super::packet_set_protocol::size_of_bytes(__v),
-			Ty::Chat(__v) => ::bungeeoxide_minecraft_root::string16::size_of_bytes(__v),
-			Ty::UseEntity(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_use_entity::size_of_bytes(__v)
-			}
-			Ty::Respawn(__v) => super::packet_respawn::size_of_bytes(__v),
-			Ty::Flying(__v) => ::bungeeoxide_minecraft_root::bool::size_of_bytes(__v),
-			Ty::Position(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_position::size_of_bytes(__v)
-			}
-			Ty::Look(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_look::size_of_bytes(__v)
-			}
-			Ty::PositionLook(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_position_look::size_of_bytes(__v)
-			}
-			Ty::BlockDig(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_block_dig::size_of_bytes(__v)
-			}
-			Ty::BlockPlace(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_block_place::size_of_bytes(__v)
-			}
-			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::size_of_bytes(__v),
-			Ty::ArmAnimation(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_arm_animation::size_of_bytes(__v)
-			}
-			Ty::EntityAction(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_entity_action::size_of_bytes(__v)
-			}
-			Ty::CloseWindow(__v) => ::bungeeoxide_minecraft_root::u8::size_of_bytes(__v),
-			Ty::WindowClick(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_window_click::size_of_bytes(__v)
-			}
-			Ty::Transaction(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_transaction::size_of_bytes(__v)
-			}
-			Ty::SetCreativeSlot(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_set_creative_slot::size_of_bytes(__v)
-			}
-			Ty::EnchantItem(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_enchant_item::size_of_bytes(__v)
-			}
-			Ty::UpdateSign(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_update_sign::size_of_bytes(__v)
-			}
-			Ty::CustomPayload(__v) => {
-				::bungeeoxide_minecraft_v1_1::play::to_server::packet_custom_payload::size_of_bytes(__v)
-			}
-			Ty::LegacyServerListPing(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_legacy_server_list_ping::size_of_bytes(__v)
-			}
-			Ty::KickDisconnect(__v) => ::bungeeoxide_minecraft_root::string16::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

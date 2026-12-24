@@ -38,8 +38,8 @@ export type Ty =
 	| { kind: "explosion_knockback_resistance" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "generic_armor":
 			return 0;
 		case "generic_armor_toughness":
@@ -103,244 +103,247 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "explosion_knockback_resistance":
 			return 9;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "generic_armor":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "generic_armor_toughness":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "player_entity_interaction_range":
-			return;
+			pds$varint.serialize_bytes(10, output);
+			break;
 		case "generic_fall_damage_multiplier":
-			return;
+			pds$varint.serialize_bytes(11, output);
+			break;
 		case "generic_flying_speed":
-			return;
+			pds$varint.serialize_bytes(12, output);
+			break;
 		case "generic_follow_range":
-			return;
+			pds$varint.serialize_bytes(13, output);
+			break;
 		case "generic_gravity":
-			return;
+			pds$varint.serialize_bytes(14, output);
+			break;
 		case "generic_jump_strength":
-			return;
+			pds$varint.serialize_bytes(15, output);
+			break;
 		case "generic_knockback_resistance":
-			return;
+			pds$varint.serialize_bytes(16, output);
+			break;
 		case "generic_luck":
-			return;
+			pds$varint.serialize_bytes(17, output);
+			break;
 		case "generic_max_absorption":
-			return;
+			pds$varint.serialize_bytes(18, output);
+			break;
 		case "generic_max_health":
-			return;
+			pds$varint.serialize_bytes(19, output);
+			break;
 		case "generic_attack_damage":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "generic_movement_speed":
-			return;
+			pds$varint.serialize_bytes(20, output);
+			break;
 		case "generic_safe_fall_distance":
-			return;
+			pds$varint.serialize_bytes(21, output);
+			break;
 		case "generic_scale":
-			return;
+			pds$varint.serialize_bytes(22, output);
+			break;
 		case "zombie_spawn_reinforcements":
-			return;
+			pds$varint.serialize_bytes(23, output);
+			break;
 		case "generic_step_height":
-			return;
+			pds$varint.serialize_bytes(24, output);
+			break;
 		case "submerged_mining_speed":
-			return;
+			pds$varint.serialize_bytes(25, output);
+			break;
 		case "sweeping_damage_ratio":
-			return;
+			pds$varint.serialize_bytes(26, output);
+			break;
 		case "tempt_range":
-			return;
+			pds$varint.serialize_bytes(27, output);
+			break;
 		case "water_movement_efficiency":
-			return;
+			pds$varint.serialize_bytes(28, output);
+			break;
 		case "waypoint_transmit_range":
-			return;
+			pds$varint.serialize_bytes(29, output);
+			break;
 		case "generic_attack_knockback":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "waypoint_receive_range":
-			return;
+			pds$varint.serialize_bytes(30, output);
+			break;
 		case "generic_attack_speed":
-			return;
+			pds$varint.serialize_bytes(4, output);
+			break;
 		case "player_block_break_speed":
-			return;
+			pds$varint.serialize_bytes(5, output);
+			break;
 		case "player_block_interaction_range":
-			return;
+			pds$varint.serialize_bytes(6, output);
+			break;
 		case "burning_time":
-			return;
+			pds$varint.serialize_bytes(7, output);
+			break;
 		case "camera_distance":
-			return;
+			pds$varint.serialize_bytes(8, output);
+			break;
 		case "explosion_knockback_resistance":
-			return;
+			pds$varint.serialize_bytes(9, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "generic_armor" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "generic_armor" };
+		case 1:
+			return { kind: "generic_armor_toughness" };
+		case 10:
+			return { kind: "player_entity_interaction_range" };
+		case 11:
+			return { kind: "generic_fall_damage_multiplier" };
+		case 12:
+			return { kind: "generic_flying_speed" };
+		case 13:
+			return { kind: "generic_follow_range" };
+		case 14:
+			return { kind: "generic_gravity" };
+		case 15:
+			return { kind: "generic_jump_strength" };
+		case 16:
+			return { kind: "generic_knockback_resistance" };
+		case 17:
+			return { kind: "generic_luck" };
+		case 18:
+			return { kind: "generic_max_absorption" };
+		case 19:
+			return { kind: "generic_max_health" };
+		case 2:
+			return { kind: "generic_attack_damage" };
+		case 20:
+			return { kind: "generic_movement_speed" };
+		case 21:
+			return { kind: "generic_safe_fall_distance" };
+		case 22:
+			return { kind: "generic_scale" };
+		case 23:
+			return { kind: "zombie_spawn_reinforcements" };
+		case 24:
+			return { kind: "generic_step_height" };
+		case 25:
+			return { kind: "submerged_mining_speed" };
+		case 26:
+			return { kind: "sweeping_damage_ratio" };
+		case 27:
+			return { kind: "tempt_range" };
+		case 28:
+			return { kind: "water_movement_efficiency" };
+		case 29:
+			return { kind: "waypoint_transmit_range" };
+		case 3:
+			return { kind: "generic_attack_knockback" };
+		case 30:
+			return { kind: "waypoint_receive_range" };
+		case 4:
+			return { kind: "generic_attack_speed" };
+		case 5:
+			return { kind: "player_block_break_speed" };
+		case 6:
+			return { kind: "player_block_interaction_range" };
+		case 7:
+			return { kind: "burning_time" };
+		case 8:
+			return { kind: "camera_distance" };
+		case 9:
+			return { kind: "explosion_knockback_resistance" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "generic_armor_toughness" };
-	}
-	if (__tag === 10) {
-		return { kind: "player_entity_interaction_range" };
-	}
-	if (__tag === 11) {
-		return { kind: "generic_fall_damage_multiplier" };
-	}
-	if (__tag === 12) {
-		return { kind: "generic_flying_speed" };
-	}
-	if (__tag === 13) {
-		return { kind: "generic_follow_range" };
-	}
-	if (__tag === 14) {
-		return { kind: "generic_gravity" };
-	}
-	if (__tag === 15) {
-		return { kind: "generic_jump_strength" };
-	}
-	if (__tag === 16) {
-		return { kind: "generic_knockback_resistance" };
-	}
-	if (__tag === 17) {
-		return { kind: "generic_luck" };
-	}
-	if (__tag === 18) {
-		return { kind: "generic_max_absorption" };
-	}
-	if (__tag === 19) {
-		return { kind: "generic_max_health" };
-	}
-	if (__tag === 2) {
-		return { kind: "generic_attack_damage" };
-	}
-	if (__tag === 20) {
-		return { kind: "generic_movement_speed" };
-	}
-	if (__tag === 21) {
-		return { kind: "generic_safe_fall_distance" };
-	}
-	if (__tag === 22) {
-		return { kind: "generic_scale" };
-	}
-	if (__tag === 23) {
-		return { kind: "zombie_spawn_reinforcements" };
-	}
-	if (__tag === 24) {
-		return { kind: "generic_step_height" };
-	}
-	if (__tag === 25) {
-		return { kind: "submerged_mining_speed" };
-	}
-	if (__tag === 26) {
-		return { kind: "sweeping_damage_ratio" };
-	}
-	if (__tag === 27) {
-		return { kind: "tempt_range" };
-	}
-	if (__tag === 28) {
-		return { kind: "water_movement_efficiency" };
-	}
-	if (__tag === 29) {
-		return { kind: "waypoint_transmit_range" };
-	}
-	if (__tag === 3) {
-		return { kind: "generic_attack_knockback" };
-	}
-	if (__tag === 30) {
-		return { kind: "waypoint_receive_range" };
-	}
-	if (__tag === 4) {
-		return { kind: "generic_attack_speed" };
-	}
-	if (__tag === 5) {
-		return { kind: "player_block_break_speed" };
-	}
-	if (__tag === 6) {
-		return { kind: "player_block_interaction_range" };
-	}
-	if (__tag === 7) {
-		return { kind: "burning_time" };
-	}
-	if (__tag === 8) {
-		return { kind: "camera_distance" };
-	}
-	if (__tag === 9) {
-		return { kind: "explosion_knockback_resistance" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "generic_armor":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_armor_toughness":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "player_entity_interaction_range":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_fall_damage_multiplier":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_flying_speed":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_follow_range":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_gravity":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_jump_strength":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_knockback_resistance":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_luck":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_max_absorption":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_max_health":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_attack_damage":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_movement_speed":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_safe_fall_distance":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_scale":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "zombie_spawn_reinforcements":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_step_height":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "submerged_mining_speed":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "sweeping_damage_ratio":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "tempt_range":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "water_movement_efficiency":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "waypoint_transmit_range":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_attack_knockback":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "waypoint_receive_range":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "generic_attack_speed":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "player_block_break_speed":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "player_block_interaction_range":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "burning_time":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "camera_distance":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "explosion_knockback_resistance":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

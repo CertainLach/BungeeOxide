@@ -2,30 +2,28 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$bool from "./bool.ts";
-import * as pds$void from "./void.ts";
+import type * as pds$void from "./void.ts";
 import type { Input, Output } from "../pds.ts";
 
 export type Ty = { value: pds$void.Ty } | null;
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$bool.serialize_bytes(_0 !== null, output);
-	if (_0 !== null) {
-		pds$void.serialize_bytes(_0.value, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	if (value !== null) {
+		pds$bool.serialize_bytes(true, output);
+	} else {
+		pds$bool.serialize_bytes(false, output);
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	return pds$bool.deserialize_bytes(input)
-		? { value: pds$void.deserialize_bytes(input) }
-		: null;
+	return pds$bool.deserialize_bytes(input) ? { value: null } : null;
 }
 
-export function size_of_bytes(_0: Ty): number {
-	let n = pds$bool.size_of_bytes(_0 !== null);
-	if (_0 !== null) {
-		n += pds$void.size_of_bytes(_0.value);
+export function size_of_bytes(value: Ty): number {
+	if (value !== null) {
+		return 1;
 	}
-	return n;
+	return 1;
 }
 
 export {

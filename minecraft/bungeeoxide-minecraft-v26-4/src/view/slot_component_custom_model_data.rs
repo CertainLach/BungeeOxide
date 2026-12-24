@@ -10,62 +10,60 @@ pub struct SlotComponentCustomModelData<'i> {
 	pub colors: ::bungeeoxide_minecraft_root::I32beArrayInlineVarint,
 }
 
-pub fn view<'i>(_0: &'i super::super::SlotComponentCustomModelData) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::SlotComponentCustomModelData) -> Ty<'i> {
 	Ty {
-		floats: ::core::clone::Clone::clone(&_0.floats),
-		flags: ::core::clone::Clone::clone(&_0.flags),
-		strings: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&_0.strings),
-		colors: ::core::clone::Clone::clone(&_0.colors),
+		floats: ::core::clone::Clone::clone(&value.floats),
+		flags: ::core::clone::Clone::clone(&value.flags),
+		strings: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&value.strings),
+		colors: ::core::clone::Clone::clone(&value.colors),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentCustomModelData) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::SlotComponentCustomModelData) -> Ty<'i> {
 	Ty {
-		floats: ::core::mem::take(&mut _0.floats),
-		flags: ::core::mem::take(&mut _0.flags),
-		strings: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&mut _0.strings),
-		colors: ::core::mem::take(&mut _0.colors),
+		floats: ::core::mem::take(&mut value.floats),
+		flags: ::core::mem::take(&mut value.flags),
+		strings: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&mut value.strings),
+		colors: ::core::mem::take(&mut value.colors),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::f32be_array_inline_varint::serialize_bytes(&_0.floats, output)?;
-	::bungeeoxide_minecraft_root::bool_array_inline_varint::serialize_bytes(&_0.flags, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::f32be_array_inline_varint::serialize_bytes(&value.floats, output)?;
+	::bungeeoxide_minecraft_root::bool_array_inline_varint::serialize_bytes(&value.flags, output)?;
 	::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(
-		&_0.strings,
+		&value.strings,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::i32be_array_inline_varint::serialize_bytes(&_0.colors, output)?;
+	::bungeeoxide_minecraft_root::i32be_array_inline_varint::serialize_bytes(&value.colors, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(4)?;
-	let f_floats =
-		::bungeeoxide_minecraft_root::f32be_array_inline_varint::deserialize_bytes(input)?;
-	let f_flags = ::bungeeoxide_minecraft_root::bool_array_inline_varint::deserialize_bytes(input)?;
-	let f_strings =
+	let floats = ::bungeeoxide_minecraft_root::f32be_array_inline_varint::deserialize_bytes(input)?;
+	let flags = ::bungeeoxide_minecraft_root::bool_array_inline_varint::deserialize_bytes(input)?;
+	let strings =
 		::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?;
-	let f_colors =
-		::bungeeoxide_minecraft_root::i32be_array_inline_varint::deserialize_bytes(input)?;
+	let colors = ::bungeeoxide_minecraft_root::i32be_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		floats: f_floats,
-		flags: f_flags,
-		strings: f_strings,
-		colors: f_colors,
+		floats,
+		flags,
+		strings,
+		colors,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	4 + _0.floats.len() * 4 + _0.flags.len() + _0.strings.len() + _0.colors.len() * 4
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	4 + value.floats.len() * 4 + value.flags.len() + value.strings.len() + value.colors.len() * 4
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::f32be_array_inline_varint::size_of_bytes(&_0.floats)
-		+ ::bungeeoxide_minecraft_root::bool_array_inline_varint::size_of_bytes(&_0.flags)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&_0.strings)
-		+ ::bungeeoxide_minecraft_root::i32be_array_inline_varint::size_of_bytes(&_0.colors)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::f32be_array_inline_varint::size_of_bytes(&value.floats)
+		+ ::bungeeoxide_minecraft_root::bool_array_inline_varint::size_of_bytes(&value.flags)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&value.strings)
+		+ ::bungeeoxide_minecraft_root::i32be_array_inline_varint::size_of_bytes(&value.colors)
 }
 
 pub use self::{

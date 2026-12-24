@@ -10,38 +10,38 @@ pub struct EntityMetadataWolfVariant {
 	pub biome: super::IdSet,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.wild_texture, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.tame_texture, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.angry_texture, output)?;
-	super::id_set::serialize_bytes(&_0.biome, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.wild_texture, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.tame_texture, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.angry_texture, output)?;
+	super::id_set::serialize_bytes(&value.biome, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_wildTexture = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_tameTexture = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_angryTexture = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_biome = super::id_set::deserialize_bytes(input)?;
+	let wild_texture = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let tame_texture = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let angry_texture = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let biome = super::id_set::deserialize_bytes(input)?;
 	Ok(Ty {
-		wild_texture: f_wildTexture,
-		tame_texture: f_tameTexture,
-		angry_texture: f_angryTexture,
-		biome: f_biome,
+		wild_texture,
+		tame_texture,
+		angry_texture,
+		biome,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	4 + _0.wild_texture.len() + _0.tame_texture.len() + _0.angry_texture.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	4 + value.wild_texture.len() + value.tame_texture.len() + value.angry_texture.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.wild_texture)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.tame_texture)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.angry_texture)
-		+ super::id_set::size_of_bytes(&_0.biome)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.wild_texture)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.tame_texture)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.angry_texture)
+		+ super::id_set::size_of_bytes(&value.biome)
 }
 
 pub use self::{

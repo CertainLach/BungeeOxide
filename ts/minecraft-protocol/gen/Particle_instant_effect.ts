@@ -10,19 +10,19 @@ export type Ty = {
 	power: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i32be.serialize_bytes(_0.color, output);
-	pds$f32be.serialize_bytes(_0.power, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i32be.serialize_bytes(value.color, output);
+	pds$f32be.serialize_bytes(value.power, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_color = pds$i32be.deserialize_bytes(input);
-	const f_power = pds$f32be.deserialize_bytes(input);
-	return { color: f_color, power: f_power };
+	const color = pds$i32be.deserialize_bytes(input);
+	const power = pds$f32be.deserialize_bytes(input);
+	return { color, power };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$i32be.size_of_bytes(_0.color) + pds$f32be.size_of_bytes(_0.power);
+export function size_of_bytes(value: Ty): number {
+	return 8;
 }
 
 export {

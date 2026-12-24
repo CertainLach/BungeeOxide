@@ -17,76 +17,78 @@ pub struct PacketMapChunk<'i> {
 	pub block_light: ::bungeeoxide_minecraft_root::view::U8ArrayInlineVarintArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketMapChunk) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketMapChunk) -> Ty<'i> {
 	Ty {
-		x: ::core::clone::Clone::clone(&_0.x),
-		z: ::core::clone::Clone::clone(&_0.z),
-		heightmaps: ::core::clone::Clone::clone(&_0.heightmaps),
-		chunk_data: ::core::clone::Clone::clone(&_0.chunk_data),
-		block_entities: ::bungeeoxide_minecraft_v1_20_2::view::chunk_block_entity_array_inline_varint::view(&_0.block_entities),
-		sky_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&_0.sky_light_mask),
-		block_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&_0.block_light_mask),
-		empty_sky_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&_0.empty_sky_light_mask),
-		empty_block_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&_0.empty_block_light_mask),
-		sky_light: ::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::view(&_0.sky_light),
-		block_light: ::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::view(&_0.block_light),
+		x: ::core::clone::Clone::clone(&value.x),
+		z: ::core::clone::Clone::clone(&value.z),
+		heightmaps: ::core::clone::Clone::clone(&value.heightmaps),
+		chunk_data: ::core::clone::Clone::clone(&value.chunk_data),
+		block_entities: ::bungeeoxide_minecraft_v1_20_2::view::chunk_block_entity_array_inline_varint::view(&value.block_entities),
+		sky_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&value.sky_light_mask),
+		block_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&value.block_light_mask),
+		empty_sky_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&value.empty_sky_light_mask),
+		empty_block_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&value.empty_block_light_mask),
+		sky_light: ::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::view(&value.sky_light),
+		block_light: ::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::view(&value.block_light),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketMapChunk) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketMapChunk) -> Ty<'i> {
 	Ty {
-		x: ::core::clone::Clone::clone(&mut _0.x),
-		z: ::core::clone::Clone::clone(&mut _0.z),
-		heightmaps: ::core::mem::take(&mut _0.heightmaps),
-		chunk_data: ::core::clone::Clone::clone(&mut _0.chunk_data),
-		block_entities: ::bungeeoxide_minecraft_v1_20_2::view::chunk_block_entity_array_inline_varint::into_view(&mut _0.block_entities),
-		sky_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&mut _0.sky_light_mask),
-		block_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&mut _0.block_light_mask),
-		empty_sky_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&mut _0.empty_sky_light_mask),
-		empty_block_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&mut _0.empty_block_light_mask),
-		sky_light: ::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::view(&mut _0.sky_light),
-		block_light: ::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::view(&mut _0.block_light),
+		x: ::core::clone::Clone::clone(&mut value.x),
+		z: ::core::clone::Clone::clone(&mut value.z),
+		heightmaps: ::core::mem::take(&mut value.heightmaps),
+		chunk_data: ::core::clone::Clone::clone(&mut value.chunk_data),
+		block_entities: ::bungeeoxide_minecraft_v1_20_2::view::chunk_block_entity_array_inline_varint::into_view(&mut value.block_entities),
+		sky_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&mut value.sky_light_mask),
+		block_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&mut value.block_light_mask),
+		empty_sky_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&mut value.empty_sky_light_mask),
+		empty_block_light_mask: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&mut value.empty_block_light_mask),
+		sky_light: ::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::view(&mut value.sky_light),
+		block_light: ::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::view(&mut value.block_light),
 	}
 }
 
-pub fn serialize_bytes<'i, S>(_0: &Ty<'i>, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
-	output.reserve_for(16, || estimate_bytes(_0));
-	plain_output(::bungeeoxide_minecraft_root::i32be::serialize_bytes)(&_0.x, output)?;
-	plain_output(::bungeeoxide_minecraft_root::i32be::serialize_bytes)(&_0.z, output)?;
+pub fn serialize_bytes<'i, S>(value: &Ty<'i>, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
+	output.reserve_for(16, || estimate_bytes(value));
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.z);
+	});
 	plain_output(super::super::super::super::play::to_client::packet_map_chunk_heightmaps_value_array_inline_varint::serialize_bytes)(
-		&_0.heightmaps,
+		&value.heightmaps,
 		output,
 	)?;
 	super::super::super::super::play::to_client::packet_map_chunk_chunk_data::serialize_bytes(
-		&_0.chunk_data,
+		&value.chunk_data,
 		output,
 	)?;
 	plain_output(::bungeeoxide_minecraft_v1_20_2::view::chunk_block_entity_array_inline_varint::serialize_bytes)(
-		&_0.block_entities,
+		&value.block_entities,
 		output,
 	)?;
 	plain_output(::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes)(
-		&_0.sky_light_mask,
+		&value.sky_light_mask,
 		output,
 	)?;
 	plain_output(::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes)(
-		&_0.block_light_mask,
+		&value.block_light_mask,
 		output,
 	)?;
 	plain_output(::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes)(
-		&_0.empty_sky_light_mask,
+		&value.empty_sky_light_mask,
 		output,
 	)?;
 	plain_output(::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes)(
-		&_0.empty_block_light_mask,
+		&value.empty_block_light_mask,
 		output,
 	)?;
 	plain_output(::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::serialize_bytes)(
-		&_0.sky_light,
+		&value.sky_light,
 		output,
 	)?;
 	plain_output(::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::serialize_bytes)(
-		&_0.block_light,
+		&value.block_light,
 		output,
 	)?;
 	Ok(())
@@ -94,76 +96,81 @@ pub fn serialize_bytes<'i, S>(_0: &Ty<'i>, output: &mut Output<S>) -> ::bungeeox
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::ChunkContext {
 	input.expect(16)?;
-	let f_x = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
-	let f_z = plain(::bungeeoxide_minecraft_root::i32be::deserialize_bytes)(input)?;
-	let f_heightmaps = plain(super::super::super::super::play::to_client::packet_map_chunk_heightmaps_value_array_inline_varint::deserialize_bytes)(
-		input,
-	)?;
-	let f_chunkData = super::super::super::super::play::to_client::packet_map_chunk_chunk_data::deserialize_bytes(
-		input,
-	)?;
-	let f_blockEntities = plain(::bungeeoxide_minecraft_v1_20_2::view::chunk_block_entity_array_inline_varint::deserialize_bytes)(
-		input,
-	)?;
-	let f_skyLightMask =
+	let mut fixed = input.fixed::<8>()?;
+	let x = fixed.be::<i32>();
+	let z = fixed.be::<i32>();
+	let heightmaps =
+		plain(super::super::super::super::play::to_client::packet_map_chunk_heightmaps_value_array_inline_varint::deserialize_bytes)(
+			input,
+		)?;
+	let chunk_data =
+		super::super::super::super::play::to_client::packet_map_chunk_chunk_data::deserialize_bytes(
+			input,
+		)?;
+	let block_entities =
+		plain(::bungeeoxide_minecraft_v1_20_2::view::chunk_block_entity_array_inline_varint::deserialize_bytes)(
+			input,
+		)?;
+	let sky_light_mask =
 		plain(::bungeeoxide_minecraft_root::view::buffer_inline_varint::deserialize_bytes)(input)?;
-	let f_blockLightMask =
+	let block_light_mask =
 		plain(::bungeeoxide_minecraft_root::view::buffer_inline_varint::deserialize_bytes)(input)?;
-	let f_emptySkyLightMask =
+	let empty_sky_light_mask =
 		plain(::bungeeoxide_minecraft_root::view::buffer_inline_varint::deserialize_bytes)(input)?;
-	let f_emptyBlockLightMask =
+	let empty_block_light_mask =
 		plain(::bungeeoxide_minecraft_root::view::buffer_inline_varint::deserialize_bytes)(input)?;
-	let f_skyLight = plain(::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::deserialize_bytes)(
-		input,
-	)?;
-	let f_blockLight = plain(::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::deserialize_bytes)(
-		input,
-	)?;
+	let sky_light =
+		plain(::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::deserialize_bytes)(
+			input,
+		)?;
+	let block_light =
+		plain(::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::deserialize_bytes)(
+			input,
+		)?;
 	Ok(Ty {
-		x: f_x,
-		z: f_z,
-		heightmaps: f_heightmaps,
-		chunk_data: f_chunkData,
-		block_entities: f_blockEntities,
-		sky_light_mask: f_skyLightMask,
-		block_light_mask: f_blockLightMask,
-		empty_sky_light_mask: f_emptySkyLightMask,
-		empty_block_light_mask: f_emptyBlockLightMask,
-		sky_light: f_skyLight,
-		block_light: f_blockLight,
+		x,
+		z,
+		heightmaps,
+		chunk_data,
+		block_entities,
+		sky_light_mask,
+		block_light_mask,
+		empty_sky_light_mask,
+		empty_block_light_mask,
+		sky_light,
+		block_light,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	16 + _0.heightmaps.len() * 2 + _0.block_entities.len() * 5 + _0.sky_light_mask.len() + _0.block_light_mask.len() + _0.empty_sky_light_mask.len() + _0.empty_block_light_mask.len() + _0.sky_light.len() + _0.block_light.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	16 + value.heightmaps.len() * 2 + value.block_entities.len() * 5 + value.sky_light_mask.len() + value.block_light_mask.len() + value.empty_sky_light_mask.len() + value.empty_block_light_mask.len() + value.sky_light.len() + value.block_light.len()
 }
 
-pub fn size_of_bytes<'i, S>(_0: &Ty<'i>, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
+pub fn size_of_bytes<'i, S>(value: &Ty<'i>, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {
+	8
 		+ super::super::super::super::play::to_client::packet_map_chunk_heightmaps_value_array_inline_varint::size_of_bytes(
-			&_0.heightmaps,
+			&value.heightmaps,
 		)
 		+ super::super::super::super::play::to_client::packet_map_chunk_chunk_data::size_of_bytes(
-			&_0.chunk_data,
+			&value.chunk_data,
 			context,
 		)
 		+ ::bungeeoxide_minecraft_v1_20_2::view::chunk_block_entity_array_inline_varint::size_of_bytes(
-			&_0.block_entities,
+			&value.block_entities,
 		)
-		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&_0.sky_light_mask)
-		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&_0.block_light_mask)
+		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&value.sky_light_mask)
+		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&value.block_light_mask)
 		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(
-			&_0.empty_sky_light_mask,
+			&value.empty_sky_light_mask,
 		)
 		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(
-			&_0.empty_block_light_mask,
+			&value.empty_block_light_mask,
 		)
 		+ ::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::size_of_bytes(
-			&_0.sky_light,
+			&value.sky_light,
 		)
 		+ ::bungeeoxide_minecraft_root::view::u8_array_inline_varint_array_inline_varint::size_of_bytes(
-			&_0.block_light,
+			&value.block_light,
 		)
 }
 

@@ -8,45 +8,41 @@ pub struct PacketRegistryDataEntriesValue<'i> {
 	pub value: ::bungeeoxide_minecraft_root::view::AnonymousNbtOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::configuration::to_client::PacketRegistryDataEntriesValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::configuration::to_client::PacketRegistryDataEntriesValue) -> Ty<'i> {
 	Ty {
-		key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.key),
-		value: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&_0.value),
+		key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.key),
+		value: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&value.value),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::configuration::to_client::PacketRegistryDataEntriesValue) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::configuration::to_client::PacketRegistryDataEntriesValue) -> Ty<'i> {
 	Ty {
-		key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.key),
-		value: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut _0.value),
+		key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.key),
+		value: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut value.value),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.key, output)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.key, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(&value.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_key = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_value =
-		::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(input)?;
-	Ok(Ty {
-		key: f_key,
-		value: f_value,
-	})
+	let key = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let value = ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(input)?;
+	Ok(Ty { key, value })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.key.len() + _0.value.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.key.len() + value.value.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.key)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&_0.value)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.key)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&value.value)
 }
 
 pub use self::{

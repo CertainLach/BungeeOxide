@@ -19,44 +19,32 @@ export type Ty = {
 	seed: pds$i64be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$ItemSoundHolder.serialize_bytes(_0.sound, output);
-	pds$soundSource.serialize_bytes(_0.soundCategory, output);
-	pds$i32be.serialize_bytes(_0.x, output);
-	pds$i32be.serialize_bytes(_0.y, output);
-	pds$i32be.serialize_bytes(_0.z, output);
-	pds$f32be.serialize_bytes(_0.volume, output);
-	pds$f32be.serialize_bytes(_0.pitch, output);
-	pds$i64be.serialize_bytes(_0.seed, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$ItemSoundHolder.serialize_bytes(value.sound, output);
+	pds$soundSource.serialize_bytes(value.soundCategory, output);
+	pds$i32be.serialize_bytes(value.x, output);
+	pds$i32be.serialize_bytes(value.y, output);
+	pds$i32be.serialize_bytes(value.z, output);
+	pds$f32be.serialize_bytes(value.volume, output);
+	pds$f32be.serialize_bytes(value.pitch, output);
+	pds$i64be.serialize_bytes(value.seed, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_sound = pds$ItemSoundHolder.deserialize_bytes(input);
-	const f_soundCategory = pds$soundSource.deserialize_bytes(input);
-	const f_x = pds$i32be.deserialize_bytes(input);
-	const f_y = pds$i32be.deserialize_bytes(input);
-	const f_z = pds$i32be.deserialize_bytes(input);
-	const f_volume = pds$f32be.deserialize_bytes(input);
-	const f_pitch = pds$f32be.deserialize_bytes(input);
-	const f_seed = pds$i64be.deserialize_bytes(input);
-	return {
-		sound: f_sound,
-		soundCategory: f_soundCategory,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		volume: f_volume,
-		pitch: f_pitch,
-		seed: f_seed,
-	};
+	const sound = pds$ItemSoundHolder.deserialize_bytes(input);
+	const soundCategory = pds$soundSource.deserialize_bytes(input);
+	const x = pds$i32be.deserialize_bytes(input);
+	const y = pds$i32be.deserialize_bytes(input);
+	const z = pds$i32be.deserialize_bytes(input);
+	const volume = pds$f32be.deserialize_bytes(input);
+	const pitch = pds$f32be.deserialize_bytes(input);
+	const seed = pds$i64be.deserialize_bytes(input);
+	return { sound, soundCategory, x, y, z, volume, pitch, seed };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$ItemSoundHolder.size_of_bytes(_0.sound) +
-		pds$soundSource.size_of_bytes(_0.soundCategory) +
-		pds$i32be.size_of_bytes(_0.x) + pds$i32be.size_of_bytes(_0.y) +
-		pds$i32be.size_of_bytes(_0.z) + pds$f32be.size_of_bytes(_0.volume) +
-		pds$f32be.size_of_bytes(_0.pitch) + pds$i64be.size_of_bytes(_0.seed);
+export function size_of_bytes(value: Ty): number {
+	return 28 + pds$ItemSoundHolder.size_of_bytes(value.sound) +
+		pds$soundSource.size_of_bytes(value.soundCategory);
 }
 
 export {

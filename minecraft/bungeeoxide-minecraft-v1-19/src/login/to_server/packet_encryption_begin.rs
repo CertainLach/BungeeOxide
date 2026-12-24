@@ -8,31 +8,34 @@ pub struct PacketEncryptionBegin {
 	pub crypto: super::PacketEncryptionBeginCrypto,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.shared_secret, output)?;
-	super::packet_encryption_begin_crypto::serialize_bytes(&_0.crypto, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(
+		&value.shared_secret,
+		output,
+	)?;
+	super::packet_encryption_begin_crypto::serialize_bytes(&value.crypto, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_sharedSecret =
+	let shared_secret =
 		::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
-	let f_crypto = super::packet_encryption_begin_crypto::deserialize_bytes(input)?;
+	let crypto = super::packet_encryption_begin_crypto::deserialize_bytes(input)?;
 	Ok(Ty {
-		shared_secret: f_sharedSecret,
-		crypto: f_crypto,
+		shared_secret,
+		crypto,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + _0.shared_secret.len() + super::packet_encryption_begin_crypto::estimate_bytes(&_0.crypto)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + value.shared_secret.len() + super::packet_encryption_begin_crypto::estimate_bytes(&value.crypto)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.shared_secret)
-		+ super::packet_encryption_begin_crypto::size_of_bytes(&_0.crypto)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.shared_secret)
+		+ super::packet_encryption_begin_crypto::size_of_bytes(&value.crypto)
 }
 
 pub use self::{

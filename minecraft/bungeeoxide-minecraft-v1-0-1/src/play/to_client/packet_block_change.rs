@@ -10,47 +10,46 @@ pub struct PacketBlockChange {
 	pub block: super::super::super::LegacyBlock,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	if _0.block.id != _0.block.id as ::bungeeoxide_minecraft_root::U8 as ::bungeeoxide_minecraft_root::U16be {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(11);
+	if value.block.id != ((value.block.id as u8) as u16) {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
-	output.reserve(11);
-	super::super::super::position_ibi::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(
-		&(_0.block.id as ::bungeeoxide_minecraft_root::U8),
-		output,
-	)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.block.metadata, output)?;
+	output.fixed::<9>(|fixed| {
+		fixed.be(value.location.x);
+		fixed.be(value.location.y);
+		fixed.be(value.location.z);
+	});
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&(value.block.id as u8), output)?;
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&value.block.metadata, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(11)?;
-	let f_location = super::super::super::position_ibi::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_metadata = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_block = super::super::super::LegacyBlock {
-		id: f_type as ::bungeeoxide_minecraft_root::U16be,
-		metadata: f_metadata,
+	let mut fixed = input.fixed::<11>()?;
+	let location = super::super::super::PositionIbi {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
 	};
-	if f_type != f_block.id as ::bungeeoxide_minecraft_root::U8 {
+	let r#type = fixed.be::<u8>();
+	let metadata = fixed.be::<u8>();
+	let block = super::super::super::LegacyBlock {
+		id: r#type as u16,
+		metadata,
+	};
+	if (r#type) != (block.id as u8) {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
-	if f_metadata != f_block.metadata {
+	if metadata != block.metadata {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
-	Ok(Ty {
-		location: f_location,
-		block: f_block,
-	})
+	Ok(Ty { location, block })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::position_ibi::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(
-			&(_0.block.id as ::bungeeoxide_minecraft_root::U8),
-		)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.block.metadata)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	11
 }
 
 pub use self::{

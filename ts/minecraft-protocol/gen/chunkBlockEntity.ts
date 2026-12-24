@@ -14,25 +14,24 @@ export type Ty = {
 	nbtData: pds$anonOptionalNbt.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$chunkBlockEntity_ANON.serialize_bytes(_0.ANON, output);
-	pds$i16be.serialize_bytes(_0.y, output);
-	pds$varint.serialize_bytes(_0.type, output);
-	pds$anonOptionalNbt.serialize_bytes(_0.nbtData, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$chunkBlockEntity_ANON.serialize_bytes(value.ANON, output);
+	pds$i16be.serialize_bytes(value.y, output);
+	pds$varint.serialize_bytes(value.type, output);
+	pds$anonOptionalNbt.serialize_bytes(value.nbtData, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_ANON = pds$chunkBlockEntity_ANON.deserialize_bytes(input);
-	const f_y = pds$i16be.deserialize_bytes(input);
-	const f_type = pds$varint.deserialize_bytes(input);
-	const f_nbtData = pds$anonOptionalNbt.deserialize_bytes(input);
-	return { ANON: f_ANON, y: f_y, type: f_type, nbtData: f_nbtData };
+	const ANON = pds$chunkBlockEntity_ANON.deserialize_bytes(input);
+	const y = pds$i16be.deserialize_bytes(input);
+	const type = pds$varint.deserialize_bytes(input);
+	const nbtData = pds$anonOptionalNbt.deserialize_bytes(input);
+	return { ANON, y, type, nbtData };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$chunkBlockEntity_ANON.size_of_bytes(_0.ANON) +
-		pds$i16be.size_of_bytes(_0.y) + pds$varint.size_of_bytes(_0.type) +
-		pds$anonOptionalNbt.size_of_bytes(_0.nbtData);
+export function size_of_bytes(value: Ty): number {
+	return 3 + pds$varint.size_of_bytes(value.type) +
+		pds$anonOptionalNbt.size_of_bytes(value.nbtData);
 }
 
 export {

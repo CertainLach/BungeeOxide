@@ -12,16 +12,16 @@ pub enum CommandNodeExtraNodeDataV2SuggestionType {
 	Default(::bungeeoxide_minecraft_root::U8),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::V1(_) => "v1",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
+pub fn debug_assert_tag(value: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::V1(_) => *__tag == 1_u8,
 			Ty::Default(_) => true,
 		},
@@ -29,39 +29,31 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::V1(__v) => {
-			super::command_node_extra_node_data_v2_suggestion_type_v1::serialize_bytes(__v, output)
-		}
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V1(v) => super::command_node_extra_node_data_v2_suggestion_type_v1::serialize_bytes(v, output)?,
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.flags_has_custom_suggestions;
-	match *__tag {
-		1_u8 => {
-			Ok(Ty::V1(super::command_node_extra_node_data_v2_suggestion_type_v1::deserialize_bytes(
-				input,
-			)?))
-		}
-		_ => Ok(Ty::Default(*__tag)),
-	}
+	Ok(match *args.flags_has_custom_suggestions {
+		1 => Ty::V1(super::command_node_extra_node_data_v2_suggestion_type_v1::deserialize_bytes(input)?),
+		_ => Ty::Default(*args.flags_has_custom_suggestions),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::V1(__v) => super::command_node_extra_node_data_v2_suggestion_type_v1::estimate_bytes(__v),
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::V1(v) => super::command_node_extra_node_data_v2_suggestion_type_v1::estimate_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::V1(__v) => {
-			super::command_node_extra_node_data_v2_suggestion_type_v1::size_of_bytes(__v)
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::V1(v) => super::command_node_extra_node_data_v2_suggestion_type_v1::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

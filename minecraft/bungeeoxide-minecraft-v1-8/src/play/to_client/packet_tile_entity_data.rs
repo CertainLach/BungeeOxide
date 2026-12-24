@@ -9,30 +9,32 @@ pub struct PacketTileEntityData {
 	pub nbt_data: ::bungeeoxide_minecraft_root::OptionalNbt,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(10);
-	super::super::super::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.action, output)?;
-	::bungeeoxide_minecraft_root::optional_nbt::serialize_bytes(&_0.nbt_data, output)?;
+	output.try_fixed::<9, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		super::super::super::position::serialize_fixed_bytes(&value.location, fixed)?;
+		fixed.be(value.action);
+		Ok(())
+	})?;
+	::bungeeoxide_minecraft_root::optional_nbt::serialize_bytes(&value.nbt_data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_location = super::super::super::position::deserialize_bytes(input)?;
-	let f_action = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_nbtData = ::bungeeoxide_minecraft_root::optional_nbt::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<9>()?;
+	let location = super::super::super::position::deserialize_fixed_bytes(&mut fixed)?;
+	let action = fixed.be::<u8>();
+	let nbt_data = ::bungeeoxide_minecraft_root::optional_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		location: f_location,
-		action: f_action,
-		nbt_data: f_nbtData,
+		location,
+		action,
+		nbt_data,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.action)
-		+ ::bungeeoxide_minecraft_root::optional_nbt::size_of_bytes(&_0.nbt_data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	9 + ::bungeeoxide_minecraft_root::optional_nbt::size_of_bytes(&value.nbt_data)
 }
 
 pub use self::{

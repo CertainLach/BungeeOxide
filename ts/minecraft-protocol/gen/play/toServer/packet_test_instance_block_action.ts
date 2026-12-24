@@ -12,29 +12,28 @@ export type Ty = {
 	data: pds$play$toServer$packet_test_instance_block_action_data.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$position.serialize_bytes(_0.pos, output);
-	pds$varint.serialize_bytes(_0.action, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$position.serialize_bytes(value.pos, output);
+	pds$varint.serialize_bytes(value.action, output);
 	pds$play$toServer$packet_test_instance_block_action_data.serialize_bytes(
-		_0.data,
+		value.data,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_pos = pds$position.deserialize_bytes(input);
-	const f_action = pds$varint.deserialize_bytes(input);
-	const f_data = pds$play$toServer$packet_test_instance_block_action_data.deserialize_bytes(
+	const pos = pds$position.deserialize_bytes(input);
+	const action = pds$varint.deserialize_bytes(input);
+	const data = pds$play$toServer$packet_test_instance_block_action_data.deserialize_bytes(
 		input,
 	);
-	return { pos: f_pos, action: f_action, data: f_data };
+	return { pos, action, data };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$position.size_of_bytes(_0.pos) +
-		pds$varint.size_of_bytes(_0.action) +
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$varint.size_of_bytes(value.action) +
 		pds$play$toServer$packet_test_instance_block_action_data.size_of_bytes(
-			_0.data,
+			value.data,
 		);
 }
 

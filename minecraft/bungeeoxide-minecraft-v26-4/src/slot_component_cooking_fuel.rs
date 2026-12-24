@@ -8,31 +8,34 @@ pub struct SlotComponentCookingFuel {
 	pub speed_multiplier: ::bungeeoxide_minecraft_v26_3::ResolvableFloat,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v26_3::resolvable_int::serialize_bytes(&_0.burn_time, output)?;
-	::bungeeoxide_minecraft_v26_3::resolvable_float::serialize_bytes(&_0.speed_multiplier, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v26_3::resolvable_int::serialize_bytes(&value.burn_time, output)?;
+	::bungeeoxide_minecraft_v26_3::resolvable_float::serialize_bytes(
+		&value.speed_multiplier,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_burnTime = ::bungeeoxide_minecraft_v26_3::resolvable_int::deserialize_bytes(input)?;
-	let f_speedMultiplier =
+	let burn_time = ::bungeeoxide_minecraft_v26_3::resolvable_int::deserialize_bytes(input)?;
+	let speed_multiplier =
 		::bungeeoxide_minecraft_v26_3::resolvable_float::deserialize_bytes(input)?;
 	Ok(Ty {
-		burn_time: f_burnTime,
-		speed_multiplier: f_speedMultiplier,
+		burn_time,
+		speed_multiplier,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v26_3::resolvable_int::estimate_bytes(&_0.burn_time) + ::bungeeoxide_minecraft_v26_3::resolvable_float::estimate_bytes(&_0.speed_multiplier)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_v26_3::resolvable_int::estimate_bytes(&value.burn_time) + ::bungeeoxide_minecraft_v26_3::resolvable_float::estimate_bytes(&value.speed_multiplier)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v26_3::resolvable_int::size_of_bytes(&_0.burn_time)
-		+ ::bungeeoxide_minecraft_v26_3::resolvable_float::size_of_bytes(&_0.speed_multiplier)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_v26_3::resolvable_int::size_of_bytes(&value.burn_time)
+		+ ::bungeeoxide_minecraft_v26_3::resolvable_float::size_of_bytes(&value.speed_multiplier)
 }
 
 pub use self::{

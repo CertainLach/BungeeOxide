@@ -13,22 +13,24 @@ pub struct PacketChatCommand {
 	pub last_rejected_message: Option<super::PacketChatCommandLastRejectedMessageValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(21, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.command, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.timestamp, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.salt, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(21, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.command, output)?;
+	output.fixed::<16>(|fixed| {
+		fixed.be(value.timestamp);
+		fixed.be(value.salt);
+	});
 	super::packet_chat_command_argument_signatures_value_array_inline_varint::serialize_bytes(
-		&_0.argument_signatures,
+		&value.argument_signatures,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.signed_preview, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.signed_preview, output)?;
 	super::super::super::previous_messages_value_array_inline_varint::serialize_bytes(
-		&_0.previous_messages,
+		&value.previous_messages,
 		output,
 	)?;
 	super::packet_chat_command_last_rejected_message_value_option::serialize_bytes(
-		&_0.last_rejected_message,
+		&value.last_rejected_message,
 		output,
 	)?;
 	Ok(())
@@ -36,45 +38,45 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(21)?;
-	let f_command = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_timestamp = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_salt = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_argumentSignatures = super::packet_chat_command_argument_signatures_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_signedPreview = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_previousMessages =
+	let command = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<16>()?;
+	let timestamp = fixed.be::<i64>();
+	let salt = fixed.be::<i64>();
+	let argument_signatures =
+		super::packet_chat_command_argument_signatures_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let signed_preview = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let previous_messages =
 		super::super::super::previous_messages_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_lastRejectedMessage =
+	let last_rejected_message =
 		super::packet_chat_command_last_rejected_message_value_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		command: f_command,
-		timestamp: f_timestamp,
-		salt: f_salt,
-		argument_signatures: f_argumentSignatures,
-		signed_preview: f_signedPreview,
-		previous_messages: f_previousMessages,
-		last_rejected_message: f_lastRejectedMessage,
+		command,
+		timestamp,
+		salt,
+		argument_signatures,
+		signed_preview,
+		previous_messages,
+		last_rejected_message,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	21 + _0.command.len() + _0.argument_signatures.len() * 2 + _0.previous_messages.len() * 17 + _0.last_rejected_message.iter().map(|v| super::packet_chat_command_last_rejected_message_value::estimate_bytes(v)).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	21 + value.command.len() + value.argument_signatures.len() * 2 + value.previous_messages.len() * 17 + value.last_rejected_message.iter().map(|v| super::packet_chat_command_last_rejected_message_value::estimate_bytes(v)).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.command)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.timestamp)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.salt)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	17
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.command)
 		+ super::packet_chat_command_argument_signatures_value_array_inline_varint::size_of_bytes(
-			&_0.argument_signatures,
+			&value.argument_signatures,
 		)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.signed_preview)
 		+ super::super::super::previous_messages_value_array_inline_varint::size_of_bytes(
-			&_0.previous_messages,
+			&value.previous_messages,
 		)
 		+ super::packet_chat_command_last_rejected_message_value_option::size_of_bytes(
-			&_0.last_rejected_message,
+			&value.last_rejected_message,
 		)
 }
 

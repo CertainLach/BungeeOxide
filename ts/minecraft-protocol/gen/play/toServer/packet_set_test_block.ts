@@ -12,23 +12,22 @@ export type Ty = {
 	message: string;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$position.serialize_bytes(_0.position, output);
-	pds$varint.serialize_bytes(_0.mode, output);
-	pds$pstring_varint.serialize_bytes(_0.message, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$position.serialize_bytes(value.position, output);
+	pds$varint.serialize_bytes(value.mode, output);
+	pds$pstring_varint.serialize_bytes(value.message, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_position = pds$position.deserialize_bytes(input);
-	const f_mode = pds$varint.deserialize_bytes(input);
-	const f_message = pds$pstring_varint.deserialize_bytes(input);
-	return { position: f_position, mode: f_mode, message: f_message };
+	const position = pds$position.deserialize_bytes(input);
+	const mode = pds$varint.deserialize_bytes(input);
+	const message = pds$pstring_varint.deserialize_bytes(input);
+	return { position, mode, message };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$position.size_of_bytes(_0.position) +
-		pds$varint.size_of_bytes(_0.mode) +
-		pds$pstring_varint.size_of_bytes(_0.message);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$varint.size_of_bytes(value.mode) +
+		pds$pstring_varint.size_of_bytes(value.message);
 }
 
 export {

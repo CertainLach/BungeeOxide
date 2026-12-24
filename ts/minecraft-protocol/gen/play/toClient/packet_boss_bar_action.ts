@@ -17,8 +17,8 @@ export type Ty =
 	| { kind: "v5"; value: pds$u8.Ty }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "v0":
 			return 0;
 		case "v2":
@@ -30,78 +30,84 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "v5":
 			return 5;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "v0":
-			pds$play$toClient$packet_boss_bar_action_v0.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(0, output);
+			pds$play$toClient$packet_boss_bar_action_v0.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "v2":
-			pds$f32be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(2, output);
+			pds$f32be.serialize_bytes(value.value, output);
+			break;
 		case "v3":
-			pds$anonymousNbt.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(3, output);
+			pds$anonymousNbt.serialize_bytes(value.value, output);
+			break;
 		case "v4":
-			pds$play$toClient$packet_boss_bar_action_v4.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(4, output);
+			pds$play$toClient$packet_boss_bar_action_v4.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "v5":
-			pds$u8.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(5, output);
+			pds$u8.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return {
-			kind: "v0",
-			value: pds$play$toClient$packet_boss_bar_action_v0.deserialize_bytes(input),
-		};
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return {
+				kind: "v0",
+				value: pds$play$toClient$packet_boss_bar_action_v0.deserialize_bytes(input),
+			};
+		case 2:
+			return { kind: "v2", value: pds$f32be.deserialize_bytes(input) };
+		case 3:
+			return { kind: "v3", value: pds$anonymousNbt.deserialize_bytes(input) };
+		case 4:
+			return {
+				kind: "v4",
+				value: pds$play$toClient$packet_boss_bar_action_v4.deserialize_bytes(input),
+			};
+		case 5:
+			return { kind: "v5", value: pds$u8.deserialize_bytes(input) };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 2) {
-		return { kind: "v2", value: pds$f32be.deserialize_bytes(input) };
-	}
-	if (__tag === 3) {
-		return { kind: "v3", value: pds$anonymousNbt.deserialize_bytes(input) };
-	}
-	if (__tag === 4) {
-		return {
-			kind: "v4",
-			value: pds$play$toClient$packet_boss_bar_action_v4.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 5) {
-		return { kind: "v5", value: pds$u8.deserialize_bytes(input) };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "v0":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_boss_bar_action_v0.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_boss_bar_action_v0.size_of_bytes(value.value);
 		case "v2":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f32be.size_of_bytes(_0.value);
+			return 5;
 		case "v3":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of_bytes(_0.value);
+			return 1 + pds$anonymousNbt.size_of_bytes(value.value);
 		case "v4":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_boss_bar_action_v4.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_boss_bar_action_v4.size_of_bytes(value.value);
 		case "v5":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$u8.size_of_bytes(_0.value);
+			return 2;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

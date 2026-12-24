@@ -9,60 +9,55 @@ pub enum Packet {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::LoginStart(_) => "login_start",
 		Ty::EncryptionBegin(_) => "encryption_begin",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::LoginStart(_) => 0_i32,
 		Ty::EncryptionBegin(_) => 1_i32,
 		Ty::Default(__t) => *__t,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::LoginStart(__v) => {
-			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::LoginStart(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)?;
 		}
-		Ty::EncryptionBegin(__v) => super::packet_encryption_begin::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+		Ty::EncryptionBegin(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			super::packet_encryption_begin::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::LoginStart(
-			::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?,
-		)),
-		1_i32 => Ok(Ty::EncryptionBegin(super::packet_encryption_begin::deserialize_bytes(input)?)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::LoginStart(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?),
+		1 => Ty::EncryptionBegin(super::packet_encryption_begin::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::LoginStart(__v) => 2 + __v.len(),
-		Ty::EncryptionBegin(__v) => 1 + super::packet_encryption_begin::estimate_bytes(__v),
-		Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::LoginStart(v) => 1 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v),
+		Ty::EncryptionBegin(v) => 1 + super::packet_encryption_begin::size_of_bytes(v),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::LoginStart(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
-			Ty::EncryptionBegin(__v) => super::packet_encryption_begin::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

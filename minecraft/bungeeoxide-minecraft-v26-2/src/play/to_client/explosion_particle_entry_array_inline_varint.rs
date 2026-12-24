@@ -4,32 +4,36 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub type Ty = Vec<super::ExplosionParticleEntry>;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(1 + _0.len() * 10);
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(1 + value.len() * 10);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(
-		&_0.len().try_into().map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
+		&::bungeeoxide_minecraft_root::Varint::try_from(value.len()).map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
 		output,
 	)?;
-	for e in _0.iter() {
-		super::explosion_particle_entry::serialize_bytes(e, output)?;
+	for item in value.iter() {
+		super::explosion_particle_entry::serialize_bytes(item, output)?;
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let count: usize = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?
-		.try_into()
+	let count = usize::try_from(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
-	input.list(count, 10, super::explosion_particle_entry::deserialize_bytes)
+	input.list(
+		count,
+		10,
+		super::explosion_particle_entry::deserialize_bytes,
+	)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	let mut n =
-		::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.len().try_into().unwrap_or_default());
-	for e in _0.iter() {
-		n += super::explosion_particle_entry::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(
+		&::bungeeoxide_minecraft_root::Varint::try_from(value.len()).unwrap_or_default(),
+	)
+		+ value
+			.iter()
+			.map(|item| super::explosion_particle_entry::size_of_bytes(item))
+			.sum::<usize>()
 }
 
 pub use self::{

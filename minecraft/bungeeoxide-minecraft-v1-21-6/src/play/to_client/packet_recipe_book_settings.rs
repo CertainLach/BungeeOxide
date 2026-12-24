@@ -10,34 +10,48 @@ pub struct PacketRecipeBookSettings {
 	pub smoker: super::RecipeBookSetting,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(8);
-	super::recipe_book_setting::serialize_bytes(&_0.crafting, output)?;
-	super::recipe_book_setting::serialize_bytes(&_0.furnace, output)?;
-	super::recipe_book_setting::serialize_bytes(&_0.blast, output)?;
-	super::recipe_book_setting::serialize_bytes(&_0.smoker, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<8>(|fixed| {
+		fixed.bool(value.crafting.open);
+		fixed.bool(value.crafting.filtering);
+		fixed.bool(value.furnace.open);
+		fixed.bool(value.furnace.filtering);
+		fixed.bool(value.blast.open);
+		fixed.bool(value.blast.filtering);
+		fixed.bool(value.smoker.open);
+		fixed.bool(value.smoker.filtering);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(8)?;
-	let f_crafting = super::recipe_book_setting::deserialize_bytes(input)?;
-	let f_furnace = super::recipe_book_setting::deserialize_bytes(input)?;
-	let f_blast = super::recipe_book_setting::deserialize_bytes(input)?;
-	let f_smoker = super::recipe_book_setting::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let crafting = super::RecipeBookSetting {
+		open: fixed.bool(),
+		filtering: fixed.bool(),
+	};
+	let furnace = super::RecipeBookSetting {
+		open: fixed.bool(),
+		filtering: fixed.bool(),
+	};
+	let blast = super::RecipeBookSetting {
+		open: fixed.bool(),
+		filtering: fixed.bool(),
+	};
+	let smoker = super::RecipeBookSetting {
+		open: fixed.bool(),
+		filtering: fixed.bool(),
+	};
 	Ok(Ty {
-		crafting: f_crafting,
-		furnace: f_furnace,
-		blast: f_blast,
-		smoker: f_smoker,
+		crafting,
+		furnace,
+		blast,
+		smoker,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::recipe_book_setting::size_of_bytes(&_0.crafting)
-		+ super::recipe_book_setting::size_of_bytes(&_0.furnace)
-		+ super::recipe_book_setting::size_of_bytes(&_0.blast)
-		+ super::recipe_book_setting::size_of_bytes(&_0.smoker)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	8
 }
 
 pub use self::{

@@ -8,30 +8,27 @@ pub struct ItemPotionEffect {
 	pub details: super::ItemEffectDetail,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(7, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_18_2::effect_id::serialize_bytes(&_0.id, output)?;
-	super::item_effect_detail::serialize_guarded_bytes(&_0.details, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_18_2::effect_id::serialize_bytes(&value.id, output)?;
+	super::item_effect_detail::serialize_guarded_bytes(&value.details, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(7)?;
-	let f_id = ::bungeeoxide_minecraft_v1_18_2::effect_id::deserialize_bytes(input)?;
-	let f_details = super::item_effect_detail::deserialize_guarded_bytes(input)?;
-	Ok(Ty {
-		id: f_id,
-		details: f_details,
-	})
+	let id = ::bungeeoxide_minecraft_v1_18_2::effect_id::deserialize_bytes(input)?;
+	let details = super::item_effect_detail::deserialize_guarded_bytes(input)?;
+	Ok(Ty { id, details })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
+pub fn estimate_bytes(_value: &Ty) -> usize {
 	7
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_18_2::effect_id::size_of_bytes(&_0.id)
-		+ super::item_effect_detail::size_of_bytes(&_0.details)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_v1_18_2::effect_id::size_of_bytes(&value.id)
+		+ super::item_effect_detail::size_of_bytes(&value.details)
 }
 
 pub use self::{

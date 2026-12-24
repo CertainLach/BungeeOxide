@@ -10,29 +10,29 @@ export type Ty = {
 	waypoint: pds$play$toClient$packet_tracked_waypoint_waypoint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$play$toClient$packet_tracked_waypoint_operation.serialize_bytes(
-		_0.operation,
+		value.operation,
 		output,
 	);
 	pds$play$toClient$packet_tracked_waypoint_waypoint.serialize_bytes(
-		_0.waypoint,
+		value.waypoint,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_operation = pds$play$toClient$packet_tracked_waypoint_operation.deserialize_bytes(input);
-	const f_waypoint = pds$play$toClient$packet_tracked_waypoint_waypoint.deserialize_bytes(input);
-	return { operation: f_operation, waypoint: f_waypoint };
+	const operation = pds$play$toClient$packet_tracked_waypoint_operation.deserialize_bytes(input);
+	const waypoint = pds$play$toClient$packet_tracked_waypoint_waypoint.deserialize_bytes(input);
+	return { operation, waypoint };
 }
 
-export function size_of_bytes(_0: Ty): number {
+export function size_of_bytes(value: Ty): number {
 	return pds$play$toClient$packet_tracked_waypoint_operation.size_of_bytes(
-		_0.operation,
+		value.operation,
 	) +
 		pds$play$toClient$packet_tracked_waypoint_waypoint.size_of_bytes(
-			_0.waypoint,
+			value.waypoint,
 		);
 }
 

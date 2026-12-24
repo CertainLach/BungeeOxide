@@ -10,34 +10,29 @@ pub struct PacketUseEntityMouseV2 {
 	pub hand: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(13);
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
+	output.fixed::<12>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+	});
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.hand, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(13)?;
-	let f_x = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		hand: f_hand,
-	})
+	let mut fixed = input.fixed::<12>()?;
+	let x = fixed.be::<f32>();
+	let y = fixed.be::<f32>();
+	let z = fixed.be::<f32>();
+	let hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(Ty { x, y, z, hand })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.hand)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	12 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.hand)
 }
 
 pub use self::{

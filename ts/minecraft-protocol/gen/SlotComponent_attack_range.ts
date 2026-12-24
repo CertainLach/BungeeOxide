@@ -13,39 +13,34 @@ export type Ty = {
 	mobFactor: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.minRange, output);
-	pds$f32be.serialize_bytes(_0.maxRange, output);
-	pds$f32be.serialize_bytes(_0.minCreativeRange, output);
-	pds$f32be.serialize_bytes(_0.maxCreativeRange, output);
-	pds$f32be.serialize_bytes(_0.hitboxMargin, output);
-	pds$f32be.serialize_bytes(_0.mobFactor, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.minRange, output);
+	pds$f32be.serialize_bytes(value.maxRange, output);
+	pds$f32be.serialize_bytes(value.minCreativeRange, output);
+	pds$f32be.serialize_bytes(value.maxCreativeRange, output);
+	pds$f32be.serialize_bytes(value.hitboxMargin, output);
+	pds$f32be.serialize_bytes(value.mobFactor, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_minRange = pds$f32be.deserialize_bytes(input);
-	const f_maxRange = pds$f32be.deserialize_bytes(input);
-	const f_minCreativeRange = pds$f32be.deserialize_bytes(input);
-	const f_maxCreativeRange = pds$f32be.deserialize_bytes(input);
-	const f_hitboxMargin = pds$f32be.deserialize_bytes(input);
-	const f_mobFactor = pds$f32be.deserialize_bytes(input);
+	const minRange = pds$f32be.deserialize_bytes(input);
+	const maxRange = pds$f32be.deserialize_bytes(input);
+	const minCreativeRange = pds$f32be.deserialize_bytes(input);
+	const maxCreativeRange = pds$f32be.deserialize_bytes(input);
+	const hitboxMargin = pds$f32be.deserialize_bytes(input);
+	const mobFactor = pds$f32be.deserialize_bytes(input);
 	return {
-		minRange: f_minRange,
-		maxRange: f_maxRange,
-		minCreativeRange: f_minCreativeRange,
-		maxCreativeRange: f_maxCreativeRange,
-		hitboxMargin: f_hitboxMargin,
-		mobFactor: f_mobFactor,
+		minRange,
+		maxRange,
+		minCreativeRange,
+		maxCreativeRange,
+		hitboxMargin,
+		mobFactor,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.minRange) +
-		pds$f32be.size_of_bytes(_0.maxRange) +
-		pds$f32be.size_of_bytes(_0.minCreativeRange) +
-		pds$f32be.size_of_bytes(_0.maxCreativeRange) +
-		pds$f32be.size_of_bytes(_0.hitboxMargin) +
-		pds$f32be.size_of_bytes(_0.mobFactor);
+export function size_of_bytes(value: Ty): number {
+	return 24;
 }
 
 export {

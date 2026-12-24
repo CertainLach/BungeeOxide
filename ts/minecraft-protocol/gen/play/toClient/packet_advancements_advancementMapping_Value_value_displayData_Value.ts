@@ -20,64 +20,61 @@ export type Ty = {
 	yCord: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$anonymousNbt.serialize_bytes(_0.title, output);
-	pds$anonymousNbt.serialize_bytes(_0.description, output);
-	pds$Slot.serialize_bytes(_0.icon, output);
-	pds$varint.serialize_bytes(_0.frameType, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$anonymousNbt.serialize_bytes(value.title, output);
+	pds$anonymousNbt.serialize_bytes(value.description, output);
+	pds$Slot.serialize_bytes(value.icon, output);
+	pds$varint.serialize_bytes(value.frameType, output);
 	pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_flags.serialize_bytes(
-		_0.flags,
+		value.flags,
 		output,
 	);
 	pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_backgroundTexture.assert_tag(
-		_0.backgroundTexture,
-		_0.flags.has_background_texture,
+		value.backgroundTexture,
+		value.flags.has_background_texture,
 	);
 	pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_backgroundTexture.serialize_bytes(
-		_0.backgroundTexture,
+		value.backgroundTexture,
 		output,
 	);
-	pds$f32be.serialize_bytes(_0.xCord, output);
-	pds$f32be.serialize_bytes(_0.yCord, output);
+	pds$f32be.serialize_bytes(value.xCord, output);
+	pds$f32be.serialize_bytes(value.yCord, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_title = pds$anonymousNbt.deserialize_bytes(input);
-	const f_description = pds$anonymousNbt.deserialize_bytes(input);
-	const f_icon = pds$Slot.deserialize_bytes(input);
-	const f_frameType = pds$varint.deserialize_bytes(input);
-	const f_flags = pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_flags.deserialize_bytes(
+	const title = pds$anonymousNbt.deserialize_bytes(input);
+	const description = pds$anonymousNbt.deserialize_bytes(input);
+	const icon = pds$Slot.deserialize_bytes(input);
+	const frameType = pds$varint.deserialize_bytes(input);
+	const flags = pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_flags.deserialize_bytes(
 		input,
 	);
-	const f_backgroundTexture = pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_backgroundTexture.deserialize_bytes(
+	const backgroundTexture = pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_backgroundTexture.deserialize_bytes(
 		input,
-		f_flags.has_background_texture,
+		flags.has_background_texture,
 	);
-	const f_xCord = pds$f32be.deserialize_bytes(input);
-	const f_yCord = pds$f32be.deserialize_bytes(input);
+	const xCord = pds$f32be.deserialize_bytes(input);
+	const yCord = pds$f32be.deserialize_bytes(input);
 	return {
-		title: f_title,
-		description: f_description,
-		icon: f_icon,
-		frameType: f_frameType,
-		flags: f_flags,
-		backgroundTexture: f_backgroundTexture,
-		xCord: f_xCord,
-		yCord: f_yCord,
+		title,
+		description,
+		icon,
+		frameType,
+		flags,
+		backgroundTexture,
+		xCord,
+		yCord,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$anonymousNbt.size_of_bytes(_0.title) +
-		pds$anonymousNbt.size_of_bytes(_0.description) +
-		pds$Slot.size_of_bytes(_0.icon) + pds$varint.size_of_bytes(_0.frameType) +
-		pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_flags.size_of_bytes(
-			_0.flags,
-		) +
+export function size_of_bytes(value: Ty): number {
+	return 12 + pds$anonymousNbt.size_of_bytes(value.title) +
+		pds$anonymousNbt.size_of_bytes(value.description) +
+		pds$Slot.size_of_bytes(value.icon) +
+		pds$varint.size_of_bytes(value.frameType) +
 		pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_backgroundTexture.size_of_bytes(
-			_0.backgroundTexture,
-		) +
-		pds$f32be.size_of_bytes(_0.xCord) + pds$f32be.size_of_bytes(_0.yCord);
+			value.backgroundTexture,
+		);
 }
 
 export {

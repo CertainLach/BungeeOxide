@@ -11,26 +11,26 @@ export type Ty = {
 	properties: Array<pds$play$toClient$packet_entity_update_attributes_properties_Value.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
 	pds$play$toClient$packet_entity_update_attributes_properties_Value_array_inline_varint.serialize_bytes(
-		_0.properties,
+		value.properties,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_properties = pds$play$toClient$packet_entity_update_attributes_properties_Value_array_inline_varint.deserialize_bytes(
+	const entityId = pds$varint.deserialize_bytes(input);
+	const properties = pds$play$toClient$packet_entity_update_attributes_properties_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	return { entityId: f_entityId, properties: f_properties };
+	return { entityId, properties };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.entityId) +
 		pds$play$toClient$packet_entity_update_attributes_properties_Value_array_inline_varint.size_of_bytes(
-			_0.properties,
+			value.properties,
 		);
 }
 

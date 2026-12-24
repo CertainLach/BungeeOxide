@@ -8,30 +8,30 @@ pub struct PacketBossBar {
 	pub action: super::PacketBossBarAction,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(17, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.entity_uuid, output)?;
-	super::packet_boss_bar_action::serialize_bytes(&_0.action, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.entity_uuid, output)?;
+	super::packet_boss_bar_action::serialize_bytes(&value.action, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
-	let f_entityUUID = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_action = super::packet_boss_bar_action::deserialize_bytes(input)?;
+	let entity_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let action = super::packet_boss_bar_action::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_uuid: f_entityUUID,
-		action: f_action,
+		entity_uuid,
+		action,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	16 + super::packet_boss_bar_action::estimate_bytes(&_0.action)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	16 + super::packet_boss_bar_action::estimate_bytes(&value.action)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.entity_uuid)
-		+ super::packet_boss_bar_action::size_of_bytes(&_0.action)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.entity_uuid)
+		+ super::packet_boss_bar_action::size_of_bytes(&value.action)
 }
 
 pub use self::{

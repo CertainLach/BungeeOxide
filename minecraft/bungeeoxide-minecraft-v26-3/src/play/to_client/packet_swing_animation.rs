@@ -10,34 +10,34 @@ pub struct PacketSwingAnimation {
 	pub duration: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(4);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.animation_type, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.duration, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.hand, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.animation_type, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.duration, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_animationType = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let animation_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		hand: f_hand,
-		animation_type: f_animationType,
-		duration: f_duration,
+		entity_id,
+		hand,
+		animation_type,
+		duration,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.hand)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.animation_type)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.duration)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.hand)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.animation_type)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.duration)
 }
 
 pub use self::{

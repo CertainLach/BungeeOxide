@@ -12,42 +12,40 @@ pub struct PacketWindowClick {
 	pub item: ::bungeeoxide_minecraft_root::LegacySlot,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(9);
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.slot, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.mouse_button, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.action, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.mode, output)?;
-	::bungeeoxide_minecraft_root::legacy_slot::serialize_bytes(&_0.item, output)?;
+	output.fixed::<7>(|fixed| {
+		fixed.be(value.window_id);
+		fixed.be(value.slot);
+		fixed.be(value.mouse_button);
+		fixed.be(value.action);
+		fixed.be(value.mode);
+	});
+	::bungeeoxide_minecraft_root::legacy_slot::serialize_bytes(&value.item, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_slot = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_mouseButton = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_action = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_mode = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_item = ::bungeeoxide_minecraft_root::legacy_slot::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<7>()?;
+	let window_id = fixed.be::<i8>();
+	let slot = fixed.be::<i16>();
+	let mouse_button = fixed.be::<i8>();
+	let action = fixed.be::<i16>();
+	let mode = fixed.be::<i8>();
+	let item = ::bungeeoxide_minecraft_root::legacy_slot::deserialize_bytes(input)?;
 	Ok(Ty {
-		window_id: f_windowId,
-		slot: f_slot,
-		mouse_button: f_mouseButton,
-		action: f_action,
-		mode: f_mode,
-		item: f_item,
+		window_id,
+		slot,
+		mouse_button,
+		action,
+		mode,
+		item,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.slot)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.mouse_button)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.action)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.mode)
-		+ ::bungeeoxide_minecraft_root::legacy_slot::size_of_bytes(&_0.item)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	7 + ::bungeeoxide_minecraft_root::legacy_slot::size_of_bytes(&value.item)
 }
 
 pub use self::{

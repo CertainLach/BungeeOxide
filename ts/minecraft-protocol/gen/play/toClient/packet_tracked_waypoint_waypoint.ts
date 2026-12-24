@@ -12,43 +12,43 @@ export type Ty = {
 	data: pds$play$toClient$packet_tracked_waypoint_waypoint_data.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$play$toClient$packet_tracked_waypoint_waypoint_ANON.serialize_bytes(
-		_0.ANON,
+		value.ANON,
 		output,
 	);
 	pds$play$toClient$packet_tracked_waypoint_waypoint_icon.serialize_bytes(
-		_0.icon,
+		value.icon,
 		output,
 	);
 	pds$play$toClient$packet_tracked_waypoint_waypoint_data.serialize_bytes(
-		_0.data,
+		value.data,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_ANON = pds$play$toClient$packet_tracked_waypoint_waypoint_ANON.deserialize_bytes(
+	const ANON = pds$play$toClient$packet_tracked_waypoint_waypoint_ANON.deserialize_bytes(
 		input,
 	);
-	const f_icon = pds$play$toClient$packet_tracked_waypoint_waypoint_icon.deserialize_bytes(
+	const icon = pds$play$toClient$packet_tracked_waypoint_waypoint_icon.deserialize_bytes(
 		input,
 	);
-	const f_data = pds$play$toClient$packet_tracked_waypoint_waypoint_data.deserialize_bytes(
+	const data = pds$play$toClient$packet_tracked_waypoint_waypoint_data.deserialize_bytes(
 		input,
 	);
-	return { ANON: f_ANON, icon: f_icon, data: f_data };
+	return { ANON, icon, data };
 }
 
-export function size_of_bytes(_0: Ty): number {
+export function size_of_bytes(value: Ty): number {
 	return pds$play$toClient$packet_tracked_waypoint_waypoint_ANON.size_of_bytes(
-		_0.ANON,
+		value.ANON,
 	) +
 		pds$play$toClient$packet_tracked_waypoint_waypoint_icon.size_of_bytes(
-			_0.icon,
+			value.icon,
 		) +
 		pds$play$toClient$packet_tracked_waypoint_waypoint_data.size_of_bytes(
-			_0.data,
+			value.data,
 		);
 }
 

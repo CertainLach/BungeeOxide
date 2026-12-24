@@ -10,8 +10,8 @@ export type Ty =
 	| { kind: "update" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "track":
 			return 0;
 		case "untrack":
@@ -19,48 +19,51 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "update":
 			return 2;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "track":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "untrack":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "update":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "track" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "track" };
+		case 1:
+			return { kind: "untrack" };
+		case 2:
+			return { kind: "update" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "untrack" };
-	}
-	if (__tag === 2) {
-		return { kind: "update" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "track":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "untrack":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "update":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

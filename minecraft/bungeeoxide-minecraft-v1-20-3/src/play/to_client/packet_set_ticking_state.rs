@@ -8,26 +8,26 @@ pub struct PacketSetTickingState {
 	pub is_frozen: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(5);
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.tick_rate, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_frozen, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<5>(|fixed| {
+		fixed.be(value.tick_rate);
+		fixed.bool(value.is_frozen);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(5)?;
-	let f_tick_rate = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_is_frozen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<5>()?;
+	let tick_rate = fixed.be::<f32>();
+	let is_frozen = fixed.bool();
 	Ok(Ty {
-		tick_rate: f_tick_rate,
-		is_frozen: f_is_frozen,
+		tick_rate,
+		is_frozen,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.tick_rate)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_frozen)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	5
 }
 
 pub use self::{

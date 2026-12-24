@@ -11,49 +11,50 @@ pub struct PacketPlayerInfoDataValueAnonAddPlayer {
 	pub display_name: Option<String>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.name, output)?;
 	super::packet_player_info_data_value_anon_add_player_properties_value_array_inline_varint::serialize_bytes(
-		&_0.properties,
+		&value.properties,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.gamemode, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.ping, output)?;
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.display_name, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.gamemode, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.ping, output)?;
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.display_name, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_properties = super::packet_player_info_data_value_anon_add_player_properties_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_gamemode = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_ping = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_displayName = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let properties =
+		super::packet_player_info_data_value_anon_add_player_properties_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let gamemode = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let ping = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let display_name = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		name: f_name,
-		properties: f_properties,
-		gamemode: f_gamemode,
-		ping: f_ping,
-		display_name: f_displayName,
+		name,
+		properties,
+		gamemode,
+		ping,
+		display_name,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.name.len() + _0.properties.len() * 3 + _0.display_name.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.name.len() + value.properties.len() * 3 + value.display_name.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.name)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.name)
 		+ super::packet_player_info_data_value_anon_add_player_properties_value_array_inline_varint::size_of_bytes(
-			&_0.properties,
+			&value.properties,
 		)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.gamemode)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.ping)
-		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.display_name)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.gamemode)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.ping)
+		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.display_name)
 }
 
 pub use self::{

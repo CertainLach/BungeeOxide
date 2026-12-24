@@ -12,44 +12,44 @@ pub struct PacketAdvancementsAdvancementMappingValueValueDisplayDataValue<'i> {
 	pub background_texture: super::PacketAdvancementsAdvancementMappingValueValueDisplayDataValueBackgroundTexture<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketAdvancementsAdvancementMappingValueValueDisplayDataValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketAdvancementsAdvancementMappingValueValueDisplayDataValue) -> Ty<'i> {
 	Ty {
-		title: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.title),
-		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.description),
-		icon: super::super::super::item_stack_template::view(&_0.icon),
-		frame_type: ::core::clone::Clone::clone(&_0.frame_type),
-		flags: ::core::clone::Clone::clone(&_0.flags),
-		background_texture: super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::view(&_0.background_texture),
+		title: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.title),
+		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.description),
+		icon: super::super::super::item_stack_template::view(&value.icon),
+		frame_type: ::core::clone::Clone::clone(&value.frame_type),
+		flags: ::core::clone::Clone::clone(&value.flags),
+		background_texture: super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::view(&value.background_texture),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketAdvancementsAdvancementMappingValueValueDisplayDataValue) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketAdvancementsAdvancementMappingValueValueDisplayDataValue) -> Ty<'i> {
 	Ty {
-		title: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.title),
-		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.description),
-		icon: super::super::super::item_stack_template::into_view(&mut _0.icon),
-		frame_type: ::core::clone::Clone::clone(&mut _0.frame_type),
-		flags: ::core::clone::Clone::clone(&mut _0.flags),
-		background_texture: super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::view(&mut _0.background_texture),
+		title: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.title),
+		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.description),
+		icon: super::super::super::item_stack_template::into_view(&mut value.icon),
+		frame_type: ::core::clone::Clone::clone(&mut value.frame_type),
+		flags: ::core::clone::Clone::clone(&mut value.flags),
+		background_texture: super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::view(&mut value.background_texture),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(11, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.title, output)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.description, output)?;
-	super::super::super::item_stack_template::serialize_bytes(&_0.icon, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.frame_type, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(11, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.title, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.description, output)?;
+	super::super::super::item_stack_template::serialize_bytes(&value.icon, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.frame_type, output)?;
 	super::super::super::super::play::to_client::packet_advancements_advancement_mapping_value_value_display_data_value_flags::serialize_bytes(
-		&_0.flags,
+		&value.flags,
 		output,
 	)?;
 	super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::debug_assert_tag(
-		&_0.background_texture,
-		&_0.flags.has_background_texture,
+		&value.background_texture,
+		&value.flags.has_background_texture,
 	);
 	super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::serialize_bytes(
-		&_0.background_texture,
+		&value.background_texture,
 		output,
 	)?;
 	Ok(())
@@ -57,44 +57,43 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(11)?;
-	let f_title = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	let f_description =
-		::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	let f_icon = super::super::super::item_stack_template::deserialize_bytes(input)?;
-	let f_frameType = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_flags = super::super::super::super::play::to_client::packet_advancements_advancement_mapping_value_value_display_data_value_flags::deserialize_bytes(
-		input,
-	)?;
-	let f_backgroundTexture = super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::deserialize_bytes(
-		input,
-		super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::Args {
-			flags_has_background_texture: &f_flags.has_background_texture,
-		},
-	)?;
+	let title = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let description = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let icon = super::super::super::item_stack_template::deserialize_bytes(input)?;
+	let frame_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let flags =
+		super::super::super::super::play::to_client::packet_advancements_advancement_mapping_value_value_display_data_value_flags::deserialize_bytes(
+			input,
+		)?;
+	let background_texture =
+		super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::deserialize_bytes(
+			input,
+			super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::Args {
+				flags_has_background_texture: &flags.has_background_texture,
+			},
+		)?;
 	Ok(Ty {
-		title: f_title,
-		description: f_description,
-		icon: f_icon,
-		frame_type: f_frameType,
-		flags: f_flags,
-		background_texture: f_backgroundTexture,
+		title,
+		description,
+		icon,
+		frame_type,
+		flags,
+		background_texture,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	7 + super::super::super::item_stack_template::estimate_bytes(&_0.icon) + super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::estimate_bytes(&_0.background_texture)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	7 + super::super::super::item_stack_template::estimate_bytes(&value.icon) + super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::estimate_bytes(&value.background_texture)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.title)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.description)
-		+ super::super::super::item_stack_template::size_of_bytes(&_0.icon)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.frame_type)
-		+ super::super::super::super::play::to_client::packet_advancements_advancement_mapping_value_value_display_data_value_flags::size_of_bytes(
-			&_0.flags,
-		)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	4
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.title)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.description)
+		+ super::super::super::item_stack_template::size_of_bytes(&value.icon)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.frame_type)
 		+ super::packet_advancements_advancement_mapping_value_value_display_data_value_background_texture::size_of_bytes(
-			&_0.background_texture,
+			&value.background_texture,
 		)
 }
 

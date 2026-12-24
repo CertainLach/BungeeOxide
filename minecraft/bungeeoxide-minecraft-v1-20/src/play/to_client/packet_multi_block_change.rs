@@ -8,35 +8,37 @@ pub struct PacketMultiBlockChange {
 	pub records: Vec<::bungeeoxide_minecraft_root::Varint>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(9, || estimate_bytes(_0));
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(value));
 	super::packet_multi_block_change_chunk_coordinates::serialize_bytes(
-		&_0.chunk_coordinates,
+		&value.chunk_coordinates,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::varint_array_inline_varint::serialize_bytes(&_0.records, output)?;
+	::bungeeoxide_minecraft_root::varint_array_inline_varint::serialize_bytes(
+		&value.records,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_chunkCoordinates =
+	let chunk_coordinates =
 		super::packet_multi_block_change_chunk_coordinates::deserialize_bytes(input)?;
-	let f_records =
+	let records =
 		::bungeeoxide_minecraft_root::varint_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		chunk_coordinates: f_chunkCoordinates,
-		records: f_records,
+		chunk_coordinates,
+		records,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	9 + _0.records.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	9 + value.records.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::packet_multi_block_change_chunk_coordinates::size_of_bytes(&_0.chunk_coordinates)
-		+ ::bungeeoxide_minecraft_root::varint_array_inline_varint::size_of_bytes(&_0.records)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8 + ::bungeeoxide_minecraft_root::varint_array_inline_varint::size_of_bytes(&value.records)
 }
 
 pub use self::{

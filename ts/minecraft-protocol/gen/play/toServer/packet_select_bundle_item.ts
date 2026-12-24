@@ -9,20 +9,20 @@ export type Ty = {
 	selectedItemIndex: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.slotId, output);
-	pds$varint.serialize_bytes(_0.selectedItemIndex, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.slotId, output);
+	pds$varint.serialize_bytes(value.selectedItemIndex, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_slotId = pds$varint.deserialize_bytes(input);
-	const f_selectedItemIndex = pds$varint.deserialize_bytes(input);
-	return { slotId: f_slotId, selectedItemIndex: f_selectedItemIndex };
+	const slotId = pds$varint.deserialize_bytes(input);
+	const selectedItemIndex = pds$varint.deserialize_bytes(input);
+	return { slotId, selectedItemIndex };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.slotId) +
-		pds$varint.size_of_bytes(_0.selectedItemIndex);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.slotId) +
+		pds$varint.size_of_bytes(value.selectedItemIndex);
 }
 
 export {

@@ -10,20 +10,20 @@ export type Ty = {
 	type: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i64be_array_inline_varint.serialize_bytes(_0.sample, output);
-	pds$varint.serialize_bytes(_0.type, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i64be_array_inline_varint.serialize_bytes(value.sample, output);
+	pds$varint.serialize_bytes(value.type, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_sample = pds$i64be_array_inline_varint.deserialize_bytes(input);
-	const f_type = pds$varint.deserialize_bytes(input);
-	return { sample: f_sample, type: f_type };
+	const sample = pds$i64be_array_inline_varint.deserialize_bytes(input);
+	const type = pds$varint.deserialize_bytes(input);
+	return { sample, type };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$i64be_array_inline_varint.size_of_bytes(_0.sample) +
-		pds$varint.size_of_bytes(_0.type);
+export function size_of_bytes(value: Ty): number {
+	return pds$i64be_array_inline_varint.size_of_bytes(value.sample) +
+		pds$varint.size_of_bytes(value.type);
 }
 
 export {

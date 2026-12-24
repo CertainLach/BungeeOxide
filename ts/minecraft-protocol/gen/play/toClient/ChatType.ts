@@ -13,34 +13,30 @@ export type Ty = {
 	style: pds$anonymousNbt.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.translationKey, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.translationKey, output);
 	pds$play$toClient$ChatTypeParameterType_array_inline_varint.serialize_bytes(
-		_0.parameters,
+		value.parameters,
 		output,
 	);
-	pds$anonymousNbt.serialize_bytes(_0.style, output);
+	pds$anonymousNbt.serialize_bytes(value.style, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_translationKey = pds$pstring_varint.deserialize_bytes(input);
-	const f_parameters = pds$play$toClient$ChatTypeParameterType_array_inline_varint.deserialize_bytes(
+	const translationKey = pds$pstring_varint.deserialize_bytes(input);
+	const parameters = pds$play$toClient$ChatTypeParameterType_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	const f_style = pds$anonymousNbt.deserialize_bytes(input);
-	return {
-		translationKey: f_translationKey,
-		parameters: f_parameters,
-		style: f_style,
-	};
+	const style = pds$anonymousNbt.deserialize_bytes(input);
+	return { translationKey, parameters, style };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.translationKey) +
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.translationKey) +
 		pds$play$toClient$ChatTypeParameterType_array_inline_varint.size_of_bytes(
-			_0.parameters,
+			value.parameters,
 		) +
-		pds$anonymousNbt.size_of_bytes(_0.style);
+		pds$anonymousNbt.size_of_bytes(value.style);
 }
 
 export {

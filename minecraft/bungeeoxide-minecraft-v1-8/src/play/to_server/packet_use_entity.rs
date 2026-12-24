@@ -8,30 +8,27 @@ pub struct PacketUseEntity {
 	pub mouse: super::PacketUseEntityMouse,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.target, output)?;
-	super::packet_use_entity_mouse::serialize_bytes(&_0.mouse, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.target, output)?;
+	super::packet_use_entity_mouse::serialize_bytes(&value.mouse, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_target = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_mouse = super::packet_use_entity_mouse::deserialize_bytes(input)?;
-	Ok(Ty {
-		target: f_target,
-		mouse: f_mouse,
-	})
+	let target = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mouse = super::packet_use_entity_mouse::deserialize_bytes(input)?;
+	Ok(Ty { target, mouse })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::packet_use_entity_mouse::estimate_bytes(&_0.mouse)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::packet_use_entity_mouse::estimate_bytes(&value.mouse)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.target)
-		+ super::packet_use_entity_mouse::size_of_bytes(&_0.mouse)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.target)
+		+ super::packet_use_entity_mouse::size_of_bytes(&value.mouse)
 }
 
 pub use self::{

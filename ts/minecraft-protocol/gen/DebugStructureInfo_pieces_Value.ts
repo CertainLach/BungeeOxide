@@ -11,27 +11,21 @@ export type Ty = {
 	isStart: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$position.serialize_bytes(_0.boundingBoxMin, output);
-	pds$position.serialize_bytes(_0.boundingBoxMax, output);
-	pds$bool.serialize_bytes(_0.isStart, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$position.serialize_bytes(value.boundingBoxMin, output);
+	pds$position.serialize_bytes(value.boundingBoxMax, output);
+	pds$bool.serialize_bytes(value.isStart, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_boundingBoxMin = pds$position.deserialize_bytes(input);
-	const f_boundingBoxMax = pds$position.deserialize_bytes(input);
-	const f_isStart = pds$bool.deserialize_bytes(input);
-	return {
-		boundingBoxMin: f_boundingBoxMin,
-		boundingBoxMax: f_boundingBoxMax,
-		isStart: f_isStart,
-	};
+	const boundingBoxMin = pds$position.deserialize_bytes(input);
+	const boundingBoxMax = pds$position.deserialize_bytes(input);
+	const isStart = pds$bool.deserialize_bytes(input);
+	return { boundingBoxMin, boundingBoxMax, isStart };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$position.size_of_bytes(_0.boundingBoxMin) +
-		pds$position.size_of_bytes(_0.boundingBoxMax) +
-		pds$bool.size_of_bytes(_0.isStart);
+export function size_of_bytes(value: Ty): number {
+	return 17;
 }
 
 export {

@@ -12,16 +12,16 @@ pub enum ParticleDataV43EntityEyeHeight {
 	Default(String),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::MinecraftEntity(_) => "minecraft_entity",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
+pub fn debug_assert_tag(value: &Ty, __tag: &String) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::MinecraftEntity(_) => *__tag == "minecraft:entity",
 			Ty::Default(_) => true,
 		},
@@ -29,35 +29,31 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::MinecraftEntity(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
-		}
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::MinecraftEntity(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.position_type;
-	match __tag.as_str() {
-		"minecraft:entity" => Ok(Ty::MinecraftEntity(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		_ => Ok(Ty::Default(__tag.clone())),
-	}
+	Ok(match args.position_type.as_str() {
+		"minecraft:entity" => Ty::MinecraftEntity(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		_ => Ty::Default(args.position_type.clone()),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Default(_) => 0,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::MinecraftEntity(_) => 1,
+		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::MinecraftEntity(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::MinecraftEntity(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

@@ -301,6 +301,14 @@ package(v1_14_4) {
 	include("registries/1.14.4.pds");
 
 	include("output/netty.pds");
+
+	output() {
+		repr(rust::default) {
+			codec(bytes) {
+				def(play::toClient::packet_game_state_change);
+			};
+		};
+	};
 };
 
 package(v1_15) {
@@ -481,6 +489,16 @@ package(v1_20_5) {
 	include("registries/1.20.5.pds");
 
 	include("output/configuration.pds");
+
+	output() {
+		repr(rust::default) {
+			codec(bytes) {
+				def(play::toClient::SpawnInfo);
+
+				def(play::toClient::PositionUpdateRelatives);
+			};
+		};
+	};
 };
 
 package(v1_21_1) {
@@ -561,6 +579,16 @@ package(v1_21_11) {
 	include("registries/1.21.11.pds");
 
 	include("output/configuration.pds");
+
+	output() {
+		repr(rust::default) {
+			codec(bytes) {
+				def(vec3f);
+
+				def(position);
+			};
+		};
+	};
 };
 
 package(v26_1) {

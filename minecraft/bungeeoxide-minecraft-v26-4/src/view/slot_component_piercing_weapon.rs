@@ -10,25 +10,27 @@ pub struct SlotComponentPiercingWeapon<'i> {
 	pub hit_sound: ::bungeeoxide_minecraft_v1_19_3::view::ItemSoundHolderOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::SlotComponentPiercingWeapon) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::SlotComponentPiercingWeapon) -> Ty<'i> {
 	Ty {
-		deals_knockback: ::core::clone::Clone::clone(&_0.deals_knockback),
-		dismounts: ::core::clone::Clone::clone(&_0.dismounts),
-		sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&_0.sound),
-		hit_sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&_0.hit_sound),
+		deals_knockback: ::core::clone::Clone::clone(&value.deals_knockback),
+		dismounts: ::core::clone::Clone::clone(&value.dismounts),
+		sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&value.sound),
+		hit_sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&value.hit_sound),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.deals_knockback, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.dismounts, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	output.fixed::<2>(|fixed| {
+		fixed.bool(value.deals_knockback);
+		fixed.bool(value.dismounts);
+	});
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::serialize_bytes(
-		&_0.sound,
+		&value.sound,
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::serialize_bytes(
-		&_0.hit_sound,
+		&value.hit_sound,
 		output,
 	)?;
 	Ok(())
@@ -36,29 +38,29 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(4)?;
-	let f_dealsKnockback = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_dismounts = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_sound =
+	let mut fixed = input.fixed::<2>()?;
+	let deals_knockback = fixed.bool();
+	let dismounts = fixed.bool();
+	let sound =
 		::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::deserialize_bytes(input)?;
-	let f_hitSound =
+	let hit_sound =
 		::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		deals_knockback: f_dealsKnockback,
-		dismounts: f_dismounts,
-		sound: f_sound,
-		hit_sound: f_hitSound,
+		deals_knockback,
+		dismounts,
+		sound,
+		hit_sound,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	4 + _0.sound.iter().map(|v| 1).sum::<usize>() + _0.hit_sound.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	4 + value.sound.iter().map(|v| 1).sum::<usize>() + value.hit_sound.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.deals_knockback)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.dismounts)
-		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(&_0.sound)
-		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(&_0.hit_sound)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	2
+		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(&value.sound)
+		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(&value.hit_sound)
 }
 
 pub use self::{

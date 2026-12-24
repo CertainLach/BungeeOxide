@@ -15,58 +15,53 @@ pub struct PacketWorldParticles {
 	pub particles: ::bungeeoxide_minecraft_root::I32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(33, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.particle_name, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_x, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_y, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_z, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.particle_data, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.particles, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(33, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.particle_name, output)?;
+	output.fixed::<32>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+		fixed.be(value.offset_x);
+		fixed.be(value.offset_y);
+		fixed.be(value.offset_z);
+		fixed.be(value.particle_data);
+		fixed.be(value.particles);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(33)?;
-	let f_particleName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_offsetX = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_offsetY = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_offsetZ = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_particleData = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_particles = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let particle_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<32>()?;
+	let x = fixed.be::<f32>();
+	let y = fixed.be::<f32>();
+	let z = fixed.be::<f32>();
+	let offset_x = fixed.be::<f32>();
+	let offset_y = fixed.be::<f32>();
+	let offset_z = fixed.be::<f32>();
+	let particle_data = fixed.be::<f32>();
+	let particles = fixed.be::<i32>();
 	Ok(Ty {
-		particle_name: f_particleName,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		offset_x: f_offsetX,
-		offset_y: f_offsetY,
-		offset_z: f_offsetZ,
-		particle_data: f_particleData,
-		particles: f_particles,
+		particle_name,
+		x,
+		y,
+		z,
+		offset_x,
+		offset_y,
+		offset_z,
+		particle_data,
+		particles,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	33 + _0.particle_name.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	33 + value.particle_name.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.particle_name)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_x)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_y)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_z)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.particle_data)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.particles)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	32 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.particle_name)
 }
 
 pub use self::{

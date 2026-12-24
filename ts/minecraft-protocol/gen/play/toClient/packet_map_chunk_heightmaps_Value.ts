@@ -10,27 +10,27 @@ export type Ty = {
 	data: BigInt64Array;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$play$toClient$packet_map_chunk_heightmaps_Value_type.serialize_bytes(
-		_0.type,
+		value.type,
 		output,
 	);
-	pds$i64be_array_inline_varint.serialize_bytes(_0.data, output);
+	pds$i64be_array_inline_varint.serialize_bytes(value.data, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_type = pds$play$toClient$packet_map_chunk_heightmaps_Value_type.deserialize_bytes(
+	const type = pds$play$toClient$packet_map_chunk_heightmaps_Value_type.deserialize_bytes(
 		input,
 	);
-	const f_data = pds$i64be_array_inline_varint.deserialize_bytes(input);
-	return { type: f_type, data: f_data };
+	const data = pds$i64be_array_inline_varint.deserialize_bytes(input);
+	return { type, data };
 }
 
-export function size_of_bytes(_0: Ty): number {
+export function size_of_bytes(value: Ty): number {
 	return pds$play$toClient$packet_map_chunk_heightmaps_Value_type.size_of_bytes(
-		_0.type,
+		value.type,
 	) +
-		pds$i64be_array_inline_varint.size_of_bytes(_0.data);
+		pds$i64be_array_inline_varint.size_of_bytes(value.data);
 }
 
 export {

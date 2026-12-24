@@ -104,8 +104,8 @@ pub enum SlotComponent {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::CustomData(_) => "custom_data",
 		Ty::MaxStackSize(_) => "max_stack_size",
 		Ty::Enchantments(_) => "enchantments",
@@ -206,8 +206,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::CustomData(_) => 0_i32,
 		Ty::MaxStackSize(_) => 1_i32,
 		Ty::Enchantments(_) => 10_i32,
@@ -308,704 +308,738 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::CustomData(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::CustomData(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::MaxStackSize(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::Enchantments(__v) => {
-			super::slot_component_enchantments_value_array_inline_varint::serialize_bytes(__v, output)
+		Ty::MaxStackSize(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::CanPlaceOn(__v) => {
-			super::item_block_predicate_array_inline_varint::serialize_bytes(__v, output)
+		Ty::Enchantments(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&10, output)?;
+			super::slot_component_enchantments_value_array_inline_varint::serialize_bytes(v, output)?;
 		}
-		Ty::CanBreak(__v) => {
-			super::item_block_predicate_array_inline_varint::serialize_bytes(__v, output)
+		Ty::CanPlaceOn(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&11, output)?;
+			super::item_block_predicate_array_inline_varint::serialize_bytes(v, output)?;
 		}
-		Ty::AttributeModifiers(__v) => {
-			super::slot_component_attribute_modifiers_value_array_inline_varint::serialize_bytes(__v, output)
+		Ty::CanBreak(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&12, output)?;
+			super::item_block_predicate_array_inline_varint::serialize_bytes(v, output)?;
 		}
-		Ty::CustomModelData(__v) => {
-			super::slot_component_custom_model_data::serialize_bytes(__v, output)
+		Ty::AttributeModifiers(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&13, output)?;
+			super::slot_component_attribute_modifiers_value_array_inline_varint::serialize_bytes(v, output)?;
 		}
-		Ty::TooltipDisplay(__v) => {
-			super::slot_component_tooltip_display::serialize_bytes(__v, output)
+		Ty::CustomModelData(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&14, output)?;
+			super::slot_component_custom_model_data::serialize_bytes(v, output)?;
 		}
-		Ty::RepairCost(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::CreativeSlotLock => Ok(()),
-		Ty::EnchantmentGlintOverride(__v) => {
-			::bungeeoxide_minecraft_root::bool::serialize_bytes(__v, output)
+		Ty::TooltipDisplay(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&15, output)?;
+			super::slot_component_tooltip_display::serialize_bytes(v, output)?;
 		}
-		Ty::IntangibleProjectile(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::RepairCost(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&16, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::MaxDamage(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::Food(__v) => super::slot_component_food::serialize_bytes(__v, output),
-		Ty::Consumable(__v) => super::slot_component_consumable::serialize_bytes(__v, output),
-		Ty::UseRemainder(__v) => super::slot::serialize_bytes(__v, output),
-		Ty::UseCooldown(__v) => super::slot_component_use_cooldown::serialize_bytes(__v, output),
-		Ty::DamageResistant(__v) => {
-			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output)
+		Ty::CreativeSlotLock => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&17, output)?,
+		Ty::EnchantmentGlintOverride(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&18, output)?;
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(v, output)?;
 		}
-		Ty::Tool(__v) => super::slot_component_tool::serialize_bytes(__v, output),
-		Ty::Weapon(__v) => super::slot_component_weapon::serialize_bytes(__v, output),
-		Ty::Enchantable(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::Equippable(__v) => super::slot_component_equippable::serialize_bytes(__v, output),
-		Ty::Repairable(__v) => {
-			::bungeeoxide_minecraft_v1_21_3::item_set::serialize_bytes(__v, output)
+		Ty::IntangibleProjectile(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&19, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::Damage(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::Glider => Ok(()),
-		Ty::TooltipStyle(__v) => {
-			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output)
+		Ty::MaxDamage(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::DeathProtection(__v) => {
-			::bungeeoxide_minecraft_v1_21_3::item_consume_effect_array_inline_varint::serialize_bytes(__v, output)
+		Ty::Food(v) => {
+			output.reserve(7);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&20, output)?;
+			super::slot_component_food::serialize_bytes(v, output)?;
 		}
-		Ty::BlocksAttacks(__v) => {
-			super::slot_component_blocks_attacks::serialize_bytes(__v, output)
+		Ty::Consumable(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&21, output)?;
+			super::slot_component_consumable::serialize_bytes(v, output)?;
 		}
-		Ty::StoredEnchantments(__v) => {
-			super::slot_component_stored_enchantments_value_array_inline_varint::serialize_bytes(__v, output)
+		Ty::UseRemainder(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&22, output)?;
+			super::slot::serialize_bytes(v, output)?;
 		}
-		Ty::DyedColor(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::MapColor(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::MapId(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::MapDecorations(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::UseCooldown(v) => {
+			output.reserve(6);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&23, output)?;
+			super::slot_component_use_cooldown::serialize_bytes(v, output)?;
 		}
-		Ty::MapPostProcessing(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::DamageResistant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&24, output)?;
+			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)?;
 		}
-		Ty::Unbreakable => Ok(()),
-		Ty::ChargedProjectiles(__v) => {
-			super::slot_array_inline_varint::serialize_bytes(__v, output)
+		Ty::Tool(v) => {
+			output.reserve(8);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&25, output)?;
+			super::slot_component_tool::serialize_bytes(v, output)?;
 		}
-		Ty::BundleContents(__v) => super::slot_array_inline_varint::serialize_bytes(__v, output),
-		Ty::PotionContents(__v) => {
-			super::slot_component_potion_contents::serialize_bytes(__v, output)
+		Ty::Weapon(v) => {
+			output.reserve(6);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&26, output)?;
+			super::slot_component_weapon::serialize_bytes(v, output)?;
 		}
-		Ty::PotionDurationScale(__v) => {
-			::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output)
+		Ty::Enchantable(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&27, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::SuspiciousStewEffects(__v) => {
-			super::slot_component_suspicious_stew_effects_value_array_inline_varint::serialize_bytes(__v, output)
+		Ty::Equippable(v) => {
+			output.reserve(12);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&28, output)?;
+			super::slot_component_equippable::serialize_bytes(v, output)?;
 		}
-		Ty::WritableBookContent(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::item_book_page_array_inline_varint::serialize_bytes(__v, output)
+		Ty::Repairable(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&29, output)?;
+			::bungeeoxide_minecraft_v1_21_3::item_set::serialize_bytes(v, output)?;
 		}
-		Ty::WrittenBookContent(__v) => {
-			super::slot_component_written_book_content::serialize_bytes(__v, output)
+		Ty::Damage(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::Trim(__v) => super::slot_component_trim::serialize_bytes(__v, output),
-		Ty::DebugStickState(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::Glider => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&30, output)?,
+		Ty::TooltipStyle(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&31, output)?;
+			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)?;
 		}
-		Ty::EntityData(__v) => super::slot_component_entity_data::serialize_bytes(__v, output),
-		Ty::CustomName(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::DeathProtection(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&32, output)?;
+			::bungeeoxide_minecraft_v1_21_3::item_consume_effect_array_inline_varint::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::BucketEntityData(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::BlocksAttacks(v) => {
+			output.reserve(25);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&33, output)?;
+			super::slot_component_blocks_attacks::serialize_bytes(v, output)?;
 		}
-		Ty::BlockEntityData(__v) => {
-			super::slot_component_block_entity_data::serialize_bytes(__v, output)
+		Ty::StoredEnchantments(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&34, output)?;
+			super::slot_component_stored_enchantments_value_array_inline_varint::serialize_bytes(v, output)?;
 		}
-		Ty::Instrument(__v) => super::slot_component_instrument::serialize_bytes(__v, output),
-		Ty::ProvidesTrimMaterial(__v) => {
-			super::slot_component_provides_trim_material::serialize_bytes(__v, output)
+		Ty::DyedColor(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&35, output)?;
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
 		}
-		Ty::OminousBottleAmplifier(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::MapColor(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&36, output)?;
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
 		}
-		Ty::JukeboxPlayable(__v) => {
-			super::slot_component_jukebox_playable::serialize_bytes(__v, output)
+		Ty::MapId(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&37, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::ProvidesBannerPatterns(__v) => {
-			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output)
+		Ty::MapDecorations(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&38, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::Recipes(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::MapPostProcessing(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&39, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::LodestoneTracker(__v) => {
-			super::slot_component_lodestone_tracker::serialize_bytes(__v, output)
+		Ty::Unbreakable => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?,
+		Ty::ChargedProjectiles(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&40, output)?;
+			super::slot_array_inline_varint::serialize_bytes(v, output)?;
 		}
-		Ty::FireworkExplosion(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::item_firework_explosion::serialize_bytes(__v, output)
+		Ty::BundleContents(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&41, output)?;
+			super::slot_array_inline_varint::serialize_bytes(v, output)?;
 		}
-		Ty::ItemName(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::PotionContents(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&42, output)?;
+			super::slot_component_potion_contents::serialize_bytes(v, output)?;
 		}
-		Ty::Fireworks(__v) => super::slot_component_fireworks::serialize_bytes(__v, output),
-		Ty::Profile(__v) => super::resolvable_profile::serialize_bytes(__v, output),
-		Ty::NoteBlockSound(__v) => {
-			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output)
+		Ty::PotionDurationScale(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&43, output)?;
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(v, output)?;
 		}
-		Ty::BannerPatterns(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::banner_pattern_layer_array_inline_varint::serialize_bytes(__v, output)
+		Ty::SuspiciousStewEffects(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&44, output)?;
+			super::slot_component_suspicious_stew_effects_value_array_inline_varint::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::BaseColor(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::PotDecorations(__v) => {
-			::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::serialize_bytes(__v, output)
+		Ty::WritableBookContent(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&45, output)?;
+			::bungeeoxide_minecraft_v1_20_5::item_book_page_array_inline_varint::serialize_bytes(v, output)?;
 		}
-		Ty::Container(__v) => super::slot_array_inline_varint::serialize_bytes(__v, output),
-		Ty::BlockState(__v) => {
-			super::slot_component_block_state_value_array_inline_varint::serialize_bytes(__v, output)
+		Ty::WrittenBookContent(v) => {
+			output.reserve(7);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&46, output)?;
+			super::slot_component_written_book_content::serialize_bytes(v, output)?;
 		}
-		Ty::Bees(__v) => {
-			super::slot_component_bees_value_array_inline_varint::serialize_bytes(__v, output)
+		Ty::Trim(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&47, output)?;
+			super::slot_component_trim::serialize_bytes(v, output)?;
 		}
-		Ty::Lock(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output),
-		Ty::ItemModel(__v) => {
-			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output)
+		Ty::DebugStickState(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&48, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::ContainerLoot(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::EntityData(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&49, output)?;
+			super::slot_component_entity_data::serialize_bytes(v, output)?;
 		}
-		Ty::BreakSound(__v) => {
-			::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(__v, output)
+		Ty::CustomName(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::VillagerVariant(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::BucketEntityData(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&50, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::WolfVariant(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::WolfSoundVariant(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::BlockEntityData(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&51, output)?;
+			super::slot_component_block_entity_data::serialize_bytes(v, output)?;
 		}
-		Ty::WolfCollar(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::FoxVariant(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::SalmonSize(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::ParrotVariant(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::Instrument(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&52, output)?;
+			super::slot_component_instrument::serialize_bytes(v, output)?;
 		}
-		Ty::TropicalFishPattern(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::ProvidesTrimMaterial(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&53, output)?;
+			super::slot_component_provides_trim_material::serialize_bytes(v, output)?;
 		}
-		Ty::Lore(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt_array_inline_varint::serialize_bytes(__v, output)
+		Ty::OminousBottleAmplifier(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&54, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::TropicalFishBaseColor(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::JukeboxPlayable(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&55, output)?;
+			super::slot_component_jukebox_playable::serialize_bytes(v, output)?;
 		}
-		Ty::TropicalFishPatternColor(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::ProvidesBannerPatterns(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&56, output)?;
+			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)?;
 		}
-		Ty::MooshroomVariant(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::Recipes(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&57, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::RabbitVariant(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::LodestoneTracker(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&58, output)?;
+			super::slot_component_lodestone_tracker::serialize_bytes(v, output)?;
 		}
-		Ty::PigVariant(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::CowVariant(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::ChickenVariant(__v) => {
-			super::slot_component_chicken_variant::serialize_bytes(__v, output)
+		Ty::FireworkExplosion(v) => {
+			output.reserve(6);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&59, output)?;
+			::bungeeoxide_minecraft_v1_20_5::item_firework_explosion::serialize_bytes(v, output)?;
 		}
-		Ty::FrogVariant(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::HorseVariant(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::PaintingVariant(__v) => {
-			super::slot_component_painting_variant::serialize_bytes(__v, output)
+		Ty::ItemName(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::Rarity(__v) => super::slot_component_rarity::serialize_bytes(__v, output),
-		Ty::LlamaVariant(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::AxolotlVariant(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::Fireworks(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&60, output)?;
+			super::slot_component_fireworks::serialize_bytes(v, output)?;
 		}
-		Ty::CatVariant(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::CatCollar(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::SheepColor(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::ShulkerColor(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+		Ty::Profile(v) => {
+			output.reserve(6);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&61, output)?;
+			super::resolvable_profile::serialize_bytes(v, output)?;
+		}
+		Ty::NoteBlockSound(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&62, output)?;
+			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)?;
+		}
+		Ty::BannerPatterns(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&63, output)?;
+			::bungeeoxide_minecraft_v1_20_5::banner_pattern_layer_array_inline_varint::serialize_bytes(
+				v,
+				output,
+			)?;
+		}
+		Ty::BaseColor(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&64, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::PotDecorations(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&65, output)?;
+			::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::serialize_bytes(v, output)?;
+		}
+		Ty::Container(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&66, output)?;
+			super::slot_array_inline_varint::serialize_bytes(v, output)?;
+		}
+		Ty::BlockState(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&67, output)?;
+			super::slot_component_block_state_value_array_inline_varint::serialize_bytes(v, output)?;
+		}
+		Ty::Bees(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&68, output)?;
+			super::slot_component_bees_value_array_inline_varint::serialize_bytes(v, output)?;
+		}
+		Ty::Lock(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&69, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
+		}
+		Ty::ItemModel(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?;
+			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)?;
+		}
+		Ty::ContainerLoot(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&70, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
+		}
+		Ty::BreakSound(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&71, output)?;
+			::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(v, output)?;
+		}
+		Ty::VillagerVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&72, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::WolfVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&73, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::WolfSoundVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&74, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::WolfCollar(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&75, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::FoxVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&76, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::SalmonSize(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&77, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::ParrotVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&78, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::TropicalFishPattern(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&79, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::Lore(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt_array_inline_varint::serialize_bytes(v, output)?;
+		}
+		Ty::TropicalFishBaseColor(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&80, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::TropicalFishPatternColor(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&81, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::MooshroomVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&82, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::RabbitVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&83, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::PigVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&84, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::CowVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&85, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::ChickenVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&86, output)?;
+			super::slot_component_chicken_variant::serialize_bytes(v, output)?;
+		}
+		Ty::FrogVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&87, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::HorseVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&88, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::PaintingVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&89, output)?;
+			super::slot_component_painting_variant::serialize_bytes(v, output)?;
+		}
+		Ty::Rarity(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?;
+			super::slot_component_rarity::serialize_bytes(v, output)?;
+		}
+		Ty::LlamaVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&90, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::AxolotlVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&91, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::CatVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&92, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::CatCollar(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&93, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::SheepColor(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&94, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::ShulkerColor(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&95, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::CustomData(
-			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		1_i32 => Ok(Ty::MaxStackSize(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		10_i32 => Ok(Ty::Enchantments(
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::CustomData(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?),
+		1 => Ty::MaxStackSize(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		10 => Ty::Enchantments(
 			super::slot_component_enchantments_value_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		11_i32 => Ok(Ty::CanPlaceOn(
-			super::item_block_predicate_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		12_i32 => Ok(Ty::CanBreak(
-			super::item_block_predicate_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		13_i32 => Ok(Ty::AttributeModifiers(
+		),
+		11 => Ty::CanPlaceOn(super::item_block_predicate_array_inline_varint::deserialize_bytes(input)?),
+		12 => Ty::CanBreak(super::item_block_predicate_array_inline_varint::deserialize_bytes(input)?),
+		13 => Ty::AttributeModifiers(
 			super::slot_component_attribute_modifiers_value_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		14_i32 => Ok(Ty::CustomModelData(
+		),
+		14 => Ty::CustomModelData(
 			Box::new(super::slot_component_custom_model_data::deserialize_bytes(input)?),
-		)),
-		15_i32 => Ok(Ty::TooltipDisplay(
-			super::slot_component_tooltip_display::deserialize_bytes(input)?,
-		)),
-		16_i32 => {
-			Ok(Ty::RepairCost(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		17_i32 => Ok(Ty::CreativeSlotLock),
-		18_i32 => Ok(Ty::EnchantmentGlintOverride(
-			::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?,
-		)),
-		19_i32 => Ok(Ty::IntangibleProjectile(
-			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		2_i32 => Ok(Ty::MaxDamage(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
-		20_i32 => Ok(Ty::Food(super::slot_component_food::deserialize_bytes(input)?)),
-		21_i32 => Ok(Ty::Consumable(
-			Box::new(super::slot_component_consumable::deserialize_bytes(input)?),
-		)),
-		22_i32 => Ok(Ty::UseRemainder(super::slot::deserialize_bytes(input)?)),
-		23_i32 => {
-			Ok(Ty::UseCooldown(super::slot_component_use_cooldown::deserialize_bytes(input)?))
-		}
-		24_i32 => Ok(Ty::DamageResistant(
-			::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?,
-		)),
-		25_i32 => Ok(Ty::Tool(super::slot_component_tool::deserialize_bytes(input)?)),
-		26_i32 => Ok(Ty::Weapon(super::slot_component_weapon::deserialize_bytes(input)?)),
-		27_i32 => {
-			Ok(Ty::Enchantable(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		28_i32 => Ok(Ty::Equippable(
-			Box::new(super::slot_component_equippable::deserialize_bytes(input)?),
-		)),
-		29_i32 => Ok(Ty::Repairable(
-			::bungeeoxide_minecraft_v1_21_3::item_set::deserialize_bytes(input)?,
-		)),
-		3_i32 => Ok(Ty::Damage(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
-		30_i32 => Ok(Ty::Glider),
-		31_i32 => Ok(Ty::TooltipStyle(
-			::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?,
-		)),
-		32_i32 => Ok(Ty::DeathProtection(
+		),
+		15 => Ty::TooltipDisplay(super::slot_component_tooltip_display::deserialize_bytes(input)?),
+		16 => Ty::RepairCost(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		17 => Ty::CreativeSlotLock,
+		18 => Ty::EnchantmentGlintOverride(::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?),
+		19 => Ty::IntangibleProjectile(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?),
+		2 => Ty::MaxDamage(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		20 => Ty::Food(super::slot_component_food::deserialize_bytes(input)?),
+		21 => Ty::Consumable(Box::new(super::slot_component_consumable::deserialize_bytes(input)?)),
+		22 => Ty::UseRemainder(super::slot::deserialize_bytes(input)?),
+		23 => Ty::UseCooldown(super::slot_component_use_cooldown::deserialize_bytes(input)?),
+		24 => Ty::DamageResistant(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?),
+		25 => Ty::Tool(super::slot_component_tool::deserialize_bytes(input)?),
+		26 => Ty::Weapon(super::slot_component_weapon::deserialize_bytes(input)?),
+		27 => Ty::Enchantable(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		28 => Ty::Equippable(Box::new(super::slot_component_equippable::deserialize_bytes(input)?)),
+		29 => Ty::Repairable(::bungeeoxide_minecraft_v1_21_3::item_set::deserialize_bytes(input)?),
+		3 => Ty::Damage(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		30 => Ty::Glider,
+		31 => Ty::TooltipStyle(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?),
+		32 => Ty::DeathProtection(
 			::bungeeoxide_minecraft_v1_21_3::item_consume_effect_array_inline_varint::deserialize_bytes(
 				input,
 			)?,
-		)),
-		33_i32 => Ok(Ty::BlocksAttacks(
-			Box::new(super::slot_component_blocks_attacks::deserialize_bytes(input)?),
-		)),
-		34_i32 => Ok(Ty::StoredEnchantments(
+		),
+		33 => Ty::BlocksAttacks(Box::new(super::slot_component_blocks_attacks::deserialize_bytes(input)?)),
+		34 => Ty::StoredEnchantments(
 			super::slot_component_stored_enchantments_value_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		35_i32 => Ok(Ty::DyedColor(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
-		36_i32 => Ok(Ty::MapColor(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
-		37_i32 => Ok(Ty::MapId(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
-		38_i32 => Ok(Ty::MapDecorations(
-			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		39_i32 => Ok(Ty::MapPostProcessing(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		4_i32 => Ok(Ty::Unbreakable),
-		40_i32 => Ok(Ty::ChargedProjectiles(
-			super::slot_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		41_i32 => {
-			Ok(Ty::BundleContents(super::slot_array_inline_varint::deserialize_bytes(input)?))
-		}
-		42_i32 => Ok(Ty::PotionContents(
-			Box::new(super::slot_component_potion_contents::deserialize_bytes(input)?),
-		)),
-		43_i32 => Ok(Ty::PotionDurationScale(
-			::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?,
-		)),
-		44_i32 => Ok(Ty::SuspiciousStewEffects(
+		),
+		35 => Ty::DyedColor(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		36 => Ty::MapColor(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		37 => Ty::MapId(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		38 => Ty::MapDecorations(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?),
+		39 => Ty::MapPostProcessing(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		4 => Ty::Unbreakable,
+		40 => Ty::ChargedProjectiles(super::slot_array_inline_varint::deserialize_bytes(input)?),
+		41 => Ty::BundleContents(super::slot_array_inline_varint::deserialize_bytes(input)?),
+		42 => Ty::PotionContents(Box::new(super::slot_component_potion_contents::deserialize_bytes(input)?)),
+		43 => Ty::PotionDurationScale(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?),
+		44 => Ty::SuspiciousStewEffects(
 			super::slot_component_suspicious_stew_effects_value_array_inline_varint::deserialize_bytes(
 				input,
 			)?,
-		)),
-		45_i32 => Ok(Ty::WritableBookContent(
+		),
+		45 => Ty::WritableBookContent(
 			::bungeeoxide_minecraft_v1_20_5::item_book_page_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		46_i32 => Ok(Ty::WrittenBookContent(
+		),
+		46 => Ty::WrittenBookContent(
 			Box::new(super::slot_component_written_book_content::deserialize_bytes(input)?),
-		)),
-		47_i32 => Ok(Ty::Trim(super::slot_component_trim::deserialize_bytes(input)?)),
-		48_i32 => Ok(Ty::DebugStickState(
-			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		49_i32 => Ok(Ty::EntityData(super::slot_component_entity_data::deserialize_bytes(input)?)),
-		5_i32 => Ok(Ty::CustomName(
-			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		50_i32 => Ok(Ty::BucketEntityData(
-			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		51_i32 => Ok(Ty::BlockEntityData(
-			super::slot_component_block_entity_data::deserialize_bytes(input)?,
-		)),
-		52_i32 => Ok(Ty::Instrument(super::slot_component_instrument::deserialize_bytes(input)?)),
-		53_i32 => Ok(Ty::ProvidesTrimMaterial(
+		),
+		47 => Ty::Trim(super::slot_component_trim::deserialize_bytes(input)?),
+		48 => Ty::DebugStickState(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?),
+		49 => Ty::EntityData(super::slot_component_entity_data::deserialize_bytes(input)?),
+		5 => Ty::CustomName(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?),
+		50 => Ty::BucketEntityData(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?),
+		51 => Ty::BlockEntityData(super::slot_component_block_entity_data::deserialize_bytes(input)?),
+		52 => Ty::Instrument(super::slot_component_instrument::deserialize_bytes(input)?),
+		53 => Ty::ProvidesTrimMaterial(
 			super::slot_component_provides_trim_material::deserialize_bytes(input)?,
-		)),
-		54_i32 => Ok(Ty::OminousBottleAmplifier(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		55_i32 => Ok(Ty::JukeboxPlayable(
-			super::slot_component_jukebox_playable::deserialize_bytes(input)?,
-		)),
-		56_i32 => Ok(Ty::ProvidesBannerPatterns(
+		),
+		54 => Ty::OminousBottleAmplifier(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		55 => Ty::JukeboxPlayable(super::slot_component_jukebox_playable::deserialize_bytes(input)?),
+		56 => Ty::ProvidesBannerPatterns(
 			::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?,
-		)),
-		57_i32 => Ok(Ty::Recipes(
-			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		58_i32 => Ok(Ty::LodestoneTracker(
+		),
+		57 => Ty::Recipes(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?),
+		58 => Ty::LodestoneTracker(
 			Box::new(super::slot_component_lodestone_tracker::deserialize_bytes(input)?),
-		)),
-		59_i32 => Ok(Ty::FireworkExplosion(
+		),
+		59 => Ty::FireworkExplosion(
 			Box::new(::bungeeoxide_minecraft_v1_20_5::item_firework_explosion::deserialize_bytes(input)?),
-		)),
-		6_i32 => Ok(Ty::ItemName(
-			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		60_i32 => Ok(Ty::Fireworks(super::slot_component_fireworks::deserialize_bytes(input)?)),
-		61_i32 => Ok(Ty::Profile(Box::new(super::resolvable_profile::deserialize_bytes(input)?))),
-		62_i32 => Ok(Ty::NoteBlockSound(
-			::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?,
-		)),
-		63_i32 => Ok(Ty::BannerPatterns(
+		),
+		6 => Ty::ItemName(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?),
+		60 => Ty::Fireworks(super::slot_component_fireworks::deserialize_bytes(input)?),
+		61 => Ty::Profile(Box::new(super::resolvable_profile::deserialize_bytes(input)?)),
+		62 => Ty::NoteBlockSound(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?),
+		63 => Ty::BannerPatterns(
 			::bungeeoxide_minecraft_v1_20_5::banner_pattern_layer_array_inline_varint::deserialize_bytes(
 				input,
 			)?,
-		)),
-		64_i32 => {
-			Ok(Ty::BaseColor(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		65_i32 => Ok(Ty::PotDecorations(
+		),
+		64 => Ty::BaseColor(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		65 => Ty::PotDecorations(
 			::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		66_i32 => Ok(Ty::Container(super::slot_array_inline_varint::deserialize_bytes(input)?)),
-		67_i32 => Ok(Ty::BlockState(
+		),
+		66 => Ty::Container(super::slot_array_inline_varint::deserialize_bytes(input)?),
+		67 => Ty::BlockState(
 			super::slot_component_block_state_value_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		68_i32 => {
-			Ok(Ty::Bees(super::slot_component_bees_value_array_inline_varint::deserialize_bytes(
-				input,
-			)?))
-		}
-		69_i32 => {
-			Ok(Ty::Lock(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?))
-		}
-		7_i32 => Ok(Ty::ItemModel(
-			::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?,
-		)),
-		70_i32 => Ok(Ty::ContainerLoot(
-			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		71_i32 => Ok(Ty::BreakSound(
-			::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?,
-		)),
-		72_i32 => Ok(Ty::VillagerVariant(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		73_i32 => {
-			Ok(Ty::WolfVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		74_i32 => Ok(Ty::WolfSoundVariant(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		75_i32 => {
-			Ok(Ty::WolfCollar(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		76_i32 => {
-			Ok(Ty::FoxVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		77_i32 => {
-			Ok(Ty::SalmonSize(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		78_i32 => Ok(Ty::ParrotVariant(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		79_i32 => Ok(Ty::TropicalFishPattern(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		8_i32 => {
-			Ok(Ty::Lore(::bungeeoxide_minecraft_root::anonymous_nbt_array_inline_varint::deserialize_bytes(
-				input,
-			)?))
-		}
-		80_i32 => Ok(Ty::TropicalFishBaseColor(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		81_i32 => Ok(Ty::TropicalFishPatternColor(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		82_i32 => Ok(Ty::MooshroomVariant(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		83_i32 => Ok(Ty::RabbitVariant(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		84_i32 => {
-			Ok(Ty::PigVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		85_i32 => {
-			Ok(Ty::CowVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		86_i32 => Ok(Ty::ChickenVariant(
-			super::slot_component_chicken_variant::deserialize_bytes(input)?,
-		)),
-		87_i32 => {
-			Ok(Ty::FrogVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		88_i32 => Ok(Ty::HorseVariant(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		89_i32 => Ok(Ty::PaintingVariant(
-			super::slot_component_painting_variant::deserialize_bytes(input)?,
-		)),
-		9_i32 => Ok(Ty::Rarity(super::slot_component_rarity::deserialize_bytes(input)?)),
-		90_i32 => Ok(Ty::LlamaVariant(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		91_i32 => Ok(Ty::AxolotlVariant(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		92_i32 => {
-			Ok(Ty::CatVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		93_i32 => {
-			Ok(Ty::CatCollar(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		94_i32 => {
-			Ok(Ty::SheepColor(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		95_i32 => Ok(Ty::ShulkerColor(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+		),
+		68 => Ty::Bees(super::slot_component_bees_value_array_inline_varint::deserialize_bytes(input)?),
+		69 => Ty::Lock(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?),
+		7 => Ty::ItemModel(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?),
+		70 => Ty::ContainerLoot(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?),
+		71 => Ty::BreakSound(::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?),
+		72 => Ty::VillagerVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		73 => Ty::WolfVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		74 => Ty::WolfSoundVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		75 => Ty::WolfCollar(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		76 => Ty::FoxVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		77 => Ty::SalmonSize(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		78 => Ty::ParrotVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		79 => Ty::TropicalFishPattern(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		8 => Ty::Lore(
+			::bungeeoxide_minecraft_root::anonymous_nbt_array_inline_varint::deserialize_bytes(input)?,
+		),
+		80 => Ty::TropicalFishBaseColor(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		81 => Ty::TropicalFishPatternColor(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		82 => Ty::MooshroomVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		83 => Ty::RabbitVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		84 => Ty::PigVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		85 => Ty::CowVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		86 => Ty::ChickenVariant(super::slot_component_chicken_variant::deserialize_bytes(input)?),
+		87 => Ty::FrogVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		88 => Ty::HorseVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		89 => Ty::PaintingVariant(super::slot_component_painting_variant::deserialize_bytes(input)?),
+		9 => Ty::Rarity(super::slot_component_rarity::deserialize_bytes(input)?),
+		90 => Ty::LlamaVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		91 => Ty::AxolotlVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		92 => Ty::CatVariant(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		93 => Ty::CatCollar(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		94 => Ty::SheepColor(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		95 => Ty::ShulkerColor(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Enchantments(__v) => 2 + __v.len() * 2,
-		Ty::CanPlaceOn(__v) => 2 + __v.len() * 5,
-		Ty::CanBreak(__v) => 2 + __v.len() * 5,
-		Ty::AttributeModifiers(__v) => 2 + __v.len() * 13,
-		Ty::CustomModelData(__v) => 1 + super::slot_component_custom_model_data::estimate_bytes(__v),
-		Ty::TooltipDisplay(__v) => 1 + super::slot_component_tooltip_display::estimate_bytes(__v),
-		Ty::Consumable(__v) => 1 + super::slot_component_consumable::estimate_bytes(__v),
-		Ty::UseRemainder(__v) => 1 + super::slot::estimate_bytes(__v),
-		Ty::UseCooldown(__v) => 1 + super::slot_component_use_cooldown::estimate_bytes(__v),
-		Ty::DamageResistant(__v) => 2 + __v.len(),
-		Ty::Tool(__v) => 1 + super::slot_component_tool::estimate_bytes(__v),
-		Ty::Equippable(__v) => 1 + super::slot_component_equippable::estimate_bytes(__v),
-		Ty::TooltipStyle(__v) => 2 + __v.len(),
-		Ty::DeathProtection(__v) => 2 + __v.len(),
-		Ty::BlocksAttacks(__v) => 1 + super::slot_component_blocks_attacks::estimate_bytes(__v),
-		Ty::StoredEnchantments(__v) => 2 + __v.len() * 2,
-		Ty::ChargedProjectiles(__v) => 2 + __v.len(),
-		Ty::BundleContents(__v) => 2 + __v.len(),
-		Ty::PotionContents(__v) => 1 + super::slot_component_potion_contents::estimate_bytes(__v),
-		Ty::SuspiciousStewEffects(__v) => 2 + __v.len() * 2,
-		Ty::WritableBookContent(__v) => 2 + __v.len() * 2,
-		Ty::WrittenBookContent(__v) => 1 + super::slot_component_written_book_content::estimate_bytes(__v),
-		Ty::Trim(__v) => 1 + super::slot_component_trim::estimate_bytes(__v),
-		Ty::Instrument(__v) => 1 + super::slot_component_instrument::estimate_bytes(__v),
-		Ty::ProvidesTrimMaterial(__v) => 1 + super::slot_component_provides_trim_material::estimate_bytes(__v),
-		Ty::JukeboxPlayable(__v) => 1 + super::slot_component_jukebox_playable::estimate_bytes(__v),
-		Ty::ProvidesBannerPatterns(__v) => 2 + __v.len(),
-		Ty::LodestoneTracker(__v) => 1 + super::slot_component_lodestone_tracker::estimate_bytes(__v),
-		Ty::FireworkExplosion(__v) => 1 + ::bungeeoxide_minecraft_v1_20_5::item_firework_explosion::estimate_bytes(__v),
-		Ty::Fireworks(__v) => 1 + super::slot_component_fireworks::estimate_bytes(__v),
-		Ty::Profile(__v) => 1 + super::resolvable_profile::estimate_bytes(__v),
-		Ty::NoteBlockSound(__v) => 2 + __v.len(),
-		Ty::BannerPatterns(__v) => 2 + __v.len() * 2,
-		Ty::PotDecorations(__v) => 2 + __v.len(),
-		Ty::Container(__v) => 2 + __v.len(),
-		Ty::BlockState(__v) => 2 + __v.len() * 2,
-		Ty::Bees(__v) => 2 + __v.len() * 4,
-		Ty::ItemModel(__v) => 2 + __v.len(),
-		Ty::Lore(__v) => 2 + __v.len(),
-		Ty::ChickenVariant(__v) => 1 + super::slot_component_chicken_variant::estimate_bytes(__v),
-		Ty::Rarity(__v) => 1 + super::slot_component_rarity::estimate_bytes(__v),
-		Ty::CreativeSlotLock | Ty::Glider | Ty::Unbreakable | Ty::Default(_) => 1,
-		Ty::CustomData(_) | Ty::MaxStackSize(_) | Ty::RepairCost(_) | Ty::EnchantmentGlintOverride(_) | Ty::IntangibleProjectile(_) | Ty::MaxDamage(_) | Ty::Enchantable(_) | Ty::Repairable(_) | Ty::Damage(_) | Ty::MapId(_) | Ty::MapDecorations(_) | Ty::MapPostProcessing(_) | Ty::DebugStickState(_) | Ty::CustomName(_) | Ty::BucketEntityData(_) | Ty::OminousBottleAmplifier(_) | Ty::Recipes(_) | Ty::ItemName(_) | Ty::BaseColor(_) | Ty::Lock(_) | Ty::ContainerLoot(_) | Ty::BreakSound(_) | Ty::VillagerVariant(_) | Ty::WolfVariant(_) | Ty::WolfSoundVariant(_) | Ty::WolfCollar(_) | Ty::FoxVariant(_) | Ty::SalmonSize(_) | Ty::ParrotVariant(_) | Ty::TropicalFishPattern(_) | Ty::TropicalFishBaseColor(_) | Ty::TropicalFishPatternColor(_) | Ty::MooshroomVariant(_) | Ty::RabbitVariant(_) | Ty::PigVariant(_) | Ty::CowVariant(_) | Ty::FrogVariant(_) | Ty::HorseVariant(_) | Ty::PaintingVariant(_) | Ty::LlamaVariant(_) | Ty::AxolotlVariant(_) | Ty::CatVariant(_) | Ty::CatCollar(_) | Ty::SheepColor(_) | Ty::ShulkerColor(_) => 2,
-		Ty::EntityData(_) | Ty::BlockEntityData(_) => 3,
-		Ty::DyedColor(_) | Ty::MapColor(_) | Ty::PotionDurationScale(_) => 5,
-		Ty::Weapon(_) => 6,
-		Ty::Food(_) => 7,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::CustomData(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::MaxStackSize(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::Enchantments(v) => 1 + super::slot_component_enchantments_value_array_inline_varint::size_of_bytes(v),
+		Ty::CanPlaceOn(v) => 1 + super::item_block_predicate_array_inline_varint::size_of_bytes(v),
+		Ty::CanBreak(v) => 1 + super::item_block_predicate_array_inline_varint::size_of_bytes(v),
+		Ty::AttributeModifiers(v) => 1 + super::slot_component_attribute_modifiers_value_array_inline_varint::size_of_bytes(v),
+		Ty::CustomModelData(v) => 1 + super::slot_component_custom_model_data::size_of_bytes(v),
+		Ty::TooltipDisplay(v) => 1 + super::slot_component_tooltip_display::size_of_bytes(v),
+		Ty::RepairCost(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::CreativeSlotLock => 1,
+		Ty::EnchantmentGlintOverride(_) => 2,
+		Ty::IntangibleProjectile(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::MaxDamage(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::Food(v) => 1 + super::slot_component_food::size_of_bytes(v),
+		Ty::Consumable(v) => 1 + super::slot_component_consumable::size_of_bytes(v),
+		Ty::UseRemainder(v) => 1 + super::slot::size_of_bytes(v),
+		Ty::UseCooldown(v) => 1 + super::slot_component_use_cooldown::size_of_bytes(v),
+		Ty::DamageResistant(v) => 1 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v),
+		Ty::Tool(v) => 1 + super::slot_component_tool::size_of_bytes(v),
+		Ty::Weapon(v) => 1 + super::slot_component_weapon::size_of_bytes(v),
+		Ty::Enchantable(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::Equippable(v) => 1 + super::slot_component_equippable::size_of_bytes(v),
+		Ty::Repairable(v) => 1 + ::bungeeoxide_minecraft_v1_21_3::item_set::size_of_bytes(v),
+		Ty::Damage(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::Glider => 1,
+		Ty::TooltipStyle(v) => 1 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v),
+		Ty::DeathProtection(v) => 1
+			+ ::bungeeoxide_minecraft_v1_21_3::item_consume_effect_array_inline_varint::size_of_bytes(v)
+		,
+		Ty::BlocksAttacks(v) => 1 + super::slot_component_blocks_attacks::size_of_bytes(v),
+		Ty::StoredEnchantments(v) => 1 + super::slot_component_stored_enchantments_value_array_inline_varint::size_of_bytes(v),
+		Ty::DyedColor(_) => 5,
+		Ty::MapColor(_) => 5,
+		Ty::MapId(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::MapDecorations(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::MapPostProcessing(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::Unbreakable => 1,
+		Ty::ChargedProjectiles(v) => 1 + super::slot_array_inline_varint::size_of_bytes(v),
+		Ty::BundleContents(v) => 1 + super::slot_array_inline_varint::size_of_bytes(v),
+		Ty::PotionContents(v) => 1 + super::slot_component_potion_contents::size_of_bytes(v),
+		Ty::PotionDurationScale(_) => 5,
+		Ty::SuspiciousStewEffects(v) => 1
+			+ super::slot_component_suspicious_stew_effects_value_array_inline_varint::size_of_bytes(v)
+		,
+		Ty::WritableBookContent(v) => 1 + ::bungeeoxide_minecraft_v1_20_5::item_book_page_array_inline_varint::size_of_bytes(v),
+		Ty::WrittenBookContent(v) => 1 + super::slot_component_written_book_content::size_of_bytes(v),
+		Ty::Trim(v) => 1 + super::slot_component_trim::size_of_bytes(v),
+		Ty::DebugStickState(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::EntityData(v) => 1 + super::slot_component_entity_data::size_of_bytes(v),
+		Ty::CustomName(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::BucketEntityData(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::BlockEntityData(v) => 1 + super::slot_component_block_entity_data::size_of_bytes(v),
+		Ty::Instrument(v) => 1 + super::slot_component_instrument::size_of_bytes(v),
+		Ty::ProvidesTrimMaterial(v) => 1 + super::slot_component_provides_trim_material::size_of_bytes(v),
+		Ty::OminousBottleAmplifier(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::JukeboxPlayable(v) => 1 + super::slot_component_jukebox_playable::size_of_bytes(v),
+		Ty::ProvidesBannerPatterns(v) => 1 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v),
+		Ty::Recipes(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::LodestoneTracker(v) => 1 + super::slot_component_lodestone_tracker::size_of_bytes(v),
+		Ty::FireworkExplosion(v) => 1 + ::bungeeoxide_minecraft_v1_20_5::item_firework_explosion::size_of_bytes(v),
+		Ty::ItemName(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::Fireworks(v) => 1 + super::slot_component_fireworks::size_of_bytes(v),
+		Ty::Profile(v) => 1 + super::resolvable_profile::size_of_bytes(v),
+		Ty::NoteBlockSound(v) => 1 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v),
+		Ty::BannerPatterns(v) => 1
+			+ ::bungeeoxide_minecraft_v1_20_5::banner_pattern_layer_array_inline_varint::size_of_bytes(v)
+		,
+		Ty::BaseColor(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::PotDecorations(v) => 1 + ::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::size_of_bytes(v),
+		Ty::Container(v) => 1 + super::slot_array_inline_varint::size_of_bytes(v),
+		Ty::BlockState(v) => 1 + super::slot_component_block_state_value_array_inline_varint::size_of_bytes(v),
+		Ty::Bees(v) => 1 + super::slot_component_bees_value_array_inline_varint::size_of_bytes(v),
+		Ty::Lock(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::ItemModel(v) => 1 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v),
+		Ty::ContainerLoot(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::BreakSound(v) => 1 + ::bungeeoxide_minecraft_v1_19_3::item_sound_holder::size_of_bytes(v),
+		Ty::VillagerVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::WolfVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::WolfSoundVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::WolfCollar(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::FoxVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::SalmonSize(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::ParrotVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::TropicalFishPattern(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::Lore(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt_array_inline_varint::size_of_bytes(v),
+		Ty::TropicalFishBaseColor(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::TropicalFishPatternColor(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::MooshroomVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::RabbitVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::PigVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::CowVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::ChickenVariant(v) => 1 + super::slot_component_chicken_variant::size_of_bytes(v),
+		Ty::FrogVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::HorseVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::PaintingVariant(v) => 1 + super::slot_component_painting_variant::size_of_bytes(v),
+		Ty::Rarity(v) => 1 + super::slot_component_rarity::size_of_bytes(v),
+		Ty::LlamaVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::AxolotlVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::CatVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::CatCollar(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::SheepColor(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::ShulkerColor(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::CustomData(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),
-			Ty::MaxStackSize(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::Enchantments(__v) => {
-				super::slot_component_enchantments_value_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::CanPlaceOn(__v) => {
-				super::item_block_predicate_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::CanBreak(__v) => {
-				super::item_block_predicate_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::AttributeModifiers(__v) => {
-				super::slot_component_attribute_modifiers_value_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::CustomModelData(__v) => super::slot_component_custom_model_data::size_of_bytes(__v),
-			Ty::TooltipDisplay(__v) => super::slot_component_tooltip_display::size_of_bytes(__v),
-			Ty::RepairCost(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::CreativeSlotLock => 0,
-			Ty::EnchantmentGlintOverride(__v) => {
-				::bungeeoxide_minecraft_root::bool::size_of_bytes(__v)
-			}
-			Ty::IntangibleProjectile(__v) => {
-				::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v)
-			}
-			Ty::MaxDamage(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::Food(__v) => super::slot_component_food::size_of_bytes(__v),
-			Ty::Consumable(__v) => super::slot_component_consumable::size_of_bytes(__v),
-			Ty::UseRemainder(__v) => super::slot::size_of_bytes(__v),
-			Ty::UseCooldown(__v) => super::slot_component_use_cooldown::size_of_bytes(__v),
-			Ty::DamageResistant(__v) => {
-				::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v)
-			}
-			Ty::Tool(__v) => super::slot_component_tool::size_of_bytes(__v),
-			Ty::Weapon(__v) => super::slot_component_weapon::size_of_bytes(__v),
-			Ty::Enchantable(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::Equippable(__v) => super::slot_component_equippable::size_of_bytes(__v),
-			Ty::Repairable(__v) => ::bungeeoxide_minecraft_v1_21_3::item_set::size_of_bytes(__v),
-			Ty::Damage(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::Glider => 0,
-			Ty::TooltipStyle(__v) => {
-				::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v)
-			}
-			Ty::DeathProtection(__v) => {
-				::bungeeoxide_minecraft_v1_21_3::item_consume_effect_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::BlocksAttacks(__v) => super::slot_component_blocks_attacks::size_of_bytes(__v),
-			Ty::StoredEnchantments(__v) => {
-				super::slot_component_stored_enchantments_value_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::DyedColor(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
-			Ty::MapColor(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
-			Ty::MapId(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::MapDecorations(__v) => {
-				::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v)
-			}
-			Ty::MapPostProcessing(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::Unbreakable => 0,
-			Ty::ChargedProjectiles(__v) => super::slot_array_inline_varint::size_of_bytes(__v),
-			Ty::BundleContents(__v) => super::slot_array_inline_varint::size_of_bytes(__v),
-			Ty::PotionContents(__v) => super::slot_component_potion_contents::size_of_bytes(__v),
-			Ty::PotionDurationScale(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
-			Ty::SuspiciousStewEffects(__v) => {
-				super::slot_component_suspicious_stew_effects_value_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::WritableBookContent(__v) => {
-				::bungeeoxide_minecraft_v1_20_5::item_book_page_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::WrittenBookContent(__v) => {
-				super::slot_component_written_book_content::size_of_bytes(__v)
-			}
-			Ty::Trim(__v) => super::slot_component_trim::size_of_bytes(__v),
-			Ty::DebugStickState(__v) => {
-				::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v)
-			}
-			Ty::EntityData(__v) => super::slot_component_entity_data::size_of_bytes(__v),
-			Ty::CustomName(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),
-			Ty::BucketEntityData(__v) => {
-				::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v)
-			}
-			Ty::BlockEntityData(__v) => super::slot_component_block_entity_data::size_of_bytes(__v),
-			Ty::Instrument(__v) => super::slot_component_instrument::size_of_bytes(__v),
-			Ty::ProvidesTrimMaterial(__v) => {
-				super::slot_component_provides_trim_material::size_of_bytes(__v)
-			}
-			Ty::OminousBottleAmplifier(__v) => {
-				::bungeeoxide_minecraft_root::varint::size_of_bytes(__v)
-			}
-			Ty::JukeboxPlayable(__v) => super::slot_component_jukebox_playable::size_of_bytes(__v),
-			Ty::ProvidesBannerPatterns(__v) => {
-				::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v)
-			}
-			Ty::Recipes(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),
-			Ty::LodestoneTracker(__v) => {
-				super::slot_component_lodestone_tracker::size_of_bytes(__v)
-			}
-			Ty::FireworkExplosion(__v) => {
-				::bungeeoxide_minecraft_v1_20_5::item_firework_explosion::size_of_bytes(__v)
-			}
-			Ty::ItemName(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),
-			Ty::Fireworks(__v) => super::slot_component_fireworks::size_of_bytes(__v),
-			Ty::Profile(__v) => super::resolvable_profile::size_of_bytes(__v),
-			Ty::NoteBlockSound(__v) => {
-				::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v)
-			}
-			Ty::BannerPatterns(__v) => {
-				::bungeeoxide_minecraft_v1_20_5::banner_pattern_layer_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::BaseColor(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::PotDecorations(__v) => {
-				::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::Container(__v) => super::slot_array_inline_varint::size_of_bytes(__v),
-			Ty::BlockState(__v) => {
-				super::slot_component_block_state_value_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::Bees(__v) => {
-				super::slot_component_bees_value_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::Lock(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),
-			Ty::ItemModel(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
-			Ty::ContainerLoot(__v) => {
-				::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v)
-			}
-			Ty::BreakSound(__v) => {
-				::bungeeoxide_minecraft_v1_19_3::item_sound_holder::size_of_bytes(__v)
-			}
-			Ty::VillagerVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::WolfVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::WolfSoundVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::WolfCollar(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::FoxVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::SalmonSize(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::ParrotVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::TropicalFishPattern(__v) => {
-				::bungeeoxide_minecraft_root::varint::size_of_bytes(__v)
-			}
-			Ty::Lore(__v) => {
-				::bungeeoxide_minecraft_root::anonymous_nbt_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::TropicalFishBaseColor(__v) => {
-				::bungeeoxide_minecraft_root::varint::size_of_bytes(__v)
-			}
-			Ty::TropicalFishPatternColor(__v) => {
-				::bungeeoxide_minecraft_root::varint::size_of_bytes(__v)
-			}
-			Ty::MooshroomVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::RabbitVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::PigVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::CowVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::ChickenVariant(__v) => super::slot_component_chicken_variant::size_of_bytes(__v),
-			Ty::FrogVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::HorseVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::PaintingVariant(__v) => super::slot_component_painting_variant::size_of_bytes(__v),
-			Ty::Rarity(__v) => super::slot_component_rarity::size_of_bytes(__v),
-			Ty::LlamaVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::AxolotlVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::CatVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::CatCollar(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::SheepColor(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::ShulkerColor(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{
@@ -1015,9 +1049,9 @@ pub use self::{
 
 pub type Ty = SlotComponent;
 
-pub fn serialize_guarded_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_guarded_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	stack::check()?;
-	serialize_bytes(_0, output)
+	serialize_bytes(value, output)
 }
 
 pub fn deserialize_guarded_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {

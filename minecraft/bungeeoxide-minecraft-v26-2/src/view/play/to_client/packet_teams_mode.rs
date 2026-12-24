@@ -12,8 +12,8 @@ pub enum PacketTeamsMode<'i> {
 	Default(::bungeeoxide_minecraft_root::I8),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::Add(_) => "add",
 		Ty::Remove => "remove",
 		Ty::Change(_) => "change",
@@ -23,8 +23,8 @@ pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
 	}
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::I8 {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::I8 {
+	match value {
 		Ty::Add(_) => 0_i8,
 		Ty::Remove => 1_i8,
 		Ty::Change(_) => 2_i8,
@@ -34,8 +34,8 @@ pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::I8 {
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTeamsMode) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketTeamsMode) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::PacketTeamsMode::Add(__v) => {
 			Ty::Add(super::packet_teams_mode_add::view(__v))
 		}
@@ -55,8 +55,8 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTeams
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketTeamsMode) -> Ty<'i> {
-	match _0 {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketTeamsMode) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::PacketTeamsMode::Add(__v) => {
 			Ty::Add(super::packet_teams_mode_add::into_view(__v))
 		}
@@ -76,67 +76,71 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::Add(__v) => super::packet_teams_mode_add::serialize_bytes(__v, output),
-		Ty::Remove => Ok(()),
-		Ty::Change(__v) => super::packet_teams_mode_change::serialize_bytes(__v, output),
-		Ty::Join(__v) => {
-			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(__v, output)
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Add(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::i8::serialize_bytes(&0, output)?;
+			super::packet_teams_mode_add::serialize_bytes(v, output)?;
 		}
-		Ty::Leave(__v) => {
-			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(__v, output)
+		Ty::Remove => ::bungeeoxide_minecraft_root::i8::serialize_bytes(&1, output)?,
+		Ty::Change(v) => {
+			output.reserve(8);
+			::bungeeoxide_minecraft_root::i8::serialize_bytes(&2, output)?;
+			super::packet_teams_mode_change::serialize_bytes(v, output)?;
 		}
-		Ty::Default(_) => Ok(()),
+		Ty::Join(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::i8::serialize_bytes(&3, output)?;
+			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(v, output)?;
+		}
+		Ty::Leave(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::i8::serialize_bytes(&4, output)?;
+			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::i8::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)? {
-		0_i8 => Ok(Ty::Add(super::packet_teams_mode_add::deserialize_bytes(input)?)),
-		1_i8 => Ok(Ty::Remove),
-		2_i8 => Ok(Ty::Change(super::packet_teams_mode_change::deserialize_bytes(input)?)),
-		3_i8 => {
-			Ok(Ty::Join(::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(
-				input,
-			)?))
-		}
-		4_i8 => {
-			Ok(Ty::Leave(::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(
-				input,
-			)?))
-		}
-		__tagv => Ok(Ty::Default(__tagv)),
+	let tag = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::Add(super::packet_teams_mode_add::deserialize_bytes(input)?),
+		1 => Ty::Remove,
+		2 => Ty::Change(super::packet_teams_mode_change::deserialize_bytes(input)?),
+		3 => Ty::Join(
+			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?,
+		),
+		4 => Ty::Leave(
+			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?,
+		),
+		_ => Ty::Default(tag),
+	})
+}
+
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::Add(v) => 1 + super::packet_teams_mode_add::estimate_bytes(v),
+		Ty::Remove => 1,
+		Ty::Change(v) => 1 + super::packet_teams_mode_change::estimate_bytes(v),
+		Ty::Join(v) => 2 + v.len(),
+		Ty::Leave(v) => 2 + v.len(),
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::Add(__v) => 1 + super::packet_teams_mode_add::estimate_bytes(__v),
-		Ty::Change(__v) => 1 + super::packet_teams_mode_change::estimate_bytes(__v),
-		Ty::Join(__v) => 2 + __v.len(),
-		Ty::Leave(__v) => 2 + __v.len(),
-		Ty::Remove | Ty::Default(_) => 1,
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::Add(v) => 1 + super::packet_teams_mode_add::size_of_bytes(v),
+		Ty::Remove => 1,
+		Ty::Change(v) => 1 + super::packet_teams_mode_change::size_of_bytes(v),
+		Ty::Join(v) => 1 + ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(v),
+		Ty::Leave(v) => 1 + ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(v),
+		Ty::Default(_) => 1,
 	}
-}
-
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::Add(__v) => super::packet_teams_mode_add::size_of_bytes(__v),
-			Ty::Remove => 0,
-			Ty::Change(__v) => super::packet_teams_mode_change::size_of_bytes(__v),
-			Ty::Join(__v) => {
-				::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::Leave(__v) => {
-				::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

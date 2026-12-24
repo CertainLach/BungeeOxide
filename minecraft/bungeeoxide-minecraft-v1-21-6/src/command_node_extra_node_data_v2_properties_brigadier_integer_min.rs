@@ -12,16 +12,16 @@ pub enum CommandNodeExtraNodeDataV2PropertiesBrigadierIntegerMin {
 	Default(::bungeeoxide_minecraft_root::U8),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::V1(_) => "v1",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
+pub fn debug_assert_tag(value: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::V1(_) => *__tag == 1_u8,
 			Ty::Default(_) => true,
 		},
@@ -29,31 +29,34 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V1(v) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
+		}
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.flags_min_present;
-	match *__tag {
-		1_u8 => Ok(Ty::V1(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
-		_ => Ok(Ty::Default(*__tag)),
-	}
+	Ok(match *args.flags_min_present {
+		1 => Ty::V1(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		_ => Ty::Default(*args.flags_min_present),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Default(_) => 0,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::V1(_) => 4,
+		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::V1(_) => 4,
 		Ty::Default(_) => 0,
 	}
 }

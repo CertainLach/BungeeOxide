@@ -11,8 +11,8 @@ pub enum SlotComponentRarity {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Common => "common",
 		Ty::Uncommon => "uncommon",
 		Ty::Rare => "rare",
@@ -21,8 +21,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::Common => 0_i32,
 		Ty::Uncommon => 1_i32,
 		Ty::Rare => 2_i32,
@@ -31,44 +31,37 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::Common => Ok(()),
-		Ty::Uncommon => Ok(()),
-		Ty::Rare => Ok(()),
-		Ty::Epic => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Common => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::Uncommon => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::Rare => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::Epic => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::Common),
-		1_i32 => Ok(Ty::Uncommon),
-		2_i32 => Ok(Ty::Rare),
-		3_i32 => Ok(Ty::Epic),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::Common,
+		1 => Ty::Uncommon,
+		2 => Ty::Rare,
+		3 => Ty::Epic,
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Common | Ty::Uncommon | Ty::Rare | Ty::Epic | Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Common => 1,
+		Ty::Uncommon => 1,
+		Ty::Rare => 1,
+		Ty::Epic => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::Common => 0,
-			Ty::Uncommon => 0,
-			Ty::Rare => 0,
-			Ty::Epic => 0,
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

@@ -20,51 +20,38 @@ export type Ty = {
 	flags: pds$play$toClient$PositionUpdateRelatives.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.teleportId, output);
-	pds$f64be.serialize_bytes(_0.x, output);
-	pds$f64be.serialize_bytes(_0.y, output);
-	pds$f64be.serialize_bytes(_0.z, output);
-	pds$f64be.serialize_bytes(_0.dx, output);
-	pds$f64be.serialize_bytes(_0.dy, output);
-	pds$f64be.serialize_bytes(_0.dz, output);
-	pds$f32be.serialize_bytes(_0.yaw, output);
-	pds$f32be.serialize_bytes(_0.pitch, output);
-	pds$play$toClient$PositionUpdateRelatives.serialize_bytes(_0.flags, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.teleportId, output);
+	pds$f64be.serialize_bytes(value.x, output);
+	pds$f64be.serialize_bytes(value.y, output);
+	pds$f64be.serialize_bytes(value.z, output);
+	pds$f64be.serialize_bytes(value.dx, output);
+	pds$f64be.serialize_bytes(value.dy, output);
+	pds$f64be.serialize_bytes(value.dz, output);
+	pds$f32be.serialize_bytes(value.yaw, output);
+	pds$f32be.serialize_bytes(value.pitch, output);
+	pds$play$toClient$PositionUpdateRelatives.serialize_bytes(
+		value.flags,
+		output,
+	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_teleportId = pds$varint.deserialize_bytes(input);
-	const f_x = pds$f64be.deserialize_bytes(input);
-	const f_y = pds$f64be.deserialize_bytes(input);
-	const f_z = pds$f64be.deserialize_bytes(input);
-	const f_dx = pds$f64be.deserialize_bytes(input);
-	const f_dy = pds$f64be.deserialize_bytes(input);
-	const f_dz = pds$f64be.deserialize_bytes(input);
-	const f_yaw = pds$f32be.deserialize_bytes(input);
-	const f_pitch = pds$f32be.deserialize_bytes(input);
-	const f_flags = pds$play$toClient$PositionUpdateRelatives.deserialize_bytes(input);
-	return {
-		teleportId: f_teleportId,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		dx: f_dx,
-		dy: f_dy,
-		dz: f_dz,
-		yaw: f_yaw,
-		pitch: f_pitch,
-		flags: f_flags,
-	};
+	const teleportId = pds$varint.deserialize_bytes(input);
+	const x = pds$f64be.deserialize_bytes(input);
+	const y = pds$f64be.deserialize_bytes(input);
+	const z = pds$f64be.deserialize_bytes(input);
+	const dx = pds$f64be.deserialize_bytes(input);
+	const dy = pds$f64be.deserialize_bytes(input);
+	const dz = pds$f64be.deserialize_bytes(input);
+	const yaw = pds$f32be.deserialize_bytes(input);
+	const pitch = pds$f32be.deserialize_bytes(input);
+	const flags = pds$play$toClient$PositionUpdateRelatives.deserialize_bytes(input);
+	return { teleportId, x, y, z, dx, dy, dz, yaw, pitch, flags };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.teleportId) +
-		pds$f64be.size_of_bytes(_0.x) + pds$f64be.size_of_bytes(_0.y) +
-		pds$f64be.size_of_bytes(_0.z) + pds$f64be.size_of_bytes(_0.dx) +
-		pds$f64be.size_of_bytes(_0.dy) + pds$f64be.size_of_bytes(_0.dz) +
-		pds$f32be.size_of_bytes(_0.yaw) + pds$f32be.size_of_bytes(_0.pitch) +
-		pds$play$toClient$PositionUpdateRelatives.size_of_bytes(_0.flags);
+export function size_of_bytes(value: Ty): number {
+	return 60 + pds$varint.size_of_bytes(value.teleportId);
 }
 
 export {

@@ -10,20 +10,20 @@ export type Ty = {
 	entries: Int32Array;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.tagName, output);
-	pds$varint_array_inline_varint.serialize_bytes(_0.entries, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.tagName, output);
+	pds$varint_array_inline_varint.serialize_bytes(value.entries, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_tagName = pds$pstring_varint.deserialize_bytes(input);
-	const f_entries = pds$varint_array_inline_varint.deserialize_bytes(input);
-	return { tagName: f_tagName, entries: f_entries };
+	const tagName = pds$pstring_varint.deserialize_bytes(input);
+	const entries = pds$varint_array_inline_varint.deserialize_bytes(input);
+	return { tagName, entries };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.tagName) +
-		pds$varint_array_inline_varint.size_of_bytes(_0.entries);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.tagName) +
+		pds$varint_array_inline_varint.size_of_bytes(value.entries);
 }
 
 export {

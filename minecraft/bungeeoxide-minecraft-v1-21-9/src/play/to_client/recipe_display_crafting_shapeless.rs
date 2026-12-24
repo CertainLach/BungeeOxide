@@ -9,34 +9,34 @@ pub struct RecipeDisplayCraftingShapeless {
 	pub crafting_station: super::SlotDisplay,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	super::slot_display_array_inline_varint::serialize_bytes(&_0.ingredients, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.result, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.crafting_station, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	super::slot_display_array_inline_varint::serialize_bytes(&value.ingredients, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.result, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.crafting_station, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_ingredients = super::slot_display_array_inline_varint::deserialize_bytes(input)?;
-	let f_result = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_craftingStation = super::slot_display::deserialize_guarded_bytes(input)?;
+	let ingredients = super::slot_display_array_inline_varint::deserialize_bytes(input)?;
+	let result = super::slot_display::deserialize_guarded_bytes(input)?;
+	let crafting_station = super::slot_display::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
-		ingredients: f_ingredients,
-		result: f_result,
-		crafting_station: f_craftingStation,
+		ingredients,
+		result,
+		crafting_station,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.ingredients.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.ingredients.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::slot_display_array_inline_varint::size_of_bytes(&_0.ingredients)
-		+ super::slot_display::size_of_bytes(&_0.result)
-		+ super::slot_display::size_of_bytes(&_0.crafting_station)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::slot_display_array_inline_varint::size_of_bytes(&value.ingredients)
+		+ super::slot_display::size_of_bytes(&value.result)
+		+ super::slot_display::size_of_bytes(&value.crafting_station)
 }
 
 pub use self::{

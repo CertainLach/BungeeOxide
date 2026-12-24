@@ -4,35 +4,34 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub type Ty<'i> = Vec<super::String<'i>>;
 
-pub fn view<'i>(_0: &'i super::super::StringArrayInlineI32be) -> Ty<'i> {
-	_0.iter().map(|e| super::string::view(e)).collect()
+pub fn view<'i>(value: &'i super::super::StringArrayInlineI32be) -> Ty<'i> {
+	value.iter().map(|e| super::string::view(e)).collect()
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
-	output.reserve(4 + _0.len() * 2);
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve(4 + value.len() * 2);
 	super::super::i32be::serialize_bytes(
-		&_0.len().try_into().map_err(|_| super::super::LengthOverflow {})?,
+		&super::super::I32be::try_from(value.len()).map_err(|_| super::super::LengthOverflow {})?,
 		output,
 	)?;
-	for e in _0.iter() {
-		super::string::serialize_bytes(e, output)?;
+	for item in value.iter() {
+		super::string::serialize_bytes(item, output)?;
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult<Ty<'i>> {
-	let count: usize = super::super::i32be::deserialize_bytes(input)?
-		.try_into()
+	let count = usize::try_from(super::super::i32be::deserialize_bytes(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
 	input.list(count, 2, super::string::deserialize_bytes)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	let mut n = super::super::i32be::size_of_bytes(&_0.len().try_into().unwrap_or_default());
-	for e in _0.iter() {
-		n += super::string::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	4
+		+ value
+			.iter()
+			.map(|item| super::string::size_of_bytes(item))
+			.sum::<usize>()
 }
 
 pub use self::{

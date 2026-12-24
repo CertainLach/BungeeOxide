@@ -12,46 +12,44 @@ pub struct PacketRespawn {
 	pub level_type: ::bungeeoxide_minecraft_root::String16,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(15, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.dimension, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.difficulty, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.gamemode, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.world_height, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.seed, output)?;
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.level_type, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(15, || estimate_bytes(value));
+	output.fixed::<13>(|fixed| {
+		fixed.be(value.dimension);
+		fixed.be(value.difficulty);
+		fixed.be(value.gamemode);
+		fixed.be(value.world_height);
+		fixed.be(value.seed);
+	});
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.level_type, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(15)?;
-	let f_dimension = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_difficulty = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_gamemode = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_worldHeight = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_seed = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_levelType = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<13>()?;
+	let dimension = fixed.be::<i8>();
+	let difficulty = fixed.be::<u8>();
+	let gamemode = fixed.be::<u8>();
+	let world_height = fixed.be::<i16>();
+	let seed = fixed.be::<i64>();
+	let level_type = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
 	Ok(Ty {
-		dimension: f_dimension,
-		difficulty: f_difficulty,
-		gamemode: f_gamemode,
-		world_height: f_worldHeight,
-		seed: f_seed,
-		level_type: f_levelType,
+		dimension,
+		difficulty,
+		gamemode,
+		world_height,
+		seed,
+		level_type,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	15 + _0.level_type.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	15 + value.level_type.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.dimension)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.difficulty)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.gamemode)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.world_height)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.seed)
-		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.level_type)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	13 + ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.level_type)
 }
 
 pub use self::{

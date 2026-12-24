@@ -12,35 +12,29 @@ export type Ty = {
 	craftingStation: pds$play$toClient$SlotDisplay.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.template, output);
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.base, output);
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.addition, output);
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.result, output);
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.craftingStation, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.template, output);
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.base, output);
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.addition, output);
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.result, output);
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.craftingStation, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_template = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	const f_base = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	const f_addition = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	const f_result = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	const f_craftingStation = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	return {
-		template: f_template,
-		base: f_base,
-		addition: f_addition,
-		result: f_result,
-		craftingStation: f_craftingStation,
-	};
+	const template = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	const base = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	const addition = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	const result = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	const craftingStation = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	return { template, base, addition, result, craftingStation };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$SlotDisplay.size_of_bytes(_0.template) +
-		pds$play$toClient$SlotDisplay.size_of_bytes(_0.base) +
-		pds$play$toClient$SlotDisplay.size_of_bytes(_0.addition) +
-		pds$play$toClient$SlotDisplay.size_of_bytes(_0.result) +
-		pds$play$toClient$SlotDisplay.size_of_bytes(_0.craftingStation);
+export function size_of_bytes(value: Ty): number {
+	return pds$play$toClient$SlotDisplay.size_of_bytes(value.template) +
+		pds$play$toClient$SlotDisplay.size_of_bytes(value.base) +
+		pds$play$toClient$SlotDisplay.size_of_bytes(value.addition) +
+		pds$play$toClient$SlotDisplay.size_of_bytes(value.result) +
+		pds$play$toClient$SlotDisplay.size_of_bytes(value.craftingStation);
 }
 
 export {

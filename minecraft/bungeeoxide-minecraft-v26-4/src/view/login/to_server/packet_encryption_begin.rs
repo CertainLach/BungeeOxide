@@ -8,48 +8,45 @@ pub struct PacketEncryptionBegin<'i> {
 	pub signature: ::bungeeoxide_minecraft_root::view::buffer::Sized<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::login::to_server::PacketEncryptionBegin) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::login::to_server::PacketEncryptionBegin) -> Ty<'i> {
 	Ty {
-		public_key: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&_0.public_key),
-		signature: ::bungeeoxide_minecraft_root::view::buffer::sized::view(&_0.signature),
+		public_key: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&value.public_key),
+		signature: ::bungeeoxide_minecraft_root::view::buffer::sized::view(&value.signature),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(value));
 	::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes(
-		&_0.public_key,
+		&value.public_key,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::view::buffer::sized::check_count(
-		&_0.signature,
-		&32.try_into().expect("constant fits"),
-	)?;
-	::bungeeoxide_minecraft_root::view::buffer::sized::serialize_bytes(&_0.signature, output)?;
+	::bungeeoxide_minecraft_root::view::buffer::sized::check_count(&value.signature, &32)?;
+	::bungeeoxide_minecraft_root::view::buffer::sized::serialize_bytes(&value.signature, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	let f_publicKey =
+	let public_key =
 		::bungeeoxide_minecraft_root::view::buffer_inline_varint::deserialize_bytes(input)?;
-	let f_signature = ::bungeeoxide_minecraft_root::view::buffer::sized::deserialize_bytes(
+	let signature = ::bungeeoxide_minecraft_root::view::buffer::sized::deserialize_bytes(
 		input,
-		::bungeeoxide_minecraft_root::view::buffer::sized::Args { count: &32_i32 },
+		::bungeeoxide_minecraft_root::view::buffer::sized::Args { count: &32 },
 	)?;
 	Ok(Ty {
-		public_key: f_publicKey,
-		signature: f_signature,
+		public_key,
+		signature,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	1 + _0.public_key.len() + _0.signature.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + value.public_key.len() + value.signature.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&_0.public_key)
-		+ ::bungeeoxide_minecraft_root::view::buffer::sized::size_of_bytes(&_0.signature)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&value.public_key)
+		+ ::bungeeoxide_minecraft_root::view::buffer::sized::size_of_bytes(&value.signature)
 }
 
 pub use self::{

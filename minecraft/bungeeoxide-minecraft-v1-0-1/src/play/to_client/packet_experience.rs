@@ -9,30 +9,29 @@ pub struct PacketExperience {
 	pub total_experience: ::bungeeoxide_minecraft_root::I16be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(8);
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.experience_bar, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.level, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.total_experience, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.experience_bar);
+		fixed.be(value.level);
+		fixed.be(value.total_experience);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(8)?;
-	let f_experienceBar = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_level = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_totalExperience = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let experience_bar = fixed.be::<f32>();
+	let level = fixed.be::<i16>();
+	let total_experience = fixed.be::<i16>();
 	Ok(Ty {
-		experience_bar: f_experienceBar,
-		level: f_level,
-		total_experience: f_totalExperience,
+		experience_bar,
+		level,
+		total_experience,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.experience_bar)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.level)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.total_experience)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	8
 }
 
 pub use self::{

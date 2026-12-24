@@ -10,20 +10,20 @@ export type Ty = {
 	objective_name: string | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.entity_name, output);
-	pds$string_option.serialize_bytes(_0.objective_name, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.entity_name, output);
+	pds$string_option.serialize_bytes(value.objective_name, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entity_name = pds$pstring_varint.deserialize_bytes(input);
-	const f_objective_name = pds$string_option.deserialize_bytes(input);
-	return { entity_name: f_entity_name, objective_name: f_objective_name };
+	const entity_name = pds$pstring_varint.deserialize_bytes(input);
+	const objective_name = pds$string_option.deserialize_bytes(input);
+	return { entity_name, objective_name };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.entity_name) +
-		pds$string_option.size_of_bytes(_0.objective_name);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.entity_name) +
+		pds$string_option.size_of_bytes(value.objective_name);
 }
 
 export {

@@ -11,63 +11,57 @@ pub struct ParticleDataV41 {
 	pub ticks: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.position_type, output)?;
-	super::particle_data_v41_entity_id::debug_assert_tag(&_0.entity_id, &_0.position_type);
-	super::particle_data_v41_entity_id::serialize_bytes(&_0.entity_id, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.position_type, output)?;
+	super::particle_data_v41_entity_id::debug_assert_tag(&value.entity_id, &value.position_type);
+	super::particle_data_v41_entity_id::serialize_bytes(&value.entity_id, output)?;
 	super::particle_data_v41_entity_eye_height::debug_assert_tag(
-		&_0.entity_eye_height,
-		&_0.position_type,
+		&value.entity_eye_height,
+		&value.position_type,
 	);
-	super::particle_data_v41_entity_eye_height::serialize_bytes(&_0.entity_eye_height, output)?;
-	super::particle_data_v41_destination::debug_assert_tag(&_0.destination, &_0.position_type);
-	super::particle_data_v41_destination::serialize_bytes(&_0.destination, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.ticks, output)?;
+	super::particle_data_v41_entity_eye_height::serialize_bytes(&value.entity_eye_height, output)?;
+	super::particle_data_v41_destination::debug_assert_tag(&value.destination, &value.position_type);
+	super::particle_data_v41_destination::serialize_bytes(&value.destination, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.ticks, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_positionType = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_entityId = super::particle_data_v41_entity_id::deserialize_bytes(
+	let position_type = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let entity_id = super::particle_data_v41_entity_id::deserialize_bytes(
 		input,
-		super::particle_data_v41_entity_id::Args {
-			position_type: &f_positionType,
-		},
+		super::particle_data_v41_entity_id::Args { position_type: &position_type },
 	)?;
-	let f_entityEyeHeight = super::particle_data_v41_entity_eye_height::deserialize_bytes(
+	let entity_eye_height = super::particle_data_v41_entity_eye_height::deserialize_bytes(
 		input,
-		super::particle_data_v41_entity_eye_height::Args {
-			position_type: &f_positionType,
-		},
+		super::particle_data_v41_entity_eye_height::Args { position_type: &position_type },
 	)?;
-	let f_destination = super::particle_data_v41_destination::deserialize_bytes(
+	let destination = super::particle_data_v41_destination::deserialize_bytes(
 		input,
-		super::particle_data_v41_destination::Args {
-			position_type: &f_positionType,
-		},
+		super::particle_data_v41_destination::Args { position_type: &position_type },
 	)?;
-	let f_ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		position_type: f_positionType,
-		entity_id: f_entityId,
-		entity_eye_height: f_entityEyeHeight,
-		destination: f_destination,
-		ticks: f_ticks,
+		position_type,
+		entity_id,
+		entity_eye_height,
+		destination,
+		ticks,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.position_type.len() + super::particle_data_v41_entity_id::estimate_bytes(&_0.entity_id) + super::particle_data_v41_entity_eye_height::estimate_bytes(&_0.entity_eye_height) + super::particle_data_v41_destination::estimate_bytes(&_0.destination)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.position_type.len() + super::particle_data_v41_entity_id::estimate_bytes(&value.entity_id) + super::particle_data_v41_entity_eye_height::estimate_bytes(&value.entity_eye_height) + super::particle_data_v41_destination::estimate_bytes(&value.destination)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.position_type)
-		+ super::particle_data_v41_entity_id::size_of_bytes(&_0.entity_id)
-		+ super::particle_data_v41_entity_eye_height::size_of_bytes(&_0.entity_eye_height)
-		+ super::particle_data_v41_destination::size_of_bytes(&_0.destination)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.ticks)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.position_type)
+		+ super::particle_data_v41_entity_id::size_of_bytes(&value.entity_id)
+		+ super::particle_data_v41_entity_eye_height::size_of_bytes(&value.entity_eye_height)
+		+ super::particle_data_v41_destination::size_of_bytes(&value.destination)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.ticks)
 }
 
 pub use self::{

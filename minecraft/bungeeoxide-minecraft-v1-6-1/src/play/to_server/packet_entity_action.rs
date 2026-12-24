@@ -9,30 +9,29 @@ pub struct PacketEntityAction {
 	pub jump_boost: ::bungeeoxide_minecraft_root::I32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(9);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.action_id, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.jump_boost, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<9>(|fixed| {
+		fixed.be(value.entity_id);
+		fixed.be(value.action_id);
+		fixed.be(value.jump_boost);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(9)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_actionId = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_jumpBoost = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<9>()?;
+	let entity_id = fixed.be::<i32>();
+	let action_id = fixed.be::<i8>();
+	let jump_boost = fixed.be::<i32>();
 	Ok(Ty {
-		entity_id: f_entityId,
-		action_id: f_actionId,
-		jump_boost: f_jumpBoost,
+		entity_id,
+		action_id,
+		jump_boost,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.action_id)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.jump_boost)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	9
 }
 
 pub use self::{

@@ -8,45 +8,45 @@ pub struct PacketDeclareRecipesRecipesValue<'i> {
 	pub items: ::bungeeoxide_minecraft_v1_13::ItemIdArrayInlineVarint,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketDeclareRecipesRecipesValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketDeclareRecipesRecipesValue) -> Ty<'i> {
 	Ty {
-		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.name),
-		items: ::core::clone::Clone::clone(&_0.items),
+		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.name),
+		items: ::core::clone::Clone::clone(&value.items),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketDeclareRecipesRecipesValue) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketDeclareRecipesRecipesValue) -> Ty<'i> {
 	Ty {
-		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.name),
-		items: ::core::mem::take(&mut _0.items),
+		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.name),
+		items: ::core::mem::take(&mut value.items),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::serialize_bytes(&_0.items, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.name, output)?;
+	::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::serialize_bytes(
+		&value.items,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_items =
+	let name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let items =
 		::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		name: f_name,
-		items: f_items,
-	})
+	Ok(Ty { name, items })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.name.len() + _0.items.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.name.len() + value.items.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::size_of_bytes(&_0.items)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.name)
+		+ ::bungeeoxide_minecraft_v1_13::item_id_array_inline_varint::size_of_bytes(&value.items)
 }
 
 pub use self::{

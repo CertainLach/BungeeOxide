@@ -8,32 +8,38 @@ pub struct PacketSetBeaconEffect {
 	pub secondary_effect: Option<::bungeeoxide_minecraft_v1_18_2::EffectId>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_18_2::effect_id_option::serialize_bytes(&_0.primary_effect, output)?;
-	::bungeeoxide_minecraft_v1_18_2::effect_id_option::serialize_bytes(&_0.secondary_effect, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_18_2::effect_id_option::serialize_bytes(
+		&value.primary_effect,
+		output,
+	)?;
+	::bungeeoxide_minecraft_v1_18_2::effect_id_option::serialize_bytes(
+		&value.secondary_effect,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_primary_effect =
+	let primary_effect =
 		::bungeeoxide_minecraft_v1_18_2::effect_id_option::deserialize_bytes(input)?;
-	let f_secondary_effect =
+	let secondary_effect =
 		::bungeeoxide_minecraft_v1_18_2::effect_id_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		primary_effect: f_primary_effect,
-		secondary_effect: f_secondary_effect,
+		primary_effect,
+		secondary_effect,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.primary_effect.iter().map(|v| 1).sum::<usize>() + _0.secondary_effect.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.primary_effect.iter().map(|v| 1).sum::<usize>() + value.secondary_effect.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_18_2::effect_id_option::size_of_bytes(&_0.primary_effect)
-		+ ::bungeeoxide_minecraft_v1_18_2::effect_id_option::size_of_bytes(&_0.secondary_effect)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_v1_18_2::effect_id_option::size_of_bytes(&value.primary_effect)
+		+ ::bungeeoxide_minecraft_v1_18_2::effect_id_option::size_of_bytes(&value.secondary_effect)
 }
 
 pub use self::{

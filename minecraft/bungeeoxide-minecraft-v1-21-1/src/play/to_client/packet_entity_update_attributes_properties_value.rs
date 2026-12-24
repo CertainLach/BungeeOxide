@@ -9,12 +9,12 @@ pub struct PacketEntityUpdateAttributesPropertiesValue {
 	pub modifiers: Vec<super::PacketEntityUpdateAttributesPropertiesValueModifiersValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(10, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_20_5::attribute_id::serialize_bytes(&_0.key, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_20_5::attribute_id::serialize_bytes(&value.key, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&value.value, output)?;
 	super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::serialize_bytes(
-		&_0.modifiers,
+		&value.modifiers,
 		output,
 	)?;
 	Ok(())
@@ -22,27 +22,28 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_key = ::bungeeoxide_minecraft_v1_20_5::attribute_id::deserialize_bytes(input)?;
-	let f_value = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_modifiers = super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
+	let key = ::bungeeoxide_minecraft_v1_20_5::attribute_id::deserialize_bytes(input)?;
+	let value = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let modifiers =
+		super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		key: f_key,
-		value: f_value,
-		modifiers: f_modifiers,
+		key,
+		value,
+		modifiers,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	10 + _0.modifiers.len() * 10
+pub fn estimate_bytes(value: &Ty) -> usize {
+	10 + value.modifiers.len() * 10
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_20_5::attribute_id::size_of_bytes(&_0.key)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.value)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_v1_20_5::attribute_id::size_of_bytes(&value.key)
 		+ super::packet_entity_update_attributes_properties_value_modifiers_value_array_inline_varint::size_of_bytes(
-			&_0.modifiers,
+			&value.modifiers,
 		)
 }
 

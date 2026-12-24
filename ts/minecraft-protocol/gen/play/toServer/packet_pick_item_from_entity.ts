@@ -10,20 +10,19 @@ export type Ty = {
 	includeData: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
-	pds$bool.serialize_bytes(_0.includeData, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
+	pds$bool.serialize_bytes(value.includeData, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_includeData = pds$bool.deserialize_bytes(input);
-	return { entityId: f_entityId, includeData: f_includeData };
+	const entityId = pds$varint.deserialize_bytes(input);
+	const includeData = pds$bool.deserialize_bytes(input);
+	return { entityId, includeData };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
-		pds$bool.size_of_bytes(_0.includeData);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$varint.size_of_bytes(value.entityId);
 }
 
 export {

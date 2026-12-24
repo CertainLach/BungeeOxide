@@ -9,51 +9,54 @@ pub struct PacketTradeListTradesValueInputItem1<'i> {
 	pub components: super::super::super::SlotComponentArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTradeListTradesValueInputItem1) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketTradeListTradesValueInputItem1) -> Ty<'i> {
 	Ty {
-		item_id: ::core::clone::Clone::clone(&_0.item_id),
-		item_count: ::core::clone::Clone::clone(&_0.item_count),
-		components: super::super::super::slot_component_array_inline_varint::view(&_0.components),
+		item_id: ::core::clone::Clone::clone(&value.item_id),
+		item_count: ::core::clone::Clone::clone(&value.item_count),
+		components: super::super::super::slot_component_array_inline_varint::view(&value.components),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketTradeListTradesValueInputItem1) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketTradeListTradesValueInputItem1) -> Ty<'i> {
 	Ty {
-		item_id: ::core::clone::Clone::clone(&mut _0.item_id),
-		item_count: ::core::clone::Clone::clone(&mut _0.item_count),
-		components: super::super::super::slot_component_array_inline_varint::into_view(&mut _0.components),
+		item_id: ::core::clone::Clone::clone(&mut value.item_id),
+		item_count: ::core::clone::Clone::clone(&mut value.item_count),
+		components: super::super::super::slot_component_array_inline_varint::into_view(&mut value.components),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&_0.item_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_count, output)?;
-	super::super::super::slot_component_array_inline_varint::serialize_bytes(&_0.components, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&value.item_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.item_count, output)?;
+	super::super::super::slot_component_array_inline_varint::serialize_bytes(
+		&value.components,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
-	let f_itemId = ::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?;
-	let f_itemCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_components =
+	let item_id = ::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?;
+	let item_count = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let components =
 		super::super::super::slot_component_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		item_id: f_itemId,
-		item_count: f_itemCount,
-		components: f_components,
+		item_id,
+		item_count,
+		components,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	3 + _0.components.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	3 + value.components.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(&_0.item_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.item_count)
-		+ super::super::super::slot_component_array_inline_varint::size_of_bytes(&_0.components)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(&value.item_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.item_count)
+		+ super::super::super::slot_component_array_inline_varint::size_of_bytes(&value.components)
 }
 
 pub use self::{

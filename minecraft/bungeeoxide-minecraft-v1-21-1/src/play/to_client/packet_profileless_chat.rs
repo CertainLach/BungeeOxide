@@ -10,38 +10,38 @@ pub struct PacketProfilelessChat {
 	pub target: Option<::bungeeoxide_minecraft_root::AnonymousNbt>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.message, output)?;
-	super::chat_types_holder::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(&_0.target, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.message, output)?;
+	super::chat_types_holder::serialize_bytes(&value.r#type, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.name, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(&value.target, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_message = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	let f_type = super::chat_types_holder::deserialize_bytes(input)?;
-	let f_name = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	let f_target = ::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
+	let message = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let r#type = super::chat_types_holder::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let target = ::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		message: f_message,
-		r#type: f_type,
-		name: f_name,
-		target: f_target,
+		message,
+		r#type,
+		name,
+		target,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	4 + _0.target.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	4 + value.target.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.message)
-		+ super::chat_types_holder::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&_0.target)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.message)
+		+ super::chat_types_holder::size_of_bytes(&value.r#type)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.name)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&value.target)
 }
 
 pub use self::{

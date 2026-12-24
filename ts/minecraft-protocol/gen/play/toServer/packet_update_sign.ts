@@ -15,39 +15,30 @@ export type Ty = {
 	text4: string;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$position.serialize_bytes(_0.location, output);
-	pds$bool.serialize_bytes(_0.isFrontText, output);
-	pds$pstring_varint.serialize_bytes(_0.text1, output);
-	pds$pstring_varint.serialize_bytes(_0.text2, output);
-	pds$pstring_varint.serialize_bytes(_0.text3, output);
-	pds$pstring_varint.serialize_bytes(_0.text4, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$position.serialize_bytes(value.location, output);
+	pds$bool.serialize_bytes(value.isFrontText, output);
+	pds$pstring_varint.serialize_bytes(value.text1, output);
+	pds$pstring_varint.serialize_bytes(value.text2, output);
+	pds$pstring_varint.serialize_bytes(value.text3, output);
+	pds$pstring_varint.serialize_bytes(value.text4, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_location = pds$position.deserialize_bytes(input);
-	const f_isFrontText = pds$bool.deserialize_bytes(input);
-	const f_text1 = pds$pstring_varint.deserialize_bytes(input);
-	const f_text2 = pds$pstring_varint.deserialize_bytes(input);
-	const f_text3 = pds$pstring_varint.deserialize_bytes(input);
-	const f_text4 = pds$pstring_varint.deserialize_bytes(input);
-	return {
-		location: f_location,
-		isFrontText: f_isFrontText,
-		text1: f_text1,
-		text2: f_text2,
-		text3: f_text3,
-		text4: f_text4,
-	};
+	const location = pds$position.deserialize_bytes(input);
+	const isFrontText = pds$bool.deserialize_bytes(input);
+	const text1 = pds$pstring_varint.deserialize_bytes(input);
+	const text2 = pds$pstring_varint.deserialize_bytes(input);
+	const text3 = pds$pstring_varint.deserialize_bytes(input);
+	const text4 = pds$pstring_varint.deserialize_bytes(input);
+	return { location, isFrontText, text1, text2, text3, text4 };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$position.size_of_bytes(_0.location) +
-		pds$bool.size_of_bytes(_0.isFrontText) +
-		pds$pstring_varint.size_of_bytes(_0.text1) +
-		pds$pstring_varint.size_of_bytes(_0.text2) +
-		pds$pstring_varint.size_of_bytes(_0.text3) +
-		pds$pstring_varint.size_of_bytes(_0.text4);
+export function size_of_bytes(value: Ty): number {
+	return 9 + pds$pstring_varint.size_of_bytes(value.text1) +
+		pds$pstring_varint.size_of_bytes(value.text2) +
+		pds$pstring_varint.size_of_bytes(value.text3) +
+		pds$pstring_varint.size_of_bytes(value.text4);
 }
 
 export {

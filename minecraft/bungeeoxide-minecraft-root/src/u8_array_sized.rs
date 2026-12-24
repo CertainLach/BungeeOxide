@@ -8,29 +8,31 @@ pub struct Args<'a> {
 
 pub type Ty = Vec<super::U8>;
 
-pub fn check_count(_0: &Ty, count: &super::I16be) -> super::BytesResult<()> {
-	if usize::try_from(*count).ok() != Some(_0.len()) {
+pub fn check_count(value: &Ty, count: &super::I16be) -> super::BytesResult<()> {
+	if usize::try_from(*count).ok() != Some(value.len()) {
 		return Err(super::LengthMismatch {}.into());
 	}
 	Ok(())
 }
 
-pub fn virtual_size(_0: &Ty) -> super::Varint {
-	_0.len().try_into().unwrap_or_default()
+pub fn virtual_size(value: &Ty) -> super::Varint {
+	value.len().try_into().unwrap_or_default()
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
-	output.write(_0);
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	output.write(value);
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> super::BytesResult<Ty> {
-	let count: usize = (*args.count).try_into().map_err(|_| Error::from(InvalidLength {}))?;
-	Ok(input.read_be_vec(count)?)
+	if (*args.count) < 0 {
+		return Err(Error::from(InvalidLength {}).into());
+	}
+	Ok(input.read_be_vec(usize::try_from(*args.count).map_err(|_| Error::from(InvalidLength {}))?)?)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	_0.len()
+pub fn size_of_bytes(value: &Ty) -> usize {
+	value.len()
 }
 
 pub use self::{

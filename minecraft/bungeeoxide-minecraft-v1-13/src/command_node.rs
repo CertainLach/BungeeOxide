@@ -10,58 +10,61 @@ pub struct CommandNode {
 	pub extra_node_data: super::CommandNodeExtraNodeData,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::command_node_flags::serialize_bytes(&_0.flags, output)?;
-	::bungeeoxide_minecraft_root::varint_array_inline_varint::serialize_bytes(&_0.children, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::command_node_flags::serialize_bytes(&value.flags, output)?;
+	::bungeeoxide_minecraft_root::varint_array_inline_varint::serialize_bytes(
+		&value.children,
+		output,
+	)?;
 	super::command_node_redirect_node::debug_assert_tag(
-		&_0.redirect_node,
-		&_0.flags.has_redirect_node,
+		&value.redirect_node,
+		&value.flags.has_redirect_node,
 	);
-	super::command_node_redirect_node::serialize_bytes(&_0.redirect_node, output)?;
+	super::command_node_redirect_node::serialize_bytes(&value.redirect_node, output)?;
 	super::command_node_extra_node_data::debug_assert_tag(
-		&_0.extra_node_data,
-		&_0.flags.command_node_type,
+		&value.extra_node_data,
+		&value.flags.command_node_type,
 	);
-	super::command_node_extra_node_data::serialize_bytes(&_0.extra_node_data, output)?;
+	super::command_node_extra_node_data::serialize_bytes(&value.extra_node_data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_flags = super::command_node_flags::deserialize_bytes(input)?;
-	let f_children =
+	let flags = super::command_node_flags::deserialize_bytes(input)?;
+	let children =
 		::bungeeoxide_minecraft_root::varint_array_inline_varint::deserialize_bytes(input)?;
-	let f_redirectNode = super::command_node_redirect_node::deserialize_bytes(
+	let redirect_node = super::command_node_redirect_node::deserialize_bytes(
 		input,
 		super::command_node_redirect_node::Args {
-			flags_has_redirect_node: &f_flags.has_redirect_node,
+			flags_has_redirect_node: &flags.has_redirect_node,
 		},
 	)?;
-	let f_extraNodeData = super::command_node_extra_node_data::deserialize_bytes(
+	let extra_node_data = super::command_node_extra_node_data::deserialize_bytes(
 		input,
 		super::command_node_extra_node_data::Args {
-			flags_has_custom_suggestions: &f_flags.has_custom_suggestions,
-			flags_command_node_type: &f_flags.command_node_type,
+			flags_has_custom_suggestions: &flags.has_custom_suggestions,
+			flags_command_node_type: &flags.command_node_type,
 		},
 	)?;
 	Ok(Ty {
-		flags: f_flags,
-		children: f_children,
-		redirect_node: f_redirectNode,
-		extra_node_data: f_extraNodeData,
+		flags,
+		children,
+		redirect_node,
+		extra_node_data,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.children.len() + super::command_node_redirect_node::estimate_bytes(&_0.redirect_node) + super::command_node_extra_node_data::estimate_bytes(&_0.extra_node_data)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.children.len() + super::command_node_redirect_node::estimate_bytes(&value.redirect_node) + super::command_node_extra_node_data::estimate_bytes(&value.extra_node_data)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::command_node_flags::size_of_bytes(&_0.flags)
-		+ ::bungeeoxide_minecraft_root::varint_array_inline_varint::size_of_bytes(&_0.children)
-		+ super::command_node_redirect_node::size_of_bytes(&_0.redirect_node)
-		+ super::command_node_extra_node_data::size_of_bytes(&_0.extra_node_data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::varint_array_inline_varint::size_of_bytes(&value.children)
+		+ super::command_node_redirect_node::size_of_bytes(&value.redirect_node)
+		+ super::command_node_extra_node_data::size_of_bytes(&value.extra_node_data)
 }
 
 pub use self::{

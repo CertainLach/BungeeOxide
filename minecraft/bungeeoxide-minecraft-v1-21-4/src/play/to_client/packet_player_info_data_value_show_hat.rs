@@ -12,16 +12,16 @@ pub enum PacketPlayerInfoDataValueShowHat {
 	Default(::bungeeoxide_minecraft_root::Bool),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::True(_) => "true",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::Bool) {
+pub fn debug_assert_tag(value: &Ty, __tag: &::bungeeoxide_minecraft_root::Bool) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::True(_) => *__tag == true,
 			Ty::Default(_) => true,
 		},
@@ -29,31 +29,31 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::Bool) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::True(__v) => ::bungeeoxide_minecraft_root::bool::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::True(v) => ::bungeeoxide_minecraft_root::bool::serialize_bytes(v, output)?,
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.action_update_hat;
-	match *__tag {
-		true => Ok(Ty::True(::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?)),
-		_ => Ok(Ty::Default(*__tag)),
-	}
+	Ok(match *args.action_update_hat {
+		true => Ty::True(::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?),
+		_ => Ty::Default(*args.action_update_hat),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Default(_) => 0,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::True(_) => 1,
+		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::True(__v) => ::bungeeoxide_minecraft_root::bool::size_of_bytes(__v),
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::True(_) => 1,
 		Ty::Default(_) => 0,
 	}
 }

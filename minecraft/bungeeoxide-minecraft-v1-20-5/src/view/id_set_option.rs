@@ -4,18 +4,21 @@ use crate::pds::{Input, Output};
 
 pub type Ty<'i> = Option<super::IdSet<'i>>;
 
-pub fn view<'i>(_0: &'i super::super::IdSetOption) -> Ty<'i> {
-	_0.as_ref().map(|v| super::id_set::view(v))
+pub fn view<'i>(value: &'i super::super::IdSetOption) -> Ty<'i> {
+	value.as_ref().map(|v| super::id_set::view(v))
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::IdSetOption) -> Ty<'i> {
-	_0.as_mut().map(|v| super::id_set::into_view(v))
+pub fn into_view<'i>(value: &'i mut super::super::IdSetOption) -> Ty<'i> {
+	value.as_mut().map(|v| super::id_set::into_view(v))
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_some(), output)?;
-	if let Some(v) = _0 {
-		super::id_set::serialize_bytes(v, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Some(v) => {
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(&true, output)?;
+			super::id_set::serialize_bytes(v, output)?;
+		}
+		_ => ::bungeeoxide_minecraft_root::bool::serialize_bytes(&false, output)?,
 	}
 	Ok(())
 }
@@ -28,12 +31,11 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_r
 	})
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	let mut n = ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_some());
-	if let Some(v) = _0 {
-		n += super::id_set::size_of_bytes(v);
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Some(v) => 1 + super::id_set::size_of_bytes(v),
+		_ => 1,
 	}
-	n
 }
 
 pub use self::{

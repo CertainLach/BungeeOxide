@@ -4,31 +4,30 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub type Ty = Vec<Vec<super::Entry>>;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
-	output.reserve(4 + _0.len());
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	output.reserve(4 + value.len());
 	super::i32be::serialize_bytes(
-		&_0.len().try_into().map_err(|_| super::LengthOverflow {})?,
+		&super::I32be::try_from(value.len()).map_err(|_| super::LengthOverflow {})?,
 		output,
 	)?;
-	for e in _0.iter() {
-		super::compound::serialize_guarded_bytes(e, output)?;
+	for item in value.iter() {
+		super::compound::serialize_guarded_bytes(item, output)?;
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
-	let count: usize = super::i32be::deserialize_bytes(input)?
-		.try_into()
+	let count = usize::try_from(super::i32be::deserialize_bytes(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
 	input.list(count, 1, super::compound::deserialize_guarded_bytes)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	let mut n = super::i32be::size_of_bytes(&_0.len().try_into().unwrap_or_default());
-	for e in _0.iter() {
-		n += super::compound::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4
+		+ value
+			.iter()
+			.map(|item| super::compound::size_of_bytes(item))
+			.sum::<usize>()
 }
 
 pub use self::{

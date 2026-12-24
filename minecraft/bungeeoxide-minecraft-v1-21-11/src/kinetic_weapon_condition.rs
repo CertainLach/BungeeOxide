@@ -9,30 +9,31 @@ pub struct KineticWeaponCondition {
 	pub min_relative_speed: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(9);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.max_duration_ticks, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.min_speed, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.min_relative_speed, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.max_duration_ticks, output)?;
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.min_speed);
+		fixed.be(value.min_relative_speed);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_maxDurationTicks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_minSpeed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_minRelativeSpeed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let max_duration_ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let min_speed = fixed.be::<f32>();
+	let min_relative_speed = fixed.be::<f32>();
 	Ok(Ty {
-		max_duration_ticks: f_maxDurationTicks,
-		min_speed: f_minSpeed,
-		min_relative_speed: f_minRelativeSpeed,
+		max_duration_ticks,
+		min_speed,
+		min_relative_speed,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.max_duration_ticks)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.min_speed)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.min_relative_speed)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.max_duration_ticks)
 }
 
 pub use self::{

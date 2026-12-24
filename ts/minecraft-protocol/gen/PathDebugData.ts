@@ -11,23 +11,23 @@ export type Ty = {
 	targetNodes: Array<pds$Node.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$Node_array_inline_varint.serialize_bytes(_0.openSet, output);
-	pds$Node_array_inline_varint.serialize_bytes(_0.closedSet, output);
-	pds$Node_array_inline_varint.serialize_bytes(_0.targetNodes, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$Node_array_inline_varint.serialize_bytes(value.openSet, output);
+	pds$Node_array_inline_varint.serialize_bytes(value.closedSet, output);
+	pds$Node_array_inline_varint.serialize_bytes(value.targetNodes, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_openSet = pds$Node_array_inline_varint.deserialize_bytes(input);
-	const f_closedSet = pds$Node_array_inline_varint.deserialize_bytes(input);
-	const f_targetNodes = pds$Node_array_inline_varint.deserialize_bytes(input);
-	return { openSet: f_openSet, closedSet: f_closedSet, targetNodes: f_targetNodes };
+	const openSet = pds$Node_array_inline_varint.deserialize_bytes(input);
+	const closedSet = pds$Node_array_inline_varint.deserialize_bytes(input);
+	const targetNodes = pds$Node_array_inline_varint.deserialize_bytes(input);
+	return { openSet, closedSet, targetNodes };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$Node_array_inline_varint.size_of_bytes(_0.openSet) +
-		pds$Node_array_inline_varint.size_of_bytes(_0.closedSet) +
-		pds$Node_array_inline_varint.size_of_bytes(_0.targetNodes);
+export function size_of_bytes(value: Ty): number {
+	return pds$Node_array_inline_varint.size_of_bytes(value.openSet) +
+		pds$Node_array_inline_varint.size_of_bytes(value.closedSet) +
+		pds$Node_array_inline_varint.size_of_bytes(value.targetNodes);
 }
 
 export {

@@ -10,20 +10,19 @@ export type Ty = {
 	isActionBar: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$anonymousNbt.serialize_bytes(_0.content, output);
-	pds$bool.serialize_bytes(_0.isActionBar, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$anonymousNbt.serialize_bytes(value.content, output);
+	pds$bool.serialize_bytes(value.isActionBar, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_content = pds$anonymousNbt.deserialize_bytes(input);
-	const f_isActionBar = pds$bool.deserialize_bytes(input);
-	return { content: f_content, isActionBar: f_isActionBar };
+	const content = pds$anonymousNbt.deserialize_bytes(input);
+	const isActionBar = pds$bool.deserialize_bytes(input);
+	return { content, isActionBar };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$anonymousNbt.size_of_bytes(_0.content) +
-		pds$bool.size_of_bytes(_0.isActionBar);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$anonymousNbt.size_of_bytes(value.content);
 }
 
 export {

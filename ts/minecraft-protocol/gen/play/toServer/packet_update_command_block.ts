@@ -14,25 +14,24 @@ export type Ty = {
 	flags: pds$u8.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$position.serialize_bytes(_0.location, output);
-	pds$pstring_varint.serialize_bytes(_0.command, output);
-	pds$varint.serialize_bytes(_0.mode, output);
-	pds$u8.serialize_bytes(_0.flags, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$position.serialize_bytes(value.location, output);
+	pds$pstring_varint.serialize_bytes(value.command, output);
+	pds$varint.serialize_bytes(value.mode, output);
+	pds$u8.serialize_bytes(value.flags, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_location = pds$position.deserialize_bytes(input);
-	const f_command = pds$pstring_varint.deserialize_bytes(input);
-	const f_mode = pds$varint.deserialize_bytes(input);
-	const f_flags = pds$u8.deserialize_bytes(input);
-	return { location: f_location, command: f_command, mode: f_mode, flags: f_flags };
+	const location = pds$position.deserialize_bytes(input);
+	const command = pds$pstring_varint.deserialize_bytes(input);
+	const mode = pds$varint.deserialize_bytes(input);
+	const flags = pds$u8.deserialize_bytes(input);
+	return { location, command, mode, flags };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$position.size_of_bytes(_0.location) +
-		pds$pstring_varint.size_of_bytes(_0.command) +
-		pds$varint.size_of_bytes(_0.mode) + pds$u8.size_of_bytes(_0.flags);
+export function size_of_bytes(value: Ty): number {
+	return 9 + pds$pstring_varint.size_of_bytes(value.command) +
+		pds$varint.size_of_bytes(value.mode);
 }
 
 export {

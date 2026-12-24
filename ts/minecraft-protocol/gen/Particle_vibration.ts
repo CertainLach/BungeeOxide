@@ -10,20 +10,20 @@ export type Ty = {
 	ticks: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$Particle_vibration_position.serialize_bytes(_0.position, output);
-	pds$varint.serialize_bytes(_0.ticks, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$Particle_vibration_position.serialize_bytes(value.position, output);
+	pds$varint.serialize_bytes(value.ticks, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_position = pds$Particle_vibration_position.deserialize_bytes(input);
-	const f_ticks = pds$varint.deserialize_bytes(input);
-	return { position: f_position, ticks: f_ticks };
+	const position = pds$Particle_vibration_position.deserialize_bytes(input);
+	const ticks = pds$varint.deserialize_bytes(input);
+	return { position, ticks };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$Particle_vibration_position.size_of_bytes(_0.position) +
-		pds$varint.size_of_bytes(_0.ticks);
+export function size_of_bytes(value: Ty): number {
+	return pds$Particle_vibration_position.size_of_bytes(value.position) +
+		pds$varint.size_of_bytes(value.ticks);
 }
 
 export {

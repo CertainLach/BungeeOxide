@@ -9,20 +9,20 @@ export type Ty = {
 	duration: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.effect, output);
-	pds$varint.serialize_bytes(_0.duration, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.effect, output);
+	pds$varint.serialize_bytes(value.duration, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_effect = pds$varint.deserialize_bytes(input);
-	const f_duration = pds$varint.deserialize_bytes(input);
-	return { effect: f_effect, duration: f_duration };
+	const effect = pds$varint.deserialize_bytes(input);
+	const duration = pds$varint.deserialize_bytes(input);
+	return { effect, duration };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.effect) +
-		pds$varint.size_of_bytes(_0.duration);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.effect) +
+		pds$varint.size_of_bytes(value.duration);
 }
 
 export {

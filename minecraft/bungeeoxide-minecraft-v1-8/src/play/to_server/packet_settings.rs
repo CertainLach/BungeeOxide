@@ -11,42 +11,41 @@ pub struct PacketSettings {
 	pub skin_parts: ::bungeeoxide_minecraft_root::U8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.locale, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.view_distance, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.chat_flags, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.chat_colors, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.skin_parts, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.locale, output)?;
+	output.fixed::<4>(|fixed| {
+		fixed.be(value.view_distance);
+		fixed.be(value.chat_flags);
+		fixed.bool(value.chat_colors);
+		fixed.be(value.skin_parts);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_locale = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_viewDistance = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_chatFlags = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_chatColors = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_skinParts = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	let locale = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<4>()?;
+	let view_distance = fixed.be::<i8>();
+	let chat_flags = fixed.be::<i8>();
+	let chat_colors = fixed.bool();
+	let skin_parts = fixed.be::<u8>();
 	Ok(Ty {
-		locale: f_locale,
-		view_distance: f_viewDistance,
-		chat_flags: f_chatFlags,
-		chat_colors: f_chatColors,
-		skin_parts: f_skinParts,
+		locale,
+		view_distance,
+		chat_flags,
+		chat_colors,
+		skin_parts,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.locale.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.locale.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.locale)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.view_distance)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.chat_flags)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.chat_colors)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.skin_parts)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.locale)
 }
 
 pub use self::{

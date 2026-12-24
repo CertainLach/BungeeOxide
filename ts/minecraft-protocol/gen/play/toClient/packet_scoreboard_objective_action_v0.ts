@@ -5,7 +5,7 @@ import * as pds$anonymousNbt from "../../anonymousNbt.ts";
 import * as pds$varint from "../../varint.ts";
 import * as pds$varint_option from "../../varint_option.ts";
 import * as pds$play$toClient$packet_scoreboard_objective_action_v0_styling from "./packet_scoreboard_objective_action_v0_styling.ts";
-import { equal, errors, type Input, type Output } from "../../../pds.ts";
+import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	displayText: pds$anonymousNbt.Ty;
@@ -13,41 +13,38 @@ export type Ty = {
 	styling: pds$play$toClient$packet_scoreboard_objective_action_v0_styling.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$anonymousNbt.serialize_bytes(_0.displayText, output);
-	pds$varint.serialize_bytes(_0.type, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$anonymousNbt.serialize_bytes(value.displayText, output);
+	pds$varint.serialize_bytes(value.type, output);
 	pds$varint_option.serialize_bytes(
-		pds$play$toClient$packet_scoreboard_objective_action_v0_styling.virtual_tag(_0.styling),
+		pds$play$toClient$packet_scoreboard_objective_action_v0_styling.virtual_tag(value.styling),
 		output,
 	);
 	pds$play$toClient$packet_scoreboard_objective_action_v0_styling.serialize_bytes(
-		_0.styling,
+		value.styling,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_displayText = pds$anonymousNbt.deserialize_bytes(input);
-	const f_type = pds$varint.deserialize_bytes(input);
-	const f_number_format = pds$varint_option.deserialize_bytes(input);
-	const f_styling = pds$play$toClient$packet_scoreboard_objective_action_v0_styling.deserialize_bytes(
+	const displayText = pds$anonymousNbt.deserialize_bytes(input);
+	const type = pds$varint.deserialize_bytes(input);
+	const number_format = pds$varint_option.deserialize_bytes(input);
+	const styling = pds$play$toClient$packet_scoreboard_objective_action_v0_styling.deserialize_bytes(
 		input,
-		f_number_format,
+		number_format,
 	);
-	if (!equal(f_number_format, pds$play$toClient$packet_scoreboard_objective_action_v0_styling.virtual_tag(f_styling))) {
-		throw new errors.VirtualFieldMismatch.Error();
-	}
-	return { displayText: f_displayText, type: f_type, styling: f_styling };
+	return { displayText, type, styling };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$anonymousNbt.size_of_bytes(_0.displayText) +
-		pds$varint.size_of_bytes(_0.type) +
+export function size_of_bytes(value: Ty): number {
+	return pds$anonymousNbt.size_of_bytes(value.displayText) +
+		pds$varint.size_of_bytes(value.type) +
 		pds$varint_option.size_of_bytes(
-			pds$play$toClient$packet_scoreboard_objective_action_v0_styling.virtual_tag(_0.styling),
+			pds$play$toClient$packet_scoreboard_objective_action_v0_styling.virtual_tag(value.styling),
 		) +
 		pds$play$toClient$packet_scoreboard_objective_action_v0_styling.size_of_bytes(
-			_0.styling,
+			value.styling,
 		);
 }
 

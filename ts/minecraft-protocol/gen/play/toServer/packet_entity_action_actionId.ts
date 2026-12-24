@@ -14,8 +14,8 @@ export type Ty =
 	| { kind: "start_elytra_flying" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "leave_bed":
 			return 0;
 		case "start_sprinting":
@@ -31,76 +31,79 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "start_elytra_flying":
 			return 6;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "leave_bed":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "start_sprinting":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "stop_sprinting":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "start_horse_jump":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "stop_horse_jump":
-			return;
+			pds$varint.serialize_bytes(4, output);
+			break;
 		case "open_vehicle_inventory":
-			return;
+			pds$varint.serialize_bytes(5, output);
+			break;
 		case "start_elytra_flying":
-			return;
+			pds$varint.serialize_bytes(6, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "leave_bed" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "leave_bed" };
+		case 1:
+			return { kind: "start_sprinting" };
+		case 2:
+			return { kind: "stop_sprinting" };
+		case 3:
+			return { kind: "start_horse_jump" };
+		case 4:
+			return { kind: "stop_horse_jump" };
+		case 5:
+			return { kind: "open_vehicle_inventory" };
+		case 6:
+			return { kind: "start_elytra_flying" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "start_sprinting" };
-	}
-	if (__tag === 2) {
-		return { kind: "stop_sprinting" };
-	}
-	if (__tag === 3) {
-		return { kind: "start_horse_jump" };
-	}
-	if (__tag === 4) {
-		return { kind: "stop_horse_jump" };
-	}
-	if (__tag === 5) {
-		return { kind: "open_vehicle_inventory" };
-	}
-	if (__tag === 6) {
-		return { kind: "start_elytra_flying" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "leave_bed":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "start_sprinting":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "stop_sprinting":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "start_horse_jump":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "stop_horse_jump":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "open_vehicle_inventory":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "start_elytra_flying":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

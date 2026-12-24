@@ -13,38 +13,28 @@ pub struct EntityMetadataItemItemStackDefault {
 	pub item: ::bungeeoxide_minecraft_v1_0_1::LegacyItem,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(3);
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.item_count, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.item.damage, output)?;
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.item_count, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&value.item.damage, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_itemCount = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_itemDamage = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_item = ::bungeeoxide_minecraft_v1_0_1::LegacyItem {
+	let mut fixed = input.fixed::<3>()?;
+	let item_count = fixed.be::<i8>();
+	let item_damage = fixed.be::<i16>();
+	let item = ::bungeeoxide_minecraft_v1_0_1::LegacyItem {
 		id: *args.tag_0,
-		damage: f_itemDamage,
+		damage: item_damage,
 	};
-	if f_itemDamage != f_item.damage {
+	if item_damage != item.damage {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
-	Ok(Ty {
-		item_count: f_itemCount,
-		item: f_item,
-	})
+	Ok(Ty { item_count, item })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.item_count)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.item.damage)
-}
-
-pub use self::{
-	deserialize_bytes as deserialize, serialize_bytes as serialize,
-	size_of_bytes as size_of,
-};
+pub use self::{deserialize_bytes as deserialize, serialize_bytes as serialize};
 
 pub type Ty = EntityMetadataItemItemStackDefault;

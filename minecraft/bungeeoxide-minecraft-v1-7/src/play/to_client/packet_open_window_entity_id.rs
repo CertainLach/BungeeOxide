@@ -12,16 +12,16 @@ pub enum PacketOpenWindowEntityId {
 	Default(::bungeeoxide_minecraft_root::U8),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::V11(_) => "v11",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
+pub fn debug_assert_tag(value: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::V11(_) => *__tag == 11_u8,
 			Ty::Default(_) => true,
 		},
@@ -29,38 +29,41 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
 	);
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::U8 {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::U8 {
+	match value {
 		Ty::V11(_) => 11_u8,
 		Ty::Default(__t) => *__t,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::V11(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V11(v) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
+		}
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.inventory_type;
-	match *__tag {
-		11_u8 => Ok(Ty::V11(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
-		_ => Ok(Ty::Default(*__tag)),
-	}
+	Ok(match *args.inventory_type {
+		11 => Ty::V11(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		_ => Ty::Default(*args.inventory_type),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Default(_) => 0,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::V11(_) => 4,
+		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::V11(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::V11(_) => 4,
 		Ty::Default(_) => 0,
 	}
 }

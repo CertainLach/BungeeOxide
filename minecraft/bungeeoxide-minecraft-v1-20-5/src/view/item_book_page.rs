@@ -8,38 +8,41 @@ pub struct ItemBookPage<'i> {
 	pub filtered_content: ::bungeeoxide_minecraft_v1_7::view::StringOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::ItemBookPage) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::ItemBookPage) -> Ty<'i> {
 	Ty {
-		content: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.content),
-		filtered_content: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&_0.filtered_content),
+		content: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.content),
+		filtered_content: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&value.filtered_content),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.content, output)?;
-	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.filtered_content, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.content, output)?;
+	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(
+		&value.filtered_content,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_content = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_filteredContent =
+	let content = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let filtered_content =
 		::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		content: f_content,
-		filtered_content: f_filteredContent,
+		content,
+		filtered_content,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.content.len() + _0.filtered_content.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.content.len() + value.filtered_content.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.content)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&_0.filtered_content)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.content)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&value.filtered_content)
 }
 
 pub use self::{

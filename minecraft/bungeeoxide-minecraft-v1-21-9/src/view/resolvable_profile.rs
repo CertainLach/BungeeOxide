@@ -8,44 +8,41 @@ pub struct ResolvableProfile<'i> {
 	pub skin_patch: super::PlayerSkinPatch<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::ResolvableProfile) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::ResolvableProfile) -> Ty<'i> {
 	Ty {
-		anon: super::resolvable_profile_anon::view(&_0.anon),
-		skin_patch: super::player_skin_patch::view(&_0.skin_patch),
+		anon: super::resolvable_profile_anon::view(&value.anon),
+		skin_patch: super::player_skin_patch::view(&value.skin_patch),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::ResolvableProfile) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::ResolvableProfile) -> Ty<'i> {
 	Ty {
-		anon: super::resolvable_profile_anon::into_view(&mut _0.anon),
-		skin_patch: super::player_skin_patch::view(&mut _0.skin_patch),
+		anon: super::resolvable_profile_anon::into_view(&mut value.anon),
+		skin_patch: super::player_skin_patch::view(&mut value.skin_patch),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	super::resolvable_profile_anon::serialize_bytes(&_0.anon, output)?;
-	super::player_skin_patch::serialize_bytes(&_0.skin_patch, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	super::resolvable_profile_anon::serialize_bytes(&value.anon, output)?;
+	super::player_skin_patch::serialize_bytes(&value.skin_patch, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(5)?;
-	let f_ANON = super::resolvable_profile_anon::deserialize_bytes(input)?;
-	let f_skinPatch = super::player_skin_patch::deserialize_bytes(input)?;
-	Ok(Ty {
-		anon: f_ANON,
-		skin_patch: f_skinPatch,
-	})
+	let anon = super::resolvable_profile_anon::deserialize_bytes(input)?;
+	let skin_patch = super::player_skin_patch::deserialize_bytes(input)?;
+	Ok(Ty { anon, skin_patch })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::resolvable_profile_anon::estimate_bytes(&_0.anon) + super::player_skin_patch::estimate_bytes(&_0.skin_patch)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::resolvable_profile_anon::estimate_bytes(&value.anon) + super::player_skin_patch::estimate_bytes(&value.skin_patch)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::resolvable_profile_anon::size_of_bytes(&_0.anon)
-		+ super::player_skin_patch::size_of_bytes(&_0.skin_patch)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::resolvable_profile_anon::size_of_bytes(&value.anon)
+		+ super::player_skin_patch::size_of_bytes(&value.skin_patch)
 }
 
 pub use self::{

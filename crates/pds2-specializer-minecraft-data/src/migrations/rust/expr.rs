@@ -472,7 +472,7 @@ impl Rule<'_, '_> {
 		let src = self.g.resolve(self.place.src);
 		match self.place.owner {
 			Some(_) if !env.inner => call(RULE, "owned", vec![], src),
-			_ => Expr::Var(Ident::new("_0"), src),
+			_ => Expr::Var(Ident::new("value"), src),
 		}
 	}
 

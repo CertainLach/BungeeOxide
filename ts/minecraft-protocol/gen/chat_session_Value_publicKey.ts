@@ -11,27 +11,22 @@ export type Ty = {
 	keySignature: Uint8Array;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i64be.serialize_bytes(_0.expireTime, output);
-	pds$buffer_inline_varint.serialize_bytes(_0.keyBytes, output);
-	pds$buffer_inline_varint.serialize_bytes(_0.keySignature, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i64be.serialize_bytes(value.expireTime, output);
+	pds$buffer_inline_varint.serialize_bytes(value.keyBytes, output);
+	pds$buffer_inline_varint.serialize_bytes(value.keySignature, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_expireTime = pds$i64be.deserialize_bytes(input);
-	const f_keyBytes = pds$buffer_inline_varint.deserialize_bytes(input);
-	const f_keySignature = pds$buffer_inline_varint.deserialize_bytes(input);
-	return {
-		expireTime: f_expireTime,
-		keyBytes: f_keyBytes,
-		keySignature: f_keySignature,
-	};
+	const expireTime = pds$i64be.deserialize_bytes(input);
+	const keyBytes = pds$buffer_inline_varint.deserialize_bytes(input);
+	const keySignature = pds$buffer_inline_varint.deserialize_bytes(input);
+	return { expireTime, keyBytes, keySignature };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$i64be.size_of_bytes(_0.expireTime) +
-		pds$buffer_inline_varint.size_of_bytes(_0.keyBytes) +
-		pds$buffer_inline_varint.size_of_bytes(_0.keySignature);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$buffer_inline_varint.size_of_bytes(value.keyBytes) +
+		pds$buffer_inline_varint.size_of_bytes(value.keySignature);
 }
 
 export {

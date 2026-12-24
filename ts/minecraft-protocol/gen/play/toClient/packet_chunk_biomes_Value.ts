@@ -2,7 +2,8 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$buffer_inline_varint from "../../buffer_inline_varint.ts";
-import * as pds$packedChunkPos from "../../packedChunkPos.ts";
+import * as pds$i32be from "../../i32be.ts";
+import type * as pds$packedChunkPos from "../../packedChunkPos.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
@@ -10,20 +11,23 @@ export type Ty = {
 	data: Uint8Array;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$packedChunkPos.serialize_bytes(_0.position, output);
-	pds$buffer_inline_varint.serialize_bytes(_0.data, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i32be.serialize_bytes(value.position.z, output);
+	pds$i32be.serialize_bytes(value.position.x, output);
+	pds$buffer_inline_varint.serialize_bytes(value.data, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_position = pds$packedChunkPos.deserialize_bytes(input);
-	const f_data = pds$buffer_inline_varint.deserialize_bytes(input);
-	return { position: f_position, data: f_data };
+	const position = {
+		z: pds$i32be.deserialize_bytes(input),
+		x: pds$i32be.deserialize_bytes(input),
+	};
+	const data = pds$buffer_inline_varint.deserialize_bytes(input);
+	return { position, data };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$packedChunkPos.size_of_bytes(_0.position) +
-		pds$buffer_inline_varint.size_of_bytes(_0.data);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$buffer_inline_varint.size_of_bytes(value.data);
 }
 
 export {

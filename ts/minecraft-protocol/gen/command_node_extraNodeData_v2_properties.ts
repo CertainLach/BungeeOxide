@@ -94,8 +94,8 @@ export type Ty =
 	| { kind: "minecraft_column_pos" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "brigadier_bool":
 			return 0;
 		case "brigadier_float":
@@ -211,505 +211,528 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "minecraft_column_pos":
 			return 9;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "brigadier_bool":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "brigadier_float":
-			pds$command_node_extraNodeData_v2_properties_brigadier_float.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(1, output);
+			pds$command_node_extraNodeData_v2_properties_brigadier_float.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "minecraft_vec3":
-			return;
+			pds$varint.serialize_bytes(10, output);
+			break;
 		case "minecraft_vec2":
-			return;
+			pds$varint.serialize_bytes(11, output);
+			break;
 		case "minecraft_block_state":
-			return;
+			pds$varint.serialize_bytes(12, output);
+			break;
 		case "minecraft_block_predicate":
-			return;
+			pds$varint.serialize_bytes(13, output);
+			break;
 		case "minecraft_item_stack":
-			return;
+			pds$varint.serialize_bytes(14, output);
+			break;
 		case "minecraft_item_predicate":
-			return;
+			pds$varint.serialize_bytes(15, output);
+			break;
 		case "minecraft_color":
-			return;
+			pds$varint.serialize_bytes(16, output);
+			break;
 		case "minecraft_hex_color":
-			return;
+			pds$varint.serialize_bytes(17, output);
+			break;
 		case "minecraft_component":
-			return;
+			pds$varint.serialize_bytes(18, output);
+			break;
 		case "minecraft_style":
-			return;
+			pds$varint.serialize_bytes(19, output);
+			break;
 		case "brigadier_double":
-			pds$command_node_extraNodeData_v2_properties_brigadier_double.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(2, output);
+			pds$command_node_extraNodeData_v2_properties_brigadier_double.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "minecraft_message":
-			return;
+			pds$varint.serialize_bytes(20, output);
+			break;
 		case "minecraft_nbt":
-			return;
+			pds$varint.serialize_bytes(21, output);
+			break;
 		case "minecraft_nbt_tag":
-			return;
+			pds$varint.serialize_bytes(22, output);
+			break;
 		case "minecraft_nbt_path":
-			return;
+			pds$varint.serialize_bytes(23, output);
+			break;
 		case "minecraft_objective":
-			return;
+			pds$varint.serialize_bytes(24, output);
+			break;
 		case "minecraft_objective_criteria":
-			return;
+			pds$varint.serialize_bytes(25, output);
+			break;
 		case "minecraft_operation":
-			return;
+			pds$varint.serialize_bytes(26, output);
+			break;
 		case "minecraft_particle":
-			return;
+			pds$varint.serialize_bytes(27, output);
+			break;
 		case "minecraft_angle":
-			return;
+			pds$varint.serialize_bytes(28, output);
+			break;
 		case "minecraft_rotation":
-			return;
+			pds$varint.serialize_bytes(29, output);
+			break;
 		case "brigadier_integer":
-			pds$command_node_extraNodeData_v2_properties_brigadier_integer.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(3, output);
+			pds$command_node_extraNodeData_v2_properties_brigadier_integer.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "minecraft_scoreboard_slot":
-			return;
+			pds$varint.serialize_bytes(30, output);
+			break;
 		case "minecraft_score_holder":
-			pds$command_node_extraNodeData_v2_properties_minecraft_score_holder.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(31, output);
+			pds$command_node_extraNodeData_v2_properties_minecraft_score_holder.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "minecraft_swizzle":
-			return;
+			pds$varint.serialize_bytes(32, output);
+			break;
 		case "minecraft_team":
-			return;
+			pds$varint.serialize_bytes(33, output);
+			break;
 		case "minecraft_item_slot":
-			return;
+			pds$varint.serialize_bytes(34, output);
+			break;
 		case "minecraft_item_slots":
-			return;
+			pds$varint.serialize_bytes(35, output);
+			break;
 		case "minecraft_resource_location":
-			return;
+			pds$varint.serialize_bytes(36, output);
+			break;
 		case "minecraft_function":
-			return;
+			pds$varint.serialize_bytes(37, output);
+			break;
 		case "minecraft_entity_anchor":
-			return;
+			pds$varint.serialize_bytes(38, output);
+			break;
 		case "minecraft_int_range":
-			return;
+			pds$varint.serialize_bytes(39, output);
+			break;
 		case "brigadier_long":
-			pds$command_node_extraNodeData_v2_properties_brigadier_long.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(4, output);
+			pds$command_node_extraNodeData_v2_properties_brigadier_long.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "minecraft_float_range":
-			return;
+			pds$varint.serialize_bytes(40, output);
+			break;
 		case "minecraft_dimension":
-			return;
+			pds$varint.serialize_bytes(41, output);
+			break;
 		case "minecraft_gamemode":
-			return;
+			pds$varint.serialize_bytes(42, output);
+			break;
 		case "minecraft_time":
-			pds$i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(43, output);
+			pds$i32be.serialize_bytes(value.value, output);
+			break;
 		case "minecraft_resource_or_tag":
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(44, output);
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 		case "minecraft_resource_or_tag_key":
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(45, output);
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 		case "minecraft_resource":
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(46, output);
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 		case "minecraft_resource_key":
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(47, output);
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 		case "minecraft_resource_selector":
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(48, output);
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 		case "minecraft_template_mirror":
-			return;
+			pds$varint.serialize_bytes(49, output);
+			break;
 		case "brigadier_string":
-			pds$command_node_extraNodeData_v2_properties_brigadier_string.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(5, output);
+			pds$command_node_extraNodeData_v2_properties_brigadier_string.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "minecraft_template_rotation":
-			return;
+			pds$varint.serialize_bytes(50, output);
+			break;
 		case "minecraft_heightmap":
-			return;
+			pds$varint.serialize_bytes(51, output);
+			break;
 		case "minecraft_loot_table":
-			return;
+			pds$varint.serialize_bytes(52, output);
+			break;
 		case "minecraft_loot_predicate":
-			return;
+			pds$varint.serialize_bytes(53, output);
+			break;
 		case "minecraft_loot_modifier":
-			return;
+			pds$varint.serialize_bytes(54, output);
+			break;
 		case "minecraft_dialog":
-			return;
+			pds$varint.serialize_bytes(55, output);
+			break;
 		case "minecraft_uuid":
-			return;
+			pds$varint.serialize_bytes(56, output);
+			break;
 		case "minecraft_entity":
-			pds$command_node_extraNodeData_v2_properties_minecraft_entity.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(6, output);
+			pds$command_node_extraNodeData_v2_properties_minecraft_entity.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "minecraft_game_profile":
-			return;
+			pds$varint.serialize_bytes(7, output);
+			break;
 		case "minecraft_block_pos":
-			return;
+			pds$varint.serialize_bytes(8, output);
+			break;
 		case "minecraft_column_pos":
-			return;
+			pds$varint.serialize_bytes(9, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "brigadier_bool" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "brigadier_bool" };
+		case 1:
+			return {
+				kind: "brigadier_float",
+				value: pds$command_node_extraNodeData_v2_properties_brigadier_float.deserialize_bytes(
+					input,
+				),
+			};
+		case 10:
+			return { kind: "minecraft_vec3" };
+		case 11:
+			return { kind: "minecraft_vec2" };
+		case 12:
+			return { kind: "minecraft_block_state" };
+		case 13:
+			return { kind: "minecraft_block_predicate" };
+		case 14:
+			return { kind: "minecraft_item_stack" };
+		case 15:
+			return { kind: "minecraft_item_predicate" };
+		case 16:
+			return { kind: "minecraft_color" };
+		case 17:
+			return { kind: "minecraft_hex_color" };
+		case 18:
+			return { kind: "minecraft_component" };
+		case 19:
+			return { kind: "minecraft_style" };
+		case 2:
+			return {
+				kind: "brigadier_double",
+				value: pds$command_node_extraNodeData_v2_properties_brigadier_double.deserialize_bytes(
+					input,
+				),
+			};
+		case 20:
+			return { kind: "minecraft_message" };
+		case 21:
+			return { kind: "minecraft_nbt" };
+		case 22:
+			return { kind: "minecraft_nbt_tag" };
+		case 23:
+			return { kind: "minecraft_nbt_path" };
+		case 24:
+			return { kind: "minecraft_objective" };
+		case 25:
+			return { kind: "minecraft_objective_criteria" };
+		case 26:
+			return { kind: "minecraft_operation" };
+		case 27:
+			return { kind: "minecraft_particle" };
+		case 28:
+			return { kind: "minecraft_angle" };
+		case 29:
+			return { kind: "minecraft_rotation" };
+		case 3:
+			return {
+				kind: "brigadier_integer",
+				value: pds$command_node_extraNodeData_v2_properties_brigadier_integer.deserialize_bytes(
+					input,
+				),
+			};
+		case 30:
+			return { kind: "minecraft_scoreboard_slot" };
+		case 31:
+			return {
+				kind: "minecraft_score_holder",
+				value: pds$command_node_extraNodeData_v2_properties_minecraft_score_holder.deserialize_bytes(
+					input,
+				),
+			};
+		case 32:
+			return { kind: "minecraft_swizzle" };
+		case 33:
+			return { kind: "minecraft_team" };
+		case 34:
+			return { kind: "minecraft_item_slot" };
+		case 35:
+			return { kind: "minecraft_item_slots" };
+		case 36:
+			return { kind: "minecraft_resource_location" };
+		case 37:
+			return { kind: "minecraft_function" };
+		case 38:
+			return { kind: "minecraft_entity_anchor" };
+		case 39:
+			return { kind: "minecraft_int_range" };
+		case 4:
+			return {
+				kind: "brigadier_long",
+				value: pds$command_node_extraNodeData_v2_properties_brigadier_long.deserialize_bytes(
+					input,
+				),
+			};
+		case 40:
+			return { kind: "minecraft_float_range" };
+		case 41:
+			return { kind: "minecraft_dimension" };
+		case 42:
+			return { kind: "minecraft_gamemode" };
+		case 43:
+			return { kind: "minecraft_time", value: pds$i32be.deserialize_bytes(input) };
+		case 44:
+			return {
+				kind: "minecraft_resource_or_tag",
+				value: pds$pstring_varint.deserialize_bytes(input),
+			};
+		case 45:
+			return {
+				kind: "minecraft_resource_or_tag_key",
+				value: pds$pstring_varint.deserialize_bytes(input),
+			};
+		case 46:
+			return {
+				kind: "minecraft_resource",
+				value: pds$pstring_varint.deserialize_bytes(input),
+			};
+		case 47:
+			return {
+				kind: "minecraft_resource_key",
+				value: pds$pstring_varint.deserialize_bytes(input),
+			};
+		case 48:
+			return {
+				kind: "minecraft_resource_selector",
+				value: pds$pstring_varint.deserialize_bytes(input),
+			};
+		case 49:
+			return { kind: "minecraft_template_mirror" };
+		case 5:
+			return {
+				kind: "brigadier_string",
+				value: pds$command_node_extraNodeData_v2_properties_brigadier_string.deserialize_bytes(
+					input,
+				),
+			};
+		case 50:
+			return { kind: "minecraft_template_rotation" };
+		case 51:
+			return { kind: "minecraft_heightmap" };
+		case 52:
+			return { kind: "minecraft_loot_table" };
+		case 53:
+			return { kind: "minecraft_loot_predicate" };
+		case 54:
+			return { kind: "minecraft_loot_modifier" };
+		case 55:
+			return { kind: "minecraft_dialog" };
+		case 56:
+			return { kind: "minecraft_uuid" };
+		case 6:
+			return {
+				kind: "minecraft_entity",
+				value: pds$command_node_extraNodeData_v2_properties_minecraft_entity.deserialize_bytes(
+					input,
+				),
+			};
+		case 7:
+			return { kind: "minecraft_game_profile" };
+		case 8:
+			return { kind: "minecraft_block_pos" };
+		case 9:
+			return { kind: "minecraft_column_pos" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return {
-			kind: "brigadier_float",
-			value: pds$command_node_extraNodeData_v2_properties_brigadier_float.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 10) {
-		return { kind: "minecraft_vec3" };
-	}
-	if (__tag === 11) {
-		return { kind: "minecraft_vec2" };
-	}
-	if (__tag === 12) {
-		return { kind: "minecraft_block_state" };
-	}
-	if (__tag === 13) {
-		return { kind: "minecraft_block_predicate" };
-	}
-	if (__tag === 14) {
-		return { kind: "minecraft_item_stack" };
-	}
-	if (__tag === 15) {
-		return { kind: "minecraft_item_predicate" };
-	}
-	if (__tag === 16) {
-		return { kind: "minecraft_color" };
-	}
-	if (__tag === 17) {
-		return { kind: "minecraft_hex_color" };
-	}
-	if (__tag === 18) {
-		return { kind: "minecraft_component" };
-	}
-	if (__tag === 19) {
-		return { kind: "minecraft_style" };
-	}
-	if (__tag === 2) {
-		return {
-			kind: "brigadier_double",
-			value: pds$command_node_extraNodeData_v2_properties_brigadier_double.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 20) {
-		return { kind: "minecraft_message" };
-	}
-	if (__tag === 21) {
-		return { kind: "minecraft_nbt" };
-	}
-	if (__tag === 22) {
-		return { kind: "minecraft_nbt_tag" };
-	}
-	if (__tag === 23) {
-		return { kind: "minecraft_nbt_path" };
-	}
-	if (__tag === 24) {
-		return { kind: "minecraft_objective" };
-	}
-	if (__tag === 25) {
-		return { kind: "minecraft_objective_criteria" };
-	}
-	if (__tag === 26) {
-		return { kind: "minecraft_operation" };
-	}
-	if (__tag === 27) {
-		return { kind: "minecraft_particle" };
-	}
-	if (__tag === 28) {
-		return { kind: "minecraft_angle" };
-	}
-	if (__tag === 29) {
-		return { kind: "minecraft_rotation" };
-	}
-	if (__tag === 3) {
-		return {
-			kind: "brigadier_integer",
-			value: pds$command_node_extraNodeData_v2_properties_brigadier_integer.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 30) {
-		return { kind: "minecraft_scoreboard_slot" };
-	}
-	if (__tag === 31) {
-		return {
-			kind: "minecraft_score_holder",
-			value: pds$command_node_extraNodeData_v2_properties_minecraft_score_holder.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 32) {
-		return { kind: "minecraft_swizzle" };
-	}
-	if (__tag === 33) {
-		return { kind: "minecraft_team" };
-	}
-	if (__tag === 34) {
-		return { kind: "minecraft_item_slot" };
-	}
-	if (__tag === 35) {
-		return { kind: "minecraft_item_slots" };
-	}
-	if (__tag === 36) {
-		return { kind: "minecraft_resource_location" };
-	}
-	if (__tag === 37) {
-		return { kind: "minecraft_function" };
-	}
-	if (__tag === 38) {
-		return { kind: "minecraft_entity_anchor" };
-	}
-	if (__tag === 39) {
-		return { kind: "minecraft_int_range" };
-	}
-	if (__tag === 4) {
-		return {
-			kind: "brigadier_long",
-			value: pds$command_node_extraNodeData_v2_properties_brigadier_long.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 40) {
-		return { kind: "minecraft_float_range" };
-	}
-	if (__tag === 41) {
-		return { kind: "minecraft_dimension" };
-	}
-	if (__tag === 42) {
-		return { kind: "minecraft_gamemode" };
-	}
-	if (__tag === 43) {
-		return {
-			kind: "minecraft_time",
-			value: pds$i32be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 44) {
-		return {
-			kind: "minecraft_resource_or_tag",
-			value: pds$pstring_varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 45) {
-		return {
-			kind: "minecraft_resource_or_tag_key",
-			value: pds$pstring_varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 46) {
-		return {
-			kind: "minecraft_resource",
-			value: pds$pstring_varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 47) {
-		return {
-			kind: "minecraft_resource_key",
-			value: pds$pstring_varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 48) {
-		return {
-			kind: "minecraft_resource_selector",
-			value: pds$pstring_varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 49) {
-		return { kind: "minecraft_template_mirror" };
-	}
-	if (__tag === 5) {
-		return {
-			kind: "brigadier_string",
-			value: pds$command_node_extraNodeData_v2_properties_brigadier_string.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 50) {
-		return { kind: "minecraft_template_rotation" };
-	}
-	if (__tag === 51) {
-		return { kind: "minecraft_heightmap" };
-	}
-	if (__tag === 52) {
-		return { kind: "minecraft_loot_table" };
-	}
-	if (__tag === 53) {
-		return { kind: "minecraft_loot_predicate" };
-	}
-	if (__tag === 54) {
-		return { kind: "minecraft_loot_modifier" };
-	}
-	if (__tag === 55) {
-		return { kind: "minecraft_dialog" };
-	}
-	if (__tag === 56) {
-		return { kind: "minecraft_uuid" };
-	}
-	if (__tag === 6) {
-		return {
-			kind: "minecraft_entity",
-			value: pds$command_node_extraNodeData_v2_properties_minecraft_entity.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 7) {
-		return { kind: "minecraft_game_profile" };
-	}
-	if (__tag === 8) {
-		return { kind: "minecraft_block_pos" };
-	}
-	if (__tag === 9) {
-		return { kind: "minecraft_column_pos" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "brigadier_bool":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "brigadier_float":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$command_node_extraNodeData_v2_properties_brigadier_float.size_of_bytes(_0.value);
+			return 1 +
+				pds$command_node_extraNodeData_v2_properties_brigadier_float.size_of_bytes(
+					value.value,
+				);
 		case "minecraft_vec3":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_vec2":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_block_state":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_block_predicate":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_item_stack":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_item_predicate":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_color":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_hex_color":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_component":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_style":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "brigadier_double":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$command_node_extraNodeData_v2_properties_brigadier_double.size_of_bytes(_0.value);
+			return 1 +
+				pds$command_node_extraNodeData_v2_properties_brigadier_double.size_of_bytes(
+					value.value,
+				);
 		case "minecraft_message":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_nbt":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_nbt_tag":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_nbt_path":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_objective":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_objective_criteria":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_operation":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_particle":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_angle":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_rotation":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "brigadier_integer":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$command_node_extraNodeData_v2_properties_brigadier_integer.size_of_bytes(_0.value);
+			return 1 +
+				pds$command_node_extraNodeData_v2_properties_brigadier_integer.size_of_bytes(
+					value.value,
+				);
 		case "minecraft_scoreboard_slot":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_score_holder":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$command_node_extraNodeData_v2_properties_minecraft_score_holder.size_of_bytes(_0.value);
+			return 2;
 		case "minecraft_swizzle":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_team":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_item_slot":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_item_slots":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_resource_location":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_function":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_entity_anchor":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_int_range":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "brigadier_long":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$command_node_extraNodeData_v2_properties_brigadier_long.size_of_bytes(_0.value);
+			return 1 +
+				pds$command_node_extraNodeData_v2_properties_brigadier_long.size_of_bytes(
+					value.value,
+				);
 		case "minecraft_float_range":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_dimension":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_gamemode":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_time":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32be.size_of_bytes(_0.value);
+			return 5;
 		case "minecraft_resource_or_tag":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$pstring_varint.size_of_bytes(_0.value);
+			return 1 + pds$pstring_varint.size_of_bytes(value.value);
 		case "minecraft_resource_or_tag_key":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$pstring_varint.size_of_bytes(_0.value);
+			return 1 + pds$pstring_varint.size_of_bytes(value.value);
 		case "minecraft_resource":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$pstring_varint.size_of_bytes(_0.value);
+			return 1 + pds$pstring_varint.size_of_bytes(value.value);
 		case "minecraft_resource_key":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$pstring_varint.size_of_bytes(_0.value);
+			return 1 + pds$pstring_varint.size_of_bytes(value.value);
 		case "minecraft_resource_selector":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$pstring_varint.size_of_bytes(_0.value);
+			return 1 + pds$pstring_varint.size_of_bytes(value.value);
 		case "minecraft_template_mirror":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "brigadier_string":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$command_node_extraNodeData_v2_properties_brigadier_string.size_of_bytes(_0.value);
+			return 1 +
+				pds$command_node_extraNodeData_v2_properties_brigadier_string.size_of_bytes(
+					value.value,
+				);
 		case "minecraft_template_rotation":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_heightmap":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_loot_table":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_loot_predicate":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_loot_modifier":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_dialog":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_uuid":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_entity":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$command_node_extraNodeData_v2_properties_minecraft_entity.size_of_bytes(_0.value);
+			return 2;
 		case "minecraft_game_profile":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_block_pos":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minecraft_column_pos":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

@@ -3,8 +3,7 @@
 // deno-lint-ignore-file
 import type * as pds$i16be from "./i16be.ts";
 import type * as pds$i32be from "./i32be.ts";
-import * as pds$u8 from "./u8.ts";
-import type { Input, Output } from "../pds.ts";
+import { errors, type Input, type Output } from "../pds.ts";
 
 export type Ty = {
 	x: pds$i32be.Ty;
@@ -12,29 +11,37 @@ export type Ty = {
 	y: pds$i16be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	let acc = 0n;
-	acc = (acc << 26n) | (BigInt(_0.x) & 0x3ffffffn);
-	acc = (acc << 26n) | (BigInt(_0.z) & 0x3ffffffn);
-	acc = (acc << 12n) | (BigInt(_0.y) & 0xfffn);
-	for (let i = 8 - 1; i >= 0; i--) {
-		pds$u8.serialize_bytes(Number((acc >> BigInt(i * 8)) & 0xffn), output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	if (value.x < -33554432 || value.x > 33554431) {
+		throw new errors.IntegerOverflow.Error();
+	}
+	if (value.z < -33554432 || value.z > 33554431) {
+		throw new errors.IntegerOverflow.Error();
+	}
+	if (value.y < -2048 || value.y > 2047) {
+		throw new errors.IntegerOverflow.Error();
+	}
+	const packed = ((BigInt(value.x) & 0x3ffffffn) << 38n) |
+		((BigInt(value.z) & 0x3ffffffn) << 12n) | (BigInt(value.y) & 0xfffn);
+	for (let i = 7; i >= 0; i--) {
+		output.write_byte(Number((packed >> BigInt(i * 8)) & 0xffn));
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	let acc = 0n;
+	input.expect(8);
+	let packed = 0n;
 	for (let i = 0; i < 8; i++) {
-		acc = (acc << 8n) | BigInt(pds$u8.deserialize_bytes(input));
+		packed = (packed << 8n) | BigInt(input.read());
 	}
 	return {
-		x: Number(BigInt.asIntN(26, (acc >> 38n) & 0x3ffffffn)),
-		z: Number(BigInt.asIntN(26, (acc >> 12n) & 0x3ffffffn)),
-		y: Number(BigInt.asIntN(12, (acc >> 0n) & 0xfffn)),
+		x: (Number(packed >> 38n) << 6) >> 6,
+		z: (Number((packed >> 12n) & 0x3ffffffn) << 6) >> 6,
+		y: (Number(packed & 0xfffn) << 20) >> 20,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
+export function size_of_bytes(value: Ty): number {
 	return 8;
 }
 

@@ -19,43 +19,33 @@ export type Ty = {
 	checksum: pds$u8.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.message, output);
-	pds$i64be.serialize_bytes(_0.timestamp, output);
-	pds$i64be.serialize_bytes(_0.salt, output);
-	pds$buffer$sized_option.serialize_bytes(_0.signature, output);
-	pds$varint.serialize_bytes(_0.offset, output);
-	pds$buffer$sized.check_count(_0.acknowledged, 3);
-	pds$buffer$sized.serialize_bytes(_0.acknowledged, output);
-	pds$u8.serialize_bytes(_0.checksum, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.message, output);
+	pds$i64be.serialize_bytes(value.timestamp, output);
+	pds$i64be.serialize_bytes(value.salt, output);
+	pds$buffer$sized_option.serialize_bytes(value.signature, output);
+	pds$varint.serialize_bytes(value.offset, output);
+	pds$buffer$sized.check_count(value.acknowledged, 3);
+	pds$buffer$sized.serialize_bytes(value.acknowledged, output);
+	pds$u8.serialize_bytes(value.checksum, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_message = pds$pstring_varint.deserialize_bytes(input);
-	const f_timestamp = pds$i64be.deserialize_bytes(input);
-	const f_salt = pds$i64be.deserialize_bytes(input);
-	const f_signature = pds$buffer$sized_option.deserialize_bytes(input);
-	const f_offset = pds$varint.deserialize_bytes(input);
-	const f_acknowledged = pds$buffer$sized.deserialize_bytes(input, 3);
-	const f_checksum = pds$u8.deserialize_bytes(input);
-	return {
-		message: f_message,
-		timestamp: f_timestamp,
-		salt: f_salt,
-		signature: f_signature,
-		offset: f_offset,
-		acknowledged: f_acknowledged,
-		checksum: f_checksum,
-	};
+	const message = pds$pstring_varint.deserialize_bytes(input);
+	const timestamp = pds$i64be.deserialize_bytes(input);
+	const salt = pds$i64be.deserialize_bytes(input);
+	const signature = pds$buffer$sized_option.deserialize_bytes(input);
+	const offset = pds$varint.deserialize_bytes(input);
+	const acknowledged = pds$buffer$sized.deserialize_bytes(input, 3);
+	const checksum = pds$u8.deserialize_bytes(input);
+	return { message, timestamp, salt, signature, offset, acknowledged, checksum };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.message) +
-		pds$i64be.size_of_bytes(_0.timestamp) + pds$i64be.size_of_bytes(_0.salt) +
-		pds$buffer$sized_option.size_of_bytes(_0.signature) +
-		pds$varint.size_of_bytes(_0.offset) +
-		pds$buffer$sized.size_of_bytes(_0.acknowledged) +
-		pds$u8.size_of_bytes(_0.checksum);
+export function size_of_bytes(value: Ty): number {
+	return 17 + pds$pstring_varint.size_of_bytes(value.message) +
+		pds$buffer$sized_option.size_of_bytes(value.signature) +
+		pds$varint.size_of_bytes(value.offset) +
+		pds$buffer$sized.size_of_bytes(value.acknowledged);
 }
 
 export {

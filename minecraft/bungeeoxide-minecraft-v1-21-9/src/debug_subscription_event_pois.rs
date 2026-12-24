@@ -9,30 +9,30 @@ pub struct DebugSubscriptionEventPois {
 	pub free_ticket_count: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(10);
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.pos, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.poi_type, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.free_ticket_count, output)?;
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.pos, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.poi_type, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.free_ticket_count, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_pos = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_poiType = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_freeTicketCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let pos = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let poi_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let free_ticket_count = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		pos: f_pos,
-		poi_type: f_poiType,
-		free_ticket_count: f_freeTicketCount,
+		pos,
+		poi_type,
+		free_ticket_count,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.pos)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.poi_type)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.free_ticket_count)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.poi_type)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.free_ticket_count)
 }
 
 pub use self::{

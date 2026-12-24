@@ -11,27 +11,21 @@ export type Ty = {
 	minRelativeSpeed: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.maxDurationTicks, output);
-	pds$f32be.serialize_bytes(_0.minSpeed, output);
-	pds$f32be.serialize_bytes(_0.minRelativeSpeed, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.maxDurationTicks, output);
+	pds$f32be.serialize_bytes(value.minSpeed, output);
+	pds$f32be.serialize_bytes(value.minRelativeSpeed, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_maxDurationTicks = pds$varint.deserialize_bytes(input);
-	const f_minSpeed = pds$f32be.deserialize_bytes(input);
-	const f_minRelativeSpeed = pds$f32be.deserialize_bytes(input);
-	return {
-		maxDurationTicks: f_maxDurationTicks,
-		minSpeed: f_minSpeed,
-		minRelativeSpeed: f_minRelativeSpeed,
-	};
+	const maxDurationTicks = pds$varint.deserialize_bytes(input);
+	const minSpeed = pds$f32be.deserialize_bytes(input);
+	const minRelativeSpeed = pds$f32be.deserialize_bytes(input);
+	return { maxDurationTicks, minSpeed, minRelativeSpeed };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.maxDurationTicks) +
-		pds$f32be.size_of_bytes(_0.minSpeed) +
-		pds$f32be.size_of_bytes(_0.minRelativeSpeed);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$varint.size_of_bytes(value.maxDurationTicks);
 }
 
 export {

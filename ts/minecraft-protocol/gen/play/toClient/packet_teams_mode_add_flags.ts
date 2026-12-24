@@ -10,31 +10,27 @@ export type Ty = {
 	see_friendly_invisible: pds$bool.Ty;
 };
 
-function pack(_0: Ty): bigint {
-	let acc = 0n;
-	if (_0.friendly_fire) {
-		acc |= 0x1n;
+export function serialize_bytes(value: Ty, output: Output): void {
+	let acc = 0;
+	if (value.friendly_fire) {
+		acc |= 1;
 	}
-	if (_0.see_friendly_invisible) {
-		acc |= 0x2n;
+	if (value.see_friendly_invisible) {
+		acc |= 2;
 	}
-	return acc;
-}
-
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$u8.serialize_bytes(Number(pack(_0)), output);
+	pds$u8.serialize_bytes(acc, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const acc = BigInt(pds$u8.deserialize_bytes(input));
+	const raw = pds$u8.deserialize_bytes(input);
 	return {
-		friendly_fire: (acc & 0x1n) !== 0n,
-		see_friendly_invisible: (acc & 0x2n) !== 0n,
+		friendly_fire: (raw & 0x1) !== 0,
+		see_friendly_invisible: (raw & 0x2) !== 0,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$u8.size_of_bytes(Number(pack(_0)));
+export function size_of_bytes(value: Ty): number {
+	return 1;
 }
 
 export {

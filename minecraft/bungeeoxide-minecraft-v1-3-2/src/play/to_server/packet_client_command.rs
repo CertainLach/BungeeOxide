@@ -9,54 +9,43 @@ pub enum PacketClientCommand {
 	Default(::bungeeoxide_minecraft_root::I8),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::InitialSpawn => "initial_spawn",
 		Ty::PerformRespawn => "perform_respawn",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I8 {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::I8 {
+	match value {
 		Ty::InitialSpawn => 0_i8,
 		Ty::PerformRespawn => 1_i8,
 		Ty::Default(__t) => *__t,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::InitialSpawn => Ok(()),
-		Ty::PerformRespawn => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::InitialSpawn => ::bungeeoxide_minecraft_root::i8::serialize_bytes(&0, output)?,
+		Ty::PerformRespawn => ::bungeeoxide_minecraft_root::i8::serialize_bytes(&1, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::i8::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)? {
-		0_i8 => Ok(Ty::InitialSpawn),
-		1_i8 => Ok(Ty::PerformRespawn),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::InitialSpawn,
+		1 => Ty::PerformRespawn,
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::InitialSpawn | Ty::PerformRespawn | Ty::Default(_) => 1,
-	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::InitialSpawn => 0,
-			Ty::PerformRespawn => 0,
-			Ty::Default(_) => 0,
-		}
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	1
 }
 
 pub use self::{

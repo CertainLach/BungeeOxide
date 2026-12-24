@@ -9,34 +9,41 @@ pub struct PacketUseItem {
 	pub rotation: ::bungeeoxide_minecraft_v1_21_1::Vec2f,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(10, || estimate_bytes(_0));
-	super::packet_use_item_hand::serialize_bytes(&_0.hand, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.sequence, output)?;
-	::bungeeoxide_minecraft_v1_21_1::vec2f::serialize_bytes(&_0.rotation, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(value));
+	super::packet_use_item_hand::serialize_bytes(&value.hand, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.sequence, output)?;
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.rotation.x);
+		fixed.be(value.rotation.y);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_hand = super::packet_use_item_hand::deserialize_bytes(input)?;
-	let f_sequence = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_rotation = ::bungeeoxide_minecraft_v1_21_1::vec2f::deserialize_bytes(input)?;
+	let hand = super::packet_use_item_hand::deserialize_bytes(input)?;
+	let sequence = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let rotation = ::bungeeoxide_minecraft_v1_21_1::Vec2f {
+		x: fixed.be(),
+		y: fixed.be(),
+	};
 	Ok(Ty {
-		hand: f_hand,
-		sequence: f_sequence,
-		rotation: f_rotation,
+		hand,
+		sequence,
+		rotation,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	9 + super::packet_use_item_hand::estimate_bytes(&_0.hand)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	9 + super::packet_use_item_hand::estimate_bytes(&value.hand)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::packet_use_item_hand::size_of_bytes(&_0.hand)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.sequence)
-		+ ::bungeeoxide_minecraft_v1_21_1::vec2f::size_of_bytes(&_0.rotation)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ super::packet_use_item_hand::size_of_bytes(&value.hand)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.sequence)
 }
 
 pub use self::{

@@ -23,8 +23,8 @@ pub enum DebugSubscriptionUpdate<'i> {
 	Default(::bungeeoxide_minecraft_root::Varint, ::bungeeoxide_minecraft_root::VoidOption),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::DedicatedServerTickTime => "DedicatedServerTickTime",
 		Ty::Bees(_) => "Bees",
 		Ty::VillageSections(_) => "VillageSections",
@@ -45,8 +45,8 @@ pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
 	}
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::DedicatedServerTickTime => 0_i32,
 		Ty::Bees(_) => 1_i32,
 		Ty::VillageSections(_) => 10_i32,
@@ -67,8 +67,8 @@ pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::DebugSubscriptionUpdate) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::DebugSubscriptionUpdate) -> Ty<'i> {
+	match value {
 		super::super::DebugSubscriptionUpdate::DedicatedServerTickTime => {
 			Ty::DedicatedServerTickTime
 		}
@@ -124,8 +124,8 @@ pub fn view<'i>(_0: &'i super::super::DebugSubscriptionUpdate) -> Ty<'i> {
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::DebugSubscriptionUpdate) -> Ty<'i> {
-	match _0 {
+pub fn into_view<'i>(value: &'i mut super::super::DebugSubscriptionUpdate) -> Ty<'i> {
+	match value {
 		super::super::DebugSubscriptionUpdate::DedicatedServerTickTime => Ty::DedicatedServerTickTime,
 		super::super::DebugSubscriptionUpdate::Bees(__v) => Ty::Bees(::core::mem::take(__v)),
 		super::super::DebugSubscriptionUpdate::VillageSections(__v) => {
@@ -175,203 +175,198 @@ pub fn into_view<'i>(_0: &'i mut super::super::DebugSubscriptionUpdate) -> Ty<'i
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::DedicatedServerTickTime => Ok(()),
-		Ty::Bees(__v) => {
-			super::super::debug_subscription_update_bees_value_option::serialize_bytes(__v, output)
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::DedicatedServerTickTime => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::Bees(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			super::super::debug_subscription_update_bees_value_option::serialize_bytes(v, output)?;
 		}
-		Ty::VillageSections(__v) => {
-			::bungeeoxide_minecraft_root::void_option::serialize_bytes(__v, output)
+		Ty::VillageSections(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&10, output)?;
+			::bungeeoxide_minecraft_root::void_option::serialize_bytes(v, output)?;
 		}
-		Ty::Raids(__v) => {
-			::bungeeoxide_minecraft_v1_14::position_array_inline_varint_option::serialize_bytes(__v, output)
+		Ty::Raids(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&11, output)?;
+			::bungeeoxide_minecraft_v1_14::position_array_inline_varint_option::serialize_bytes(v, output)?;
 		}
-		Ty::Structures(__v) => {
-			::bungeeoxide_minecraft_v1_21_9::debug_structure_info_array_inline_varint_option::serialize_bytes(__v, output)
+		Ty::Structures(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&12, output)?;
+			::bungeeoxide_minecraft_v1_21_9::debug_structure_info_array_inline_varint_option::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::GameEventListeners(__v) => {
-			::bungeeoxide_minecraft_root::varint_option::serialize_bytes(__v, output)
+		Ty::GameEventListeners(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&13, output)?;
+			::bungeeoxide_minecraft_root::varint_option::serialize_bytes(v, output)?;
 		}
-		Ty::NeighborUpdates(__v) => {
-			::bungeeoxide_minecraft_v1_14::position_option::serialize_bytes(__v, output)
+		Ty::NeighborUpdates(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&14, output)?;
+			::bungeeoxide_minecraft_v1_14::position_option::serialize_bytes(v, output)?;
 		}
-		Ty::GameEvents(__v) => {
-			super::super::debug_subscription_update_game_events_value_option::serialize_bytes(__v, output)
+		Ty::GameEvents(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&15, output)?;
+			super::super::debug_subscription_update_game_events_value_option::serialize_bytes(v, output)?;
 		}
-		Ty::Brains(__v) => {
-			super::debug_subscription_update_brains_value_option::serialize_bytes(__v, output)
+		Ty::Brains(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			super::debug_subscription_update_brains_value_option::serialize_bytes(v, output)?;
 		}
-		Ty::Breezes(__v) => {
-			super::super::debug_subscription_update_breezes_value_option::serialize_bytes(__v, output)
+		Ty::Breezes(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?;
+			super::super::debug_subscription_update_breezes_value_option::serialize_bytes(v, output)?;
 		}
-		Ty::GoalSelectors(__v) => {
-			super::debug_subscription_update_goal_selectors_value_value_array_inline_varint_option::serialize_bytes(__v, output)
+		Ty::GoalSelectors(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?;
+			super::debug_subscription_update_goal_selectors_value_value_array_inline_varint_option::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::EntityPaths(__v) => {
-			super::super::debug_subscription_update_entity_paths_value_option::serialize_bytes(__v, output)
+		Ty::EntityPaths(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?;
+			super::super::debug_subscription_update_entity_paths_value_option::serialize_bytes(v, output)?;
 		}
-		Ty::EntityBlockIntersections(__v) => {
-			::bungeeoxide_minecraft_root::varint_option::serialize_bytes(__v, output)
+		Ty::EntityBlockIntersections(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?;
+			::bungeeoxide_minecraft_root::varint_option::serialize_bytes(v, output)?;
 		}
-		Ty::BeeHives(__v) => {
-			super::super::debug_subscription_update_bee_hives_value_option::serialize_bytes(__v, output)
+		Ty::BeeHives(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?;
+			super::super::debug_subscription_update_bee_hives_value_option::serialize_bytes(v, output)?;
 		}
-		Ty::Pois(__v) => {
-			super::super::debug_subscription_update_pois_value_option::serialize_bytes(__v, output)
+		Ty::Pois(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?;
+			super::super::debug_subscription_update_pois_value_option::serialize_bytes(v, output)?;
 		}
-		Ty::RedstoneWireOrientations(__v) => {
-			::bungeeoxide_minecraft_root::varint_option::serialize_bytes(__v, output)
+		Ty::RedstoneWireOrientations(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?;
+			::bungeeoxide_minecraft_root::varint_option::serialize_bytes(v, output)?;
 		}
-		Ty::Default(_, __v) => {
-			::bungeeoxide_minecraft_root::void_option::serialize_bytes(__v, output)
+		Ty::Default(v, v_2) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+			::bungeeoxide_minecraft_root::void_option::serialize_bytes(v_2, output)?;
 		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::DedicatedServerTickTime),
-		1_i32 => {
-			Ok(Ty::Bees(super::super::debug_subscription_update_bees_value_option::deserialize_bytes(
-				input,
-			)?))
-		}
-		10_i32 => Ok(Ty::VillageSections(
-			::bungeeoxide_minecraft_root::void_option::deserialize_bytes(input)?,
-		)),
-		11_i32 => {
-			Ok(Ty::Raids(::bungeeoxide_minecraft_v1_14::position_array_inline_varint_option::deserialize_bytes(
-				input,
-			)?))
-		}
-		12_i32 => Ok(Ty::Structures(
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::DedicatedServerTickTime,
+		1 => Ty::Bees(super::super::debug_subscription_update_bees_value_option::deserialize_bytes(input)?),
+		10 => Ty::VillageSections(::bungeeoxide_minecraft_root::void_option::deserialize_bytes(input)?),
+		11 => Ty::Raids(
+			::bungeeoxide_minecraft_v1_14::position_array_inline_varint_option::deserialize_bytes(input)?,
+		),
+		12 => Ty::Structures(
 			::bungeeoxide_minecraft_v1_21_9::debug_structure_info_array_inline_varint_option::deserialize_bytes(
 				input,
 			)?,
-		)),
-		13_i32 => Ok(Ty::GameEventListeners(
-			::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?,
-		)),
-		14_i32 => Ok(Ty::NeighborUpdates(
-			::bungeeoxide_minecraft_v1_14::position_option::deserialize_bytes(input)?,
-		)),
-		15_i32 => Ok(Ty::GameEvents(
+		),
+		13 => Ty::GameEventListeners(::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?),
+		14 => Ty::NeighborUpdates(::bungeeoxide_minecraft_v1_14::position_option::deserialize_bytes(input)?),
+		15 => Ty::GameEvents(
 			super::super::debug_subscription_update_game_events_value_option::deserialize_bytes(input)?,
-		)),
-		2_i32 => {
-			Ok(Ty::Brains(super::debug_subscription_update_brains_value_option::deserialize_bytes(
-				input,
-			)?))
-		}
-		3_i32 => Ok(Ty::Breezes(
+		),
+		2 => Ty::Brains(super::debug_subscription_update_brains_value_option::deserialize_bytes(input)?),
+		3 => Ty::Breezes(
 			super::super::debug_subscription_update_breezes_value_option::deserialize_bytes(input)?,
-		)),
-		4_i32 => Ok(Ty::GoalSelectors(
+		),
+		4 => Ty::GoalSelectors(
 			super::debug_subscription_update_goal_selectors_value_value_array_inline_varint_option::deserialize_bytes(
 				input,
 			)?,
-		)),
-		5_i32 => Ok(Ty::EntityPaths(
+		),
+		5 => Ty::EntityPaths(
 			super::super::debug_subscription_update_entity_paths_value_option::deserialize_bytes(input)?,
-		)),
-		6_i32 => Ok(Ty::EntityBlockIntersections(
+		),
+		6 => Ty::EntityBlockIntersections(
 			::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?,
-		)),
-		7_i32 => Ok(Ty::BeeHives(
+		),
+		7 => Ty::BeeHives(
 			super::super::debug_subscription_update_bee_hives_value_option::deserialize_bytes(input)?,
-		)),
-		8_i32 => {
-			Ok(Ty::Pois(super::super::debug_subscription_update_pois_value_option::deserialize_bytes(
-				input,
-			)?))
-		}
-		9_i32 => Ok(Ty::RedstoneWireOrientations(
+		),
+		8 => Ty::Pois(super::super::debug_subscription_update_pois_value_option::deserialize_bytes(input)?),
+		9 => Ty::RedstoneWireOrientations(
 			::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?,
-		)),
-		__tagv => Ok(Ty::Default(
-			__tagv,
+		),
+		_ => Ty::Default(
+			tag,
 			::bungeeoxide_minecraft_root::void_option::deserialize_bytes(input)?,
-		)),
-	}
+		),
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::Bees(__v) => 2 + __v.iter().map(|v| super::super::debug_subscription_update_bees_value::estimate_bytes(v)).sum::<usize>(),
-		Ty::VillageSections(__v) => 2 + __v.iter().map(|v| 0).sum::<usize>(),
-		Ty::Raids(__v) => 2 + __v.iter().map(|v| 1 + v.len() * 8).sum::<usize>(),
-		Ty::Structures(__v) => 2 + __v.iter().map(|v| 1 + v.len() * 17).sum::<usize>(),
-		Ty::GameEventListeners(__v) => 2 + __v.iter().map(|v| 1).sum::<usize>(),
-		Ty::NeighborUpdates(__v) => 2 + __v.iter().map(|v| 8).sum::<usize>(),
-		Ty::GameEvents(__v) => 2 + __v.iter().map(|v| 25).sum::<usize>(),
-		Ty::Brains(__v) => 2 + __v.iter().map(|v| super::debug_subscription_update_brains_value::estimate_bytes(v)).sum::<usize>(),
-		Ty::Breezes(__v) => 2 + __v.iter().map(|v| super::super::debug_subscription_update_breezes_value::estimate_bytes(v)).sum::<usize>(),
-		Ty::GoalSelectors(__v) => 2 + __v.iter().map(|v| 1 + v.len() * 3).sum::<usize>(),
-		Ty::EntityPaths(__v) => 2 + __v.iter().map(|v| super::super::debug_subscription_update_entity_paths_value::estimate_bytes(v)).sum::<usize>(),
-		Ty::EntityBlockIntersections(__v) => 2 + __v.iter().map(|v| 1).sum::<usize>(),
-		Ty::BeeHives(__v) => 2 + __v.iter().map(|v| 4).sum::<usize>(),
-		Ty::Pois(__v) => 2 + __v.iter().map(|v| 10).sum::<usize>(),
-		Ty::RedstoneWireOrientations(__v) => 2 + __v.iter().map(|v| 1).sum::<usize>(),
-		Ty::Default(_, __v) => 2 + __v.iter().map(|v| 0).sum::<usize>(),
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
 		Ty::DedicatedServerTickTime => 1,
+		Ty::Bees(v) => 2 + v.iter().map(|v| super::super::debug_subscription_update_bees_value::estimate_bytes(v)).sum::<usize>(),
+		Ty::VillageSections(v) => 2 + v.iter().map(|v| 0).sum::<usize>(),
+		Ty::Raids(v) => 2 + v.iter().map(|v| 1 + v.len() * 8).sum::<usize>(),
+		Ty::Structures(v) => 2 + v.iter().map(|v| 1 + v.len() * 17).sum::<usize>(),
+		Ty::GameEventListeners(v) => 2 + v.iter().map(|v| 1).sum::<usize>(),
+		Ty::NeighborUpdates(v) => 2 + v.iter().map(|v| 8).sum::<usize>(),
+		Ty::GameEvents(v) => 2 + v.iter().map(|v| 25).sum::<usize>(),
+		Ty::Brains(v) => 2 + v.iter().map(|v| super::debug_subscription_update_brains_value::estimate_bytes(v)).sum::<usize>(),
+		Ty::Breezes(v) => 2 + v.iter().map(|v| super::super::debug_subscription_update_breezes_value::estimate_bytes(v)).sum::<usize>(),
+		Ty::GoalSelectors(v) => 2 + v.iter().map(|v| 1 + v.len() * 3).sum::<usize>(),
+		Ty::EntityPaths(v) => 2 + v.iter().map(|v| super::super::debug_subscription_update_entity_paths_value::estimate_bytes(v)).sum::<usize>(),
+		Ty::EntityBlockIntersections(v) => 2 + v.iter().map(|v| 1).sum::<usize>(),
+		Ty::BeeHives(v) => 2 + v.iter().map(|v| 4).sum::<usize>(),
+		Ty::Pois(v) => 2 + v.iter().map(|v| 10).sum::<usize>(),
+		Ty::RedstoneWireOrientations(v) => 2 + v.iter().map(|v| 1).sum::<usize>(),
+		Ty::Default(v, v_2) => 2 + v_2.iter().map(|v| 0).sum::<usize>(),
 	}
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::DedicatedServerTickTime => 0,
-			Ty::Bees(__v) => {
-				super::super::debug_subscription_update_bees_value_option::size_of_bytes(__v)
-			}
-			Ty::VillageSections(__v) => {
-				::bungeeoxide_minecraft_root::void_option::size_of_bytes(__v)
-			}
-			Ty::Raids(__v) => {
-				::bungeeoxide_minecraft_v1_14::position_array_inline_varint_option::size_of_bytes(__v)
-			}
-			Ty::Structures(__v) => {
-				::bungeeoxide_minecraft_v1_21_9::debug_structure_info_array_inline_varint_option::size_of_bytes(__v)
-			}
-			Ty::GameEventListeners(__v) => {
-				::bungeeoxide_minecraft_root::varint_option::size_of_bytes(__v)
-			}
-			Ty::NeighborUpdates(__v) => {
-				::bungeeoxide_minecraft_v1_14::position_option::size_of_bytes(__v)
-			}
-			Ty::GameEvents(__v) => {
-				super::super::debug_subscription_update_game_events_value_option::size_of_bytes(__v)
-			}
-			Ty::Brains(__v) => {
-				super::debug_subscription_update_brains_value_option::size_of_bytes(__v)
-			}
-			Ty::Breezes(__v) => {
-				super::super::debug_subscription_update_breezes_value_option::size_of_bytes(__v)
-			}
-			Ty::GoalSelectors(__v) => {
-				super::debug_subscription_update_goal_selectors_value_value_array_inline_varint_option::size_of_bytes(__v)
-			}
-			Ty::EntityPaths(__v) => {
-				super::super::debug_subscription_update_entity_paths_value_option::size_of_bytes(__v)
-			}
-			Ty::EntityBlockIntersections(__v) => {
-				::bungeeoxide_minecraft_root::varint_option::size_of_bytes(__v)
-			}
-			Ty::BeeHives(__v) => {
-				super::super::debug_subscription_update_bee_hives_value_option::size_of_bytes(__v)
-			}
-			Ty::Pois(__v) => {
-				super::super::debug_subscription_update_pois_value_option::size_of_bytes(__v)
-			}
-			Ty::RedstoneWireOrientations(__v) => {
-				::bungeeoxide_minecraft_root::varint_option::size_of_bytes(__v)
-			}
-			Ty::Default(_, __v) => ::bungeeoxide_minecraft_root::void_option::size_of_bytes(__v),
-		}
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::DedicatedServerTickTime => 1,
+		Ty::Bees(v) => 1 + super::super::debug_subscription_update_bees_value_option::size_of_bytes(v),
+		Ty::VillageSections(_) => 2,
+		Ty::Raids(v) => 1 + ::bungeeoxide_minecraft_v1_14::position_array_inline_varint_option::size_of_bytes(v),
+		Ty::Structures(v) => 1
+			+ ::bungeeoxide_minecraft_v1_21_9::debug_structure_info_array_inline_varint_option::size_of_bytes(
+				v,
+			)
+		,
+		Ty::GameEventListeners(v) => 1 + ::bungeeoxide_minecraft_root::varint_option::size_of_bytes(v),
+		Ty::NeighborUpdates(v) => 1 + ::bungeeoxide_minecraft_v1_14::position_option::size_of_bytes(v),
+		Ty::GameEvents(v) => 1 + super::super::debug_subscription_update_game_events_value_option::size_of_bytes(v),
+		Ty::Brains(v) => 1 + super::debug_subscription_update_brains_value_option::size_of_bytes(v),
+		Ty::Breezes(v) => 1 + super::super::debug_subscription_update_breezes_value_option::size_of_bytes(v),
+		Ty::GoalSelectors(v) => 1
+			+ super::debug_subscription_update_goal_selectors_value_value_array_inline_varint_option::size_of_bytes(
+				v,
+			)
+		,
+		Ty::EntityPaths(v) => 1 + super::super::debug_subscription_update_entity_paths_value_option::size_of_bytes(v),
+		Ty::EntityBlockIntersections(v) => 1 + ::bungeeoxide_minecraft_root::varint_option::size_of_bytes(v),
+		Ty::BeeHives(v) => 1 + super::super::debug_subscription_update_bee_hives_value_option::size_of_bytes(v),
+		Ty::Pois(v) => 1 + super::super::debug_subscription_update_pois_value_option::size_of_bytes(v),
+		Ty::RedstoneWireOrientations(v) => 1 + ::bungeeoxide_minecraft_root::varint_option::size_of_bytes(v),
+		Ty::Default(v, _) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+	}
 }
 
 pub use self::{

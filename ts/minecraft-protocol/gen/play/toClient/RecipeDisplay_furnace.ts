@@ -15,39 +15,31 @@ export type Ty = {
 	experience: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.ingredient, output);
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.fuel, output);
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.result, output);
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.craftingStation, output);
-	pds$varint.serialize_bytes(_0.duration, output);
-	pds$f32be.serialize_bytes(_0.experience, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.ingredient, output);
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.fuel, output);
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.result, output);
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.craftingStation, output);
+	pds$varint.serialize_bytes(value.duration, output);
+	pds$f32be.serialize_bytes(value.experience, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_ingredient = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	const f_fuel = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	const f_result = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	const f_craftingStation = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	const f_duration = pds$varint.deserialize_bytes(input);
-	const f_experience = pds$f32be.deserialize_bytes(input);
-	return {
-		ingredient: f_ingredient,
-		fuel: f_fuel,
-		result: f_result,
-		craftingStation: f_craftingStation,
-		duration: f_duration,
-		experience: f_experience,
-	};
+	const ingredient = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	const fuel = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	const result = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	const craftingStation = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	const duration = pds$varint.deserialize_bytes(input);
+	const experience = pds$f32be.deserialize_bytes(input);
+	return { ingredient, fuel, result, craftingStation, duration, experience };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$SlotDisplay.size_of_bytes(_0.ingredient) +
-		pds$play$toClient$SlotDisplay.size_of_bytes(_0.fuel) +
-		pds$play$toClient$SlotDisplay.size_of_bytes(_0.result) +
-		pds$play$toClient$SlotDisplay.size_of_bytes(_0.craftingStation) +
-		pds$varint.size_of_bytes(_0.duration) +
-		pds$f32be.size_of_bytes(_0.experience);
+export function size_of_bytes(value: Ty): number {
+	return 4 + pds$play$toClient$SlotDisplay.size_of_bytes(value.ingredient) +
+		pds$play$toClient$SlotDisplay.size_of_bytes(value.fuel) +
+		pds$play$toClient$SlotDisplay.size_of_bytes(value.result) +
+		pds$play$toClient$SlotDisplay.size_of_bytes(value.craftingStation) +
+		pds$varint.size_of_bytes(value.duration);
 }
 
 export {

@@ -8,31 +8,31 @@ pub struct PacketChatSuggestions {
 	pub entries: Vec<String>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.action, output)?;
-	::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(&_0.entries, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.action, output)?;
+	::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(
+		&value.entries,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_action = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_entries =
+	let action = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let entries =
 		::bungeeoxide_minecraft_v1_7::string_array_inline_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		action: f_action,
-		entries: f_entries,
-	})
+	Ok(Ty { action, entries })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.entries.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.entries.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.action)
-		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&_0.entries)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.action)
+		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&value.entries)
 }
 
 pub use self::{

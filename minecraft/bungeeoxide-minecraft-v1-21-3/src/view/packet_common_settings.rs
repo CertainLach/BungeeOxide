@@ -15,32 +15,36 @@ pub struct PacketCommonSettings<'i> {
 	pub particle_status: super::super::PacketCommonSettingsParticleStatus,
 }
 
-pub fn view<'i>(_0: &'i super::super::PacketCommonSettings) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::PacketCommonSettings) -> Ty<'i> {
 	Ty {
-		locale: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.locale),
-		view_distance: ::core::clone::Clone::clone(&_0.view_distance),
-		chat_flags: ::core::clone::Clone::clone(&_0.chat_flags),
-		chat_colors: ::core::clone::Clone::clone(&_0.chat_colors),
-		skin_parts: ::core::clone::Clone::clone(&_0.skin_parts),
-		main_hand: ::core::clone::Clone::clone(&_0.main_hand),
-		enable_text_filtering: ::core::clone::Clone::clone(&_0.enable_text_filtering),
-		enable_server_listing: ::core::clone::Clone::clone(&_0.enable_server_listing),
-		particle_status: ::core::clone::Clone::clone(&_0.particle_status),
+		locale: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.locale),
+		view_distance: ::core::clone::Clone::clone(&value.view_distance),
+		chat_flags: ::core::clone::Clone::clone(&value.chat_flags),
+		chat_colors: ::core::clone::Clone::clone(&value.chat_colors),
+		skin_parts: ::core::clone::Clone::clone(&value.skin_parts),
+		main_hand: ::core::clone::Clone::clone(&value.main_hand),
+		enable_text_filtering: ::core::clone::Clone::clone(&value.enable_text_filtering),
+		enable_server_listing: ::core::clone::Clone::clone(&value.enable_server_listing),
+		particle_status: ::core::clone::Clone::clone(&value.particle_status),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(9, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.locale, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.view_distance, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.chat_flags, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.chat_colors, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.skin_parts, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.main_hand, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.enable_text_filtering, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.enable_server_listing, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.locale, output)?;
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.view_distance, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.chat_flags, output)?;
+	output.fixed::<2>(|fixed| {
+		fixed.bool(value.chat_colors);
+		fixed.be(value.skin_parts);
+	});
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.main_hand, output)?;
+	output.fixed::<2>(|fixed| {
+		fixed.bool(value.enable_text_filtering);
+		fixed.bool(value.enable_server_listing);
+	});
 	super::super::packet_common_settings_particle_status::serialize_bytes(
-		&_0.particle_status,
+		&value.particle_status,
 		output,
 	)?;
 	Ok(())
@@ -48,43 +52,41 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(9)?;
-	let f_locale = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_viewDistance = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_chatFlags = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_chatColors = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_skinParts = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_mainHand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_enableTextFiltering = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_enableServerListing = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_particleStatus =
+	let locale = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let view_distance = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let chat_flags = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let chat_colors = fixed.bool();
+	let skin_parts = fixed.be::<u8>();
+	let main_hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let enable_text_filtering = fixed.bool();
+	let enable_server_listing = fixed.bool();
+	let particle_status =
 		super::super::packet_common_settings_particle_status::deserialize_bytes(input)?;
 	Ok(Ty {
-		locale: f_locale,
-		view_distance: f_viewDistance,
-		chat_flags: f_chatFlags,
-		chat_colors: f_chatColors,
-		skin_parts: f_skinParts,
-		main_hand: f_mainHand,
-		enable_text_filtering: f_enableTextFiltering,
-		enable_server_listing: f_enableServerListing,
-		particle_status: f_particleStatus,
+		locale,
+		view_distance,
+		chat_flags,
+		chat_colors,
+		skin_parts,
+		main_hand,
+		enable_text_filtering,
+		enable_server_listing,
+		particle_status,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	8 + _0.locale.len() + super::super::packet_common_settings_particle_status::estimate_bytes(&_0.particle_status)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	8 + value.locale.len() + super::super::packet_common_settings_particle_status::estimate_bytes(&value.particle_status)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.locale)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.view_distance)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.chat_flags)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.chat_colors)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.skin_parts)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.main_hand)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.enable_text_filtering)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.enable_server_listing)
-		+ super::super::packet_common_settings_particle_status::size_of_bytes(&_0.particle_status)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	5
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.locale)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.chat_flags)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.main_hand)
+		+ super::super::packet_common_settings_particle_status::size_of_bytes(&value.particle_status)
 }
 
 pub use self::{

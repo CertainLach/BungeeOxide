@@ -8,30 +8,27 @@ pub struct PacketLoginPluginResponse {
 	pub data: Option<::bungeeoxide_minecraft_root::RestBuffer>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.message_id, output)?;
-	::bungeeoxide_minecraft_root::rest_buffer_option::serialize_bytes(&_0.data, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.message_id, output)?;
+	::bungeeoxide_minecraft_root::rest_buffer_option::serialize_bytes(&value.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_messageId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_data = ::bungeeoxide_minecraft_root::rest_buffer_option::deserialize_bytes(input)?;
-	Ok(Ty {
-		message_id: f_messageId,
-		data: f_data,
-	})
+	let message_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let data = ::bungeeoxide_minecraft_root::rest_buffer_option::deserialize_bytes(input)?;
+	Ok(Ty { message_id, data })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.data.iter().map(|v| v.len()).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.data.iter().map(|v| v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.message_id)
-		+ ::bungeeoxide_minecraft_root::rest_buffer_option::size_of_bytes(&_0.data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.message_id)
+		+ ::bungeeoxide_minecraft_root::rest_buffer_option::size_of_bytes(&value.data)
 }
 
 pub use self::{

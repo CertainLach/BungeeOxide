@@ -8,30 +8,27 @@ pub struct SlotComponentAttackAnimation {
 	pub duration: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::slot_component_attack_animation_type::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.duration, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::slot_component_attack_animation_type::serialize_bytes(&value.r#type, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.duration, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_type = super::slot_component_attack_animation_type::deserialize_bytes(input)?;
-	let f_duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		r#type: f_type,
-		duration: f_duration,
-	})
+	let r#type = super::slot_component_attack_animation_type::deserialize_bytes(input)?;
+	let duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(Ty { r#type, duration })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::slot_component_attack_animation_type::estimate_bytes(&_0.r#type)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::slot_component_attack_animation_type::estimate_bytes(&value.r#type)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::slot_component_attack_animation_type::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.duration)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::slot_component_attack_animation_type::size_of_bytes(&value.r#type)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.duration)
 }
 
 pub use self::{

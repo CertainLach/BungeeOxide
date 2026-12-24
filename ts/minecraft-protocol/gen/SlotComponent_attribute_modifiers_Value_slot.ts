@@ -18,8 +18,8 @@ export type Ty =
 	| { kind: "body" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "any":
 			return 0;
 		case "main_hand":
@@ -43,104 +43,107 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "body":
 			return 9;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "any":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "main_hand":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "saddle":
-			return;
+			pds$varint.serialize_bytes(10, output);
+			break;
 		case "off_hand":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "hand":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "feet":
-			return;
+			pds$varint.serialize_bytes(4, output);
+			break;
 		case "legs":
-			return;
+			pds$varint.serialize_bytes(5, output);
+			break;
 		case "chest":
-			return;
+			pds$varint.serialize_bytes(6, output);
+			break;
 		case "head":
-			return;
+			pds$varint.serialize_bytes(7, output);
+			break;
 		case "armor":
-			return;
+			pds$varint.serialize_bytes(8, output);
+			break;
 		case "body":
-			return;
+			pds$varint.serialize_bytes(9, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "any" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "any" };
+		case 1:
+			return { kind: "main_hand" };
+		case 10:
+			return { kind: "saddle" };
+		case 2:
+			return { kind: "off_hand" };
+		case 3:
+			return { kind: "hand" };
+		case 4:
+			return { kind: "feet" };
+		case 5:
+			return { kind: "legs" };
+		case 6:
+			return { kind: "chest" };
+		case 7:
+			return { kind: "head" };
+		case 8:
+			return { kind: "armor" };
+		case 9:
+			return { kind: "body" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "main_hand" };
-	}
-	if (__tag === 10) {
-		return { kind: "saddle" };
-	}
-	if (__tag === 2) {
-		return { kind: "off_hand" };
-	}
-	if (__tag === 3) {
-		return { kind: "hand" };
-	}
-	if (__tag === 4) {
-		return { kind: "feet" };
-	}
-	if (__tag === 5) {
-		return { kind: "legs" };
-	}
-	if (__tag === 6) {
-		return { kind: "chest" };
-	}
-	if (__tag === 7) {
-		return { kind: "head" };
-	}
-	if (__tag === 8) {
-		return { kind: "armor" };
-	}
-	if (__tag === 9) {
-		return { kind: "body" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "any":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "main_hand":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "saddle":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "off_hand":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "hand":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "feet":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "legs":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "chest":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "head":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "armor":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "body":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

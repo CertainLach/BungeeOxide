@@ -8,31 +8,30 @@ pub struct SlotComponentFireworks {
 	pub explosions: Vec<super::ItemFireworkExplosion>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.flight_duration, output)?;
-	super::item_firework_explosion_array_inline_varint::serialize_bytes(&_0.explosions, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.flight_duration, output)?;
+	super::item_firework_explosion_array_inline_varint::serialize_bytes(&value.explosions, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_flightDuration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_explosions =
-		super::item_firework_explosion_array_inline_varint::deserialize_bytes(input)?;
+	let flight_duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let explosions = super::item_firework_explosion_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		flight_duration: f_flightDuration,
-		explosions: f_explosions,
+		flight_duration,
+		explosions,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.explosions.len() * 5
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.explosions.len() * 5
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.flight_duration)
-		+ super::item_firework_explosion_array_inline_varint::size_of_bytes(&_0.explosions)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.flight_duration)
+		+ super::item_firework_explosion_array_inline_varint::size_of_bytes(&value.explosions)
 }
 
 pub use self::{

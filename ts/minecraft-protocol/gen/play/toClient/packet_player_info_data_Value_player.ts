@@ -9,9 +9,9 @@ export type Ty =
 	| { kind: "true"; value: pds$game_profile_name_prop.Ty }
 	| { kind: "default"; tag: pds$bool.Ty };
 
-export function assert_tag(_0: Ty, __tag: pds$bool.Ty): void {
+export function assert_tag(value: Ty, __tag: pds$bool.Ty): void {
 	let ok = true;
-	switch (_0.kind) {
+	switch (value.kind) {
 		case "true":
 			ok = __tag === true;
 			break;
@@ -21,31 +21,27 @@ export function assert_tag(_0: Ty, __tag: pds$bool.Ty): void {
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "true":
-			pds$game_profile_name_prop.serialize_bytes(_0.value, output);
-			return;
+			pds$game_profile_name_prop.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input, a_action_add_player: pds$bool.Ty): Ty {
-	const __tag = a_action_add_player;
-	if (__tag === true) {
-		return {
-			kind: "true",
-			value: pds$game_profile_name_prop.deserialize_bytes(input),
-		};
+	if (a_action_add_player) {
+		return { kind: "true", value: pds$game_profile_name_prop.deserialize_bytes(input) };
 	}
-	return { kind: "default", tag: __tag };
+	return { kind: "default", tag: a_action_add_player };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "true":
-			return pds$game_profile_name_prop.size_of_bytes(_0.value);
+			return pds$game_profile_name_prop.size_of_bytes(value.value);
 		case "default":
 			return 0;
 	}

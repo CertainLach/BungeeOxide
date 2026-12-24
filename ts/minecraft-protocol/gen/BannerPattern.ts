@@ -9,20 +9,20 @@ export type Ty = {
 	translationKey: string;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.assetId, output);
-	pds$pstring_varint.serialize_bytes(_0.translationKey, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.assetId, output);
+	pds$pstring_varint.serialize_bytes(value.translationKey, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_assetId = pds$pstring_varint.deserialize_bytes(input);
-	const f_translationKey = pds$pstring_varint.deserialize_bytes(input);
-	return { assetId: f_assetId, translationKey: f_translationKey };
+	const assetId = pds$pstring_varint.deserialize_bytes(input);
+	const translationKey = pds$pstring_varint.deserialize_bytes(input);
+	return { assetId, translationKey };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.assetId) +
-		pds$pstring_varint.size_of_bytes(_0.translationKey);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.assetId) +
+		pds$pstring_varint.size_of_bytes(value.translationKey);
 }
 
 export {

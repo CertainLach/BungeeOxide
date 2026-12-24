@@ -4,29 +4,33 @@ use crate::pds::{Error, Input, InvalidLength, InvalidUtf8, Output};
 
 pub type Ty<'i> = &'i str;
 
-pub fn view<'i>(_0: &'i super::super::PstringVarint) -> Ty<'i> {
-	_0.as_str()
+pub fn view<'i>(value: &'i super::super::PstringVarint) -> Ty<'i> {
+	value.as_str()
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
-	output.reserve(1 + _0.len());
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve(1 + value.len());
+	let bytes = value.as_bytes();
 	super::super::varint::serialize_bytes(
-		&_0.len().try_into().map_err(|_| super::super::LengthOverflow {})?,
+		&super::super::Varint::try_from(bytes.len()).map_err(|_| super::super::LengthOverflow {})?,
 		output,
 	)?;
-	output.write(_0.as_bytes());
+	output.write(bytes);
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult<Ty<'i>> {
-	let count: usize = super::super::varint::deserialize_bytes(input)?
-		.try_into()
+	let length = usize::try_from(super::super::varint::deserialize_bytes(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
-	std::str::from_utf8(input.u8_slice(count)?).map_err(|_| Error::from(InvalidUtf8 {}).into())
+	Ok(std::str::from_utf8(input.u8_slice(length)?).map_err(|_| Error::from(InvalidUtf8 {}))?)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::super::varint::size_of_bytes(&_0.len().try_into().unwrap_or_default()) + _0.len()
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	let bytes = value.as_bytes();
+	super::super::varint::size_of_bytes(
+		&super::super::Varint::try_from(bytes.len()).unwrap_or_default(),
+	)
+		+ bytes.len()
 }
 
 pub use self::{

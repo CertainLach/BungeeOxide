@@ -12,16 +12,16 @@ pub enum PacketPlayerInfoDataValuePlayer {
 	Default(::bungeeoxide_minecraft_root::Bool),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::True(_) => "true",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::Bool) {
+pub fn debug_assert_tag(value: &Ty, __tag: &::bungeeoxide_minecraft_root::Bool) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::True(_) => *__tag == true,
 			Ty::Default(_) => true,
 		},
@@ -29,33 +29,34 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::Bool) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::True(__v) => super::super::super::game_profile::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::True(v) => {
+			output.reserve(2);
+			super::super::super::game_profile::serialize_bytes(v, output)?;
+		}
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.action_add_player;
-	match *__tag {
-		true => {
-			Ok(Ty::True(Box::new(super::super::super::game_profile::deserialize_bytes(input)?)))
-		}
-		_ => Ok(Ty::Default(*__tag)),
-	}
+	Ok(match *args.action_add_player {
+		true => Ty::True(Box::new(super::super::super::game_profile::deserialize_bytes(input)?)),
+		_ => Ty::Default(*args.action_add_player),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::True(__v) => super::super::super::game_profile::estimate_bytes(__v),
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::True(v) => super::super::super::game_profile::estimate_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::True(__v) => super::super::super::game_profile::size_of_bytes(__v),
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::True(v) => super::super::super::game_profile::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

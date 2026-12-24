@@ -13,63 +13,63 @@ pub struct PacketDeclareRecipesValueDataMinecraftCraftingShaped {
 	pub show_notification: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(6, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.group, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.category, output)?;
-	::bungeeoxide_minecraft_v1_13::grid_size::serialize_bytes(&_0.grid_width, output)?;
-	::bungeeoxide_minecraft_v1_13::grid_size::serialize_bytes(&_0.grid_height, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.group, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.category, output)?;
+	::bungeeoxide_minecraft_v1_13::grid_size::serialize_bytes(&value.grid_width, output)?;
+	::bungeeoxide_minecraft_v1_13::grid_size::serialize_bytes(&value.grid_height, output)?;
 	super::super::super::ingredient_array_sized_array_sized::check_count(
-		&_0.ingredients,
-		&_0.grid_width,
+		&value.ingredients,
+		&value.grid_width,
 	)?;
 	super::super::super::ingredient_array_sized_array_sized::serialize_bytes(
-		&_0.ingredients,
+		&value.ingredients,
 		output,
 	)?;
-	super::super::super::slot::serialize_guarded_bytes(&_0.result, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.show_notification, output)?;
+	super::super::super::slot::serialize_guarded_bytes(&value.result, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.show_notification, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
-	let f_group = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_category = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_gridWidth = ::bungeeoxide_minecraft_v1_13::grid_size::deserialize_bytes(input)?;
-	let f_gridHeight = ::bungeeoxide_minecraft_v1_13::grid_size::deserialize_bytes(input)?;
-	let f_ingredients = super::super::super::ingredient_array_sized_array_sized::deserialize_bytes(
+	let group = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let category = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let grid_width = ::bungeeoxide_minecraft_v1_13::grid_size::deserialize_bytes(input)?;
+	let grid_height = ::bungeeoxide_minecraft_v1_13::grid_size::deserialize_bytes(input)?;
+	let ingredients = super::super::super::ingredient_array_sized_array_sized::deserialize_bytes(
 		input,
 		super::super::super::ingredient_array_sized_array_sized::Args {
-			count: &f_gridWidth,
-			grid_height: &f_gridHeight,
+			count: &grid_width,
+			grid_height: &grid_height,
 		},
 	)?;
-	let f_result = super::super::super::slot::deserialize_guarded_bytes(input)?;
-	let f_showNotification = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let result = super::super::super::slot::deserialize_guarded_bytes(input)?;
+	let show_notification = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		group: f_group,
-		category: f_category,
-		grid_width: f_gridWidth,
-		grid_height: f_gridHeight,
-		ingredients: f_ingredients,
-		result: f_result,
-		show_notification: f_showNotification,
+		group,
+		category,
+		grid_width,
+		grid_height,
+		ingredients,
+		result,
+		show_notification,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.group.len() + super::super::super::slot::estimate_bytes(&_0.result)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.group.len() + super::super::super::slot::estimate_bytes(&value.result)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.group)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.category)
-		+ ::bungeeoxide_minecraft_v1_13::grid_size::size_of_bytes(&_0.grid_width)
-		+ ::bungeeoxide_minecraft_v1_13::grid_size::size_of_bytes(&_0.grid_height)
-		+ super::super::super::ingredient_array_sized_array_sized::size_of_bytes(&_0.ingredients)
-		+ super::super::super::slot::size_of_bytes(&_0.result)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.show_notification)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.group)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.category)
+		+ ::bungeeoxide_minecraft_v1_13::grid_size::size_of_bytes(&value.grid_width)
+		+ ::bungeeoxide_minecraft_v1_13::grid_size::size_of_bytes(&value.grid_height)
+		+ super::super::super::ingredient_array_sized_array_sized::size_of_bytes(&value.ingredients)
+		+ super::super::super::slot::size_of_bytes(&value.result)
 }
 
 pub use self::{

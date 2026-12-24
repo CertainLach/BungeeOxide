@@ -8,18 +8,18 @@ pub struct PacketAdvancementsProgressMappingValue<'i> {
 	pub value: super::PacketAdvancementsProgressMappingValueValueValueArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketAdvancementsProgressMappingValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketAdvancementsProgressMappingValue) -> Ty<'i> {
 	Ty {
-		key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.key),
-		value: super::packet_advancements_progress_mapping_value_value_value_array_inline_varint::view(&_0.value),
+		key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.key),
+		value: super::packet_advancements_progress_mapping_value_value_value_array_inline_varint::view(&value.value),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.key, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.key, output)?;
 	super::packet_advancements_progress_mapping_value_value_value_array_inline_varint::serialize_bytes(
-		&_0.value,
+		&value.value,
 		output,
 	)?;
 	Ok(())
@@ -27,24 +27,22 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_key = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_value = super::packet_advancements_progress_mapping_value_value_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	Ok(Ty {
-		key: f_key,
-		value: f_value,
-	})
+	let key = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let value =
+		super::packet_advancements_progress_mapping_value_value_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	Ok(Ty { key, value })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.key.len() + _0.value.len() * 2
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.key.len() + value.value.len() * 2
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.key)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.key)
 		+ super::packet_advancements_progress_mapping_value_value_value_array_inline_varint::size_of_bytes(
-			&_0.value,
+			&value.value,
 		)
 }
 

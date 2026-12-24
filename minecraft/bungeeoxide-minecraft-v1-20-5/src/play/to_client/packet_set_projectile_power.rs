@@ -8,26 +8,31 @@ pub struct PacketSetProjectilePower {
 	pub power: ::bungeeoxide_minecraft_v1_19_4::Vec3f64,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(25);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.id, output)?;
-	::bungeeoxide_minecraft_v1_19_4::vec3f64::serialize_bytes(&_0.power, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.id, output)?;
+	output.fixed::<24>(|fixed| {
+		fixed.be(value.power.x);
+		fixed.be(value.power.y);
+		fixed.be(value.power.z);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(25)?;
-	let f_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_power = ::bungeeoxide_minecraft_v1_19_4::vec3f64::deserialize_bytes(input)?;
-	Ok(Ty {
-		id: f_id,
-		power: f_power,
-	})
+	let id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<24>()?;
+	let power = ::bungeeoxide_minecraft_v1_19_4::Vec3f64 {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
+	Ok(Ty { id, power })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.id)
-		+ ::bungeeoxide_minecraft_v1_19_4::vec3f64::size_of_bytes(&_0.power)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	24 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.id)
 }
 
 pub use self::{

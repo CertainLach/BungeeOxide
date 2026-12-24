@@ -16,8 +16,8 @@ pub enum PacketPlayerInfoDataValueAnon {
 	Default(super::PacketPlayerInfoAction),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::AddPlayer(_) => "add_player",
 		Ty::RemovePlayer => "remove_player",
 		Ty::UpdateDisplayName(_) => "update_display_name",
@@ -27,9 +27,9 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &super::PacketPlayerInfoAction) {
+pub fn debug_assert_tag(value: &Ty, __tag: &super::PacketPlayerInfoAction) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::AddPlayer(_) => *__tag == super::PacketPlayerInfoAction::AddPlayer,
 			Ty::RemovePlayer => *__tag == super::PacketPlayerInfoAction::RemovePlayer,
 			Ty::UpdateDisplayName(_) => *__tag == super::PacketPlayerInfoAction::UpdateDisplayName,
@@ -41,65 +41,57 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &super::PacketPlayerInfoAction) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::AddPlayer(__v) => {
-			super::packet_player_info_data_value_anon_add_player::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::AddPlayer(v) => {
+			output.reserve(5);
+			super::packet_player_info_data_value_anon_add_player::serialize_bytes(v, output)?;
 		}
-		Ty::RemovePlayer => Ok(()),
-		Ty::UpdateDisplayName(__v) => {
-			::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(__v, output)
-		}
-		Ty::UpdateGameMode(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
-		}
-		Ty::UpdateLatency(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
-		}
-		Ty::Default(_) => Ok(()),
+		Ty::RemovePlayer => {}
+		Ty::UpdateDisplayName(v) => ::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(v, output)?,
+		Ty::UpdateGameMode(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
+		Ty::UpdateLatency(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.action;
-	match __tag {
-		super::PacketPlayerInfoAction::AddPlayer => Ok(Ty::AddPlayer(
+	Ok(if args.action == &super::PacketPlayerInfoAction::AddPlayer {
+		Ty::AddPlayer(
 			Box::new(super::packet_player_info_data_value_anon_add_player::deserialize_bytes(input)?),
-		)),
-		super::PacketPlayerInfoAction::RemovePlayer => Ok(Ty::RemovePlayer),
-		super::PacketPlayerInfoAction::UpdateDisplayName => Ok(Ty::UpdateDisplayName(
-			::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?,
-		)),
-		super::PacketPlayerInfoAction::UpdateGameMode => Ok(Ty::UpdateGameMode(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		super::PacketPlayerInfoAction::UpdateLatency => Ok(Ty::UpdateLatency(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		_ => Ok(Ty::Default(__tag.clone())),
-	}
+		)
+	} else if args.action == &super::PacketPlayerInfoAction::RemovePlayer {
+		Ty::RemovePlayer
+	} else if args.action == &super::PacketPlayerInfoAction::UpdateDisplayName {
+		Ty::UpdateDisplayName(::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?)
+	} else if args.action == &super::PacketPlayerInfoAction::UpdateGameMode {
+		Ty::UpdateGameMode(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)
+	} else if args.action == &super::PacketPlayerInfoAction::UpdateLatency {
+		Ty::UpdateLatency(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)
+	} else {
+		Ty::Default(args.action.clone())
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::AddPlayer(__v) => super::packet_player_info_data_value_anon_add_player::estimate_bytes(__v),
-		Ty::UpdateDisplayName(__v) => 1 + __v.iter().map(|v| 1 + v.len()).sum::<usize>(),
-		Ty::RemovePlayer | Ty::Default(_) => 0,
-		Ty::UpdateGameMode(_) | Ty::UpdateLatency(_) => 1,
-	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::AddPlayer(__v) => {
-			super::packet_player_info_data_value_anon_add_player::size_of_bytes(__v)
-		}
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::AddPlayer(v) => super::packet_player_info_data_value_anon_add_player::estimate_bytes(v),
 		Ty::RemovePlayer => 0,
-		Ty::UpdateDisplayName(__v) => {
-			::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(__v)
-		}
-		Ty::UpdateGameMode(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-		Ty::UpdateLatency(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+		Ty::UpdateDisplayName(v) => 1 + v.iter().map(|v| 1 + v.len()).sum::<usize>(),
+		Ty::UpdateGameMode(_) => 1,
+		Ty::UpdateLatency(_) => 1,
+		Ty::Default(_) => 0,
+	}
+}
+
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::AddPlayer(v) => super::packet_player_info_data_value_anon_add_player::size_of_bytes(v),
+		Ty::RemovePlayer => 0,
+		Ty::UpdateDisplayName(v) => ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(v),
+		Ty::UpdateGameMode(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::UpdateLatency(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

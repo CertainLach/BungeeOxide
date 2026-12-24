@@ -9,35 +9,34 @@ pub struct ChatType {
 	pub style: ::bungeeoxide_minecraft_root::AnonymousNbt,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.translation_key, output)?;
-	super::chat_type_parameter_type_array_inline_varint::serialize_bytes(&_0.parameters, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.style, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.translation_key, output)?;
+	super::chat_type_parameter_type_array_inline_varint::serialize_bytes(&value.parameters, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.style, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_translationKey = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_parameters =
-		super::chat_type_parameter_type_array_inline_varint::deserialize_bytes(input)?;
-	let f_style = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let translation_key = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let parameters = super::chat_type_parameter_type_array_inline_varint::deserialize_bytes(input)?;
+	let style = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		translation_key: f_translationKey,
-		parameters: f_parameters,
-		style: f_style,
+		translation_key,
+		parameters,
+		style,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.translation_key.len() + _0.parameters.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.translation_key.len() + value.parameters.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.translation_key)
-		+ super::chat_type_parameter_type_array_inline_varint::size_of_bytes(&_0.parameters)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.style)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.translation_key)
+		+ super::chat_type_parameter_type_array_inline_varint::size_of_bytes(&value.parameters)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.style)
 }
 
 pub use self::{

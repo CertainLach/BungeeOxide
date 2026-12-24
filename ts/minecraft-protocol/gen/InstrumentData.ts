@@ -13,31 +13,24 @@ export type Ty = {
 	description: pds$anonymousNbt.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$ItemSoundHolder.serialize_bytes(_0.soundEvent, output);
-	pds$f32be.serialize_bytes(_0.useDuration, output);
-	pds$f32be.serialize_bytes(_0.range, output);
-	pds$anonymousNbt.serialize_bytes(_0.description, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$ItemSoundHolder.serialize_bytes(value.soundEvent, output);
+	pds$f32be.serialize_bytes(value.useDuration, output);
+	pds$f32be.serialize_bytes(value.range, output);
+	pds$anonymousNbt.serialize_bytes(value.description, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_soundEvent = pds$ItemSoundHolder.deserialize_bytes(input);
-	const f_useDuration = pds$f32be.deserialize_bytes(input);
-	const f_range = pds$f32be.deserialize_bytes(input);
-	const f_description = pds$anonymousNbt.deserialize_bytes(input);
-	return {
-		soundEvent: f_soundEvent,
-		useDuration: f_useDuration,
-		range: f_range,
-		description: f_description,
-	};
+	const soundEvent = pds$ItemSoundHolder.deserialize_bytes(input);
+	const useDuration = pds$f32be.deserialize_bytes(input);
+	const range = pds$f32be.deserialize_bytes(input);
+	const description = pds$anonymousNbt.deserialize_bytes(input);
+	return { soundEvent, useDuration, range, description };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$ItemSoundHolder.size_of_bytes(_0.soundEvent) +
-		pds$f32be.size_of_bytes(_0.useDuration) +
-		pds$f32be.size_of_bytes(_0.range) +
-		pds$anonymousNbt.size_of_bytes(_0.description);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$ItemSoundHolder.size_of_bytes(value.soundEvent) +
+		pds$anonymousNbt.size_of_bytes(value.description);
 }
 
 export {

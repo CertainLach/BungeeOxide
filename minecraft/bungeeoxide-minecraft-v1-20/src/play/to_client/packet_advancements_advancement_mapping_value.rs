@@ -8,31 +8,31 @@ pub struct PacketAdvancementsAdvancementMappingValue {
 	pub value: super::PacketAdvancementsAdvancementMappingValueValue,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(6, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.key, output)?;
-	super::packet_advancements_advancement_mapping_value_value::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.key, output)?;
+	super::packet_advancements_advancement_mapping_value_value::serialize_bytes(
+		&value.value,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
-	let f_key = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_value =
+	let key = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let value =
 		super::packet_advancements_advancement_mapping_value_value::deserialize_bytes(input)?;
-	Ok(Ty {
-		key: f_key,
-		value: f_value,
-	})
+	Ok(Ty { key, value })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + _0.key.len() + super::packet_advancements_advancement_mapping_value_value::estimate_bytes(&_0.value)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + value.key.len() + super::packet_advancements_advancement_mapping_value_value::estimate_bytes(&value.value)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.key)
-		+ super::packet_advancements_advancement_mapping_value_value::size_of_bytes(&_0.value)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.key)
+		+ super::packet_advancements_advancement_mapping_value_value::size_of_bytes(&value.value)
 }
 
 pub use self::{

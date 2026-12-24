@@ -8,30 +8,27 @@ pub struct PacketTabComplete {
 	pub block: Option<super::super::super::Position>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.text, output)?;
-	super::super::super::position_option::serialize_bytes(&_0.block, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.text, output)?;
+	super::super::super::position_option::serialize_bytes(&value.block, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_text = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_block = super::super::super::position_option::deserialize_bytes(input)?;
-	Ok(Ty {
-		text: f_text,
-		block: f_block,
-	})
+	let text = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let block = super::super::super::position_option::deserialize_bytes(input)?;
+	Ok(Ty { text, block })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.text.len() + _0.block.iter().map(|v| 8).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.text.len() + value.block.iter().map(|v| 8).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.text)
-		+ super::super::super::position_option::size_of_bytes(&_0.block)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.text)
+		+ super::super::super::position_option::size_of_bytes(&value.block)
 }
 
 pub use self::{

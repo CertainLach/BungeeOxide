@@ -8,25 +8,25 @@ pub struct CommandNodeExtraNodeDataV2PropertiesMinecraftPattern<'i> {
 	pub error_message: ::bungeeoxide_minecraft_root::view::AnonymousNbtOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::CommandNodeExtraNodeDataV2PropertiesMinecraftPattern) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::CommandNodeExtraNodeDataV2PropertiesMinecraftPattern) -> Ty<'i> {
 	Ty {
-		pattern: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.pattern),
-		error_message: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&_0.error_message),
+		pattern: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.pattern),
+		error_message: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&value.error_message),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::CommandNodeExtraNodeDataV2PropertiesMinecraftPattern) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::CommandNodeExtraNodeDataV2PropertiesMinecraftPattern) -> Ty<'i> {
 	Ty {
-		pattern: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.pattern),
-		error_message: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut _0.error_message),
+		pattern: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.pattern),
+		error_message: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut value.error_message),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.pattern, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.pattern, output)?;
 	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(
-		&_0.error_message,
+		&value.error_message,
 		output,
 	)?;
 	Ok(())
@@ -34,22 +34,22 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_pattern = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_errorMessage =
+	let pattern = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let error_message =
 		::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		pattern: f_pattern,
-		error_message: f_errorMessage,
+		pattern,
+		error_message,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.pattern.len() + _0.error_message.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.pattern.len() + value.error_message.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.pattern)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&_0.error_message)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.pattern)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&value.error_message)
 }
 
 pub use self::{

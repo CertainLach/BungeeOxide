@@ -8,30 +8,30 @@ pub struct PacketChatCommandArgumentSignaturesValue {
 	pub signature: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.argument_name, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.signature, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.argument_name, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.signature, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_argumentName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_signature = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	let argument_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let signature = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		argument_name: f_argumentName,
-		signature: f_signature,
+		argument_name,
+		signature,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.argument_name.len() + _0.signature.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.argument_name.len() + value.signature.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.argument_name)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.signature)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.argument_name)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.signature)
 }
 
 pub use self::{

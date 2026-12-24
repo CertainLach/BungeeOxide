@@ -21,53 +21,51 @@ export type Ty = {
 	particleStatus: pds$packet_common_settings_particleStatus.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.locale, output);
-	pds$i8.serialize_bytes(_0.viewDistance, output);
-	pds$varint.serialize_bytes(_0.chatFlags, output);
-	pds$bool.serialize_bytes(_0.chatColors, output);
-	pds$u8.serialize_bytes(_0.skinParts, output);
-	pds$varint.serialize_bytes(_0.mainHand, output);
-	pds$bool.serialize_bytes(_0.enableTextFiltering, output);
-	pds$bool.serialize_bytes(_0.enableServerListing, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.locale, output);
+	pds$i8.serialize_bytes(value.viewDistance, output);
+	pds$varint.serialize_bytes(value.chatFlags, output);
+	pds$bool.serialize_bytes(value.chatColors, output);
+	pds$u8.serialize_bytes(value.skinParts, output);
+	pds$varint.serialize_bytes(value.mainHand, output);
+	pds$bool.serialize_bytes(value.enableTextFiltering, output);
+	pds$bool.serialize_bytes(value.enableServerListing, output);
 	pds$packet_common_settings_particleStatus.serialize_bytes(
-		_0.particleStatus,
+		value.particleStatus,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_locale = pds$pstring_varint.deserialize_bytes(input);
-	const f_viewDistance = pds$i8.deserialize_bytes(input);
-	const f_chatFlags = pds$varint.deserialize_bytes(input);
-	const f_chatColors = pds$bool.deserialize_bytes(input);
-	const f_skinParts = pds$u8.deserialize_bytes(input);
-	const f_mainHand = pds$varint.deserialize_bytes(input);
-	const f_enableTextFiltering = pds$bool.deserialize_bytes(input);
-	const f_enableServerListing = pds$bool.deserialize_bytes(input);
-	const f_particleStatus = pds$packet_common_settings_particleStatus.deserialize_bytes(input);
+	const locale = pds$pstring_varint.deserialize_bytes(input);
+	const viewDistance = pds$i8.deserialize_bytes(input);
+	const chatFlags = pds$varint.deserialize_bytes(input);
+	const chatColors = pds$bool.deserialize_bytes(input);
+	const skinParts = pds$u8.deserialize_bytes(input);
+	const mainHand = pds$varint.deserialize_bytes(input);
+	const enableTextFiltering = pds$bool.deserialize_bytes(input);
+	const enableServerListing = pds$bool.deserialize_bytes(input);
+	const particleStatus = pds$packet_common_settings_particleStatus.deserialize_bytes(input);
 	return {
-		locale: f_locale,
-		viewDistance: f_viewDistance,
-		chatFlags: f_chatFlags,
-		chatColors: f_chatColors,
-		skinParts: f_skinParts,
-		mainHand: f_mainHand,
-		enableTextFiltering: f_enableTextFiltering,
-		enableServerListing: f_enableServerListing,
-		particleStatus: f_particleStatus,
+		locale,
+		viewDistance,
+		chatFlags,
+		chatColors,
+		skinParts,
+		mainHand,
+		enableTextFiltering,
+		enableServerListing,
+		particleStatus,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.locale) +
-		pds$i8.size_of_bytes(_0.viewDistance) +
-		pds$varint.size_of_bytes(_0.chatFlags) +
-		pds$bool.size_of_bytes(_0.chatColors) + pds$u8.size_of_bytes(_0.skinParts) +
-		pds$varint.size_of_bytes(_0.mainHand) +
-		pds$bool.size_of_bytes(_0.enableTextFiltering) +
-		pds$bool.size_of_bytes(_0.enableServerListing) +
-		pds$packet_common_settings_particleStatus.size_of_bytes(_0.particleStatus);
+export function size_of_bytes(value: Ty): number {
+	return 5 + pds$pstring_varint.size_of_bytes(value.locale) +
+		pds$varint.size_of_bytes(value.chatFlags) +
+		pds$varint.size_of_bytes(value.mainHand) +
+		pds$packet_common_settings_particleStatus.size_of_bytes(
+			value.particleStatus,
+		);
 }
 
 export {

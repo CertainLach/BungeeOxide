@@ -10,34 +10,32 @@ pub struct PacketAbilities {
 	pub instant_build: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(4);
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.invulnerable, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.flying, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.can_fly, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.instant_build, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<4>(|fixed| {
+		fixed.bool(value.invulnerable);
+		fixed.bool(value.flying);
+		fixed.bool(value.can_fly);
+		fixed.bool(value.instant_build);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(4)?;
-	let f_invulnerable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_flying = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_canFly = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_instantBuild = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<4>()?;
+	let invulnerable = fixed.bool();
+	let flying = fixed.bool();
+	let can_fly = fixed.bool();
+	let instant_build = fixed.bool();
 	Ok(Ty {
-		invulnerable: f_invulnerable,
-		flying: f_flying,
-		can_fly: f_canFly,
-		instant_build: f_instantBuild,
+		invulnerable,
+		flying,
+		can_fly,
+		instant_build,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.invulnerable)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.flying)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.can_fly)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.instant_build)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	4
 }
 
 pub use self::{

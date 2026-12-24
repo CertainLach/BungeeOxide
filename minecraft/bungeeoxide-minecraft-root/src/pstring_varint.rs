@@ -4,25 +4,27 @@ use crate::pds::{Error, Input, InvalidLength, InvalidUtf8, Output};
 
 pub type Ty = String;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
-	output.reserve(1 + _0.len());
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	output.reserve(1 + value.len());
+	let bytes = value.as_bytes();
 	super::varint::serialize_bytes(
-		&_0.len().try_into().map_err(|_| super::LengthOverflow {})?,
+		&super::Varint::try_from(bytes.len()).map_err(|_| super::LengthOverflow {})?,
 		output,
 	)?;
-	output.write(_0.as_bytes());
+	output.write(bytes);
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
-	let count: usize = super::varint::deserialize_bytes(input)?
-		.try_into()
+	let length = usize::try_from(super::varint::deserialize_bytes(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
-	String::from_utf8(input.u8_slice(count)?.to_vec()).map_err(|_| Error::from(InvalidUtf8 {}).into())
+	Ok(String::from_utf8(input.u8_slice(length)?.to_vec()).map_err(|_| Error::from(InvalidUtf8 {}))?)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::varint::size_of_bytes(&_0.len().try_into().unwrap_or_default()) + _0.len()
+pub fn size_of_bytes(value: &Ty) -> usize {
+	let bytes = value.as_bytes();
+	super::varint::size_of_bytes(&super::Varint::try_from(bytes.len()).unwrap_or_default())
+		+ bytes.len()
 }
 
 pub use self::{

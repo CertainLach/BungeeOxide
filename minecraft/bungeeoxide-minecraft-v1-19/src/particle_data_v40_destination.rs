@@ -13,17 +13,17 @@ pub enum ParticleDataV40Destination {
 	Default(String),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::MinecraftBlock(_) => "minecraft_block",
 		Ty::MinecraftEntity(_) => "minecraft_entity",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
+pub fn debug_assert_tag(value: &Ty, __tag: &String) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::MinecraftBlock(_) => *__tag == "minecraft:block",
 			Ty::MinecraftEntity(_) => *__tag == "minecraft:entity",
 			Ty::Default(_) => true,
@@ -32,45 +32,43 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::MinecraftBlock(__v) => {
-			::bungeeoxide_minecraft_v1_14::position::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::MinecraftBlock(v) => {
+			output.reserve(8);
+			::bungeeoxide_minecraft_v1_14::position::serialize_bytes(v, output)?;
 		}
-		Ty::MinecraftEntity(__v) => {
-			super::particle_data_v40_destination_minecraft_entity::serialize_bytes(__v, output)
+		Ty::MinecraftEntity(v) => {
+			output.reserve(5);
+			super::particle_data_v40_destination_minecraft_entity::serialize_bytes(v, output)?;
 		}
-		Ty::Default(_) => Ok(()),
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.position_type;
-	match __tag.as_str() {
-		"minecraft:block" => Ok(Ty::MinecraftBlock(
-			::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?,
-		)),
-		"minecraft:entity" => Ok(Ty::MinecraftEntity(
+	Ok(match args.position_type.as_str() {
+		"minecraft:block" => Ty::MinecraftBlock(::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?),
+		"minecraft:entity" => Ty::MinecraftEntity(
 			super::particle_data_v40_destination_minecraft_entity::deserialize_bytes(input)?,
-		)),
-		_ => Ok(Ty::Default(__tag.clone())),
-	}
+		),
+		_ => Ty::Default(args.position_type.clone()),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Default(_) => 0,
-		Ty::MinecraftEntity(_) => 5,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::MinecraftBlock(_) => 8,
+		Ty::MinecraftEntity(_) => 5,
+		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::MinecraftBlock(__v) => ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(__v),
-		Ty::MinecraftEntity(__v) => {
-			super::particle_data_v40_destination_minecraft_entity::size_of_bytes(__v)
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::MinecraftBlock(_) => 8,
+		Ty::MinecraftEntity(v) => super::particle_data_v40_destination_minecraft_entity::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

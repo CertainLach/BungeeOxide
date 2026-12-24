@@ -17,8 +17,8 @@ export type Ty =
 	| { kind: "announcements" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "bug_report":
 			return 0;
 		case "community_guidelines":
@@ -40,97 +40,100 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "announcements":
 			return 9;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "bug_report":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "community_guidelines":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "support":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "status":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "feedback":
-			return;
+			pds$varint.serialize_bytes(4, output);
+			break;
 		case "community":
-			return;
+			pds$varint.serialize_bytes(5, output);
+			break;
 		case "website":
-			return;
+			pds$varint.serialize_bytes(6, output);
+			break;
 		case "forums":
-			return;
+			pds$varint.serialize_bytes(7, output);
+			break;
 		case "news":
-			return;
+			pds$varint.serialize_bytes(8, output);
+			break;
 		case "announcements":
-			return;
+			pds$varint.serialize_bytes(9, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "bug_report" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "bug_report" };
+		case 1:
+			return { kind: "community_guidelines" };
+		case 2:
+			return { kind: "support" };
+		case 3:
+			return { kind: "status" };
+		case 4:
+			return { kind: "feedback" };
+		case 5:
+			return { kind: "community" };
+		case 6:
+			return { kind: "website" };
+		case 7:
+			return { kind: "forums" };
+		case 8:
+			return { kind: "news" };
+		case 9:
+			return { kind: "announcements" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "community_guidelines" };
-	}
-	if (__tag === 2) {
-		return { kind: "support" };
-	}
-	if (__tag === 3) {
-		return { kind: "status" };
-	}
-	if (__tag === 4) {
-		return { kind: "feedback" };
-	}
-	if (__tag === 5) {
-		return { kind: "community" };
-	}
-	if (__tag === 6) {
-		return { kind: "website" };
-	}
-	if (__tag === 7) {
-		return { kind: "forums" };
-	}
-	if (__tag === 8) {
-		return { kind: "news" };
-	}
-	if (__tag === 9) {
-		return { kind: "announcements" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "bug_report":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "community_guidelines":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "support":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "status":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "feedback":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "community":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "website":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "forums":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "news":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "announcements":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

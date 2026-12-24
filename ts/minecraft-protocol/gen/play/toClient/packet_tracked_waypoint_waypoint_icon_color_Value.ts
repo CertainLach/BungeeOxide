@@ -10,22 +10,21 @@ export type Ty = {
 	blue: pds$u8.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$u8.serialize_bytes(_0.red, output);
-	pds$u8.serialize_bytes(_0.green, output);
-	pds$u8.serialize_bytes(_0.blue, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$u8.serialize_bytes(value.red, output);
+	pds$u8.serialize_bytes(value.green, output);
+	pds$u8.serialize_bytes(value.blue, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_red = pds$u8.deserialize_bytes(input);
-	const f_green = pds$u8.deserialize_bytes(input);
-	const f_blue = pds$u8.deserialize_bytes(input);
-	return { red: f_red, green: f_green, blue: f_blue };
+	const red = pds$u8.deserialize_bytes(input);
+	const green = pds$u8.deserialize_bytes(input);
+	const blue = pds$u8.deserialize_bytes(input);
+	return { red, green, blue };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$u8.size_of_bytes(_0.red) + pds$u8.size_of_bytes(_0.green) +
-		pds$u8.size_of_bytes(_0.blue);
+export function size_of_bytes(value: Ty): number {
+	return 3;
 }
 
 export {

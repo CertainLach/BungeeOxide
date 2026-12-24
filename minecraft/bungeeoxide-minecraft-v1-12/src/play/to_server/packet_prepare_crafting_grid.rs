@@ -10,16 +10,18 @@ pub struct PacketPrepareCraftingGrid {
 	pub prepare_entry: Vec<super::PacketPrepareCraftingGridPrepareEntryValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(7, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::u16be::serialize_bytes(&_0.action_number, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(value));
+	output.fixed::<3>(|fixed| {
+		fixed.be(value.window_id);
+		fixed.be(value.action_number);
+	});
 	super::packet_prepare_crafting_grid_return_entry_value_array_inline_u16be::serialize_bytes(
-		&_0.return_entry,
+		&value.return_entry,
 		output,
 	)?;
 	super::packet_prepare_crafting_grid_prepare_entry_value_array_inline_u16be::serialize_bytes(
-		&_0.prepare_entry,
+		&value.prepare_entry,
 		output,
 	)?;
 	Ok(())
@@ -27,34 +29,36 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(7)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_actionNumber = ::bungeeoxide_minecraft_root::u16be::deserialize_bytes(input)?;
-	let f_returnEntry = super::packet_prepare_crafting_grid_return_entry_value_array_inline_u16be::deserialize_bytes(
-		input,
-	)?;
-	let f_prepareEntry = super::packet_prepare_crafting_grid_prepare_entry_value_array_inline_u16be::deserialize_bytes(
-		input,
-	)?;
+	let mut fixed = input.fixed::<3>()?;
+	let window_id = fixed.be::<u8>();
+	let action_number = fixed.be::<u16>();
+	let return_entry =
+		super::packet_prepare_crafting_grid_return_entry_value_array_inline_u16be::deserialize_bytes(
+			input,
+		)?;
+	let prepare_entry =
+		super::packet_prepare_crafting_grid_prepare_entry_value_array_inline_u16be::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		window_id: f_windowId,
-		action_number: f_actionNumber,
-		return_entry: f_returnEntry,
-		prepare_entry: f_prepareEntry,
+		window_id,
+		action_number,
+		return_entry,
+		prepare_entry,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	7 + _0.return_entry.len() * 4 + _0.prepare_entry.len() * 4
+pub fn estimate_bytes(value: &Ty) -> usize {
+	7 + value.return_entry.len() * 4 + value.prepare_entry.len() * 4
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::u16be::size_of_bytes(&_0.action_number)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	3
 		+ super::packet_prepare_crafting_grid_return_entry_value_array_inline_u16be::size_of_bytes(
-			&_0.return_entry,
+			&value.return_entry,
 		)
 		+ super::packet_prepare_crafting_grid_prepare_entry_value_array_inline_u16be::size_of_bytes(
-			&_0.prepare_entry,
+			&value.prepare_entry,
 		)
 }
 

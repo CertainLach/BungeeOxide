@@ -9,40 +9,43 @@ pub struct Args<'a> {
 
 pub type Ty = Vec<Vec<Vec<super::Slot>>>;
 
-pub fn check_count(_0: &Ty, count: &::bungeeoxide_minecraft_root::Varint) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	if usize::try_from(*count).ok() != Some(_0.len()) {
+pub fn check_count(value: &Ty, count: &::bungeeoxide_minecraft_root::Varint) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	if usize::try_from(*count).ok() != Some(value.len()) {
 		return Err(::bungeeoxide_minecraft_root::LengthMismatch {}.into());
 	}
 	Ok(())
 }
 
-pub fn virtual_size(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	_0.len().try_into().unwrap_or_default()
+pub fn virtual_size(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	value.len().try_into().unwrap_or_default()
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	for e in _0.iter() {
-		super::ingredient_array_sized::serialize_bytes(e, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	for item in value.iter() {
+		super::ingredient_array_sized::serialize_bytes(item, output)?;
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let count: usize = (*args.count).try_into().map_err(|_| Error::from(InvalidLength {}))?;
-	input.list(count, 0, |input| super::ingredient_array_sized::deserialize_bytes(
-		input,
-		super::ingredient_array_sized::Args {
-			count: args.grid_height,
-		},
-	))
+	if (*args.count) < 0 {
+		return Err(Error::from(InvalidLength {}).into());
+	}
+	input.list(
+		usize::try_from(*args.count).map_err(|_| Error::from(InvalidLength {}))?,
+		0,
+		|input| super::ingredient_array_sized::deserialize_bytes(
+			input,
+			super::ingredient_array_sized::Args { count: args.grid_height },
+		),
+	)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	let mut n = 0;
-	for e in _0.iter() {
-		n += super::ingredient_array_sized::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes(value: &Ty) -> usize {
+	value
+		.iter()
+		.map(|item| super::ingredient_array_sized::size_of_bytes(item))
+		.sum::<usize>()
 }
 
 pub use self::{

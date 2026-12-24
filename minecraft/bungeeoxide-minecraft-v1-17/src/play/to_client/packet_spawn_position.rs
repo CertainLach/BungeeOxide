@@ -8,26 +8,24 @@ pub struct PacketSpawnPosition {
 	pub angle: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(12);
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.angle, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.try_fixed::<12, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		::bungeeoxide_minecraft_v1_14::position::serialize_fixed_bytes(&value.location, fixed)?;
+		fixed.be(value.angle);
+		Ok(())
+	})?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(12)?;
-	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_angle = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	Ok(Ty {
-		location: f_location,
-		angle: f_angle,
-	})
+	let mut fixed = input.fixed::<12>()?;
+	let location = ::bungeeoxide_minecraft_v1_14::position::deserialize_fixed_bytes(&mut fixed)?;
+	let angle = fixed.be::<f32>();
+	Ok(Ty { location, angle })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.angle)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	12
 }
 
 pub use self::{

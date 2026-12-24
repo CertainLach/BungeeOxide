@@ -11,26 +11,26 @@ export type Ty = {
 	entries: Array<pds$configuration$toClient$packet_registry_data_entries_Value.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.id, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.id, output);
 	pds$configuration$toClient$packet_registry_data_entries_Value_array_inline_varint.serialize_bytes(
-		_0.entries,
+		value.entries,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_id = pds$pstring_varint.deserialize_bytes(input);
-	const f_entries = pds$configuration$toClient$packet_registry_data_entries_Value_array_inline_varint.deserialize_bytes(
+	const id = pds$pstring_varint.deserialize_bytes(input);
+	const entries = pds$configuration$toClient$packet_registry_data_entries_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	return { id: f_id, entries: f_entries };
+	return { id, entries };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.id) +
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.id) +
 		pds$configuration$toClient$packet_registry_data_entries_Value_array_inline_varint.size_of_bytes(
-			_0.entries,
+			value.entries,
 		);
 }
 

@@ -8,64 +8,64 @@ pub enum EntityMetadataItemItemStack {
 	Default(super::EntityMetadataItemItemStackDefault),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::_1 => "_1",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I16be {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::I16be {
+	match value {
 		Ty::_1 => -1_i16,
-		Ty::Default(_0) => _0.item.id,
+		Ty::Default(value) => value.item.id,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	let __tag = &virtual_tag(_0);
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(__tag, output)?;
-	match _0 {
-		Ty::_1 => Ok(()),
-		Ty::Default(__v) => {
-			if *__tag == -1_i16 {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::_1 => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::i16be::serialize_bytes(&-1, output)?;
+		}
+		Ty::Default(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::i16be::serialize_bytes(&v.item.id, output)?;
+			if v.item.id == -1_i16 {
 				return Err(Error::from(TagMismatch {}).into());
 			}
-			super::entity_metadata_item_item_stack_default::serialize_bytes(__v, output)
+			super::entity_metadata_item_item_stack_default::serialize_bytes(v, output)?;
 		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let __tagv = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let __tag = &__tagv;
-	let b_tag = __tag;
-	match *__tag {
-		-1_i16 => Ok(Ty::_1),
-		_ => Ok(Ty::Default(
+	let tag = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	Ok(match tag {
+		-1 => Ty::_1,
+		_ => Ty::Default(
 			super::entity_metadata_item_item_stack_default::deserialize_bytes(
 				input,
-				super::entity_metadata_item_item_stack_default::Args { tag_0: b_tag },
+				super::entity_metadata_item_item_stack_default::Args { tag_0: &tag },
 			)?,
-		)),
-	}
+		),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::_1 => 2,
 		Ty::Default(_) => 5,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::_1 => 0,
-			Ty::Default(__v) => super::entity_metadata_item_item_stack_default::size_of_bytes(__v),
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::_1 => 2,
+		Ty::Default(_) => 5,
+	}
 }
 
 pub use self::{

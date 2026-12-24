@@ -8,40 +8,36 @@ pub struct SlotDisplayOnlyWithComponent<'i> {
 	pub component: super::super::super::super::SlotComponentType,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::SlotDisplayOnlyWithComponent) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::SlotDisplayOnlyWithComponent) -> Ty<'i> {
 	Ty {
-		source: super::slot_display::view(&_0.source),
-		component: ::core::clone::Clone::clone(&_0.component),
+		source: super::slot_display::view(&value.source),
+		component: ::core::clone::Clone::clone(&value.component),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::SlotDisplayOnlyWithComponent) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::SlotDisplayOnlyWithComponent) -> Ty<'i> {
 	Ty {
-		source: super::slot_display::into_view(&mut _0.source),
-		component: ::core::clone::Clone::clone(&mut _0.component),
+		source: super::slot_display::into_view(&mut value.source),
+		component: ::core::clone::Clone::clone(&mut value.component),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(2);
-	super::slot_display::serialize_guarded_bytes(&_0.source, output)?;
-	super::super::super::super::slot_component_type::serialize_bytes(&_0.component, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	super::slot_display::serialize_guarded_bytes(&value.source, output)?;
+	super::super::super::super::slot_component_type::serialize_bytes(&value.component, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(2)?;
-	let f_source = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_component = super::super::super::super::slot_component_type::deserialize_bytes(input)?;
-	Ok(Ty {
-		source: f_source,
-		component: f_component,
-	})
+	input.expect(1)?;
+	let source = super::slot_display::deserialize_guarded_bytes(input)?;
+	let component = super::super::super::super::slot_component_type::deserialize_bytes(input)?;
+	Ok(Ty { source, component })
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::slot_display::size_of_bytes(&_0.source)
-		+ super::super::super::super::slot_component_type::size_of_bytes(&_0.component)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::slot_display::size_of_bytes(&value.source)
+		+ super::super::super::super::slot_component_type::size_of_bytes(&value.component)
 }
 
 pub use self::{

@@ -8,11 +8,11 @@ pub struct PacketSetPassengers {
 	pub passengers: Vec<::bungeeoxide_minecraft_root::Varint>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
 	::bungeeoxide_minecraft_root::varint_array_inline_varint::serialize_bytes(
-		&_0.passengers,
+		&value.passengers,
 		output,
 	)?;
 	Ok(())
@@ -20,22 +20,22 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_passengers =
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let passengers =
 		::bungeeoxide_minecraft_root::varint_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		passengers: f_passengers,
+		entity_id,
+		passengers,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.passengers.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.passengers.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::varint_array_inline_varint::size_of_bytes(&_0.passengers)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ ::bungeeoxide_minecraft_root::varint_array_inline_varint::size_of_bytes(&value.passengers)
 }
 
 pub use self::{

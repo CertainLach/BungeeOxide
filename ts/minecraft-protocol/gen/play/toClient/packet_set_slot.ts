@@ -13,25 +13,25 @@ export type Ty = {
 	item: pds$Slot.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.windowId, output);
-	pds$varint.serialize_bytes(_0.stateId, output);
-	pds$i16be.serialize_bytes(_0.slot, output);
-	pds$Slot.serialize_bytes(_0.item, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.windowId, output);
+	pds$varint.serialize_bytes(value.stateId, output);
+	pds$i16be.serialize_bytes(value.slot, output);
+	pds$Slot.serialize_bytes(value.item, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_windowId = pds$varint.deserialize_bytes(input);
-	const f_stateId = pds$varint.deserialize_bytes(input);
-	const f_slot = pds$i16be.deserialize_bytes(input);
-	const f_item = pds$Slot.deserialize_bytes(input);
-	return { windowId: f_windowId, stateId: f_stateId, slot: f_slot, item: f_item };
+	const windowId = pds$varint.deserialize_bytes(input);
+	const stateId = pds$varint.deserialize_bytes(input);
+	const slot = pds$i16be.deserialize_bytes(input);
+	const item = pds$Slot.deserialize_bytes(input);
+	return { windowId, stateId, slot, item };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.windowId) +
-		pds$varint.size_of_bytes(_0.stateId) + pds$i16be.size_of_bytes(_0.slot) +
-		pds$Slot.size_of_bytes(_0.item);
+export function size_of_bytes(value: Ty): number {
+	return 2 + pds$varint.size_of_bytes(value.windowId) +
+		pds$varint.size_of_bytes(value.stateId) +
+		pds$Slot.size_of_bytes(value.item);
 }
 
 export {

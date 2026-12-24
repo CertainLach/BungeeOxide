@@ -10,34 +10,32 @@ pub struct PacketSteerVehicle {
 	pub unmount: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(10);
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.sideways, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.forward, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.jump, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.unmount, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<10>(|fixed| {
+		fixed.be(value.sideways);
+		fixed.be(value.forward);
+		fixed.bool(value.jump);
+		fixed.bool(value.unmount);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(10)?;
-	let f_sideways = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_forward = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_jump = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_unmount = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<10>()?;
+	let sideways = fixed.be::<f32>();
+	let forward = fixed.be::<f32>();
+	let jump = fixed.bool();
+	let unmount = fixed.bool();
 	Ok(Ty {
-		sideways: f_sideways,
-		forward: f_forward,
-		jump: f_jump,
-		unmount: f_unmount,
+		sideways,
+		forward,
+		jump,
+		unmount,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.sideways)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.forward)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.jump)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.unmount)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	10
 }
 
 pub use self::{

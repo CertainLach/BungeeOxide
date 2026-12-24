@@ -10,20 +10,19 @@ export type Ty = {
 	copyMetadata: pds$u8.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$play$toClient$SpawnInfo.serialize_bytes(_0.worldState, output);
-	pds$u8.serialize_bytes(_0.copyMetadata, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$play$toClient$SpawnInfo.serialize_bytes(value.worldState, output);
+	pds$u8.serialize_bytes(value.copyMetadata, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_worldState = pds$play$toClient$SpawnInfo.deserialize_bytes(input);
-	const f_copyMetadata = pds$u8.deserialize_bytes(input);
-	return { worldState: f_worldState, copyMetadata: f_copyMetadata };
+	const worldState = pds$play$toClient$SpawnInfo.deserialize_bytes(input);
+	const copyMetadata = pds$u8.deserialize_bytes(input);
+	return { worldState, copyMetadata };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$SpawnInfo.size_of_bytes(_0.worldState) +
-		pds$u8.size_of_bytes(_0.copyMetadata);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$play$toClient$SpawnInfo.size_of_bytes(value.worldState);
 }
 
 export {

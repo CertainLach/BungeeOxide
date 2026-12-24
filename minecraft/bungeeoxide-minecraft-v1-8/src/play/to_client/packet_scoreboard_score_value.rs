@@ -12,16 +12,16 @@ pub enum PacketScoreboardScoreValue {
 	Default(::bungeeoxide_minecraft_root::Varint, ::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::V1 => "v1",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::Varint) {
+pub fn debug_assert_tag(value: &Ty, __tag: &::bungeeoxide_minecraft_root::Varint) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::V1 => *__tag == 1_i32,
 			Ty::Default(..) => true,
 		},
@@ -29,42 +29,42 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::Varint) {
 	);
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::V1 => 1_i32,
 		Ty::Default(__t, _) => *__t,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::V1 => Ok(()),
-		Ty::Default(_, __v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V1 => {}
+		Ty::Default(_, v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.action;
-	match *__tag {
-		1_i32 => Ok(Ty::V1),
-		_ => Ok(Ty::Default(
-			*__tag,
+	Ok(match *args.action {
+		1 => Ty::V1,
+		_ => Ty::Default(
+			*args.action,
 			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-	}
+		),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::V1 => 0,
 		Ty::Default(_, _) => 1,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::V1 => 0,
-		Ty::Default(_, __v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+		Ty::Default(_, v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
 }
 

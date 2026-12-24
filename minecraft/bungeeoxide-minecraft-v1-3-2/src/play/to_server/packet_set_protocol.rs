@@ -10,38 +10,37 @@ pub struct PacketSetProtocol {
 	pub server_port: ::bungeeoxide_minecraft_root::I32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(9, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.protocol_version, output)?;
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.username, output)?;
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.server_host, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.server_port, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&value.protocol_version, output)?;
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.username, output)?;
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.server_host, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&value.server_port, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_protocolVersion = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_username = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_serverHost = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_serverPort = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let protocol_version = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	let username = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let server_host = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let server_port = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	Ok(Ty {
-		protocol_version: f_protocolVersion,
-		username: f_username,
-		server_host: f_serverHost,
-		server_port: f_serverPort,
+		protocol_version,
+		username,
+		server_host,
+		server_port,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	9 + _0.username.len() + _0.server_host.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	9 + value.username.len() + value.server_host.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.protocol_version)
-		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.username)
-		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.server_host)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.server_port)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	5
+		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.username)
+		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.server_host)
 }
 
 pub use self::{

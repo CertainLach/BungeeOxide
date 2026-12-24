@@ -4,14 +4,17 @@ use crate::pds::{Input, Output};
 
 pub type Ty<'i> = Option<super::RestBuffer<'i>>;
 
-pub fn view<'i>(_0: &'i super::super::RestBufferOption) -> Ty<'i> {
-	_0.as_ref().map(|v| super::rest_buffer::view(v))
+pub fn view<'i>(value: &'i super::super::RestBufferOption) -> Ty<'i> {
+	value.as_ref().map(|v| super::rest_buffer::view(v))
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
-	super::super::bool::serialize_bytes(&_0.is_some(), output)?;
-	if let Some(v) = _0 {
-		super::rest_buffer::serialize_bytes(v, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	match value {
+		Some(v) => {
+			super::super::bool::serialize_bytes(&true, output)?;
+			super::rest_buffer::serialize_bytes(v, output)?;
+		}
+		_ => super::super::bool::serialize_bytes(&false, output)?,
 	}
 	Ok(())
 }
@@ -24,12 +27,11 @@ pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult
 	})
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	let mut n = super::super::bool::size_of_bytes(&_0.is_some());
-	if let Some(v) = _0 {
-		n += super::rest_buffer::size_of_bytes(v);
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Some(v) => 1 + super::rest_buffer::size_of_bytes(v),
+		_ => 1,
 	}
-	n
 }
 
 pub use self::{

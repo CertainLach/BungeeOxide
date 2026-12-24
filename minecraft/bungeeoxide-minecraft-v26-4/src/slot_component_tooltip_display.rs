@@ -9,35 +9,39 @@ pub struct SlotComponentTooltipDisplay {
 	pub hidden_components: Vec<super::SlotComponentType>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.split_lines, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.hide_tooltip, output)?;
-	super::slot_component_type_array_inline_varint::serialize_bytes(&_0.hidden_components, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	output.fixed::<2>(|fixed| {
+		fixed.bool(value.split_lines);
+		fixed.bool(value.hide_tooltip);
+	});
+	super::slot_component_type_array_inline_varint::serialize_bytes(
+		&value.hidden_components,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_splitLines = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_hideTooltip = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_hiddenComponents =
+	let mut fixed = input.fixed::<2>()?;
+	let split_lines = fixed.bool();
+	let hide_tooltip = fixed.bool();
+	let hidden_components =
 		super::slot_component_type_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		split_lines: f_splitLines,
-		hide_tooltip: f_hideTooltip,
-		hidden_components: f_hiddenComponents,
+		split_lines,
+		hide_tooltip,
+		hidden_components,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.hidden_components.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.hidden_components.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.split_lines)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.hide_tooltip)
-		+ super::slot_component_type_array_inline_varint::size_of_bytes(&_0.hidden_components)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2 + super::slot_component_type_array_inline_varint::size_of_bytes(&value.hidden_components)
 }
 
 pub use self::{

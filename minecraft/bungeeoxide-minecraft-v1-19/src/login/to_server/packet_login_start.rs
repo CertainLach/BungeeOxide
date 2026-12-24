@@ -8,30 +8,30 @@ pub struct PacketLoginStart {
 	pub signature: Option<super::PacketLoginStartSignatureValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.username, output)?;
-	super::packet_login_start_signature_value_option::serialize_bytes(&_0.signature, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.username, output)?;
+	super::packet_login_start_signature_value_option::serialize_bytes(&value.signature, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_username = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_signature = super::packet_login_start_signature_value_option::deserialize_bytes(input)?;
+	let username = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let signature = super::packet_login_start_signature_value_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		username: f_username,
-		signature: f_signature,
+		username,
+		signature,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.username.len() + _0.signature.iter().map(|v| super::packet_login_start_signature_value::estimate_bytes(v)).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.username.len() + value.signature.iter().map(|v| super::packet_login_start_signature_value::estimate_bytes(v)).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.username)
-		+ super::packet_login_start_signature_value_option::size_of_bytes(&_0.signature)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.username)
+		+ super::packet_login_start_signature_value_option::size_of_bytes(&value.signature)
 }
 
 pub use self::{

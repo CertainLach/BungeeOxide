@@ -10,43 +10,45 @@ pub struct PacketMessageHeader {
 	pub message_hash: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(19, || estimate_bytes(_0));
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(19, || estimate_bytes(value));
 	::bungeeoxide_minecraft_root::buffer_inline_varint_option::serialize_bytes(
-		&_0.previous_signature,
+		&value.previous_signature,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.sender_uuid, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.signature, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.message_hash, output)?;
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.sender_uuid, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.signature, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.message_hash, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(19)?;
-	let f_previousSignature =
+	let previous_signature =
 		::bungeeoxide_minecraft_root::buffer_inline_varint_option::deserialize_bytes(input)?;
-	let f_senderUuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_signature = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
-	let f_messageHash =
+	let sender_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let signature = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	let message_hash =
 		::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		previous_signature: f_previousSignature,
-		sender_uuid: f_senderUuid,
-		signature: f_signature,
-		message_hash: f_messageHash,
+		previous_signature,
+		sender_uuid,
+		signature,
+		message_hash,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	19 + _0.previous_signature.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.signature.len() + _0.message_hash.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	19 + value.previous_signature.iter().map(|v| 1 + v.len()).sum::<usize>() + value.signature.len() + value.message_hash.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::buffer_inline_varint_option::size_of_bytes(&_0.previous_signature)
-		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.sender_uuid)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.signature)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.message_hash)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::buffer_inline_varint_option::size_of_bytes(
+		&value.previous_signature,
+	)
+		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.sender_uuid)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.signature)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.message_hash)
 }
 
 pub use self::{

@@ -307,7 +307,7 @@ pub fn nether_multi_block_change_up_1_16_2(
 						new::play_to_client_packet_multi_block_change_chunk_coordinates::Ty {
 							x: p.chunk_x,
 							z: p.chunk_z,
-							y: y as u32,
+							y: y as i32,
 						},
 					not_trust_edges: false,
 					records,
@@ -317,15 +317,11 @@ pub fn nether_multi_block_change_up_1_16_2(
 		.collect())
 }
 
-pub(super) fn section_y(y: u32) -> i32 {
-	((y << 12) as i32) >> 12
-}
-
 pub fn nether_multi_block_change_1_16_1(
 	p: new::play_to_client_packet_multi_block_change::Ty,
 	_cx: &mut Session,
 ) -> Result<Vec<old::play_to_client_packet::Ty>> {
-	let base = section_y(p.chunk_coordinates.y) * 16;
+	let base = p.chunk_coordinates.y * 16;
 	let records: Vec<_> = p
 		.records
 		.into_iter()

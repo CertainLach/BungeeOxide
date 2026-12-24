@@ -18,91 +18,96 @@ pub struct PacketLogin<'i> {
 	pub enforces_secure_chat: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketLogin) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketLogin) -> Ty<'i> {
 	Ty {
-		entity_id: ::core::clone::Clone::clone(&_0.entity_id),
-		is_hardcore: ::core::clone::Clone::clone(&_0.is_hardcore),
-		world_names: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&_0.world_names),
-		max_players: ::core::clone::Clone::clone(&_0.max_players),
-		view_distance: ::core::clone::Clone::clone(&_0.view_distance),
-		simulation_distance: ::core::clone::Clone::clone(&_0.simulation_distance),
-		reduced_debug_info: ::core::clone::Clone::clone(&_0.reduced_debug_info),
-		enable_respawn_screen: ::core::clone::Clone::clone(&_0.enable_respawn_screen),
-		do_limited_crafting: ::core::clone::Clone::clone(&_0.do_limited_crafting),
-		world_state: super::spawn_info::view(&_0.world_state),
-		online_mode: ::core::clone::Clone::clone(&_0.online_mode),
-		enforces_secure_chat: ::core::clone::Clone::clone(&_0.enforces_secure_chat),
+		entity_id: ::core::clone::Clone::clone(&value.entity_id),
+		is_hardcore: ::core::clone::Clone::clone(&value.is_hardcore),
+		world_names: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&value.world_names),
+		max_players: ::core::clone::Clone::clone(&value.max_players),
+		view_distance: ::core::clone::Clone::clone(&value.view_distance),
+		simulation_distance: ::core::clone::Clone::clone(&value.simulation_distance),
+		reduced_debug_info: ::core::clone::Clone::clone(&value.reduced_debug_info),
+		enable_respawn_screen: ::core::clone::Clone::clone(&value.enable_respawn_screen),
+		do_limited_crafting: ::core::clone::Clone::clone(&value.do_limited_crafting),
+		world_state: super::spawn_info::view(&value.world_state),
+		online_mode: ::core::clone::Clone::clone(&value.online_mode),
+		enforces_secure_chat: ::core::clone::Clone::clone(&value.enforces_secure_chat),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(22, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_hardcore, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(22, || estimate_bytes(value));
+	output.fixed::<5>(|fixed| {
+		fixed.be(value.entity_id);
+		fixed.bool(value.is_hardcore);
+	});
 	::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(
-		&_0.world_names,
+		&value.world_names,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.max_players, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.view_distance, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.simulation_distance, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.reduced_debug_info, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.enable_respawn_screen, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.do_limited_crafting, output)?;
-	super::spawn_info::serialize_bytes(&_0.world_state, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.online_mode, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.enforces_secure_chat, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.max_players, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.view_distance, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.simulation_distance, output)?;
+	output.fixed::<3>(|fixed| {
+		fixed.bool(value.reduced_debug_info);
+		fixed.bool(value.enable_respawn_screen);
+		fixed.bool(value.do_limited_crafting);
+	});
+	super::spawn_info::serialize_bytes(&value.world_state, output)?;
+	output.fixed::<2>(|fixed| {
+		fixed.bool(value.online_mode);
+		fixed.bool(value.enforces_secure_chat);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(22)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_isHardcore = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_worldNames =
+	let mut fixed = input.fixed::<5>()?;
+	let entity_id = fixed.be::<i32>();
+	let is_hardcore = fixed.bool();
+	let world_names =
 		::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?;
-	let f_maxPlayers = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_viewDistance = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_simulationDistance = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_reducedDebugInfo = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_enableRespawnScreen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_doLimitedCrafting = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_worldState = super::spawn_info::deserialize_bytes(input)?;
-	let f_onlineMode = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_enforcesSecureChat = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let max_players = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let view_distance = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let simulation_distance = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<3>()?;
+	let reduced_debug_info = fixed.bool();
+	let enable_respawn_screen = fixed.bool();
+	let do_limited_crafting = fixed.bool();
+	let world_state = super::spawn_info::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let online_mode = fixed.bool();
+	let enforces_secure_chat = fixed.bool();
 	Ok(Ty {
-		entity_id: f_entityId,
-		is_hardcore: f_isHardcore,
-		world_names: f_worldNames,
-		max_players: f_maxPlayers,
-		view_distance: f_viewDistance,
-		simulation_distance: f_simulationDistance,
-		reduced_debug_info: f_reducedDebugInfo,
-		enable_respawn_screen: f_enableRespawnScreen,
-		do_limited_crafting: f_doLimitedCrafting,
-		world_state: f_worldState,
-		online_mode: f_onlineMode,
-		enforces_secure_chat: f_enforcesSecureChat,
+		entity_id,
+		is_hardcore,
+		world_names,
+		max_players,
+		view_distance,
+		simulation_distance,
+		reduced_debug_info,
+		enable_respawn_screen,
+		do_limited_crafting,
+		world_state,
+		online_mode,
+		enforces_secure_chat,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	14 + _0.world_names.len() + super::spawn_info::estimate_bytes(&_0.world_state)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	14 + value.world_names.len() + super::spawn_info::estimate_bytes(&value.world_state)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_hardcore)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&_0.world_names)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.max_players)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.view_distance)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.simulation_distance)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.reduced_debug_info)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.enable_respawn_screen)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.do_limited_crafting)
-		+ super::spawn_info::size_of_bytes(&_0.world_state)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.online_mode)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.enforces_secure_chat)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	10
+		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(
+			&value.world_names,
+		)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.max_players)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.view_distance)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.simulation_distance)
+		+ super::spawn_info::size_of_bytes(&value.world_state)
 }
 
 pub use self::{

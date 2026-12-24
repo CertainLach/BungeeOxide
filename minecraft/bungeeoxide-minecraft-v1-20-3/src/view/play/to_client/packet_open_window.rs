@@ -9,47 +9,46 @@ pub struct PacketOpenWindow<'i> {
 	pub window_title: ::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketOpenWindow) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketOpenWindow) -> Ty<'i> {
 	Ty {
-		window_id: ::core::clone::Clone::clone(&_0.window_id),
-		inventory_type: ::core::clone::Clone::clone(&_0.inventory_type),
-		window_title: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.window_title),
+		window_id: ::core::clone::Clone::clone(&value.window_id),
+		inventory_type: ::core::clone::Clone::clone(&value.inventory_type),
+		window_title: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.window_title),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketOpenWindow) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketOpenWindow) -> Ty<'i> {
 	Ty {
-		window_id: ::core::clone::Clone::clone(&mut _0.window_id),
-		inventory_type: ::core::clone::Clone::clone(&mut _0.inventory_type),
-		window_title: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.window_title),
+		window_id: ::core::clone::Clone::clone(&mut value.window_id),
+		inventory_type: ::core::clone::Clone::clone(&mut value.inventory_type),
+		window_title: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.window_title),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(3);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.inventory_type, output)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.window_title, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.window_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.inventory_type, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.window_title, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_inventoryType = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_windowTitle =
-		::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let window_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let inventory_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let window_title = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		window_id: f_windowId,
-		inventory_type: f_inventoryType,
-		window_title: f_windowTitle,
+		window_id,
+		inventory_type,
+		window_title,
 	})
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.inventory_type)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.window_title)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.window_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.inventory_type)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.window_title)
 }
 
 pub use self::{

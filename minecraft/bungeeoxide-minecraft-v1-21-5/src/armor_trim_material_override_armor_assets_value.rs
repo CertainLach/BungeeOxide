@@ -8,30 +8,27 @@ pub struct ArmorTrimMaterialOverrideArmorAssetsValue {
 	pub value: String,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.key, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.key, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_key = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_value = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		key: f_key,
-		value: f_value,
-	})
+	let key = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let value = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	Ok(Ty { key, value })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.key.len() + _0.value.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.key.len() + value.value.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.key)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.value)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.key)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.value)
 }
 
 pub use self::{

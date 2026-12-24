@@ -8,11 +8,11 @@ pub struct PacketEncryptionBeginCryptoFalse {
 	pub message_signature: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(9, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.salt, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&value.salt, output)?;
 	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(
-		&_0.message_signature,
+		&value.message_signature,
 		output,
 	)?;
 	Ok(())
@@ -20,22 +20,22 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_salt = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_messageSignature =
+	let salt = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
+	let message_signature =
 		::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		salt: f_salt,
-		message_signature: f_messageSignature,
+		salt,
+		message_signature,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	9 + _0.message_signature.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	9 + value.message_signature.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.salt)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.message_signature)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.message_signature)
 }
 
 pub use self::{

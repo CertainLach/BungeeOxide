@@ -23,8 +23,8 @@ export type Ty =
 	| { kind: "RedstoneWireOrientations" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "DedicatedServerTickTime":
 			return 0;
 		case "Bees":
@@ -58,139 +58,142 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "RedstoneWireOrientations":
 			return 9;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "DedicatedServerTickTime":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "Bees":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "VillageSections":
-			return;
+			pds$varint.serialize_bytes(10, output);
+			break;
 		case "Raids":
-			return;
+			pds$varint.serialize_bytes(11, output);
+			break;
 		case "Structures":
-			return;
+			pds$varint.serialize_bytes(12, output);
+			break;
 		case "GameEventListeners":
-			return;
+			pds$varint.serialize_bytes(13, output);
+			break;
 		case "NeighborUpdates":
-			return;
+			pds$varint.serialize_bytes(14, output);
+			break;
 		case "GameEvents":
-			return;
+			pds$varint.serialize_bytes(15, output);
+			break;
 		case "Brains":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "Breezes":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "GoalSelectors":
-			return;
+			pds$varint.serialize_bytes(4, output);
+			break;
 		case "EntityPaths":
-			return;
+			pds$varint.serialize_bytes(5, output);
+			break;
 		case "EntityBlockIntersections":
-			return;
+			pds$varint.serialize_bytes(6, output);
+			break;
 		case "BeeHives":
-			return;
+			pds$varint.serialize_bytes(7, output);
+			break;
 		case "Pois":
-			return;
+			pds$varint.serialize_bytes(8, output);
+			break;
 		case "RedstoneWireOrientations":
-			return;
+			pds$varint.serialize_bytes(9, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "DedicatedServerTickTime" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "DedicatedServerTickTime" };
+		case 1:
+			return { kind: "Bees" };
+		case 10:
+			return { kind: "VillageSections" };
+		case 11:
+			return { kind: "Raids" };
+		case 12:
+			return { kind: "Structures" };
+		case 13:
+			return { kind: "GameEventListeners" };
+		case 14:
+			return { kind: "NeighborUpdates" };
+		case 15:
+			return { kind: "GameEvents" };
+		case 2:
+			return { kind: "Brains" };
+		case 3:
+			return { kind: "Breezes" };
+		case 4:
+			return { kind: "GoalSelectors" };
+		case 5:
+			return { kind: "EntityPaths" };
+		case 6:
+			return { kind: "EntityBlockIntersections" };
+		case 7:
+			return { kind: "BeeHives" };
+		case 8:
+			return { kind: "Pois" };
+		case 9:
+			return { kind: "RedstoneWireOrientations" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "Bees" };
-	}
-	if (__tag === 10) {
-		return { kind: "VillageSections" };
-	}
-	if (__tag === 11) {
-		return { kind: "Raids" };
-	}
-	if (__tag === 12) {
-		return { kind: "Structures" };
-	}
-	if (__tag === 13) {
-		return { kind: "GameEventListeners" };
-	}
-	if (__tag === 14) {
-		return { kind: "NeighborUpdates" };
-	}
-	if (__tag === 15) {
-		return { kind: "GameEvents" };
-	}
-	if (__tag === 2) {
-		return { kind: "Brains" };
-	}
-	if (__tag === 3) {
-		return { kind: "Breezes" };
-	}
-	if (__tag === 4) {
-		return { kind: "GoalSelectors" };
-	}
-	if (__tag === 5) {
-		return { kind: "EntityPaths" };
-	}
-	if (__tag === 6) {
-		return { kind: "EntityBlockIntersections" };
-	}
-	if (__tag === 7) {
-		return { kind: "BeeHives" };
-	}
-	if (__tag === 8) {
-		return { kind: "Pois" };
-	}
-	if (__tag === 9) {
-		return { kind: "RedstoneWireOrientations" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "DedicatedServerTickTime":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "Bees":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "VillageSections":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "Raids":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "Structures":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "GameEventListeners":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "NeighborUpdates":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "GameEvents":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "Brains":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "Breezes":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "GoalSelectors":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "EntityPaths":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "EntityBlockIntersections":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "BeeHives":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "Pois":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "RedstoneWireOrientations":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

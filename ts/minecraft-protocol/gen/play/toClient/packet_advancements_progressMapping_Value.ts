@@ -11,26 +11,26 @@ export type Ty = {
 	value: Array<pds$play$toClient$packet_advancements_progressMapping_Value_value_Value.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.key, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.key, output);
 	pds$play$toClient$packet_advancements_progressMapping_Value_value_Value_array_inline_varint.serialize_bytes(
-		_0.value,
+		value.value,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_key = pds$pstring_varint.deserialize_bytes(input);
-	const f_value = pds$play$toClient$packet_advancements_progressMapping_Value_value_Value_array_inline_varint.deserialize_bytes(
+	const key = pds$pstring_varint.deserialize_bytes(input);
+	const value = pds$play$toClient$packet_advancements_progressMapping_Value_value_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	return { key: f_key, value: f_value };
+	return { key, value };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.key) +
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.key) +
 		pds$play$toClient$packet_advancements_progressMapping_Value_value_Value_array_inline_varint.size_of_bytes(
-			_0.value,
+			value.value,
 		);
 }
 

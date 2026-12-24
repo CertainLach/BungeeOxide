@@ -540,7 +540,7 @@ fn partial_chunk_becomes_block_changes_in_1_17() {
 		v1_17::play_to_client_packet::deserialize(input)
 	});
 	assert_eq!(out.len(), 2);
-	for (packet, (y, src)) in out.iter().zip([(0u32, &sections[0]), (2, &sections[1])]) {
+	for (packet, (y, src)) in out.iter().zip([(0i32, &sections[0]), (2, &sections[1])]) {
 		let C17::MultiBlockChange(m) = packet else {
 			panic!("{packet:?}")
 		};
@@ -649,7 +649,7 @@ fn block_updates_follow_the_registries() {
 	let out = up_15(&p, Version::V1_17, &mut cx, |input| {
 		v1_17::play_to_client_packet::deserialize(input)
 	});
-	let changes: Vec<(u32, i64)> = out
+	let changes: Vec<(i32, i64)> = out
 		.iter()
 		.map(|p| match p {
 			C17::MultiBlockChange(m) => {

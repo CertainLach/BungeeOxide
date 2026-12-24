@@ -9,12 +9,12 @@ pub struct PacketSuccess {
 	pub properties: Vec<super::PacketSuccessPropertiesValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(18, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.username, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(18, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.uuid, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.username, output)?;
 	super::packet_success_properties_value_array_inline_varint::serialize_bytes(
-		&_0.properties,
+		&value.properties,
 		output,
 	)?;
 	Ok(())
@@ -22,25 +22,25 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(18)?;
-	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_username = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_properties =
+	let uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let username = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let properties =
 		super::packet_success_properties_value_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		uuid: f_uuid,
-		username: f_username,
-		properties: f_properties,
+		uuid,
+		username,
+		properties,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	18 + _0.username.len() + _0.properties.len() * 3
+pub fn estimate_bytes(value: &Ty) -> usize {
+	18 + value.username.len() + value.properties.len() * 3
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.uuid)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.username)
-		+ super::packet_success_properties_value_array_inline_varint::size_of_bytes(&_0.properties)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.uuid)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.username)
+		+ super::packet_success_properties_value_array_inline_varint::size_of_bytes(&value.properties)
 }
 
 pub use self::{

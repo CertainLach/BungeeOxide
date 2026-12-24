@@ -9,35 +9,38 @@ pub struct ChatSessionValuePublicKey {
 	pub key_signature: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(10, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.expire_time, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.key_bytes, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.key_signature, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&value.expire_time, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.key_bytes, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(
+		&value.key_signature,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_expireTime = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_keyBytes = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
-	let f_keySignature =
+	let expire_time = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
+	let key_bytes = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	let key_signature =
 		::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		expire_time: f_expireTime,
-		key_bytes: f_keyBytes,
-		key_signature: f_keySignature,
+		expire_time,
+		key_bytes,
+		key_signature,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	10 + _0.key_bytes.len() + _0.key_signature.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	10 + value.key_bytes.len() + value.key_signature.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.expire_time)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.key_bytes)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.key_signature)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.key_bytes)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.key_signature)
 }
 
 pub use self::{

@@ -8,40 +8,38 @@ pub struct SlotDisplayWithRemainder<'i> {
 	pub remainder: super::SlotDisplay<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::SlotDisplayWithRemainder) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::SlotDisplayWithRemainder) -> Ty<'i> {
 	Ty {
-		input: super::slot_display::view(&_0.input),
-		remainder: super::slot_display::view(&_0.remainder),
+		input: super::slot_display::view(&value.input),
+		remainder: super::slot_display::view(&value.remainder),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::SlotDisplayWithRemainder) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::SlotDisplayWithRemainder) -> Ty<'i> {
 	Ty {
-		input: super::slot_display::into_view(&mut _0.input),
-		remainder: super::slot_display::into_view(&mut _0.remainder),
+		input: super::slot_display::into_view(&mut value.input),
+		remainder: super::slot_display::into_view(&mut value.remainder),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(2);
-	super::slot_display::serialize_guarded_bytes(&_0.input, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.remainder, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	super::slot_display::serialize_guarded_bytes(&value.input, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.remainder, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	input.expect(2)?;
-	let f_input = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_remainder = super::slot_display::deserialize_guarded_bytes(input)?;
+	let input_2 = super::slot_display::deserialize_guarded_bytes(input)?;
+	let remainder = super::slot_display::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
-		input: f_input,
-		remainder: f_remainder,
+		input: input_2,
+		remainder,
 	})
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::slot_display::size_of_bytes(&_0.input)
-		+ super::slot_display::size_of_bytes(&_0.remainder)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::slot_display::size_of_bytes(&value.input)
+		+ super::slot_display::size_of_bytes(&value.remainder)
 }
 
 pub use self::{

@@ -185,6 +185,7 @@ pub use ::bungeeoxide_minecraft_v1_15::play::to_client::packet_spawn_entity_livi
 pub use ::bungeeoxide_minecraft_v1_16::play::to_client::packet_chat;
 pub use ::bungeeoxide_minecraft_v1_16::play::to_client::packet_declare_recipes_value_array_inline_varint as packet_declare_recipes;
 pub use ::bungeeoxide_minecraft_v1_16::play::to_client::packet_entity_equipment;
+pub use ::bungeeoxide_minecraft_v1_16_2::play::to_client::packet_multi_block_change;
 pub use ::bungeeoxide_minecraft_v1_16_2::play::to_client::packet_respawn;
 pub use ::bungeeoxide_minecraft_v1_16_2::play::to_client::packet_unlock_recipes;
 pub use ::bungeeoxide_minecraft_v1_17::play::to_client::packet_death_combat_event;
@@ -208,6 +209,5 @@ pub use ::bungeeoxide_minecraft_v1_17_1::play::to_client::packet_window_items;
 pub use ::bungeeoxide_minecraft_v1_18::play::to_client::packet_entity_metadata;
 pub use ::bungeeoxide_minecraft_v1_18::play::to_client::packet_login;
 pub use ::bungeeoxide_minecraft_v1_18::play::to_client::packet_map_chunk;
-pub use ::bungeeoxide_minecraft_v1_18::play::to_client::packet_multi_block_change;
 pub use ::bungeeoxide_minecraft_v1_18::play::to_client::packet_tile_entity_data;
 pub use ::bungeeoxide_minecraft_v1_18::play::to_client::packet_world_particles;

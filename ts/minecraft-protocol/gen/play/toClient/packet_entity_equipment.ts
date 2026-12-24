@@ -11,26 +11,26 @@ export type Ty = {
 	equipments: Array<pds$play$toClient$packet_entity_equipment_equipments_Value.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
 	pds$play$toClient$packet_entity_equipment_equipments_Value_topBitSetTerminatedArray.serialize_bytes(
-		_0.equipments,
+		value.equipments,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_equipments = pds$play$toClient$packet_entity_equipment_equipments_Value_topBitSetTerminatedArray.deserialize_bytes(
+	const entityId = pds$varint.deserialize_bytes(input);
+	const equipments = pds$play$toClient$packet_entity_equipment_equipments_Value_topBitSetTerminatedArray.deserialize_bytes(
 		input,
 	);
-	return { entityId: f_entityId, equipments: f_equipments };
+	return { entityId, equipments };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.entityId) +
 		pds$play$toClient$packet_entity_equipment_equipments_Value_topBitSetTerminatedArray.size_of_bytes(
-			_0.equipments,
+			value.equipments,
 		);
 }
 

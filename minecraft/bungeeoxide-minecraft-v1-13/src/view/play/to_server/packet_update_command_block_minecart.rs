@@ -9,42 +9,42 @@ pub struct PacketUpdateCommandBlockMinecart<'i> {
 	pub track_output: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_server::PacketUpdateCommandBlockMinecart) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_server::PacketUpdateCommandBlockMinecart) -> Ty<'i> {
 	Ty {
-		entity_id: ::core::clone::Clone::clone(&_0.entity_id),
-		command: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.command),
-		track_output: ::core::clone::Clone::clone(&_0.track_output),
+		entity_id: ::core::clone::Clone::clone(&value.entity_id),
+		command: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.command),
+		track_output: ::core::clone::Clone::clone(&value.track_output),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.command, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.track_output, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.command, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.track_output, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_command = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_track_output = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let command = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let track_output = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		command: f_command,
-		track_output: f_track_output,
+		entity_id,
+		command,
+		track_output,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	3 + _0.command.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	3 + value.command.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.command)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.track_output)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.command)
 }
 
 pub use self::{

@@ -13,70 +13,71 @@ pub struct PacketChatMessage<'i> {
 	pub checksum: ::bungeeoxide_minecraft_root::U8,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_server::PacketChatMessage) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_server::PacketChatMessage) -> Ty<'i> {
 	Ty {
-		message: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.message),
-		timestamp: ::core::clone::Clone::clone(&_0.timestamp),
-		salt: ::core::clone::Clone::clone(&_0.salt),
-		signature: ::bungeeoxide_minecraft_root::view::buffer::sized_option::view(&_0.signature),
-		offset: ::core::clone::Clone::clone(&_0.offset),
-		acknowledged: ::bungeeoxide_minecraft_root::view::buffer::sized::view(&_0.acknowledged),
-		checksum: ::core::clone::Clone::clone(&_0.checksum),
+		message: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.message),
+		timestamp: ::core::clone::Clone::clone(&value.timestamp),
+		salt: ::core::clone::Clone::clone(&value.salt),
+		signature: ::bungeeoxide_minecraft_root::view::buffer::sized_option::view(&value.signature),
+		offset: ::core::clone::Clone::clone(&value.offset),
+		acknowledged: ::bungeeoxide_minecraft_root::view::buffer::sized::view(&value.acknowledged),
+		checksum: ::core::clone::Clone::clone(&value.checksum),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(20, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.message, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.timestamp, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.salt, output)?;
-	::bungeeoxide_minecraft_root::view::buffer::sized_option::serialize_bytes(&_0.signature, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.offset, output)?;
-	::bungeeoxide_minecraft_root::view::buffer::sized::check_count(
-		&_0.acknowledged,
-		&3.try_into().expect("constant fits"),
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(20, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.message, output)?;
+	output.fixed::<16>(|fixed| {
+		fixed.be(value.timestamp);
+		fixed.be(value.salt);
+	});
+	::bungeeoxide_minecraft_root::view::buffer::sized_option::serialize_bytes(
+		&value.signature,
+		output,
 	)?;
-	::bungeeoxide_minecraft_root::view::buffer::sized::serialize_bytes(&_0.acknowledged, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.checksum, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.offset, output)?;
+	::bungeeoxide_minecraft_root::view::buffer::sized::check_count(&value.acknowledged, &3)?;
+	::bungeeoxide_minecraft_root::view::buffer::sized::serialize_bytes(&value.acknowledged, output)?;
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&value.checksum, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(20)?;
-	let f_message = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_timestamp = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_salt = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_signature =
+	let message = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<16>()?;
+	let timestamp = fixed.be::<i64>();
+	let salt = fixed.be::<i64>();
+	let signature =
 		::bungeeoxide_minecraft_root::view::buffer::sized_option::deserialize_bytes(input)?;
-	let f_offset = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_acknowledged = ::bungeeoxide_minecraft_root::view::buffer::sized::deserialize_bytes(
+	let offset = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let acknowledged = ::bungeeoxide_minecraft_root::view::buffer::sized::deserialize_bytes(
 		input,
-		::bungeeoxide_minecraft_root::view::buffer::sized::Args { count: &3_i32 },
+		::bungeeoxide_minecraft_root::view::buffer::sized::Args { count: &3 },
 	)?;
-	let f_checksum = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	let checksum = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	Ok(Ty {
-		message: f_message,
-		timestamp: f_timestamp,
-		salt: f_salt,
-		signature: f_signature,
-		offset: f_offset,
-		acknowledged: f_acknowledged,
-		checksum: f_checksum,
+		message,
+		timestamp,
+		salt,
+		signature,
+		offset,
+		acknowledged,
+		checksum,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	20 + _0.message.len() + _0.signature.iter().map(|v| v.len()).sum::<usize>() + _0.acknowledged.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	20 + value.message.len() + value.signature.iter().map(|v| v.len()).sum::<usize>() + value.acknowledged.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.message)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.timestamp)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.salt)
-		+ ::bungeeoxide_minecraft_root::view::buffer::sized_option::size_of_bytes(&_0.signature)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.offset)
-		+ ::bungeeoxide_minecraft_root::view::buffer::sized::size_of_bytes(&_0.acknowledged)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.checksum)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	17
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.message)
+		+ ::bungeeoxide_minecraft_root::view::buffer::sized_option::size_of_bytes(&value.signature)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.offset)
+		+ ::bungeeoxide_minecraft_root::view::buffer::sized::size_of_bytes(&value.acknowledged)
 }
 
 pub use self::{

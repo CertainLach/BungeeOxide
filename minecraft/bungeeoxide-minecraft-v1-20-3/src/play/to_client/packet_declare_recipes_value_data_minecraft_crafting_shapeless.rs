@@ -10,42 +10,44 @@ pub struct PacketDeclareRecipesValueDataMinecraftCraftingShapeless {
 	pub result: ::bungeeoxide_minecraft_v1_20_2::Slot,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.group, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.category, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.group, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.category, output)?;
 	::bungeeoxide_minecraft_v1_20_2::ingredient_array_inline_varint::serialize_bytes(
-		&_0.ingredients,
+		&value.ingredients,
 		output,
 	)?;
-	::bungeeoxide_minecraft_v1_20_2::slot::serialize_bytes(&_0.result, output)?;
+	::bungeeoxide_minecraft_v1_20_2::slot::serialize_bytes(&value.result, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_group = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_category = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_ingredients =
+	let group = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let category = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let ingredients =
 		::bungeeoxide_minecraft_v1_20_2::ingredient_array_inline_varint::deserialize_bytes(input)?;
-	let f_result = ::bungeeoxide_minecraft_v1_20_2::slot::deserialize_bytes(input)?;
+	let result = ::bungeeoxide_minecraft_v1_20_2::slot::deserialize_bytes(input)?;
 	Ok(Ty {
-		group: f_group,
-		category: f_category,
-		ingredients: f_ingredients,
-		result: f_result,
+		group,
+		category,
+		ingredients,
+		result,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.group.len() + _0.ingredients.len() + ::bungeeoxide_minecraft_v1_20_2::slot::estimate_bytes(&_0.result)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.group.len() + value.ingredients.len() + ::bungeeoxide_minecraft_v1_20_2::slot::estimate_bytes(&value.result)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.group)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.category)
-		+ ::bungeeoxide_minecraft_v1_20_2::ingredient_array_inline_varint::size_of_bytes(&_0.ingredients)
-		+ ::bungeeoxide_minecraft_v1_20_2::slot::size_of_bytes(&_0.result)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.group)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.category)
+		+ ::bungeeoxide_minecraft_v1_20_2::ingredient_array_inline_varint::size_of_bytes(
+			&value.ingredients,
+		)
+		+ ::bungeeoxide_minecraft_v1_20_2::slot::size_of_bytes(&value.result)
 }
 
 pub use self::{

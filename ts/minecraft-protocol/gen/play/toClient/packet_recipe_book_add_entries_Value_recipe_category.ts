@@ -20,8 +20,8 @@ export type Ty =
 	| { kind: "smoker_food" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "crafting_building_blocks":
 			return 0;
 		case "crafting_redstone":
@@ -49,118 +49,121 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "smoker_food":
 			return 9;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "crafting_building_blocks":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "crafting_redstone":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "stonecutter":
-			return;
+			pds$varint.serialize_bytes(10, output);
+			break;
 		case "smithing":
-			return;
+			pds$varint.serialize_bytes(11, output);
+			break;
 		case "campfire":
-			return;
+			pds$varint.serialize_bytes(12, output);
+			break;
 		case "crafting_equipment":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "crafting_misc":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "furnace_food":
-			return;
+			pds$varint.serialize_bytes(4, output);
+			break;
 		case "furnace_blocks":
-			return;
+			pds$varint.serialize_bytes(5, output);
+			break;
 		case "furnace_misc":
-			return;
+			pds$varint.serialize_bytes(6, output);
+			break;
 		case "blast_furnace_blocks":
-			return;
+			pds$varint.serialize_bytes(7, output);
+			break;
 		case "blast_furnace_misc":
-			return;
+			pds$varint.serialize_bytes(8, output);
+			break;
 		case "smoker_food":
-			return;
+			pds$varint.serialize_bytes(9, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "crafting_building_blocks" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "crafting_building_blocks" };
+		case 1:
+			return { kind: "crafting_redstone" };
+		case 10:
+			return { kind: "stonecutter" };
+		case 11:
+			return { kind: "smithing" };
+		case 12:
+			return { kind: "campfire" };
+		case 2:
+			return { kind: "crafting_equipment" };
+		case 3:
+			return { kind: "crafting_misc" };
+		case 4:
+			return { kind: "furnace_food" };
+		case 5:
+			return { kind: "furnace_blocks" };
+		case 6:
+			return { kind: "furnace_misc" };
+		case 7:
+			return { kind: "blast_furnace_blocks" };
+		case 8:
+			return { kind: "blast_furnace_misc" };
+		case 9:
+			return { kind: "smoker_food" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "crafting_redstone" };
-	}
-	if (__tag === 10) {
-		return { kind: "stonecutter" };
-	}
-	if (__tag === 11) {
-		return { kind: "smithing" };
-	}
-	if (__tag === 12) {
-		return { kind: "campfire" };
-	}
-	if (__tag === 2) {
-		return { kind: "crafting_equipment" };
-	}
-	if (__tag === 3) {
-		return { kind: "crafting_misc" };
-	}
-	if (__tag === 4) {
-		return { kind: "furnace_food" };
-	}
-	if (__tag === 5) {
-		return { kind: "furnace_blocks" };
-	}
-	if (__tag === 6) {
-		return { kind: "furnace_misc" };
-	}
-	if (__tag === 7) {
-		return { kind: "blast_furnace_blocks" };
-	}
-	if (__tag === 8) {
-		return { kind: "blast_furnace_misc" };
-	}
-	if (__tag === 9) {
-		return { kind: "smoker_food" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "crafting_building_blocks":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "crafting_redstone":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "stonecutter":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "smithing":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "campfire":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "crafting_equipment":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "crafting_misc":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "furnace_food":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "furnace_blocks":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "furnace_misc":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "blast_furnace_blocks":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "blast_furnace_misc":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "smoker_food":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

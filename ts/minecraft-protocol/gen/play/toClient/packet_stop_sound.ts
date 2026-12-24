@@ -13,8 +13,8 @@ export type Ty =
 	| { kind: "v3"; value: pds$play$toClient$packet_stop_sound_v3.Ty }
 	| { kind: "default"; tag: pds$i8.Ty };
 
-export function virtual_tag(_0: Ty): pds$i8.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$i8.Ty {
+	switch (value.kind) {
 		case "v1":
 			return 1;
 		case "v2":
@@ -22,57 +22,58 @@ export function virtual_tag(_0: Ty): pds$i8.Ty {
 		case "v3":
 			return 3;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i8.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "v1":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$i8.serialize_bytes(1, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "v2":
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$i8.serialize_bytes(2, output);
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 		case "v3":
-			pds$play$toClient$packet_stop_sound_v3.serialize_bytes(_0.value, output);
-			return;
+			pds$i8.serialize_bytes(3, output);
+			pds$play$toClient$packet_stop_sound_v3.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			pds$i8.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$i8.deserialize_bytes(input);
-	if (__tag === 1) {
-		return { kind: "v1", value: pds$varint.deserialize_bytes(input) };
+	const tag = pds$i8.deserialize_bytes(input);
+	switch (tag) {
+		case 1:
+			return { kind: "v1", value: pds$varint.deserialize_bytes(input) };
+		case 2:
+			return { kind: "v2", value: pds$pstring_varint.deserialize_bytes(input) };
+		case 3:
+			return {
+				kind: "v3",
+				value: pds$play$toClient$packet_stop_sound_v3.deserialize_bytes(input),
+			};
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 2) {
-		return { kind: "v2", value: pds$pstring_varint.deserialize_bytes(input) };
-	}
-	if (__tag === 3) {
-		return {
-			kind: "v3",
-			value: pds$play$toClient$packet_stop_sound_v3.deserialize_bytes(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "v1":
-			return pds$i8.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "v2":
-			return pds$i8.size_of_bytes(virtual_tag(_0)) +
-				pds$pstring_varint.size_of_bytes(_0.value);
+			return 1 + pds$pstring_varint.size_of_bytes(value.value);
 		case "v3":
-			return pds$i8.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_stop_sound_v3.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_stop_sound_v3.size_of_bytes(value.value);
 		case "default":
-			return pds$i8.size_of_bytes(virtual_tag(_0));
+			return 1;
 	}
 }
 

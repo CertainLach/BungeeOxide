@@ -23,8 +23,8 @@ export type Ty =
 	| { kind: "cookie_request"; value: string }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "disconnect":
 			return 0;
 		case "encryption_begin":
@@ -38,96 +38,98 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "cookie_request":
 			return 5;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "disconnect":
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(0, output);
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 		case "encryption_begin":
-			pds$login$toClient$packet_encryption_begin.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(1, output);
+			pds$login$toClient$packet_encryption_begin.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "success":
-			pds$login$toClient$packet_success.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(2, output);
+			pds$login$toClient$packet_success.serialize_bytes(value.value, output);
+			break;
 		case "compress":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(3, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "login_plugin_request":
-			pds$login$toClient$packet_login_plugin_request.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(4, output);
+			pds$login$toClient$packet_login_plugin_request.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "cookie_request":
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(5, output);
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return {
-			kind: "disconnect",
-			value: pds$pstring_varint.deserialize_bytes(input),
-		};
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "disconnect", value: pds$pstring_varint.deserialize_bytes(input) };
+		case 1:
+			return {
+				kind: "encryption_begin",
+				value: pds$login$toClient$packet_encryption_begin.deserialize_bytes(input),
+			};
+		case 2:
+			return {
+				kind: "success",
+				value: pds$login$toClient$packet_success.deserialize_bytes(input),
+			};
+		case 3:
+			return { kind: "compress", value: pds$varint.deserialize_bytes(input) };
+		case 4:
+			return {
+				kind: "login_plugin_request",
+				value: pds$login$toClient$packet_login_plugin_request.deserialize_bytes(input),
+			};
+		case 5:
+			return {
+				kind: "cookie_request",
+				value: pds$pstring_varint.deserialize_bytes(input),
+			};
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return {
-			kind: "encryption_begin",
-			value: pds$login$toClient$packet_encryption_begin.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 2) {
-		return {
-			kind: "success",
-			value: pds$login$toClient$packet_success.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 3) {
-		return { kind: "compress", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 4) {
-		return {
-			kind: "login_plugin_request",
-			value: pds$login$toClient$packet_login_plugin_request.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 5) {
-		return {
-			kind: "cookie_request",
-			value: pds$pstring_varint.deserialize_bytes(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "disconnect":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$pstring_varint.size_of_bytes(_0.value);
+			return 1 + pds$pstring_varint.size_of_bytes(value.value);
 		case "encryption_begin":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$login$toClient$packet_encryption_begin.size_of_bytes(_0.value);
+			return 1 +
+				pds$login$toClient$packet_encryption_begin.size_of_bytes(value.value);
 		case "success":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$login$toClient$packet_success.size_of_bytes(_0.value);
+			return 1 + pds$login$toClient$packet_success.size_of_bytes(value.value);
 		case "compress":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "login_plugin_request":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$login$toClient$packet_login_plugin_request.size_of_bytes(_0.value);
+			return 1 +
+				pds$login$toClient$packet_login_plugin_request.size_of_bytes(value.value);
 		case "cookie_request":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$pstring_varint.size_of_bytes(_0.value);
+			return 1 + pds$pstring_varint.size_of_bytes(value.value);
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

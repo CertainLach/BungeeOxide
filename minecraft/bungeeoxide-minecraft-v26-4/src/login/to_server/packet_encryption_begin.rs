@@ -8,37 +8,34 @@ pub struct PacketEncryptionBegin {
 	pub signature: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.public_key, output)?;
-	::bungeeoxide_minecraft_root::buffer::sized::check_count(
-		&_0.signature,
-		&32.try_into().expect("constant fits"),
-	)?;
-	::bungeeoxide_minecraft_root::buffer::sized::serialize_bytes(&_0.signature, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.public_key, output)?;
+	::bungeeoxide_minecraft_root::buffer::sized::check_count(&value.signature, &32)?;
+	::bungeeoxide_minecraft_root::buffer::sized::serialize_bytes(&value.signature, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	let f_publicKey = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
-	let f_signature = ::bungeeoxide_minecraft_root::buffer::sized::deserialize_bytes(
+	let public_key = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	let signature = ::bungeeoxide_minecraft_root::buffer::sized::deserialize_bytes(
 		input,
-		::bungeeoxide_minecraft_root::buffer::sized::Args { count: &32_i32 },
+		::bungeeoxide_minecraft_root::buffer::sized::Args { count: &32 },
 	)?;
 	Ok(Ty {
-		public_key: f_publicKey,
-		signature: f_signature,
+		public_key,
+		signature,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + _0.public_key.len() + _0.signature.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + value.public_key.len() + value.signature.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.public_key)
-		+ ::bungeeoxide_minecraft_root::buffer::sized::size_of_bytes(&_0.signature)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.public_key)
+		+ ::bungeeoxide_minecraft_root::buffer::sized::size_of_bytes(&value.signature)
 }
 
 pub use self::{

@@ -10,38 +10,38 @@ pub struct PacketDeclareRecipesValueDataMinecraftSmithingTransform {
 	pub result: super::super::super::Slot,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	super::super::super::slot_array_inline_varint::serialize_bytes(&_0.template, output)?;
-	super::super::super::slot_array_inline_varint::serialize_bytes(&_0.base, output)?;
-	super::super::super::slot_array_inline_varint::serialize_bytes(&_0.addition, output)?;
-	super::super::super::slot::serialize_guarded_bytes(&_0.result, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	super::super::super::slot_array_inline_varint::serialize_bytes(&value.template, output)?;
+	super::super::super::slot_array_inline_varint::serialize_bytes(&value.base, output)?;
+	super::super::super::slot_array_inline_varint::serialize_bytes(&value.addition, output)?;
+	super::super::super::slot::serialize_guarded_bytes(&value.result, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_template = super::super::super::slot_array_inline_varint::deserialize_bytes(input)?;
-	let f_base = super::super::super::slot_array_inline_varint::deserialize_bytes(input)?;
-	let f_addition = super::super::super::slot_array_inline_varint::deserialize_bytes(input)?;
-	let f_result = super::super::super::slot::deserialize_guarded_bytes(input)?;
+	let template = super::super::super::slot_array_inline_varint::deserialize_bytes(input)?;
+	let base = super::super::super::slot_array_inline_varint::deserialize_bytes(input)?;
+	let addition = super::super::super::slot_array_inline_varint::deserialize_bytes(input)?;
+	let result = super::super::super::slot::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
-		template: f_template,
-		base: f_base,
-		addition: f_addition,
-		result: f_result,
+		template,
+		base,
+		addition,
+		result,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.template.len() + _0.base.len() + _0.addition.len() + super::super::super::slot::estimate_bytes(&_0.result)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.template.len() + value.base.len() + value.addition.len() + super::super::super::slot::estimate_bytes(&value.result)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::slot_array_inline_varint::size_of_bytes(&_0.template)
-		+ super::super::super::slot_array_inline_varint::size_of_bytes(&_0.base)
-		+ super::super::super::slot_array_inline_varint::size_of_bytes(&_0.addition)
-		+ super::super::super::slot::size_of_bytes(&_0.result)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::super::super::slot_array_inline_varint::size_of_bytes(&value.template)
+		+ super::super::super::slot_array_inline_varint::size_of_bytes(&value.base)
+		+ super::super::super::slot_array_inline_varint::size_of_bytes(&value.addition)
+		+ super::super::super::slot::size_of_bytes(&value.result)
 }
 
 pub use self::{

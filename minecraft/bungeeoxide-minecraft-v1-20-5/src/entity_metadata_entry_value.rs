@@ -38,8 +38,8 @@ pub enum EntityMetadataEntryValue {
 	Default(::bungeeoxide_minecraft_root::Varint, ::bungeeoxide_minecraft_root::MetadataExtension),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Byte(_) => "byte",
 		Ty::Int(_) => "int",
 		Ty::BlockPos(_) => "block_pos",
@@ -75,8 +75,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::Byte(_) => 0_i32,
 		Ty::Int(_) => 1_i32,
 		Ty::BlockPos(_) => 10_i32,
@@ -112,250 +112,325 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::Byte(__v) => ::bungeeoxide_minecraft_root::i8::serialize_bytes(__v, output),
-		Ty::Int(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::BlockPos(__v) => ::bungeeoxide_minecraft_v1_14::position::serialize_bytes(__v, output),
-		Ty::OptionalBlockPos(__v) => {
-			::bungeeoxide_minecraft_v1_14::position_option::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Byte(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			::bungeeoxide_minecraft_root::i8::serialize_bytes(v, output)?;
 		}
-		Ty::Direction(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::OptionalUuid(__v) => {
-			::bungeeoxide_minecraft_root::uuid_option::serialize_bytes(__v, output)
+		Ty::Int(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::BlockState(__v) => {
-			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+		Ty::BlockPos(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&10, output)?;
+			::bungeeoxide_minecraft_v1_14::position::serialize_bytes(v, output)?;
 		}
-		Ty::OptionalBlockState(__v) => {
-			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+		Ty::OptionalBlockPos(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&11, output)?;
+			::bungeeoxide_minecraft_v1_14::position_option::serialize_bytes(v, output)?;
 		}
-		Ty::CompoundTag(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::Direction(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&12, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::Particle(__v) => super::particle::serialize_bytes(__v, output),
-		Ty::Particles(__v) => super::particle_array_inline_varint::serialize_bytes(__v, output),
-		Ty::VillagerData(__v) => {
-			super::entity_metadata_entry_value_villager_data::serialize_bytes(__v, output)
+		Ty::OptionalUuid(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&13, output)?;
+			::bungeeoxide_minecraft_root::uuid_option::serialize_bytes(v, output)?;
 		}
-		Ty::Long(__v) => ::bungeeoxide_minecraft_root::varlong::serialize_bytes(__v, output),
-		Ty::OptionalUnsignedInt(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::BlockState(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&14, output)?;
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(v, output)?;
 		}
-		Ty::Pose(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::CatVariant(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::WolfVariant(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::FrogVariant(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::OptionalGlobalPos(__v) => {
-			::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(__v, output)
+		Ty::OptionalBlockState(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&15, output)?;
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(v, output)?;
 		}
-		Ty::PaintingVariant(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::CompoundTag(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&16, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::SnifferState(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::ArmadilloState(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+		Ty::Particle(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&17, output)?;
+			super::particle::serialize_bytes(v, output)?;
 		}
-		Ty::Vector3(__v) => ::bungeeoxide_minecraft_v1_19_4::vec3f::serialize_bytes(__v, output),
-		Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
-		Ty::Quaternion(__v) => ::bungeeoxide_minecraft_v1_19_4::vec4f::serialize_bytes(__v, output),
-		Ty::String(__v) => {
-			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output)
+		Ty::Particles(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&18, output)?;
+			super::particle_array_inline_varint::serialize_bytes(v, output)?;
 		}
-		Ty::Component(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::VillagerData(v) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&19, output)?;
+			super::entity_metadata_entry_value_villager_data::serialize_bytes(v, output)?;
 		}
-		Ty::OptionalComponent(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(__v, output)
+		Ty::Long(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			::bungeeoxide_minecraft_root::varlong::serialize_bytes(v, output)?;
 		}
-		Ty::ItemStack(__v) => super::slot::serialize_guarded_bytes(__v, output),
-		Ty::Boolean(__v) => ::bungeeoxide_minecraft_root::bool::serialize_bytes(__v, output),
-		Ty::Rotations(__v) => {
-			super::entity_metadata_entry_value_rotations::serialize_bytes(__v, output)
+		Ty::OptionalUnsignedInt(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&20, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::Default(_, __v) => {
-			::bungeeoxide_minecraft_root::metadata_extension::serialize_bytes(__v, output)
+		Ty::Pose(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&21, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::CatVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&22, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::WolfVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&23, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::FrogVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&24, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::OptionalGlobalPos(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&25, output)?;
+			::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(v, output)?;
+		}
+		Ty::PaintingVariant(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&26, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::SnifferState(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&27, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::ArmadilloState(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&28, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::Vector3(v) => {
+			output.reserve(13);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&29, output)?;
+			::bungeeoxide_minecraft_v1_19_4::vec3f::serialize_bytes(v, output)?;
+		}
+		Ty::Float(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?;
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(v, output)?;
+		}
+		Ty::Quaternion(v) => {
+			output.reserve(17);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&30, output)?;
+			::bungeeoxide_minecraft_v1_19_4::vec4f::serialize_bytes(v, output)?;
+		}
+		Ty::String(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?;
+			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)?;
+		}
+		Ty::Component(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
+		}
+		Ty::OptionalComponent(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(v, output)?;
+		}
+		Ty::ItemStack(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?;
+			super::slot::serialize_guarded_bytes(v, output)?;
+		}
+		Ty::Boolean(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?;
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(v, output)?;
+		}
+		Ty::Rotations(v) => {
+			output.reserve(13);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?;
+			super::entity_metadata_entry_value_rotations::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v, v_2) => {
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+			::bungeeoxide_minecraft_root::metadata_extension::serialize_bytes(v_2, output)?;
 		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>> {
 	input.expect(1)?;
-	let __tagv = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
-	let __tag = &__tagv;
-	let b_tag = __tag;
-	match *__tag {
-		0_i32 => Ok(Ty::Byte(plain(::bungeeoxide_minecraft_root::i8::deserialize_bytes)(input)?)),
-		1_i32 => {
-			Ok(Ty::Int(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?))
-		}
-		10_i32 => Ok(Ty::BlockPos(
-			plain(::bungeeoxide_minecraft_v1_14::position::deserialize_bytes)(input)?,
-		)),
-		11_i32 => Ok(Ty::OptionalBlockPos(
+	let tag = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
+	Ok(match tag {
+		0 => Ty::Byte(plain(::bungeeoxide_minecraft_root::i8::deserialize_bytes)(input)?),
+		1 => Ty::Int(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?),
+		10 => Ty::BlockPos(plain(::bungeeoxide_minecraft_v1_14::position::deserialize_bytes)(input)?),
+		11 => Ty::OptionalBlockPos(
 			plain(::bungeeoxide_minecraft_v1_14::position_option::deserialize_bytes)(input)?,
-		)),
-		12_i32 => Ok(Ty::Direction(
-			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
-		)),
-		13_i32 => Ok(Ty::OptionalUuid(
-			plain(::bungeeoxide_minecraft_root::uuid_option::deserialize_bytes)(input)?,
-		)),
-		14_i32 => Ok(Ty::BlockState(
+		),
+		12 => Ty::Direction(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?),
+		13 => Ty::OptionalUuid(plain(::bungeeoxide_minecraft_root::uuid_option::deserialize_bytes)(input)?),
+		14 => Ty::BlockState(plain(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes)(input)?),
+		15 => Ty::OptionalBlockState(
 			plain(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes)(input)?,
-		)),
-		15_i32 => Ok(Ty::OptionalBlockState(
-			plain(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes)(input)?,
-		)),
-		16_i32 => Ok(Ty::CompoundTag(
-			plain(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes)(input)?,
-		)),
-		17_i32 => Ok(Ty::Particle(plain(super::particle::deserialize_bytes)(input)?)),
-		18_i32 => Ok(Ty::Particles(
-			plain(super::particle_array_inline_varint::deserialize_bytes)(input)?,
-		)),
-		19_i32 => Ok(Ty::VillagerData(
+		),
+		16 => Ty::CompoundTag(plain(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes)(input)?),
+		17 => Ty::Particle(plain(super::particle::deserialize_bytes)(input)?),
+		18 => Ty::Particles(plain(super::particle_array_inline_varint::deserialize_bytes)(input)?),
+		19 => Ty::VillagerData(
 			plain(super::entity_metadata_entry_value_villager_data::deserialize_bytes)(input)?,
-		)),
-		2_i32 => {
-			Ok(Ty::Long(plain(::bungeeoxide_minecraft_root::varlong::deserialize_bytes)(input)?))
-		}
-		20_i32 => Ok(Ty::OptionalUnsignedInt(
-			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
-		)),
-		21_i32 => {
-			Ok(Ty::Pose(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?))
-		}
-		22_i32 => Ok(Ty::CatVariant(
-			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
-		)),
-		23_i32 => Ok(Ty::WolfVariant(
-			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
-		)),
-		24_i32 => Ok(Ty::FrogVariant(
-			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
-		)),
-		25_i32 => Ok(Ty::OptionalGlobalPos(
+		),
+		2 => Ty::Long(plain(::bungeeoxide_minecraft_root::varlong::deserialize_bytes)(input)?),
+		20 => Ty::OptionalUnsignedInt(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?),
+		21 => Ty::Pose(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?),
+		22 => Ty::CatVariant(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?),
+		23 => Ty::WolfVariant(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?),
+		24 => Ty::FrogVariant(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?),
+		25 => Ty::OptionalGlobalPos(
 			plain(::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes)(input)?,
-		)),
-		26_i32 => Ok(Ty::PaintingVariant(
-			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
-		)),
-		27_i32 => Ok(Ty::SnifferState(
-			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
-		)),
-		28_i32 => Ok(Ty::ArmadilloState(
-			plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?,
-		)),
-		29_i32 => Ok(Ty::Vector3(
-			plain(::bungeeoxide_minecraft_v1_19_4::vec3f::deserialize_bytes)(input)?,
-		)),
-		3_i32 => {
-			Ok(Ty::Float(plain(::bungeeoxide_minecraft_root::f32be::deserialize_bytes)(input)?))
+		),
+		26 => Ty::PaintingVariant(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?),
+		27 => Ty::SnifferState(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?),
+		28 => Ty::ArmadilloState(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?),
+		29 => {
+			let mut fixed = input.fixed::<12>()?;
+			let vector3 = ::bungeeoxide_minecraft_v1_19_4::Vec3f {
+				x: fixed.be(),
+				y: fixed.be(),
+				z: fixed.be(),
+			};
+			Ty::Vector3(vector3)
 		}
-		30_i32 => Ok(Ty::Quaternion(
-			plain(::bungeeoxide_minecraft_v1_19_4::vec4f::deserialize_bytes)(input)?,
-		)),
-		4_i32 => {
-			Ok(Ty::String(plain(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes)(
-				input,
-			)?))
+		3 => Ty::Float(plain(::bungeeoxide_minecraft_root::f32be::deserialize_bytes)(input)?),
+		30 => {
+			let mut fixed = input.fixed::<16>()?;
+			let quaternion = ::bungeeoxide_minecraft_v1_19_4::Vec4f {
+				x: fixed.be(),
+				y: fixed.be(),
+				z: fixed.be(),
+				w: fixed.be(),
+			};
+			Ty::Quaternion(quaternion)
 		}
-		5_i32 => Ok(Ty::Component(
-			plain(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes)(input)?,
-		)),
-		6_i32 => Ok(Ty::OptionalComponent(
+		4 => Ty::String(plain(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes)(input)?),
+		5 => Ty::Component(plain(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes)(input)?),
+		6 => Ty::OptionalComponent(
 			plain(::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes)(input)?,
-		)),
-		7_i32 => Ok(Ty::ItemStack(plain(super::slot::deserialize_guarded_bytes)(input)?)),
-		8_i32 => Ok(Ty::Boolean(
-			plain(::bungeeoxide_minecraft_root::bool::deserialize_bytes)(input)?,
-		)),
-		9_i32 => Ok(Ty::Rotations(
-			plain(super::entity_metadata_entry_value_rotations::deserialize_bytes)(input)?,
-		)),
-		_ => Ok(Ty::Default(
-			__tagv,
+		),
+		7 => Ty::ItemStack(plain(super::slot::deserialize_guarded_bytes)(input)?),
+		8 => Ty::Boolean(plain(::bungeeoxide_minecraft_root::bool::deserialize_bytes)(input)?),
+		9 => {
+			let mut fixed = input.fixed::<12>()?;
+			let rotations = super::EntityMetadataEntryValueRotations {
+				pitch: fixed.be(),
+				yaw: fixed.be(),
+				roll: fixed.be(),
+			};
+			Ty::Rotations(rotations)
+		}
+		_ => Ty::Default(
+			tag,
 			::bungeeoxide_minecraft_root::metadata_extension::deserialize_bytes(
 				input,
-				::bungeeoxide_minecraft_root::metadata_extension::Args { r#type: b_tag },
+				::bungeeoxide_minecraft_root::metadata_extension::Args { r#type: &tag },
 			)?,
-		)),
-	}
+		),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::OptionalBlockPos(__v) => 2 + __v.iter().map(|v| 8).sum::<usize>(),
-		Ty::OptionalUuid(__v) => 2 + __v.iter().map(|v| 16).sum::<usize>(),
-		Ty::Particle(__v) => 1 + super::particle::estimate_bytes(__v),
-		Ty::Particles(__v) => 2 + __v.len(),
-		Ty::OptionalGlobalPos(__v) => 2 + __v.iter().map(|v| 1 + v.len()).sum::<usize>(),
-		Ty::String(__v) => 2 + __v.len(),
-		Ty::OptionalComponent(__v) => 2 + __v.iter().map(|v| 1).sum::<usize>(),
-		Ty::ItemStack(__v) => 1 + super::slot::estimate_bytes(__v),
-		Ty::Default(_, _) => 1,
-		Ty::Byte(_) | Ty::Int(_) | Ty::Direction(_) | Ty::BlockState(_) | Ty::OptionalBlockState(_) | Ty::CompoundTag(_) | Ty::Long(_) | Ty::OptionalUnsignedInt(_) | Ty::Pose(_) | Ty::CatVariant(_) | Ty::WolfVariant(_) | Ty::FrogVariant(_) | Ty::PaintingVariant(_) | Ty::SnifferState(_) | Ty::ArmadilloState(_) | Ty::Component(_) | Ty::Boolean(_) => 2,
-		Ty::VillagerData(_) => 4,
-		Ty::Float(_) => 5,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Byte(_) => 2,
+		Ty::Int(_) => 2,
 		Ty::BlockPos(_) => 9,
-		Ty::Vector3(_) | Ty::Rotations(_) => 13,
+		Ty::OptionalBlockPos(v) => 2 + v.iter().map(|v| 8).sum::<usize>(),
+		Ty::Direction(_) => 2,
+		Ty::OptionalUuid(v) => 2 + v.iter().map(|v| 16).sum::<usize>(),
+		Ty::BlockState(_) => 2,
+		Ty::OptionalBlockState(_) => 2,
+		Ty::CompoundTag(_) => 2,
+		Ty::Particle(v) => 1 + super::particle::estimate_bytes(v),
+		Ty::Particles(v) => 2 + v.len(),
+		Ty::VillagerData(_) => 4,
+		Ty::Long(_) => 2,
+		Ty::OptionalUnsignedInt(_) => 2,
+		Ty::Pose(_) => 2,
+		Ty::CatVariant(_) => 2,
+		Ty::WolfVariant(_) => 2,
+		Ty::FrogVariant(_) => 2,
+		Ty::OptionalGlobalPos(v) => 2 + v.iter().map(|v| 1 + v.len()).sum::<usize>(),
+		Ty::PaintingVariant(_) => 2,
+		Ty::SnifferState(_) => 2,
+		Ty::ArmadilloState(_) => 2,
+		Ty::Vector3(_) => 13,
+		Ty::Float(_) => 5,
 		Ty::Quaternion(_) => 17,
+		Ty::String(v) => 2 + v.len(),
+		Ty::Component(_) => 2,
+		Ty::OptionalComponent(v) => 2 + v.iter().map(|v| 1).sum::<usize>(),
+		Ty::ItemStack(v) => 1 + super::slot::estimate_bytes(v),
+		Ty::Boolean(_) => 2,
+		Ty::Rotations(_) => 13,
+		Ty::Default(_, _) => 1,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::Byte(__v) => ::bungeeoxide_minecraft_root::i8::size_of_bytes(__v),
-			Ty::Int(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::BlockPos(__v) => ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(__v),
-			Ty::OptionalBlockPos(__v) => {
-				::bungeeoxide_minecraft_v1_14::position_option::size_of_bytes(__v)
-			}
-			Ty::Direction(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::OptionalUuid(__v) => ::bungeeoxide_minecraft_root::uuid_option::size_of_bytes(__v),
-			Ty::BlockState(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
-			Ty::OptionalBlockState(__v) => {
-				::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v)
-			}
-			Ty::CompoundTag(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),
-			Ty::Particle(__v) => super::particle::size_of_bytes(__v),
-			Ty::Particles(__v) => super::particle_array_inline_varint::size_of_bytes(__v),
-			Ty::VillagerData(__v) => {
-				super::entity_metadata_entry_value_villager_data::size_of_bytes(__v)
-			}
-			Ty::Long(__v) => ::bungeeoxide_minecraft_root::varlong::size_of_bytes(__v),
-			Ty::OptionalUnsignedInt(__v) => {
-				::bungeeoxide_minecraft_root::varint::size_of_bytes(__v)
-			}
-			Ty::Pose(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::CatVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::WolfVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::FrogVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::OptionalGlobalPos(__v) => {
-				::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(__v)
-			}
-			Ty::PaintingVariant(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::SnifferState(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::ArmadilloState(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::Vector3(__v) => ::bungeeoxide_minecraft_v1_19_4::vec3f::size_of_bytes(__v),
-			Ty::Float(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
-			Ty::Quaternion(__v) => ::bungeeoxide_minecraft_v1_19_4::vec4f::size_of_bytes(__v),
-			Ty::String(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
-			Ty::Component(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),
-			Ty::OptionalComponent(__v) => {
-				::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(__v)
-			}
-			Ty::ItemStack(__v) => super::slot::size_of_bytes(__v),
-			Ty::Boolean(__v) => ::bungeeoxide_minecraft_root::bool::size_of_bytes(__v),
-			Ty::Rotations(__v) => super::entity_metadata_entry_value_rotations::size_of_bytes(__v),
-			Ty::Default(_, __v) => {
-				::bungeeoxide_minecraft_root::metadata_extension::size_of_bytes(__v)
-			}
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Byte(_) => 2,
+		Ty::Int(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::BlockPos(_) => 9,
+		Ty::OptionalBlockPos(v) => 1 + ::bungeeoxide_minecraft_v1_14::position_option::size_of_bytes(v),
+		Ty::Direction(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::OptionalUuid(v) => 1 + ::bungeeoxide_minecraft_root::uuid_option::size_of_bytes(v),
+		Ty::BlockState(v) => 1 + ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(v),
+		Ty::OptionalBlockState(v) => 1 + ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(v),
+		Ty::CompoundTag(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::Particle(v) => 1 + super::particle::size_of_bytes(v),
+		Ty::Particles(v) => 1 + super::particle_array_inline_varint::size_of_bytes(v),
+		Ty::VillagerData(v) => 1 + super::entity_metadata_entry_value_villager_data::size_of_bytes(v),
+		Ty::Long(v) => 1 + ::bungeeoxide_minecraft_root::varlong::size_of_bytes(v),
+		Ty::OptionalUnsignedInt(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::Pose(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::CatVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::WolfVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::FrogVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::OptionalGlobalPos(v) => 1 + ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(v),
+		Ty::PaintingVariant(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::SnifferState(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::ArmadilloState(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::Vector3(_) => 13,
+		Ty::Float(_) => 5,
+		Ty::Quaternion(_) => 17,
+		Ty::String(v) => 1 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v),
+		Ty::Component(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::OptionalComponent(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(v),
+		Ty::ItemStack(v) => 1 + super::slot::size_of_bytes(v),
+		Ty::Boolean(_) => 2,
+		Ty::Rotations(_) => 13,
+		Ty::Default(v, v_2) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v)
+			+ ::bungeeoxide_minecraft_root::metadata_extension::size_of_bytes(v_2)
+		,
+	}
 }
 
 pub use self::{

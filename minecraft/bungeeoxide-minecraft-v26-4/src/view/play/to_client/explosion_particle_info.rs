@@ -9,50 +9,51 @@ pub struct ExplosionParticleInfo<'i> {
 	pub speed: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::ExplosionParticleInfo) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::ExplosionParticleInfo) -> Ty<'i> {
 	Ty {
-		particle: super::super::super::particle::view(&_0.particle),
-		scaling: ::core::clone::Clone::clone(&_0.scaling),
-		speed: ::core::clone::Clone::clone(&_0.speed),
+		particle: super::super::super::particle::view(&value.particle),
+		scaling: ::core::clone::Clone::clone(&value.scaling),
+		speed: ::core::clone::Clone::clone(&value.speed),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::ExplosionParticleInfo) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::ExplosionParticleInfo) -> Ty<'i> {
 	Ty {
-		particle: super::super::super::particle::into_view(&mut _0.particle),
-		scaling: ::core::clone::Clone::clone(&mut _0.scaling),
-		speed: ::core::clone::Clone::clone(&mut _0.speed),
+		particle: super::super::super::particle::into_view(&mut value.particle),
+		scaling: ::core::clone::Clone::clone(&mut value.scaling),
+		speed: ::core::clone::Clone::clone(&mut value.speed),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(9, || estimate_bytes(_0));
-	super::super::super::particle::serialize_bytes(&_0.particle, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.scaling, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.speed, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(value));
+	super::super::super::particle::serialize_bytes(&value.particle, output)?;
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.scaling);
+		fixed.be(value.speed);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(9)?;
-	let f_particle = super::super::super::particle::deserialize_bytes(input)?;
-	let f_scaling = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_speed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let particle = super::super::super::particle::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let scaling = fixed.be::<f32>();
+	let speed = fixed.be::<f32>();
 	Ok(Ty {
-		particle: f_particle,
-		scaling: f_scaling,
-		speed: f_speed,
+		particle,
+		scaling,
+		speed,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	8 + super::super::super::particle::estimate_bytes(&_0.particle)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	8 + super::super::super::particle::estimate_bytes(&value.particle)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::super::super::particle::size_of_bytes(&_0.particle)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.scaling)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.speed)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	8 + super::super::super::particle::size_of_bytes(&value.particle)
 }
 
 pub use self::{

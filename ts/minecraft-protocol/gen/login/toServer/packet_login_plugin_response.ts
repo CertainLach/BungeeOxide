@@ -11,20 +11,20 @@ export type Ty = {
 	data: pds$restBuffer.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.messageId, output);
-	pds$restBuffer_option.serialize_bytes(_0.data, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.messageId, output);
+	pds$restBuffer_option.serialize_bytes(value.data, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_messageId = pds$varint.deserialize_bytes(input);
-	const f_data = pds$restBuffer_option.deserialize_bytes(input);
-	return { messageId: f_messageId, data: f_data };
+	const messageId = pds$varint.deserialize_bytes(input);
+	const data = pds$restBuffer_option.deserialize_bytes(input);
+	return { messageId, data };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.messageId) +
-		pds$restBuffer_option.size_of_bytes(_0.data);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.messageId) +
+		pds$restBuffer_option.size_of_bytes(value.data);
 }
 
 export {

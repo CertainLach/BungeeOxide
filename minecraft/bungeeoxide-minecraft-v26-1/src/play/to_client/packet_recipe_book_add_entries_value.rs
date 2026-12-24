@@ -8,30 +8,26 @@ pub struct PacketRecipeBookAddEntriesValue {
 	pub flags: super::PacketRecipeBookAddEntriesValueFlags,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(6, || estimate_bytes(_0));
-	super::packet_recipe_book_add_entries_value_recipe::serialize_bytes(&_0.recipe, output)?;
-	super::packet_recipe_book_add_entries_value_flags::serialize_bytes(&_0.flags, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(value));
+	super::packet_recipe_book_add_entries_value_recipe::serialize_bytes(&value.recipe, output)?;
+	super::packet_recipe_book_add_entries_value_flags::serialize_bytes(&value.flags, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
-	let f_recipe = super::packet_recipe_book_add_entries_value_recipe::deserialize_bytes(input)?;
-	let f_flags = super::packet_recipe_book_add_entries_value_flags::deserialize_bytes(input)?;
-	Ok(Ty {
-		recipe: f_recipe,
-		flags: f_flags,
-	})
+	let recipe = super::packet_recipe_book_add_entries_value_recipe::deserialize_bytes(input)?;
+	let flags = super::packet_recipe_book_add_entries_value_flags::deserialize_bytes(input)?;
+	Ok(Ty { recipe, flags })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::packet_recipe_book_add_entries_value_recipe::estimate_bytes(&_0.recipe)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::packet_recipe_book_add_entries_value_recipe::estimate_bytes(&value.recipe)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::packet_recipe_book_add_entries_value_recipe::size_of_bytes(&_0.recipe)
-		+ super::packet_recipe_book_add_entries_value_flags::size_of_bytes(&_0.flags)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1 + super::packet_recipe_book_add_entries_value_recipe::size_of_bytes(&value.recipe)
 }
 
 pub use self::{

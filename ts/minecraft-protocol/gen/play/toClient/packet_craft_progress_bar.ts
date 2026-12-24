@@ -11,22 +11,21 @@ export type Ty = {
 	value: pds$i16be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.windowId, output);
-	pds$i16be.serialize_bytes(_0.property, output);
-	pds$i16be.serialize_bytes(_0.value, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.windowId, output);
+	pds$i16be.serialize_bytes(value.property, output);
+	pds$i16be.serialize_bytes(value.value, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_windowId = pds$varint.deserialize_bytes(input);
-	const f_property = pds$i16be.deserialize_bytes(input);
-	const f_value = pds$i16be.deserialize_bytes(input);
-	return { windowId: f_windowId, property: f_property, value: f_value };
+	const windowId = pds$varint.deserialize_bytes(input);
+	const property = pds$i16be.deserialize_bytes(input);
+	const value = pds$i16be.deserialize_bytes(input);
+	return { windowId, property, value };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.windowId) +
-		pds$i16be.size_of_bytes(_0.property) + pds$i16be.size_of_bytes(_0.value);
+export function size_of_bytes(value: Ty): number {
+	return 4 + pds$varint.size_of_bytes(value.windowId);
 }
 
 export {

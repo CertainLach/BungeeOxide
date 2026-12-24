@@ -8,22 +8,22 @@ pub enum PacketMapColumns<'i> {
 	Default(::bungeeoxide_minecraft_root::U8, super::PacketMapColumnsDefault<'i>),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::V0 => "v0",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::U8 {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::U8 {
+	match value {
 		Ty::V0 => 0_u8,
 		Ty::Default(__t, _) => *__t,
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketMapColumns) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketMapColumns) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::PacketMapColumns::V0 => Ty::V0,
 		super::super::super::super::play::to_client::PacketMapColumns::Default(__t, __v) => {
 			Ty::Default(
@@ -34,39 +34,42 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketMapCo
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::V0 => Ok(()),
-		Ty::Default(_, __v) => super::packet_map_columns_default::serialize_bytes(__v, output),
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V0 => ::bungeeoxide_minecraft_root::u8::serialize_bytes(&0, output)?,
+		Ty::Default(v, v_2) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(v, output)?;
+			super::packet_map_columns_default::serialize_bytes(v_2, output)?;
+		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)? {
-		0_u8 => Ok(Ty::V0),
-		__tagv => Ok(Ty::Default(
-			__tagv,
+	let tag = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::V0,
+		_ => Ty::Default(
+			tag,
 			super::packet_map_columns_default::deserialize_bytes(input)?,
-		)),
-	}
+		),
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::Default(_, __v) => 1 + super::packet_map_columns_default::estimate_bytes(__v),
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
 		Ty::V0 => 1,
+		Ty::Default(v, v_2) => 1 + super::packet_map_columns_default::estimate_bytes(v_2),
 	}
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::V0 => 0,
-			Ty::Default(_, __v) => super::packet_map_columns_default::size_of_bytes(__v),
-		}
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::V0 => 1,
+		Ty::Default(_, v_2) => 1 + super::packet_map_columns_default::size_of_bytes(v_2),
+	}
 }
 
 pub use self::{

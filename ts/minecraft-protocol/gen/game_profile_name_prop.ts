@@ -11,23 +11,23 @@ export type Ty = {
 	properties: Array<pds$GameProfileProperty.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.name, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.name, output);
 	pds$GameProfileProperty_array_inline_varint.serialize_bytes(
-		_0.properties,
+		value.properties,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_name = pds$pstring_varint.deserialize_bytes(input);
-	const f_properties = pds$GameProfileProperty_array_inline_varint.deserialize_bytes(input);
-	return { name: f_name, properties: f_properties };
+	const name = pds$pstring_varint.deserialize_bytes(input);
+	const properties = pds$GameProfileProperty_array_inline_varint.deserialize_bytes(input);
+	return { name, properties };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.name) +
-		pds$GameProfileProperty_array_inline_varint.size_of_bytes(_0.properties);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.name) +
+		pds$GameProfileProperty_array_inline_varint.size_of_bytes(value.properties);
 }
 
 export {

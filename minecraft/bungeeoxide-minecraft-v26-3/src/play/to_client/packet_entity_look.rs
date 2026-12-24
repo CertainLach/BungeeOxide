@@ -10,34 +10,34 @@ pub struct PacketEntityLook {
 	pub pitch: ::bungeeoxide_minecraft_root::I8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(4);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.on_ground, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.pitch, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	output.fixed::<3>(|fixed| {
+		fixed.bool(value.on_ground);
+		fixed.be(value.yaw);
+		fixed.be(value.pitch);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_onGround = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<3>()?;
+	let on_ground = fixed.bool();
+	let yaw = fixed.be::<i8>();
+	let pitch = fixed.be::<i8>();
 	Ok(Ty {
-		entity_id: f_entityId,
-		on_ground: f_onGround,
-		yaw: f_yaw,
-		pitch: f_pitch,
+		entity_id,
+		on_ground,
+		yaw,
+		pitch,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.on_ground)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.pitch)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	3 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
 }
 
 pub use self::{

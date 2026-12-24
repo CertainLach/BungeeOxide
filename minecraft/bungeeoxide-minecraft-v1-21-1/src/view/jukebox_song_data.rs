@@ -10,61 +10,60 @@ pub struct JukeboxSongData<'i> {
 	pub comparator_output: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn view<'i>(_0: &'i super::super::JukeboxSongData) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::JukeboxSongData) -> Ty<'i> {
 	Ty {
-		sound_event: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::view(&_0.sound_event),
-		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.description),
-		length_in_seconds: ::core::clone::Clone::clone(&_0.length_in_seconds),
-		comparator_output: ::core::clone::Clone::clone(&_0.comparator_output),
+		sound_event: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::view(&value.sound_event),
+		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.description),
+		length_in_seconds: ::core::clone::Clone::clone(&value.length_in_seconds),
+		comparator_output: ::core::clone::Clone::clone(&value.comparator_output),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::JukeboxSongData) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::JukeboxSongData) -> Ty<'i> {
 	Ty {
-		sound_event: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::view(&mut _0.sound_event),
-		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.description),
-		length_in_seconds: ::core::clone::Clone::clone(&mut _0.length_in_seconds),
-		comparator_output: ::core::clone::Clone::clone(&mut _0.comparator_output),
+		sound_event: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::view(&mut value.sound_event),
+		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.description),
+		length_in_seconds: ::core::clone::Clone::clone(&mut value.length_in_seconds),
+		comparator_output: ::core::clone::Clone::clone(&mut value.comparator_output),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(7, || estimate_bytes(_0));
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(value));
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::serialize_bytes(
-		&_0.sound_event,
+		&value.sound_event,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.description, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.length_in_seconds, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.comparator_output, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.description, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.length_in_seconds, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.comparator_output, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(7)?;
-	let f_soundEvent =
+	let sound_event =
 		::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::deserialize_bytes(input)?;
-	let f_description =
-		::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	let f_lengthInSeconds = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_comparatorOutput = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let description = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let length_in_seconds = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let comparator_output = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		sound_event: f_soundEvent,
-		description: f_description,
-		length_in_seconds: f_lengthInSeconds,
-		comparator_output: f_comparatorOutput,
+		sound_event,
+		description,
+		length_in_seconds,
+		comparator_output,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+pub fn estimate_bytes<'i>(_value: &Ty<'i>) -> usize {
 	7
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::size_of_bytes(&_0.sound_event)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.description)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.length_in_seconds)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.comparator_output)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	4
+		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder::size_of_bytes(&value.sound_event)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.description)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.comparator_output)
 }
 
 pub use self::{

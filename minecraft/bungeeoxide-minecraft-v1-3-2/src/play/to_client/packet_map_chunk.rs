@@ -12,15 +12,17 @@ pub struct PacketMapChunk {
 	pub compressed_chunk_data: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(17, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.ground_up, output)?;
-	::bungeeoxide_minecraft_root::u16be::serialize_bytes(&_0.bit_map, output)?;
-	::bungeeoxide_minecraft_root::u16be::serialize_bytes(&_0.add_bit_map, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(value));
+	output.fixed::<13>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.z);
+		fixed.bool(value.ground_up);
+		fixed.be(value.bit_map);
+		fixed.be(value.add_bit_map);
+	});
 	::bungeeoxide_minecraft_root::buffer_inline_i32be::serialize_bytes(
-		&_0.compressed_chunk_data,
+		&value.compressed_chunk_data,
 		output,
 	)?;
 	Ok(())
@@ -28,34 +30,31 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
-	let f_x = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_groundUp = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_bitMap = ::bungeeoxide_minecraft_root::u16be::deserialize_bytes(input)?;
-	let f_addBitMap = ::bungeeoxide_minecraft_root::u16be::deserialize_bytes(input)?;
-	let f_compressedChunkData =
+	let mut fixed = input.fixed::<13>()?;
+	let x = fixed.be::<i32>();
+	let z = fixed.be::<i32>();
+	let ground_up = fixed.bool();
+	let bit_map = fixed.be::<u16>();
+	let add_bit_map = fixed.be::<u16>();
+	let compressed_chunk_data =
 		::bungeeoxide_minecraft_root::buffer_inline_i32be::deserialize_bytes(input)?;
 	Ok(Ty {
-		x: f_x,
-		z: f_z,
-		ground_up: f_groundUp,
-		bit_map: f_bitMap,
-		add_bit_map: f_addBitMap,
-		compressed_chunk_data: f_compressedChunkData,
+		x,
+		z,
+		ground_up,
+		bit_map,
+		add_bit_map,
+		compressed_chunk_data,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	17 + _0.compressed_chunk_data.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	17 + value.compressed_chunk_data.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.ground_up)
-		+ ::bungeeoxide_minecraft_root::u16be::size_of_bytes(&_0.bit_map)
-		+ ::bungeeoxide_minecraft_root::u16be::size_of_bytes(&_0.add_bit_map)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_i32be::size_of_bytes(&_0.compressed_chunk_data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	13
+		+ ::bungeeoxide_minecraft_root::buffer_inline_i32be::size_of_bytes(&value.compressed_chunk_data)
 }
 
 pub use self::{

@@ -10,47 +10,47 @@ pub struct PlayerSkinPatch<'i> {
 	pub model: super::super::PlayerSkinPatchModelValueOption,
 }
 
-pub fn view<'i>(_0: &'i super::super::PlayerSkinPatch) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::PlayerSkinPatch) -> Ty<'i> {
 	Ty {
-		body: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&_0.body),
-		cape: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&_0.cape),
-		elytra: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&_0.elytra),
-		model: ::core::clone::Clone::clone(&_0.model),
+		body: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&value.body),
+		cape: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&value.cape),
+		elytra: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&value.elytra),
+		model: ::core::clone::Clone::clone(&value.model),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.body, output)?;
-	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.cape, output)?;
-	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.elytra, output)?;
-	super::super::player_skin_patch_model_value_option::serialize_bytes(&_0.model, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&value.body, output)?;
+	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&value.cape, output)?;
+	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&value.elytra, output)?;
+	super::super::player_skin_patch_model_value_option::serialize_bytes(&value.model, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(4)?;
-	let f_body = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
-	let f_cape = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
-	let f_elytra = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
-	let f_model = super::super::player_skin_patch_model_value_option::deserialize_bytes(input)?;
+	let body = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
+	let cape = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
+	let elytra = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
+	let model = super::super::player_skin_patch_model_value_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		body: f_body,
-		cape: f_cape,
-		elytra: f_elytra,
-		model: f_model,
+		body,
+		cape,
+		elytra,
+		model,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	4 + _0.body.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.cape.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.elytra.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.model.iter().map(|v| super::super::player_skin_patch_model_value::estimate_bytes(v)).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	4 + value.body.iter().map(|v| 1 + v.len()).sum::<usize>() + value.cape.iter().map(|v| 1 + v.len()).sum::<usize>() + value.elytra.iter().map(|v| 1 + v.len()).sum::<usize>() + value.model.iter().map(|v| super::super::player_skin_patch_model_value::estimate_bytes(v)).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&_0.body)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&_0.cape)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&_0.elytra)
-		+ super::super::player_skin_patch_model_value_option::size_of_bytes(&_0.model)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&value.body)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&value.cape)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&value.elytra)
+		+ super::super::player_skin_patch_model_value_option::size_of_bytes(&value.model)
 }
 
 pub use self::{

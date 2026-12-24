@@ -13,31 +13,24 @@ export type Ty = {
 	hitSound: pds$ItemSoundHolder.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$bool.serialize_bytes(_0.dealsKnockback, output);
-	pds$bool.serialize_bytes(_0.dismounts, output);
-	pds$ItemSoundHolder_option.serialize_bytes(_0.sound, output);
-	pds$ItemSoundHolder_option.serialize_bytes(_0.hitSound, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$bool.serialize_bytes(value.dealsKnockback, output);
+	pds$bool.serialize_bytes(value.dismounts, output);
+	pds$ItemSoundHolder_option.serialize_bytes(value.sound, output);
+	pds$ItemSoundHolder_option.serialize_bytes(value.hitSound, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_dealsKnockback = pds$bool.deserialize_bytes(input);
-	const f_dismounts = pds$bool.deserialize_bytes(input);
-	const f_sound = pds$ItemSoundHolder_option.deserialize_bytes(input);
-	const f_hitSound = pds$ItemSoundHolder_option.deserialize_bytes(input);
-	return {
-		dealsKnockback: f_dealsKnockback,
-		dismounts: f_dismounts,
-		sound: f_sound,
-		hitSound: f_hitSound,
-	};
+	const dealsKnockback = pds$bool.deserialize_bytes(input);
+	const dismounts = pds$bool.deserialize_bytes(input);
+	const sound = pds$ItemSoundHolder_option.deserialize_bytes(input);
+	const hitSound = pds$ItemSoundHolder_option.deserialize_bytes(input);
+	return { dealsKnockback, dismounts, sound, hitSound };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$bool.size_of_bytes(_0.dealsKnockback) +
-		pds$bool.size_of_bytes(_0.dismounts) +
-		pds$ItemSoundHolder_option.size_of_bytes(_0.sound) +
-		pds$ItemSoundHolder_option.size_of_bytes(_0.hitSound);
+export function size_of_bytes(value: Ty): number {
+	return 2 + pds$ItemSoundHolder_option.size_of_bytes(value.sound) +
+		pds$ItemSoundHolder_option.size_of_bytes(value.hitSound);
 }
 
 export {

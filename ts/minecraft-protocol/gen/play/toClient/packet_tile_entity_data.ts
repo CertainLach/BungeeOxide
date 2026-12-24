@@ -12,23 +12,22 @@ export type Ty = {
 	nbtData: pds$anonOptionalNbt.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$position.serialize_bytes(_0.location, output);
-	pds$varint.serialize_bytes(_0.action, output);
-	pds$anonOptionalNbt.serialize_bytes(_0.nbtData, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$position.serialize_bytes(value.location, output);
+	pds$varint.serialize_bytes(value.action, output);
+	pds$anonOptionalNbt.serialize_bytes(value.nbtData, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_location = pds$position.deserialize_bytes(input);
-	const f_action = pds$varint.deserialize_bytes(input);
-	const f_nbtData = pds$anonOptionalNbt.deserialize_bytes(input);
-	return { location: f_location, action: f_action, nbtData: f_nbtData };
+	const location = pds$position.deserialize_bytes(input);
+	const action = pds$varint.deserialize_bytes(input);
+	const nbtData = pds$anonOptionalNbt.deserialize_bytes(input);
+	return { location, action, nbtData };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$position.size_of_bytes(_0.location) +
-		pds$varint.size_of_bytes(_0.action) +
-		pds$anonOptionalNbt.size_of_bytes(_0.nbtData);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$varint.size_of_bytes(value.action) +
+		pds$anonOptionalNbt.size_of_bytes(value.nbtData);
 }
 
 export {

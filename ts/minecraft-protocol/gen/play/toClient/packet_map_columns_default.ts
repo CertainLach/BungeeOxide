@@ -12,25 +12,23 @@ export type Ty = {
 	data: Uint8Array;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$u8.serialize_bytes(_0.rows, output);
-	pds$u8.serialize_bytes(_0.x, output);
-	pds$u8.serialize_bytes(_0.y, output);
-	pds$buffer_inline_varint.serialize_bytes(_0.data, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$u8.serialize_bytes(value.rows, output);
+	pds$u8.serialize_bytes(value.x, output);
+	pds$u8.serialize_bytes(value.y, output);
+	pds$buffer_inline_varint.serialize_bytes(value.data, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_rows = pds$u8.deserialize_bytes(input);
-	const f_x = pds$u8.deserialize_bytes(input);
-	const f_y = pds$u8.deserialize_bytes(input);
-	const f_data = pds$buffer_inline_varint.deserialize_bytes(input);
-	return { rows: f_rows, x: f_x, y: f_y, data: f_data };
+	const rows = pds$u8.deserialize_bytes(input);
+	const x = pds$u8.deserialize_bytes(input);
+	const y = pds$u8.deserialize_bytes(input);
+	const data = pds$buffer_inline_varint.deserialize_bytes(input);
+	return { rows, x, y, data };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$u8.size_of_bytes(_0.rows) + pds$u8.size_of_bytes(_0.x) +
-		pds$u8.size_of_bytes(_0.y) +
-		pds$buffer_inline_varint.size_of_bytes(_0.data);
+export function size_of_bytes(value: Ty): number {
+	return 3 + pds$buffer_inline_varint.size_of_bytes(value.data);
 }
 
 export {

@@ -4,28 +4,36 @@ use crate::pds::{Input, Output};
 
 pub type Ty = Option<super::Vec3f64>;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_some(), output)?;
-	if let Some(v) = _0 {
-		super::vec3f64::serialize_bytes(v, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Some(v) => {
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(&true, output)?;
+			super::vec3f64::serialize_bytes(v, output)?;
+		}
+		_ => ::bungeeoxide_minecraft_root::bool::serialize_bytes(&false, output)?,
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	Ok(if ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
-		Some(super::vec3f64::deserialize_bytes(input)?)
+		let mut fixed = input.fixed::<24>()?;
+		let inner = super::Vec3f64 {
+			x: fixed.be(),
+			y: fixed.be(),
+			z: fixed.be(),
+		};
+		Some(inner)
 	} else {
 		None
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	let mut n = ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_some());
-	if let Some(v) = _0 {
-		n += super::vec3f64::size_of_bytes(v);
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Some(_) => 25,
+		_ => 1,
 	}
-	n
 }
 
 pub use self::{

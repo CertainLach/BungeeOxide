@@ -10,20 +10,20 @@ export type Ty = {
 	playerUUID: pds$UUID.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.username, output);
-	pds$UUID.serialize_bytes(_0.playerUUID, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.username, output);
+	pds$UUID.serialize_bytes(value.playerUUID, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_username = pds$pstring_varint.deserialize_bytes(input);
-	const f_playerUUID = pds$UUID.deserialize_bytes(input);
-	return { username: f_username, playerUUID: f_playerUUID };
+	const username = pds$pstring_varint.deserialize_bytes(input);
+	const playerUUID = pds$UUID.deserialize_bytes(input);
+	return { username, playerUUID };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.username) +
-		pds$UUID.size_of_bytes(_0.playerUUID);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.username) +
+		pds$UUID.size_of_bytes(value.playerUUID);
 }
 
 export {

@@ -8,26 +8,23 @@ pub struct PacketPlayerlistHeader {
 	pub footer: ::bungeeoxide_minecraft_root::AnonymousNbt,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.header, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.footer, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.header, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.footer, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_header = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	let f_footer = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	Ok(Ty {
-		header: f_header,
-		footer: f_footer,
-	})
+	let header = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let footer = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	Ok(Ty { header, footer })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.header)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.footer)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.header)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.footer)
 }
 
 pub use self::{

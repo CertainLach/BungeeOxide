@@ -8,26 +8,23 @@ pub struct SlotComponentStoredEnchantmentsEnchantmentsValue {
 	pub level: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.level, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.level, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_level = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		id: f_id,
-		level: f_level,
-	})
+	let id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let level = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(Ty { id, level })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.level)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.level)
 }
 
 pub use self::{

@@ -8,26 +8,27 @@ pub struct PacketOpenSignEntity {
 	pub is_front_text: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(9);
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_front_text, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.try_fixed::<9, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		::bungeeoxide_minecraft_v1_14::position::serialize_fixed_bytes(&value.location, fixed)?;
+		fixed.bool(value.is_front_text);
+		Ok(())
+	})?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(9)?;
-	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_isFrontText = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<9>()?;
+	let location = ::bungeeoxide_minecraft_v1_14::position::deserialize_fixed_bytes(&mut fixed)?;
+	let is_front_text = fixed.bool();
 	Ok(Ty {
-		location: f_location,
-		is_front_text: f_isFrontText,
+		location,
+		is_front_text,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_front_text)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	9
 }
 
 pub use self::{

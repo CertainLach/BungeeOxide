@@ -8,43 +8,41 @@ pub struct ChatTypes<'i> {
 	pub narration: super::ChatType<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::ChatTypes) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::ChatTypes) -> Ty<'i> {
 	Ty {
-		chat: super::chat_type::view(&_0.chat),
-		narration: super::chat_type::view(&_0.narration),
+		chat: super::chat_type::view(&value.chat),
+		narration: super::chat_type::view(&value.narration),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::ChatTypes) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::ChatTypes) -> Ty<'i> {
 	Ty {
-		chat: super::chat_type::into_view(&mut _0.chat),
-		narration: super::chat_type::into_view(&mut _0.narration),
+		chat: super::chat_type::into_view(&mut value.chat),
+		narration: super::chat_type::into_view(&mut value.narration),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(6, || estimate_bytes(_0));
-	super::chat_type::serialize_bytes(&_0.chat, output)?;
-	super::chat_type::serialize_bytes(&_0.narration, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(value));
+	super::chat_type::serialize_bytes(&value.chat, output)?;
+	super::chat_type::serialize_bytes(&value.narration, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(6)?;
-	let f_chat = super::chat_type::deserialize_bytes(input)?;
-	let f_narration = super::chat_type::deserialize_bytes(input)?;
-	Ok(Ty {
-		chat: f_chat,
-		narration: f_narration,
-	})
+	let chat = super::chat_type::deserialize_bytes(input)?;
+	let narration = super::chat_type::deserialize_bytes(input)?;
+	Ok(Ty { chat, narration })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::chat_type::estimate_bytes(&_0.chat) + super::chat_type::estimate_bytes(&_0.narration)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::chat_type::estimate_bytes(&value.chat) + super::chat_type::estimate_bytes(&value.narration)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::chat_type::size_of_bytes(&_0.chat) + super::chat_type::size_of_bytes(&_0.narration)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::chat_type::size_of_bytes(&value.chat)
+		+ super::chat_type::size_of_bytes(&value.narration)
 }
 
 pub use self::{

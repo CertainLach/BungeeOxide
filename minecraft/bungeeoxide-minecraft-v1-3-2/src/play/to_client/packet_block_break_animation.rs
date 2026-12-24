@@ -9,30 +9,35 @@ pub struct PacketBlockBreakAnimation {
 	pub destroy_stage: ::bungeeoxide_minecraft_root::I8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(17);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_v1_0_1::position_iii::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.destroy_stage, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<17>(|fixed| {
+		fixed.be(value.entity_id);
+		fixed.be(value.location.x);
+		fixed.be(value.location.y);
+		fixed.be(value.location.z);
+		fixed.be(value.destroy_stage);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(17)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_location = ::bungeeoxide_minecraft_v1_0_1::position_iii::deserialize_bytes(input)?;
-	let f_destroyStage = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<17>()?;
+	let entity_id = fixed.be::<i32>();
+	let location = ::bungeeoxide_minecraft_v1_0_1::PositionIii {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
+	let destroy_stage = fixed.be::<i8>();
 	Ok(Ty {
-		entity_id: f_entityId,
-		location: f_location,
-		destroy_stage: f_destroyStage,
+		entity_id,
+		location,
+		destroy_stage,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_v1_0_1::position_iii::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.destroy_stage)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	17
 }
 
 pub use self::{

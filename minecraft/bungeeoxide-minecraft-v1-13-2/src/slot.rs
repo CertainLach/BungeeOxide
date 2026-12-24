@@ -8,50 +8,52 @@ pub enum Slot {
 	True(Box<super::SlotTrue>),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::False => "false",
 		Ty::True(_) => "true",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Bool {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Bool {
+	match value {
 		Ty::False => false,
 		Ty::True(_) => true,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::False => Ok(()),
-		Ty::True(__v) => super::slot_true::serialize_bytes(__v, output),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::False => ::bungeeoxide_minecraft_root::bool::serialize_bytes(&false, output)?,
+		Ty::True(v) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(&true, output)?;
+			super::slot_true::serialize_bytes(v, output)?;
+		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
-		false => Ok(Ty::False),
-		true => Ok(Ty::True(Box::new(super::slot_true::deserialize_bytes(input)?))),
-	}
+	Ok(match ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
+		false => Ty::False,
+		true => Ty::True(Box::new(super::slot_true::deserialize_bytes(input)?)),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::False => 1,
 		Ty::True(_) => 4,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::False => 0,
-			Ty::True(__v) => super::slot_true::size_of_bytes(__v),
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::False => 1,
+		Ty::True(v) => 1 + super::slot_true::size_of_bytes(v),
+	}
 }
 
 pub use self::{

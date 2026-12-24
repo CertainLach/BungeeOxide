@@ -10,20 +10,20 @@ export type Ty = {
 	pattern: pds$SlotComponent_trim_pattern.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$SlotComponent_trim_material.serialize_bytes(_0.material, output);
-	pds$SlotComponent_trim_pattern.serialize_bytes(_0.pattern, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$SlotComponent_trim_material.serialize_bytes(value.material, output);
+	pds$SlotComponent_trim_pattern.serialize_bytes(value.pattern, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_material = pds$SlotComponent_trim_material.deserialize_bytes(input);
-	const f_pattern = pds$SlotComponent_trim_pattern.deserialize_bytes(input);
-	return { material: f_material, pattern: f_pattern };
+	const material = pds$SlotComponent_trim_material.deserialize_bytes(input);
+	const pattern = pds$SlotComponent_trim_pattern.deserialize_bytes(input);
+	return { material, pattern };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$SlotComponent_trim_material.size_of_bytes(_0.material) +
-		pds$SlotComponent_trim_pattern.size_of_bytes(_0.pattern);
+export function size_of_bytes(value: Ty): number {
+	return pds$SlotComponent_trim_material.size_of_bytes(value.material) +
+		pds$SlotComponent_trim_pattern.size_of_bytes(value.pattern);
 }
 
 export {

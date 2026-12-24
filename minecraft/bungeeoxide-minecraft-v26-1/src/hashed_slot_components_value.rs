@@ -8,30 +8,26 @@ pub struct HashedSlotComponentsValue {
 	pub hash: ::bungeeoxide_minecraft_root::I32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	super::slot_component_type::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.hash, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	super::slot_component_type::serialize_bytes(&value.r#type, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&value.hash, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_type = super::slot_component_type::deserialize_bytes(input)?;
-	let f_hash = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	Ok(Ty {
-		r#type: f_type,
-		hash: f_hash,
-	})
+	let r#type = super::slot_component_type::deserialize_bytes(input)?;
+	let hash = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	Ok(Ty { r#type, hash })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	4 + super::slot_component_type::estimate_bytes(&_0.r#type)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	4 + super::slot_component_type::estimate_bytes(&value.r#type)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::slot_component_type::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.hash)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4 + super::slot_component_type::size_of_bytes(&value.r#type)
 }
 
 pub use self::{

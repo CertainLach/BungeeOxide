@@ -11,62 +11,62 @@ pub struct RecipeDisplaySmithing<'i> {
 	pub crafting_station: super::SlotDisplay<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::RecipeDisplaySmithing) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::RecipeDisplaySmithing) -> Ty<'i> {
 	Ty {
-		template: super::slot_display::view(&_0.template),
-		base: super::slot_display::view(&_0.base),
-		addition: super::slot_display::view(&_0.addition),
-		result: super::slot_display::view(&_0.result),
-		crafting_station: super::slot_display::view(&_0.crafting_station),
+		template: super::slot_display::view(&value.template),
+		base: super::slot_display::view(&value.base),
+		addition: super::slot_display::view(&value.addition),
+		result: super::slot_display::view(&value.result),
+		crafting_station: super::slot_display::view(&value.crafting_station),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::RecipeDisplaySmithing) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::RecipeDisplaySmithing) -> Ty<'i> {
 	Ty {
-		template: super::slot_display::into_view(&mut _0.template),
-		base: super::slot_display::into_view(&mut _0.base),
-		addition: super::slot_display::into_view(&mut _0.addition),
-		result: super::slot_display::into_view(&mut _0.result),
-		crafting_station: super::slot_display::into_view(&mut _0.crafting_station),
+		template: super::slot_display::into_view(&mut value.template),
+		base: super::slot_display::into_view(&mut value.base),
+		addition: super::slot_display::into_view(&mut value.addition),
+		result: super::slot_display::into_view(&mut value.result),
+		crafting_station: super::slot_display::into_view(&mut value.crafting_station),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	super::slot_display::serialize_guarded_bytes(&_0.template, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.base, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.addition, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.result, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.crafting_station, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	super::slot_display::serialize_guarded_bytes(&value.template, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.base, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.addition, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.result, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.crafting_station, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(5)?;
-	let f_template = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_base = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_addition = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_result = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_craftingStation = super::slot_display::deserialize_guarded_bytes(input)?;
+	let template = super::slot_display::deserialize_guarded_bytes(input)?;
+	let base = super::slot_display::deserialize_guarded_bytes(input)?;
+	let addition = super::slot_display::deserialize_guarded_bytes(input)?;
+	let result = super::slot_display::deserialize_guarded_bytes(input)?;
+	let crafting_station = super::slot_display::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
-		template: f_template,
-		base: f_base,
-		addition: f_addition,
-		result: f_result,
-		crafting_station: f_craftingStation,
+		template,
+		base,
+		addition,
+		result,
+		crafting_station,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+pub fn estimate_bytes<'i>(_value: &Ty<'i>) -> usize {
 	5
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::slot_display::size_of_bytes(&_0.template)
-		+ super::slot_display::size_of_bytes(&_0.base)
-		+ super::slot_display::size_of_bytes(&_0.addition)
-		+ super::slot_display::size_of_bytes(&_0.result)
-		+ super::slot_display::size_of_bytes(&_0.crafting_station)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::slot_display::size_of_bytes(&value.template)
+		+ super::slot_display::size_of_bytes(&value.base)
+		+ super::slot_display::size_of_bytes(&value.addition)
+		+ super::slot_display::size_of_bytes(&value.result)
+		+ super::slot_display::size_of_bytes(&value.crafting_station)
 }
 
 pub use self::{

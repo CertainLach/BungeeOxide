@@ -9,20 +9,23 @@ pub struct ChatSessionValuePublicKey<'i> {
 	pub key_signature: ::bungeeoxide_minecraft_root::view::BufferInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::ChatSessionValuePublicKey) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::ChatSessionValuePublicKey) -> Ty<'i> {
 	Ty {
-		expire_time: ::core::clone::Clone::clone(&_0.expire_time),
-		key_bytes: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&_0.key_bytes),
-		key_signature: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&_0.key_signature),
+		expire_time: ::core::clone::Clone::clone(&value.expire_time),
+		key_bytes: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&value.key_bytes),
+		key_signature: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&value.key_signature),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(10, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.expire_time, output)?;
-	::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes(&_0.key_bytes, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&value.expire_time, output)?;
 	::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes(
-		&_0.key_signature,
+		&value.key_bytes,
+		output,
+	)?;
+	::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes(
+		&value.key_signature,
 		output,
 	)?;
 	Ok(())
@@ -30,26 +33,26 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(10)?;
-	let f_expireTime = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_keyBytes =
+	let expire_time = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
+	let key_bytes =
 		::bungeeoxide_minecraft_root::view::buffer_inline_varint::deserialize_bytes(input)?;
-	let f_keySignature =
+	let key_signature =
 		::bungeeoxide_minecraft_root::view::buffer_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		expire_time: f_expireTime,
-		key_bytes: f_keyBytes,
-		key_signature: f_keySignature,
+		expire_time,
+		key_bytes,
+		key_signature,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	10 + _0.key_bytes.len() + _0.key_signature.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	10 + value.key_bytes.len() + value.key_signature.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.expire_time)
-		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&_0.key_bytes)
-		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&_0.key_signature)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&value.key_bytes)
+		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&value.key_signature)
 }
 
 pub use self::{

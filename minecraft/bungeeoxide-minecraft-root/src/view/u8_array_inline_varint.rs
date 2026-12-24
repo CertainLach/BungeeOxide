@@ -4,29 +4,31 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub type Ty<'i> = &'i [u8];
 
-pub fn view<'i>(_0: &'i super::super::U8ArrayInlineVarint) -> Ty<'i> {
-	_0.as_slice()
+pub fn view<'i>(value: &'i super::super::U8ArrayInlineVarint) -> Ty<'i> {
+	value.as_slice()
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
-	output.reserve(1 + _0.len());
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve(1 + value.len());
 	super::super::varint::serialize_bytes(
-		&_0.len().try_into().map_err(|_| super::super::LengthOverflow {})?,
+		&super::super::Varint::try_from(value.len()).map_err(|_| super::super::LengthOverflow {})?,
 		output,
 	)?;
-	output.write(*_0);
+	output.write(*value);
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult<Ty<'i>> {
-	let count: usize = super::super::varint::deserialize_bytes(input)?
-		.try_into()
+	let count = usize::try_from(super::super::varint::deserialize_bytes(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
 	Ok(input.u8_slice(count)?)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::super::varint::size_of_bytes(&_0.len().try_into().unwrap_or_default()) + _0.len()
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::super::varint::size_of_bytes(
+		&super::super::Varint::try_from(value.len()).unwrap_or_default(),
+	)
+		+ value.len()
 }
 
 pub use self::{

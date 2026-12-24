@@ -7,10 +7,15 @@ import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = pds$play$toClient$packet_tracked_waypoint_waypoint_icon_color_Value.Ty | null;
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$bool.serialize_bytes(_0 !== null, output);
-	if (_0 !== null) {
-		pds$play$toClient$packet_tracked_waypoint_waypoint_icon_color_Value.serialize_bytes(_0, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	if (value !== null) {
+		pds$bool.serialize_bytes(true, output);
+		pds$play$toClient$packet_tracked_waypoint_waypoint_icon_color_Value.serialize_bytes(
+			value,
+			output,
+		);
+	} else {
+		pds$bool.serialize_bytes(false, output);
 	}
 }
 
@@ -22,12 +27,11 @@ export function deserialize_bytes(input: Input): Ty {
 		: null;
 }
 
-export function size_of_bytes(_0: Ty): number {
-	let n = pds$bool.size_of_bytes(_0 !== null);
-	if (_0 !== null) {
-		n += pds$play$toClient$packet_tracked_waypoint_waypoint_icon_color_Value.size_of_bytes(_0);
+export function size_of_bytes(value: Ty): number {
+	if (value !== null) {
+		return 4;
 	}
-	return n;
+	return 1;
 }
 
 export {

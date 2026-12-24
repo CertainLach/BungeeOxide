@@ -26,8 +26,8 @@ export type Ty =
 	| { kind: "cookie_response"; value: pds$packet_common_cookie_response.Ty }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "login_start":
 			return 0;
 		case "encryption_begin":
@@ -39,87 +39,96 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "cookie_response":
 			return 4;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "login_start":
-			pds$login$toServer$packet_login_start.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(0, output);
+			pds$login$toServer$packet_login_start.serialize_bytes(value.value, output);
+			break;
 		case "encryption_begin":
-			pds$login$toServer$packet_encryption_begin.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(1, output);
+			pds$login$toServer$packet_encryption_begin.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "login_plugin_response":
-			pds$login$toServer$packet_login_plugin_response.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(2, output);
+			pds$login$toServer$packet_login_plugin_response.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "login_acknowledged":
-			pds$login$toServer$packet_login_acknowledged.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(3, output);
+			pds$login$toServer$packet_login_acknowledged.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "cookie_response":
-			pds$packet_common_cookie_response.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(4, output);
+			pds$packet_common_cookie_response.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return {
-			kind: "login_start",
-			value: pds$login$toServer$packet_login_start.deserialize_bytes(input),
-		};
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return {
+				kind: "login_start",
+				value: pds$login$toServer$packet_login_start.deserialize_bytes(input),
+			};
+		case 1:
+			return {
+				kind: "encryption_begin",
+				value: pds$login$toServer$packet_encryption_begin.deserialize_bytes(input),
+			};
+		case 2:
+			return {
+				kind: "login_plugin_response",
+				value: pds$login$toServer$packet_login_plugin_response.deserialize_bytes(input),
+			};
+		case 3:
+			return {
+				kind: "login_acknowledged",
+				value: pds$login$toServer$packet_login_acknowledged.deserialize_bytes(input),
+			};
+		case 4:
+			return {
+				kind: "cookie_response",
+				value: pds$packet_common_cookie_response.deserialize_bytes(input),
+			};
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return {
-			kind: "encryption_begin",
-			value: pds$login$toServer$packet_encryption_begin.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 2) {
-		return {
-			kind: "login_plugin_response",
-			value: pds$login$toServer$packet_login_plugin_response.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 3) {
-		return {
-			kind: "login_acknowledged",
-			value: pds$login$toServer$packet_login_acknowledged.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 4) {
-		return {
-			kind: "cookie_response",
-			value: pds$packet_common_cookie_response.deserialize_bytes(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "login_start":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$login$toServer$packet_login_start.size_of_bytes(_0.value);
+			return 1 + pds$login$toServer$packet_login_start.size_of_bytes(value.value);
 		case "encryption_begin":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$login$toServer$packet_encryption_begin.size_of_bytes(_0.value);
+			return 1 +
+				pds$login$toServer$packet_encryption_begin.size_of_bytes(value.value);
 		case "login_plugin_response":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$login$toServer$packet_login_plugin_response.size_of_bytes(_0.value);
+			return 1 +
+				pds$login$toServer$packet_login_plugin_response.size_of_bytes(value.value);
 		case "login_acknowledged":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$login$toServer$packet_login_acknowledged.size_of_bytes(_0.value);
+			return 1;
 		case "cookie_response":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$packet_common_cookie_response.size_of_bytes(_0.value);
+			return 1 + pds$packet_common_cookie_response.size_of_bytes(value.value);
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

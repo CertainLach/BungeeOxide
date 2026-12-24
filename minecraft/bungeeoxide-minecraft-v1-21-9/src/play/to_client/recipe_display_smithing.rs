@@ -11,42 +11,42 @@ pub struct RecipeDisplaySmithing {
 	pub crafting_station: super::SlotDisplay,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	super::slot_display::serialize_guarded_bytes(&_0.template, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.base, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.addition, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.result, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.crafting_station, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	super::slot_display::serialize_guarded_bytes(&value.template, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.base, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.addition, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.result, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.crafting_station, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_template = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_base = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_addition = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_result = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_craftingStation = super::slot_display::deserialize_guarded_bytes(input)?;
+	let template = super::slot_display::deserialize_guarded_bytes(input)?;
+	let base = super::slot_display::deserialize_guarded_bytes(input)?;
+	let addition = super::slot_display::deserialize_guarded_bytes(input)?;
+	let result = super::slot_display::deserialize_guarded_bytes(input)?;
+	let crafting_station = super::slot_display::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
-		template: f_template,
-		base: f_base,
-		addition: f_addition,
-		result: f_result,
-		crafting_station: f_craftingStation,
+		template,
+		base,
+		addition,
+		result,
+		crafting_station,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
+pub fn estimate_bytes(_value: &Ty) -> usize {
 	5
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::slot_display::size_of_bytes(&_0.template)
-		+ super::slot_display::size_of_bytes(&_0.base)
-		+ super::slot_display::size_of_bytes(&_0.addition)
-		+ super::slot_display::size_of_bytes(&_0.result)
-		+ super::slot_display::size_of_bytes(&_0.crafting_station)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::slot_display::size_of_bytes(&value.template)
+		+ super::slot_display::size_of_bytes(&value.base)
+		+ super::slot_display::size_of_bytes(&value.addition)
+		+ super::slot_display::size_of_bytes(&value.result)
+		+ super::slot_display::size_of_bytes(&value.crafting_station)
 }
 
 pub use self::{

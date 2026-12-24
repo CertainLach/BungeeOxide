@@ -8,30 +8,27 @@ pub struct PacketSuccess {
 	pub username: String,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(17, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.username, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.uuid, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.username, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
-	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_username = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		uuid: f_uuid,
-		username: f_username,
-	})
+	let uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let username = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	Ok(Ty { uuid, username })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	17 + _0.username.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	17 + value.username.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.uuid)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.username)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.uuid)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.username)
 }
 
 pub use self::{

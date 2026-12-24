@@ -11,60 +11,59 @@ pub struct PacketAdvancements {
 	pub show_advancements: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.reset, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.reset, output)?;
 	super::packet_advancements_advancement_mapping_value_array_inline_varint::serialize_bytes(
-		&_0.advancement_mapping,
+		&value.advancement_mapping,
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(
-		&_0.identifiers,
+		&value.identifiers,
 		output,
 	)?;
 	super::packet_advancements_progress_mapping_value_array_inline_varint::serialize_bytes(
-		&_0.progress_mapping,
+		&value.progress_mapping,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.show_advancements, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.show_advancements, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_reset = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_advancementMapping = super::packet_advancements_advancement_mapping_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_identifiers =
+	let reset = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let advancement_mapping =
+		super::packet_advancements_advancement_mapping_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let identifiers =
 		::bungeeoxide_minecraft_v1_7::string_array_inline_varint::deserialize_bytes(input)?;
-	let f_progressMapping = super::packet_advancements_progress_mapping_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_showAdvancements = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let progress_mapping =
+		super::packet_advancements_progress_mapping_value_array_inline_varint::deserialize_bytes(input)?;
+	let show_advancements = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		reset: f_reset,
-		advancement_mapping: f_advancementMapping,
-		identifiers: f_identifiers,
-		progress_mapping: f_progressMapping,
-		show_advancements: f_showAdvancements,
+		reset,
+		advancement_mapping,
+		identifiers,
+		progress_mapping,
+		show_advancements,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.advancement_mapping.len() * 13 + _0.identifiers.len() + _0.progress_mapping.len() * 2
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.advancement_mapping.len() * 13 + value.identifiers.len() + value.progress_mapping.len() * 2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.reset)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2
 		+ super::packet_advancements_advancement_mapping_value_array_inline_varint::size_of_bytes(
-			&_0.advancement_mapping,
+			&value.advancement_mapping,
 		)
-		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&_0.identifiers)
+		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&value.identifiers)
 		+ super::packet_advancements_progress_mapping_value_array_inline_varint::size_of_bytes(
-			&_0.progress_mapping,
+			&value.progress_mapping,
 		)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.show_advancements)
 }
 
 pub use self::{

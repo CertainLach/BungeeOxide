@@ -9,34 +9,34 @@ pub struct PacketEntityUpdateAttributesPropertiesValueModifiersValue {
 	pub operation: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(10, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.uuid, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.amount, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.operation, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.uuid, output)?;
+	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&value.amount, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.operation, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_uuid = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_amount = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_operation = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let uuid = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let amount = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
+	let operation = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		uuid: f_uuid,
-		amount: f_amount,
-		operation: f_operation,
+		uuid,
+		amount,
+		operation,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	10 + _0.uuid.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	10 + value.uuid.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.uuid)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.amount)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.operation)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.uuid)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.operation)
 }
 
 pub use self::{

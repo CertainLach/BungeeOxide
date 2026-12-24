@@ -9,30 +9,29 @@ pub struct PacketUpdateHealth {
 	pub food_saturation: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(10);
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.health, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.food, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.food_saturation, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<10>(|fixed| {
+		fixed.be(value.health);
+		fixed.be(value.food);
+		fixed.be(value.food_saturation);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(10)?;
-	let f_health = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_food = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_foodSaturation = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<10>()?;
+	let health = fixed.be::<f32>();
+	let food = fixed.be::<i16>();
+	let food_saturation = fixed.be::<f32>();
 	Ok(Ty {
-		health: f_health,
-		food: f_food,
-		food_saturation: f_foodSaturation,
+		health,
+		food,
+		food_saturation,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.health)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.food)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.food_saturation)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	10
 }
 
 pub use self::{

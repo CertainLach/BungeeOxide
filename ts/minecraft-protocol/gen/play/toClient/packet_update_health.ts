@@ -11,23 +11,21 @@ export type Ty = {
 	foodSaturation: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.health, output);
-	pds$varint.serialize_bytes(_0.food, output);
-	pds$f32be.serialize_bytes(_0.foodSaturation, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.health, output);
+	pds$varint.serialize_bytes(value.food, output);
+	pds$f32be.serialize_bytes(value.foodSaturation, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_health = pds$f32be.deserialize_bytes(input);
-	const f_food = pds$varint.deserialize_bytes(input);
-	const f_foodSaturation = pds$f32be.deserialize_bytes(input);
-	return { health: f_health, food: f_food, foodSaturation: f_foodSaturation };
+	const health = pds$f32be.deserialize_bytes(input);
+	const food = pds$varint.deserialize_bytes(input);
+	const foodSaturation = pds$f32be.deserialize_bytes(input);
+	return { health, food, foodSaturation };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.health) +
-		pds$varint.size_of_bytes(_0.food) +
-		pds$f32be.size_of_bytes(_0.foodSaturation);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$varint.size_of_bytes(value.food);
 }
 
 export {

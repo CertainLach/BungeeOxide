@@ -23,8 +23,8 @@ pub enum Payload {
 	LongArray(Vec<super::I64be>),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::End => "end",
 		Ty::Byte(_) => "byte",
 		Ty::Short(_) => "short",
@@ -41,9 +41,9 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &super::U8) {
+pub fn debug_assert_tag(value: &Ty, __tag: &super::U8) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::End => *__tag == 0_u8,
 			Ty::Byte(_) => *__tag == 1_u8,
 			Ty::Short(_) => *__tag == 2_u8,
@@ -62,8 +62,8 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &super::U8) {
 	);
 }
 
-pub fn virtual_tag(_0: &Ty) -> super::U8 {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> super::U8 {
+	match value {
 		Ty::End => 0_u8,
 		Ty::Byte(_) => 1_u8,
 		Ty::Short(_) => 2_u8,
@@ -80,74 +80,104 @@ pub fn virtual_tag(_0: &Ty) -> super::U8 {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
-	match _0 {
-		Ty::End => Ok(()),
-		Ty::Byte(__v) => super::i8::serialize_bytes(__v, output),
-		Ty::Short(__v) => super::i16be::serialize_bytes(__v, output),
-		Ty::Int(__v) => super::i32be::serialize_bytes(__v, output),
-		Ty::Long(__v) => super::i64be::serialize_bytes(__v, output),
-		Ty::Float(__v) => super::f32be::serialize_bytes(__v, output),
-		Ty::Double(__v) => super::f64be::serialize_bytes(__v, output),
-		Ty::ByteArray(__v) => super::i8_array_inline_i32be::serialize_bytes(__v, output),
-		Ty::String(__v) => super::string::serialize_bytes(__v, output),
-		Ty::List(__v) => super::list::serialize_guarded_bytes(__v, output),
-		Ty::Compound(__v) => super::compound::serialize_guarded_bytes(__v, output),
-		Ty::IntArray(__v) => super::i32be_array_inline_i32be::serialize_bytes(__v, output),
-		Ty::LongArray(__v) => super::i64be_array_inline_i32be::serialize_bytes(__v, output),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	match value {
+		Ty::End => {}
+		Ty::Byte(v) => super::i8::serialize_bytes(v, output)?,
+		Ty::Short(v) => {
+			output.reserve(2);
+			super::i16be::serialize_bytes(v, output)?;
+		}
+		Ty::Int(v) => {
+			output.reserve(4);
+			super::i32be::serialize_bytes(v, output)?;
+		}
+		Ty::Long(v) => {
+			output.reserve(8);
+			super::i64be::serialize_bytes(v, output)?;
+		}
+		Ty::Float(v) => {
+			output.reserve(4);
+			super::f32be::serialize_bytes(v, output)?;
+		}
+		Ty::Double(v) => {
+			output.reserve(8);
+			super::f64be::serialize_bytes(v, output)?;
+		}
+		Ty::ByteArray(v) => {
+			output.reserve(4);
+			super::i8_array_inline_i32be::serialize_bytes(v, output)?;
+		}
+		Ty::String(v) => {
+			output.reserve(2);
+			super::string::serialize_bytes(v, output)?;
+		}
+		Ty::List(v) => super::list::serialize_guarded_bytes(v, output)?,
+		Ty::Compound(v) => super::compound::serialize_guarded_bytes(v, output)?,
+		Ty::IntArray(v) => {
+			output.reserve(4);
+			super::i32be_array_inline_i32be::serialize_bytes(v, output)?;
+		}
+		Ty::LongArray(v) => {
+			output.reserve(4);
+			super::i64be_array_inline_i32be::serialize_bytes(v, output)?;
+		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> super::BytesResult<Ty> {
-	match *args.r#type {
-		0_u8 => Ok(Ty::End),
-		1_u8 => Ok(Ty::Byte(super::i8::deserialize_bytes(input)?)),
-		2_u8 => Ok(Ty::Short(super::i16be::deserialize_bytes(input)?)),
-		3_u8 => Ok(Ty::Int(super::i32be::deserialize_bytes(input)?)),
-		4_u8 => Ok(Ty::Long(super::i64be::deserialize_bytes(input)?)),
-		5_u8 => Ok(Ty::Float(super::f32be::deserialize_bytes(input)?)),
-		6_u8 => Ok(Ty::Double(super::f64be::deserialize_bytes(input)?)),
-		7_u8 => Ok(Ty::ByteArray(super::i8_array_inline_i32be::deserialize_bytes(input)?)),
-		8_u8 => Ok(Ty::String(super::string::deserialize_bytes(input)?)),
-		9_u8 => Ok(Ty::List(super::list::deserialize_guarded_bytes(input)?)),
-		10_u8 => Ok(Ty::Compound(super::compound::deserialize_guarded_bytes(input)?)),
-		11_u8 => Ok(Ty::IntArray(super::i32be_array_inline_i32be::deserialize_bytes(input)?)),
-		12_u8 => Ok(Ty::LongArray(super::i64be_array_inline_i32be::deserialize_bytes(input)?)),
-		_ => Err(Error::from(NoArmMatched {}).into()),
-	}
+	Ok(match *args.r#type {
+		0 => Ty::End,
+		1 => Ty::Byte(super::i8::deserialize_bytes(input)?),
+		2 => Ty::Short(super::i16be::deserialize_bytes(input)?),
+		3 => Ty::Int(super::i32be::deserialize_bytes(input)?),
+		4 => Ty::Long(super::i64be::deserialize_bytes(input)?),
+		5 => Ty::Float(super::f32be::deserialize_bytes(input)?),
+		6 => Ty::Double(super::f64be::deserialize_bytes(input)?),
+		7 => Ty::ByteArray(super::i8_array_inline_i32be::deserialize_bytes(input)?),
+		8 => Ty::String(super::string::deserialize_bytes(input)?),
+		9 => Ty::List(super::list::deserialize_guarded_bytes(input)?),
+		10 => Ty::Compound(super::compound::deserialize_guarded_bytes(input)?),
+		11 => Ty::IntArray(super::i32be_array_inline_i32be::deserialize_bytes(input)?),
+		12 => Ty::LongArray(super::i64be_array_inline_i32be::deserialize_bytes(input)?),
+		_ => return Err(Error::from(NoArmMatched {}).into()),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::ByteArray(__v) => 4 + __v.len(),
-		Ty::String(__v) => 2 + __v.len(),
-		Ty::List(__v) => super::list::estimate_bytes(__v),
-		Ty::Compound(__v) => 1 + __v.len() * 3,
-		Ty::IntArray(__v) => 4 + __v.len() * 4,
-		Ty::LongArray(__v) => 4 + __v.len() * 8,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::End => 0,
 		Ty::Byte(_) => 1,
 		Ty::Short(_) => 2,
-		Ty::Int(_) | Ty::Float(_) => 4,
-		Ty::Long(_) | Ty::Double(_) => 8,
+		Ty::Int(_) => 4,
+		Ty::Long(_) => 8,
+		Ty::Float(_) => 4,
+		Ty::Double(_) => 8,
+		Ty::ByteArray(v) => 4 + v.len(),
+		Ty::String(v) => 2 + v.len(),
+		Ty::List(v) => super::list::estimate_bytes(v),
+		Ty::Compound(v) => 1 + v.len() * 3,
+		Ty::IntArray(v) => 4 + v.len() * 4,
+		Ty::LongArray(v) => 4 + v.len() * 8,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::End => 0,
-		Ty::Byte(__v) => super::i8::size_of_bytes(__v),
-		Ty::Short(__v) => super::i16be::size_of_bytes(__v),
-		Ty::Int(__v) => super::i32be::size_of_bytes(__v),
-		Ty::Long(__v) => super::i64be::size_of_bytes(__v),
-		Ty::Float(__v) => super::f32be::size_of_bytes(__v),
-		Ty::Double(__v) => super::f64be::size_of_bytes(__v),
-		Ty::ByteArray(__v) => super::i8_array_inline_i32be::size_of_bytes(__v),
-		Ty::String(__v) => super::string::size_of_bytes(__v),
-		Ty::List(__v) => super::list::size_of_bytes(__v),
-		Ty::Compound(__v) => super::compound::size_of_bytes(__v),
-		Ty::IntArray(__v) => super::i32be_array_inline_i32be::size_of_bytes(__v),
-		Ty::LongArray(__v) => super::i64be_array_inline_i32be::size_of_bytes(__v),
+		Ty::Byte(_) => 1,
+		Ty::Short(_) => 2,
+		Ty::Int(_) => 4,
+		Ty::Long(_) => 8,
+		Ty::Float(_) => 4,
+		Ty::Double(_) => 8,
+		Ty::ByteArray(v) => super::i8_array_inline_i32be::size_of_bytes(v),
+		Ty::String(v) => super::string::size_of_bytes(v),
+		Ty::List(v) => super::list::size_of_bytes(v),
+		Ty::Compound(v) => super::compound::size_of_bytes(v),
+		Ty::IntArray(v) => super::i32be_array_inline_i32be::size_of_bytes(v),
+		Ty::LongArray(v) => super::i64be_array_inline_i32be::size_of_bytes(v),
 	}
 }
 

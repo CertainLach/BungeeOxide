@@ -14,58 +14,52 @@ pub struct PacketPlayerInfoAction {
 	pub update_hat: ::bungeeoxide_minecraft_root::Bool,
 }
 
-fn pack(_0: &Ty) -> u64 {
-	let mut acc: u64 = 0;
-	if _0.add_player {
-		acc |= 0x1;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	let mut acc: u8 = 0;
+	if value.add_player {
+		acc |= 1;
 	}
-	if _0.initialize_chat {
-		acc |= 0x2;
+	if value.initialize_chat {
+		acc |= 2;
 	}
-	if _0.update_game_mode {
-		acc |= 0x4;
+	if value.update_game_mode {
+		acc |= 4;
 	}
-	if _0.update_listed {
-		acc |= 0x8;
+	if value.update_listed {
+		acc |= 8;
 	}
-	if _0.update_latency {
-		acc |= 0x10;
+	if value.update_latency {
+		acc |= 16;
 	}
-	if _0.update_display_name {
-		acc |= 0x20;
+	if value.update_display_name {
+		acc |= 32;
 	}
-	if _0.update_list_order {
-		acc |= 0x40;
+	if value.update_list_order {
+		acc |= 64;
 	}
-	if _0.update_hat {
-		acc |= 0x80;
+	if value.update_hat {
+		acc |= 128;
 	}
-	acc
-}
-
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(
-		&(pack(_0) as ::bungeeoxide_minecraft_root::U8),
-		output,
-	)
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&acc, output)?;
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let acc = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)? as u64;
+	let raw = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	Ok(Ty {
-		add_player: acc & 0x1 != 0,
-		initialize_chat: acc & 0x2 != 0,
-		update_game_mode: acc & 0x4 != 0,
-		update_listed: acc & 0x8 != 0,
-		update_latency: acc & 0x10 != 0,
-		update_display_name: acc & 0x20 != 0,
-		update_list_order: acc & 0x40 != 0,
-		update_hat: acc & 0x80 != 0,
+		add_player: raw & 0x1 != 0,
+		initialize_chat: raw & 0x2 != 0,
+		update_game_mode: raw & 0x4 != 0,
+		update_listed: raw & 0x8 != 0,
+		update_latency: raw & 0x10 != 0,
+		update_display_name: raw & 0x20 != 0,
+		update_list_order: raw & 0x40 != 0,
+		update_hat: raw & 0x80 != 0,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&(pack(_0) as ::bungeeoxide_minecraft_root::U8))
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	1
 }
 
 pub use self::{

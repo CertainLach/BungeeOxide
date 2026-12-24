@@ -10,55 +10,60 @@ export type Ty =
 	| { kind: "v2"; value: pds$play$toServer$packet_use_entity_mouse_v2.Ty }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "v0":
 			return 0;
 		case "v2":
 			return 2;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "v0":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(0, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "v2":
-			pds$play$toServer$packet_use_entity_mouse_v2.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(2, output);
+			pds$play$toServer$packet_use_entity_mouse_v2.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "v0", value: pds$varint.deserialize_bytes(input) };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "v0", value: pds$varint.deserialize_bytes(input) };
+		case 2:
+			return {
+				kind: "v2",
+				value: pds$play$toServer$packet_use_entity_mouse_v2.deserialize_bytes(input),
+			};
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 2) {
-		return {
-			kind: "v2",
-			value: pds$play$toServer$packet_use_entity_mouse_v2.deserialize_bytes(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "v0":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "v2":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toServer$packet_use_entity_mouse_v2.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toServer$packet_use_entity_mouse_v2.size_of_bytes(value.value);
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

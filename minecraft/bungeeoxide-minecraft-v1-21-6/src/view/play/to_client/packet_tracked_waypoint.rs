@@ -8,44 +8,45 @@ pub struct PacketTrackedWaypoint<'i> {
 	pub waypoint: super::PacketTrackedWaypointWaypoint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTrackedWaypoint) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketTrackedWaypoint) -> Ty<'i> {
 	Ty {
-		operation: ::core::clone::Clone::clone(&_0.operation),
-		waypoint: super::packet_tracked_waypoint_waypoint::view(&_0.waypoint),
+		operation: ::core::clone::Clone::clone(&value.operation),
+		waypoint: super::packet_tracked_waypoint_waypoint::view(&value.waypoint),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
 	super::super::super::super::play::to_client::packet_tracked_waypoint_operation::serialize_bytes(
-		&_0.operation,
+		&value.operation,
 		output,
 	)?;
-	super::packet_tracked_waypoint_waypoint::serialize_bytes(&_0.waypoint, output)?;
+	super::packet_tracked_waypoint_waypoint::serialize_bytes(&value.waypoint, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(5)?;
-	let f_operation = super::super::super::super::play::to_client::packet_tracked_waypoint_operation::deserialize_bytes(
-		input,
-	)?;
-	let f_waypoint = super::packet_tracked_waypoint_waypoint::deserialize_bytes(input)?;
+	let operation =
+		super::super::super::super::play::to_client::packet_tracked_waypoint_operation::deserialize_bytes(
+			input,
+		)?;
+	let waypoint = super::packet_tracked_waypoint_waypoint::deserialize_bytes(input)?;
 	Ok(Ty {
-		operation: f_operation,
-		waypoint: f_waypoint,
+		operation,
+		waypoint,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::super::super::super::play::to_client::packet_tracked_waypoint_operation::estimate_bytes(&_0.operation) + super::packet_tracked_waypoint_waypoint::estimate_bytes(&_0.waypoint)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::super::super::super::play::to_client::packet_tracked_waypoint_operation::estimate_bytes(&value.operation) + super::packet_tracked_waypoint_waypoint::estimate_bytes(&value.waypoint)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
 	super::super::super::super::play::to_client::packet_tracked_waypoint_operation::size_of_bytes(
-		&_0.operation,
+		&value.operation,
 	)
-		+ super::packet_tracked_waypoint_waypoint::size_of_bytes(&_0.waypoint)
+		+ super::packet_tracked_waypoint_waypoint::size_of_bytes(&value.waypoint)
 }
 
 pub use self::{

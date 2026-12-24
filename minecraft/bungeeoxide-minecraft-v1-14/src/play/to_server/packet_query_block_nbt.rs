@@ -8,26 +8,25 @@ pub struct PacketQueryBlockNbt {
 	pub location: super::super::super::Position,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(9);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.transaction_id, output)?;
-	super::super::super::position::serialize_bytes(&_0.location, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.transaction_id, output)?;
+	super::super::super::position::serialize_bytes(&value.location, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_transactionId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_location = super::super::super::position::deserialize_bytes(input)?;
+	let transaction_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let location = super::super::super::position::deserialize_bytes(input)?;
 	Ok(Ty {
-		transaction_id: f_transactionId,
-		location: f_location,
+		transaction_id,
+		location,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.transaction_id)
-		+ super::super::super::position::size_of_bytes(&_0.location)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.transaction_id)
 }
 
 pub use self::{

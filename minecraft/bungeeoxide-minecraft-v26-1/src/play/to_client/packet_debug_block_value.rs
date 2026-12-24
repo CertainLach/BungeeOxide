@@ -8,30 +8,26 @@ pub struct PacketDebugBlockValue {
 	pub update: super::super::super::DebugSubscriptionUpdate,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(9, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.block_pos, output)?;
-	super::super::super::debug_subscription_update::serialize_bytes(&_0.update, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(9, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.block_pos, output)?;
+	super::super::super::debug_subscription_update::serialize_bytes(&value.update, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_blockPos = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_update = super::super::super::debug_subscription_update::deserialize_bytes(input)?;
-	Ok(Ty {
-		block_pos: f_blockPos,
-		update: f_update,
-	})
+	let block_pos = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let update = super::super::super::debug_subscription_update::deserialize_bytes(input)?;
+	Ok(Ty { block_pos, update })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	8 + super::super::super::debug_subscription_update::estimate_bytes(&_0.update)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	8 + super::super::super::debug_subscription_update::estimate_bytes(&value.update)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.block_pos)
-		+ super::super::super::debug_subscription_update::size_of_bytes(&_0.update)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8 + super::super::super::debug_subscription_update::size_of_bytes(&value.update)
 }
 
 pub use self::{

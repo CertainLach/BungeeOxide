@@ -8,22 +8,22 @@ pub enum Slot<'i> {
 	Default(::bungeeoxide_minecraft_root::Varint, Box<super::SlotDefault<'i>>),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::V0 => "v0",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::V0 => 0_i32,
 		Ty::Default(__t, _) => *__t,
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::Slot) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::Slot) -> Ty<'i> {
+	match value {
 		super::super::Slot::V0 => Ty::V0,
 		super::super::Slot::Default(__t, __v) => Ty::Default(
 			::core::clone::Clone::clone(__t),
@@ -32,8 +32,8 @@ pub fn view<'i>(_0: &'i super::super::Slot) -> Ty<'i> {
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::Slot) -> Ty<'i> {
-	match _0 {
+pub fn into_view<'i>(value: &'i mut super::super::Slot) -> Ty<'i> {
+	match value {
 		super::super::Slot::V0 => Ty::V0,
 		super::super::Slot::Default(__t, __v) => Ty::Default(
 			::core::clone::Clone::clone(__t),
@@ -42,39 +42,44 @@ pub fn into_view<'i>(_0: &'i mut super::super::Slot) -> Ty<'i> {
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::V0 => Ok(()),
-		Ty::Default(_, __v) => super::slot_default::serialize_bytes(__v, output),
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V0 => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::Default(v, v_2) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+			super::slot_default::serialize_bytes(v_2, output)?;
+		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::V0),
-		__tagv => Ok(Ty::Default(
-			__tagv,
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::V0,
+		_ => Ty::Default(
+			tag,
 			Box::new(super::slot_default::deserialize_bytes(input)?),
-		)),
-	}
+		),
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::Default(_, __v) => 1 + super::slot_default::estimate_bytes(__v),
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
 		Ty::V0 => 1,
+		Ty::Default(v, v_2) => 1 + super::slot_default::estimate_bytes(v_2),
 	}
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::V0 => 0,
-			Ty::Default(_, __v) => super::slot_default::size_of_bytes(__v),
-		}
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::V0 => 1,
+		Ty::Default(v, v_2) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v)
+			+ super::slot_default::size_of_bytes(v_2)
+		,
+	}
 }
 
 pub use self::{

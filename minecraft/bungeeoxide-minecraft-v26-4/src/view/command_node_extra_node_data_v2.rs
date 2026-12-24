@@ -13,28 +13,28 @@ pub struct CommandNodeExtraNodeDataV2<'i> {
 	pub suggestion_type: super::CommandNodeExtraNodeDataV2SuggestionType<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::CommandNodeExtraNodeDataV2) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::CommandNodeExtraNodeDataV2) -> Ty<'i> {
 	Ty {
-		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.name),
-		properties: super::command_node_extra_node_data_v2_properties::view(&_0.properties),
-		suggestion_type: super::command_node_extra_node_data_v2_suggestion_type::view(&_0.suggestion_type),
+		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.name),
+		properties: super::command_node_extra_node_data_v2_properties::view(&value.properties),
+		suggestion_type: super::command_node_extra_node_data_v2_suggestion_type::view(&value.suggestion_type),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::CommandNodeExtraNodeDataV2) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::CommandNodeExtraNodeDataV2) -> Ty<'i> {
 	Ty {
-		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.name),
-		properties: super::command_node_extra_node_data_v2_properties::into_view(&mut _0.properties),
-		suggestion_type: super::command_node_extra_node_data_v2_suggestion_type::view(&mut _0.suggestion_type),
+		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.name),
+		properties: super::command_node_extra_node_data_v2_properties::into_view(&mut value.properties),
+		suggestion_type: super::command_node_extra_node_data_v2_suggestion_type::view(&mut value.suggestion_type),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.name, output)?;
-	super::command_node_extra_node_data_v2_properties::serialize_bytes(&_0.properties, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.name, output)?;
+	super::command_node_extra_node_data_v2_properties::serialize_bytes(&value.properties, output)?;
 	super::command_node_extra_node_data_v2_suggestion_type::serialize_bytes(
-		&_0.suggestion_type,
+		&value.suggestion_type,
 		output,
 	)?;
 	Ok(())
@@ -42,29 +42,29 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_properties = super::command_node_extra_node_data_v2_properties::deserialize_bytes(input)?;
-	let f_suggestionType = super::command_node_extra_node_data_v2_suggestion_type::deserialize_bytes(
+	let name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let properties = super::command_node_extra_node_data_v2_properties::deserialize_bytes(input)?;
+	let suggestion_type = super::command_node_extra_node_data_v2_suggestion_type::deserialize_bytes(
 		input,
 		super::command_node_extra_node_data_v2_suggestion_type::Args {
 			flags_has_custom_suggestions: args.flags_has_custom_suggestions,
 		},
 	)?;
 	Ok(Ty {
-		name: f_name,
-		properties: f_properties,
-		suggestion_type: f_suggestionType,
+		name,
+		properties,
+		suggestion_type,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	1 + _0.name.len() + super::command_node_extra_node_data_v2_properties::estimate_bytes(&_0.properties) + super::command_node_extra_node_data_v2_suggestion_type::estimate_bytes(&_0.suggestion_type)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + value.name.len() + super::command_node_extra_node_data_v2_properties::estimate_bytes(&value.properties) + super::command_node_extra_node_data_v2_suggestion_type::estimate_bytes(&value.suggestion_type)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.name)
-		+ super::command_node_extra_node_data_v2_properties::size_of_bytes(&_0.properties)
-		+ super::command_node_extra_node_data_v2_suggestion_type::size_of_bytes(&_0.suggestion_type)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.name)
+		+ super::command_node_extra_node_data_v2_properties::size_of_bytes(&value.properties)
+		+ super::command_node_extra_node_data_v2_suggestion_type::size_of_bytes(&value.suggestion_type)
 }
 
 pub use self::{

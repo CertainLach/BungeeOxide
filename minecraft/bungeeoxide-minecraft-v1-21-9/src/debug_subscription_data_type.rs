@@ -23,8 +23,8 @@ pub enum DebugSubscriptionDataType {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::DedicatedServerTickTime => "DedicatedServerTickTime",
 		Ty::Bees => "Bees",
 		Ty::VillageSections => "VillageSections",
@@ -45,8 +45,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::DedicatedServerTickTime => 0_i32,
 		Ty::Bees => 1_i32,
 		Ty::VillageSections => 10_i32,
@@ -67,80 +67,73 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::DedicatedServerTickTime => Ok(()),
-		Ty::Bees => Ok(()),
-		Ty::VillageSections => Ok(()),
-		Ty::Raids => Ok(()),
-		Ty::Structures => Ok(()),
-		Ty::GameEventListeners => Ok(()),
-		Ty::NeighborUpdates => Ok(()),
-		Ty::GameEvents => Ok(()),
-		Ty::Brains => Ok(()),
-		Ty::Breezes => Ok(()),
-		Ty::GoalSelectors => Ok(()),
-		Ty::EntityPaths => Ok(()),
-		Ty::EntityBlockIntersections => Ok(()),
-		Ty::BeeHives => Ok(()),
-		Ty::Pois => Ok(()),
-		Ty::RedstoneWireOrientations => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::DedicatedServerTickTime => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::Bees => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::VillageSections => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&10, output)?,
+		Ty::Raids => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&11, output)?,
+		Ty::Structures => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&12, output)?,
+		Ty::GameEventListeners => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&13, output)?,
+		Ty::NeighborUpdates => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&14, output)?,
+		Ty::GameEvents => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&15, output)?,
+		Ty::Brains => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::Breezes => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?,
+		Ty::GoalSelectors => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?,
+		Ty::EntityPaths => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?,
+		Ty::EntityBlockIntersections => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?,
+		Ty::BeeHives => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?,
+		Ty::Pois => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?,
+		Ty::RedstoneWireOrientations => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::DedicatedServerTickTime),
-		1_i32 => Ok(Ty::Bees),
-		10_i32 => Ok(Ty::VillageSections),
-		11_i32 => Ok(Ty::Raids),
-		12_i32 => Ok(Ty::Structures),
-		13_i32 => Ok(Ty::GameEventListeners),
-		14_i32 => Ok(Ty::NeighborUpdates),
-		15_i32 => Ok(Ty::GameEvents),
-		2_i32 => Ok(Ty::Brains),
-		3_i32 => Ok(Ty::Breezes),
-		4_i32 => Ok(Ty::GoalSelectors),
-		5_i32 => Ok(Ty::EntityPaths),
-		6_i32 => Ok(Ty::EntityBlockIntersections),
-		7_i32 => Ok(Ty::BeeHives),
-		8_i32 => Ok(Ty::Pois),
-		9_i32 => Ok(Ty::RedstoneWireOrientations),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::DedicatedServerTickTime,
+		1 => Ty::Bees,
+		10 => Ty::VillageSections,
+		11 => Ty::Raids,
+		12 => Ty::Structures,
+		13 => Ty::GameEventListeners,
+		14 => Ty::NeighborUpdates,
+		15 => Ty::GameEvents,
+		2 => Ty::Brains,
+		3 => Ty::Breezes,
+		4 => Ty::GoalSelectors,
+		5 => Ty::EntityPaths,
+		6 => Ty::EntityBlockIntersections,
+		7 => Ty::BeeHives,
+		8 => Ty::Pois,
+		9 => Ty::RedstoneWireOrientations,
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::DedicatedServerTickTime | Ty::Bees | Ty::VillageSections | Ty::Raids | Ty::Structures | Ty::GameEventListeners | Ty::NeighborUpdates | Ty::GameEvents | Ty::Brains | Ty::Breezes | Ty::GoalSelectors | Ty::EntityPaths | Ty::EntityBlockIntersections | Ty::BeeHives | Ty::Pois | Ty::RedstoneWireOrientations | Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::DedicatedServerTickTime => 1,
+		Ty::Bees => 1,
+		Ty::VillageSections => 1,
+		Ty::Raids => 1,
+		Ty::Structures => 1,
+		Ty::GameEventListeners => 1,
+		Ty::NeighborUpdates => 1,
+		Ty::GameEvents => 1,
+		Ty::Brains => 1,
+		Ty::Breezes => 1,
+		Ty::GoalSelectors => 1,
+		Ty::EntityPaths => 1,
+		Ty::EntityBlockIntersections => 1,
+		Ty::BeeHives => 1,
+		Ty::Pois => 1,
+		Ty::RedstoneWireOrientations => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::DedicatedServerTickTime => 0,
-			Ty::Bees => 0,
-			Ty::VillageSections => 0,
-			Ty::Raids => 0,
-			Ty::Structures => 0,
-			Ty::GameEventListeners => 0,
-			Ty::NeighborUpdates => 0,
-			Ty::GameEvents => 0,
-			Ty::Brains => 0,
-			Ty::Breezes => 0,
-			Ty::GoalSelectors => 0,
-			Ty::EntityPaths => 0,
-			Ty::EntityBlockIntersections => 0,
-			Ty::BeeHives => 0,
-			Ty::Pois => 0,
-			Ty::RedstoneWireOrientations => 0,
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

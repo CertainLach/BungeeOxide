@@ -8,37 +8,34 @@ pub struct PacketChatCommandSignedArgumentSignaturesValue {
 	pub signature: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.argument_name, output)?;
-	::bungeeoxide_minecraft_root::buffer::sized::check_count(
-		&_0.signature,
-		&256.try_into().expect("constant fits"),
-	)?;
-	::bungeeoxide_minecraft_root::buffer::sized::serialize_bytes(&_0.signature, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.argument_name, output)?;
+	::bungeeoxide_minecraft_root::buffer::sized::check_count(&value.signature, &256)?;
+	::bungeeoxide_minecraft_root::buffer::sized::serialize_bytes(&value.signature, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	let f_argumentName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_signature = ::bungeeoxide_minecraft_root::buffer::sized::deserialize_bytes(
+	let argument_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let signature = ::bungeeoxide_minecraft_root::buffer::sized::deserialize_bytes(
 		input,
-		::bungeeoxide_minecraft_root::buffer::sized::Args { count: &256_i32 },
+		::bungeeoxide_minecraft_root::buffer::sized::Args { count: &256 },
 	)?;
 	Ok(Ty {
-		argument_name: f_argumentName,
-		signature: f_signature,
+		argument_name,
+		signature,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + _0.argument_name.len() + _0.signature.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + value.argument_name.len() + value.signature.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.argument_name)
-		+ ::bungeeoxide_minecraft_root::buffer::sized::size_of_bytes(&_0.signature)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.argument_name)
+		+ ::bungeeoxide_minecraft_root::buffer::sized::size_of_bytes(&value.signature)
 }
 
 pub use self::{

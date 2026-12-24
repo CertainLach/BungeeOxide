@@ -8,30 +8,27 @@ pub struct PacketCommonCustomClickAction {
 	pub nbt: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.id, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.nbt, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.id, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.nbt, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_id = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_nbt = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		id: f_id,
-		nbt: f_nbt,
-	})
+	let id = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let nbt = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	Ok(Ty { id, nbt })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.id.len() + _0.nbt.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.id.len() + value.nbt.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.id)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.nbt)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.id)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.nbt)
 }
 
 pub use self::{

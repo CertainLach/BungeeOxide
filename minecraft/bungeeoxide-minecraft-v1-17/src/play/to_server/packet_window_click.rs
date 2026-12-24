@@ -12,53 +12,52 @@ pub struct PacketWindowClick {
 	pub cursor_item: ::bungeeoxide_minecraft_v1_13_2::Slot,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(7, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.slot, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.mouse_button, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.mode, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(value));
+	output.fixed::<5>(|fixed| {
+		fixed.be(value.window_id);
+		fixed.be(value.slot);
+		fixed.be(value.mouse_button);
+		fixed.be(value.mode);
+	});
 	super::packet_window_click_changed_slots_value_array_inline_varint::serialize_bytes(
-		&_0.changed_slots,
+		&value.changed_slots,
 		output,
 	)?;
-	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&_0.cursor_item, output)?;
+	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&value.cursor_item, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(7)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_slot = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_mouseButton = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_mode = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_changedSlots = super::packet_window_click_changed_slots_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_cursorItem = ::bungeeoxide_minecraft_v1_13_2::slot::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<5>()?;
+	let window_id = fixed.be::<u8>();
+	let slot = fixed.be::<i16>();
+	let mouse_button = fixed.be::<i8>();
+	let mode = fixed.be::<i8>();
+	let changed_slots =
+		super::packet_window_click_changed_slots_value_array_inline_varint::deserialize_bytes(input)?;
+	let cursor_item = ::bungeeoxide_minecraft_v1_13_2::slot::deserialize_bytes(input)?;
 	Ok(Ty {
-		window_id: f_windowId,
-		slot: f_slot,
-		mouse_button: f_mouseButton,
-		mode: f_mode,
-		changed_slots: f_changedSlots,
-		cursor_item: f_cursorItem,
+		window_id,
+		slot,
+		mouse_button,
+		mode,
+		changed_slots,
+		cursor_item,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	6 + _0.changed_slots.len() * 3 + ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(&_0.cursor_item)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	6 + value.changed_slots.len() * 3 + ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(&value.cursor_item)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.slot)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.mouse_button)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.mode)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	5
 		+ super::packet_window_click_changed_slots_value_array_inline_varint::size_of_bytes(
-			&_0.changed_slots,
+			&value.changed_slots,
 		)
-		+ ::bungeeoxide_minecraft_v1_13_2::slot::size_of_bytes(&_0.cursor_item)
+		+ ::bungeeoxide_minecraft_v1_13_2::slot::size_of_bytes(&value.cursor_item)
 }
 
 pub use self::{

@@ -9,20 +9,20 @@ export type Ty = {
 	chunkZ: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.chunkX, output);
-	pds$varint.serialize_bytes(_0.chunkZ, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.chunkX, output);
+	pds$varint.serialize_bytes(value.chunkZ, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_chunkX = pds$varint.deserialize_bytes(input);
-	const f_chunkZ = pds$varint.deserialize_bytes(input);
-	return { chunkX: f_chunkX, chunkZ: f_chunkZ };
+	const chunkX = pds$varint.deserialize_bytes(input);
+	const chunkZ = pds$varint.deserialize_bytes(input);
+	return { chunkX, chunkZ };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.chunkX) +
-		pds$varint.size_of_bytes(_0.chunkZ);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.chunkX) +
+		pds$varint.size_of_bytes(value.chunkZ);
 }
 
 export {

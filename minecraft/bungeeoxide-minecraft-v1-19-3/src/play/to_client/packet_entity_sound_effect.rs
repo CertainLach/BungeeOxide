@@ -12,46 +12,47 @@ pub struct PacketEntitySoundEffect {
 	pub seed: ::bungeeoxide_minecraft_root::I64be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(19, || estimate_bytes(_0));
-	super::super::super::item_sound_holder::serialize_bytes(&_0.sound_event, output)?;
-	super::super::super::sound_source::serialize_bytes(&_0.sound_category, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.volume, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.seed, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(19, || estimate_bytes(value));
+	super::super::super::item_sound_holder::serialize_bytes(&value.sound_event, output)?;
+	super::super::super::sound_source::serialize_bytes(&value.sound_category, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	output.fixed::<16>(|fixed| {
+		fixed.be(value.volume);
+		fixed.be(value.pitch);
+		fixed.be(value.seed);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(19)?;
-	let f_soundEvent = super::super::super::item_sound_holder::deserialize_bytes(input)?;
-	let f_soundCategory = super::super::super::sound_source::deserialize_bytes(input)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_volume = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_seed = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
+	let sound_event = super::super::super::item_sound_holder::deserialize_bytes(input)?;
+	let sound_category = super::super::super::sound_source::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<16>()?;
+	let volume = fixed.be::<f32>();
+	let pitch = fixed.be::<f32>();
+	let seed = fixed.be::<i64>();
 	Ok(Ty {
-		sound_event: f_soundEvent,
-		sound_category: f_soundCategory,
-		entity_id: f_entityId,
-		volume: f_volume,
-		pitch: f_pitch,
-		seed: f_seed,
+		sound_event,
+		sound_category,
+		entity_id,
+		volume,
+		pitch,
+		seed,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	18 + super::super::super::sound_source::estimate_bytes(&_0.sound_category)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	18 + super::super::super::sound_source::estimate_bytes(&value.sound_category)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::item_sound_holder::size_of_bytes(&_0.sound_event)
-		+ super::super::super::sound_source::size_of_bytes(&_0.sound_category)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.volume)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.pitch)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.seed)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	16
+		+ super::super::super::item_sound_holder::size_of_bytes(&value.sound_event)
+		+ super::super::super::sound_source::size_of_bytes(&value.sound_category)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
 }
 
 pub use self::{

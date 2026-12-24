@@ -12,23 +12,23 @@ export type Ty = {
 	title: string | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.hand, output);
-	pds$string_array_inline_varint.serialize_bytes(_0.pages, output);
-	pds$string_option.serialize_bytes(_0.title, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.hand, output);
+	pds$string_array_inline_varint.serialize_bytes(value.pages, output);
+	pds$string_option.serialize_bytes(value.title, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_hand = pds$varint.deserialize_bytes(input);
-	const f_pages = pds$string_array_inline_varint.deserialize_bytes(input);
-	const f_title = pds$string_option.deserialize_bytes(input);
-	return { hand: f_hand, pages: f_pages, title: f_title };
+	const hand = pds$varint.deserialize_bytes(input);
+	const pages = pds$string_array_inline_varint.deserialize_bytes(input);
+	const title = pds$string_option.deserialize_bytes(input);
+	return { hand, pages, title };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.hand) +
-		pds$string_array_inline_varint.size_of_bytes(_0.pages) +
-		pds$string_option.size_of_bytes(_0.title);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.hand) +
+		pds$string_array_inline_varint.size_of_bytes(value.pages) +
+		pds$string_option.size_of_bytes(value.title);
 }
 
 export {

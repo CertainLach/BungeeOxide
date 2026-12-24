@@ -9,34 +9,30 @@ pub struct PacketTrackedWaypointWaypoint {
 	pub data: super::PacketTrackedWaypointWaypointData,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	super::packet_tracked_waypoint_waypoint_anon::serialize_bytes(&_0.anon, output)?;
-	super::packet_tracked_waypoint_waypoint_icon::serialize_bytes(&_0.icon, output)?;
-	super::packet_tracked_waypoint_waypoint_data::serialize_bytes(&_0.data, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	super::packet_tracked_waypoint_waypoint_anon::serialize_bytes(&value.anon, output)?;
+	super::packet_tracked_waypoint_waypoint_icon::serialize_bytes(&value.icon, output)?;
+	super::packet_tracked_waypoint_waypoint_data::serialize_bytes(&value.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_ANON = super::packet_tracked_waypoint_waypoint_anon::deserialize_bytes(input)?;
-	let f_icon = super::packet_tracked_waypoint_waypoint_icon::deserialize_bytes(input)?;
-	let f_data = super::packet_tracked_waypoint_waypoint_data::deserialize_bytes(input)?;
-	Ok(Ty {
-		anon: f_ANON,
-		icon: f_icon,
-		data: f_data,
-	})
+	let anon = super::packet_tracked_waypoint_waypoint_anon::deserialize_bytes(input)?;
+	let icon = super::packet_tracked_waypoint_waypoint_icon::deserialize_bytes(input)?;
+	let data = super::packet_tracked_waypoint_waypoint_data::deserialize_bytes(input)?;
+	Ok(Ty { anon, icon, data })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	super::packet_tracked_waypoint_waypoint_anon::estimate_bytes(&_0.anon) + super::packet_tracked_waypoint_waypoint_icon::estimate_bytes(&_0.icon) + super::packet_tracked_waypoint_waypoint_data::estimate_bytes(&_0.data)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	super::packet_tracked_waypoint_waypoint_anon::estimate_bytes(&value.anon) + super::packet_tracked_waypoint_waypoint_icon::estimate_bytes(&value.icon) + super::packet_tracked_waypoint_waypoint_data::estimate_bytes(&value.data)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::packet_tracked_waypoint_waypoint_anon::size_of_bytes(&_0.anon)
-		+ super::packet_tracked_waypoint_waypoint_icon::size_of_bytes(&_0.icon)
-		+ super::packet_tracked_waypoint_waypoint_data::size_of_bytes(&_0.data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::packet_tracked_waypoint_waypoint_anon::size_of_bytes(&value.anon)
+		+ super::packet_tracked_waypoint_waypoint_icon::size_of_bytes(&value.icon)
+		+ super::packet_tracked_waypoint_waypoint_data::size_of_bytes(&value.data)
 }
 
 pub use self::{

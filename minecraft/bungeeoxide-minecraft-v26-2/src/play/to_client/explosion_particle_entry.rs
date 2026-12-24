@@ -8,30 +8,27 @@ pub struct ExplosionParticleEntry {
 	pub weight: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(10, || estimate_bytes(_0));
-	super::explosion_particle_info::serialize_bytes(&_0.data, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.weight, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(value));
+	super::explosion_particle_info::serialize_bytes(&value.data, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.weight, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_data = super::explosion_particle_info::deserialize_bytes(input)?;
-	let f_weight = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		data: f_data,
-		weight: f_weight,
-	})
+	let data = super::explosion_particle_info::deserialize_bytes(input)?;
+	let weight = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(Ty { data, weight })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::explosion_particle_info::estimate_bytes(&_0.data)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::explosion_particle_info::estimate_bytes(&value.data)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::explosion_particle_info::size_of_bytes(&_0.data)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.weight)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::explosion_particle_info::size_of_bytes(&value.data)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.weight)
 }
 
 pub use self::{

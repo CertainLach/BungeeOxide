@@ -12,42 +12,38 @@ pub struct PacketStanceUpdate {
 	pub unmount: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(18);
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.sideways, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.forward, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.jump, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.unmount, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<18>(|fixed| {
+		fixed.be(value.sideways);
+		fixed.be(value.forward);
+		fixed.be(value.pitch);
+		fixed.be(value.yaw);
+		fixed.bool(value.jump);
+		fixed.bool(value.unmount);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(18)?;
-	let f_sideways = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_forward = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_jump = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_unmount = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<18>()?;
+	let sideways = fixed.be::<f32>();
+	let forward = fixed.be::<f32>();
+	let pitch = fixed.be::<f32>();
+	let yaw = fixed.be::<f32>();
+	let jump = fixed.bool();
+	let unmount = fixed.bool();
 	Ok(Ty {
-		sideways: f_sideways,
-		forward: f_forward,
-		pitch: f_pitch,
-		yaw: f_yaw,
-		jump: f_jump,
-		unmount: f_unmount,
+		sideways,
+		forward,
+		pitch,
+		yaw,
+		jump,
+		unmount,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.sideways)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.forward)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.pitch)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.jump)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.unmount)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	18
 }
 
 pub use self::{

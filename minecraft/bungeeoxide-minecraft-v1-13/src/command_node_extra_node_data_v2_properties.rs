@@ -58,8 +58,8 @@ pub enum CommandNodeExtraNodeDataV2Properties {
 	Default(String),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::BrigadierBool => "brigadier_bool",
 		Ty::BrigadierDouble(_) => "brigadier_double",
 		Ty::BrigadierFloat(_) => "brigadier_float",
@@ -111,9 +111,9 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
+pub fn debug_assert_tag(value: &Ty, __tag: &String) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::BrigadierBool => *__tag == "brigadier:bool",
 			Ty::BrigadierDouble(_) => *__tag == "brigadier:double",
 			Ty::BrigadierFloat(_) => *__tag == "brigadier:float",
@@ -167,185 +167,142 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::BrigadierBool => Ok(()),
-		Ty::BrigadierDouble(__v) => {
-			super::command_node_extra_node_data_v2_properties_brigadier_double::serialize_bytes(__v, output)
-		}
-		Ty::BrigadierFloat(__v) => {
-			super::command_node_extra_node_data_v2_properties_brigadier_float::serialize_bytes(__v, output)
-		}
-		Ty::BrigadierInteger(__v) => {
-			super::command_node_extra_node_data_v2_properties_brigadier_integer::serialize_bytes(__v, output)
-		}
-		Ty::BrigadierLong(__v) => {
-			super::command_node_extra_node_data_v2_properties_brigadier_long::serialize_bytes(__v, output)
-		}
-		Ty::BrigadierString(__v) => {
-			super::command_node_extra_node_data_v2_properties_brigadier_string::serialize_bytes(__v, output)
-		}
-		Ty::MinecraftAngle => Ok(()),
-		Ty::MinecraftBlockPos => Ok(()),
-		Ty::MinecraftBlockPredicate => Ok(()),
-		Ty::MinecraftBlockState => Ok(()),
-		Ty::MinecraftColor => Ok(()),
-		Ty::MinecraftColumnPos => Ok(()),
-		Ty::MinecraftComponent => Ok(()),
-		Ty::MinecraftDimension => Ok(()),
-		Ty::MinecraftEntity(__v) => {
-			super::command_node_extra_node_data_v2_properties_minecraft_entity::serialize_bytes(__v, output)
-		}
-		Ty::MinecraftEntityAnchor => Ok(()),
-		Ty::MinecraftEntitySummon => Ok(()),
-		Ty::MinecraftFloatRange => Ok(()),
-		Ty::MinecraftFunction => Ok(()),
-		Ty::MinecraftGameProfile => Ok(()),
-		Ty::MinecraftIntRange => Ok(()),
-		Ty::MinecraftItemEnchantment => Ok(()),
-		Ty::MinecraftItemPredicate => Ok(()),
-		Ty::MinecraftItemSlot => Ok(()),
-		Ty::MinecraftItemStack => Ok(()),
-		Ty::MinecraftMessage => Ok(()),
-		Ty::MinecraftMobEffect => Ok(()),
-		Ty::MinecraftNbt => Ok(()),
-		Ty::MinecraftNbtCompoundTag => Ok(()),
-		Ty::MinecraftNbtPath => Ok(()),
-		Ty::MinecraftObjective => Ok(()),
-		Ty::MinecraftObjectiveCriteria => Ok(()),
-		Ty::MinecraftOperation => Ok(()),
-		Ty::MinecraftParticle => Ok(()),
-		Ty::MinecraftRange(__v) => ::bungeeoxide_minecraft_root::bool::serialize_bytes(__v, output),
-		Ty::MinecraftResource(__v) => {
-			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output)
-		}
-		Ty::MinecraftResourceLocation => Ok(()),
-		Ty::MinecraftResourceOrTag(__v) => {
-			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output)
-		}
-		Ty::MinecraftRotation => Ok(()),
-		Ty::MinecraftScoreHolder(__v) => {
-			super::command_node_extra_node_data_v2_properties_minecraft_score_holder::serialize_bytes(__v, output)
-		}
-		Ty::MinecraftScoreboardSlot => Ok(()),
-		Ty::MinecraftSwizzle => Ok(()),
-		Ty::MinecraftTeam => Ok(()),
-		Ty::MinecraftTime => Ok(()),
-		Ty::MinecraftUuid => Ok(()),
-		Ty::MinecraftVec2 => Ok(()),
-		Ty::MinecraftVec3 => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::BrigadierBool => {}
+		Ty::BrigadierDouble(v) => super::command_node_extra_node_data_v2_properties_brigadier_double::serialize_bytes(v, output)?,
+		Ty::BrigadierFloat(v) => super::command_node_extra_node_data_v2_properties_brigadier_float::serialize_bytes(v, output)?,
+		Ty::BrigadierInteger(v) => super::command_node_extra_node_data_v2_properties_brigadier_integer::serialize_bytes(v, output)?,
+		Ty::BrigadierLong(v) => super::command_node_extra_node_data_v2_properties_brigadier_long::serialize_bytes(v, output)?,
+		Ty::BrigadierString(v) => super::command_node_extra_node_data_v2_properties_brigadier_string::serialize_bytes(v, output)?,
+		Ty::MinecraftAngle => {}
+		Ty::MinecraftBlockPos => {}
+		Ty::MinecraftBlockPredicate => {}
+		Ty::MinecraftBlockState => {}
+		Ty::MinecraftColor => {}
+		Ty::MinecraftColumnPos => {}
+		Ty::MinecraftComponent => {}
+		Ty::MinecraftDimension => {}
+		Ty::MinecraftEntity(v) => super::command_node_extra_node_data_v2_properties_minecraft_entity::serialize_bytes(v, output)?,
+		Ty::MinecraftEntityAnchor => {}
+		Ty::MinecraftEntitySummon => {}
+		Ty::MinecraftFloatRange => {}
+		Ty::MinecraftFunction => {}
+		Ty::MinecraftGameProfile => {}
+		Ty::MinecraftIntRange => {}
+		Ty::MinecraftItemEnchantment => {}
+		Ty::MinecraftItemPredicate => {}
+		Ty::MinecraftItemSlot => {}
+		Ty::MinecraftItemStack => {}
+		Ty::MinecraftMessage => {}
+		Ty::MinecraftMobEffect => {}
+		Ty::MinecraftNbt => {}
+		Ty::MinecraftNbtCompoundTag => {}
+		Ty::MinecraftNbtPath => {}
+		Ty::MinecraftObjective => {}
+		Ty::MinecraftObjectiveCriteria => {}
+		Ty::MinecraftOperation => {}
+		Ty::MinecraftParticle => {}
+		Ty::MinecraftRange(v) => ::bungeeoxide_minecraft_root::bool::serialize_bytes(v, output)?,
+		Ty::MinecraftResource(v) => ::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)?,
+		Ty::MinecraftResourceLocation => {}
+		Ty::MinecraftResourceOrTag(v) => ::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)?,
+		Ty::MinecraftRotation => {}
+		Ty::MinecraftScoreHolder(v) => super::command_node_extra_node_data_v2_properties_minecraft_score_holder::serialize_bytes(
+			v,
+			output,
+		)?,
+		Ty::MinecraftScoreboardSlot => {}
+		Ty::MinecraftSwizzle => {}
+		Ty::MinecraftTeam => {}
+		Ty::MinecraftTime => {}
+		Ty::MinecraftUuid => {}
+		Ty::MinecraftVec2 => {}
+		Ty::MinecraftVec3 => {}
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.parser;
-	match __tag.as_str() {
-		"brigadier:bool" => Ok(Ty::BrigadierBool),
-		"brigadier:double" => Ok(Ty::BrigadierDouble(
+	Ok(match args.parser.as_str() {
+		"brigadier:bool" => Ty::BrigadierBool,
+		"brigadier:double" => Ty::BrigadierDouble(
 			super::command_node_extra_node_data_v2_properties_brigadier_double::deserialize_bytes(input)?,
-		)),
-		"brigadier:float" => Ok(Ty::BrigadierFloat(
+		),
+		"brigadier:float" => Ty::BrigadierFloat(
 			super::command_node_extra_node_data_v2_properties_brigadier_float::deserialize_bytes(input)?,
-		)),
-		"brigadier:integer" => Ok(Ty::BrigadierInteger(
+		),
+		"brigadier:integer" => Ty::BrigadierInteger(
 			super::command_node_extra_node_data_v2_properties_brigadier_integer::deserialize_bytes(input)?,
-		)),
-		"brigadier:long" => Ok(Ty::BrigadierLong(
+		),
+		"brigadier:long" => Ty::BrigadierLong(
 			super::command_node_extra_node_data_v2_properties_brigadier_long::deserialize_bytes(input)?,
-		)),
-		"brigadier:string" => Ok(Ty::BrigadierString(
+		),
+		"brigadier:string" => Ty::BrigadierString(
 			super::command_node_extra_node_data_v2_properties_brigadier_string::deserialize_bytes(input)?,
-		)),
-		"minecraft:angle" => Ok(Ty::MinecraftAngle),
-		"minecraft:block_pos" => Ok(Ty::MinecraftBlockPos),
-		"minecraft:block_predicate" => Ok(Ty::MinecraftBlockPredicate),
-		"minecraft:block_state" => Ok(Ty::MinecraftBlockState),
-		"minecraft:color" => Ok(Ty::MinecraftColor),
-		"minecraft:column_pos" => Ok(Ty::MinecraftColumnPos),
-		"minecraft:component" => Ok(Ty::MinecraftComponent),
-		"minecraft:dimension" => Ok(Ty::MinecraftDimension),
-		"minecraft:entity" => Ok(Ty::MinecraftEntity(
+		),
+		"minecraft:angle" => Ty::MinecraftAngle,
+		"minecraft:block_pos" => Ty::MinecraftBlockPos,
+		"minecraft:block_predicate" => Ty::MinecraftBlockPredicate,
+		"minecraft:block_state" => Ty::MinecraftBlockState,
+		"minecraft:color" => Ty::MinecraftColor,
+		"minecraft:column_pos" => Ty::MinecraftColumnPos,
+		"minecraft:component" => Ty::MinecraftComponent,
+		"minecraft:dimension" => Ty::MinecraftDimension,
+		"minecraft:entity" => Ty::MinecraftEntity(
 			super::command_node_extra_node_data_v2_properties_minecraft_entity::deserialize_bytes(input)?,
-		)),
-		"minecraft:entity_anchor" => Ok(Ty::MinecraftEntityAnchor),
-		"minecraft:entity_summon" => Ok(Ty::MinecraftEntitySummon),
-		"minecraft:float_range" => Ok(Ty::MinecraftFloatRange),
-		"minecraft:function" => Ok(Ty::MinecraftFunction),
-		"minecraft:game_profile" => Ok(Ty::MinecraftGameProfile),
-		"minecraft:int_range" => Ok(Ty::MinecraftIntRange),
-		"minecraft:item_enchantment" => Ok(Ty::MinecraftItemEnchantment),
-		"minecraft:item_predicate" => Ok(Ty::MinecraftItemPredicate),
-		"minecraft:item_slot" => Ok(Ty::MinecraftItemSlot),
-		"minecraft:item_stack" => Ok(Ty::MinecraftItemStack),
-		"minecraft:message" => Ok(Ty::MinecraftMessage),
-		"minecraft:mob_effect" => Ok(Ty::MinecraftMobEffect),
-		"minecraft:nbt" => Ok(Ty::MinecraftNbt),
-		"minecraft:nbt_compound_tag" => Ok(Ty::MinecraftNbtCompoundTag),
-		"minecraft:nbt_path" => Ok(Ty::MinecraftNbtPath),
-		"minecraft:objective" => Ok(Ty::MinecraftObjective),
-		"minecraft:objective_criteria" => Ok(Ty::MinecraftObjectiveCriteria),
-		"minecraft:operation" => Ok(Ty::MinecraftOperation),
-		"minecraft:particle" => Ok(Ty::MinecraftParticle),
-		"minecraft:range" => Ok(Ty::MinecraftRange(
-			::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?,
-		)),
-		"minecraft:resource" => Ok(Ty::MinecraftResource(
+		),
+		"minecraft:entity_anchor" => Ty::MinecraftEntityAnchor,
+		"minecraft:entity_summon" => Ty::MinecraftEntitySummon,
+		"minecraft:float_range" => Ty::MinecraftFloatRange,
+		"minecraft:function" => Ty::MinecraftFunction,
+		"minecraft:game_profile" => Ty::MinecraftGameProfile,
+		"minecraft:int_range" => Ty::MinecraftIntRange,
+		"minecraft:item_enchantment" => Ty::MinecraftItemEnchantment,
+		"minecraft:item_predicate" => Ty::MinecraftItemPredicate,
+		"minecraft:item_slot" => Ty::MinecraftItemSlot,
+		"minecraft:item_stack" => Ty::MinecraftItemStack,
+		"minecraft:message" => Ty::MinecraftMessage,
+		"minecraft:mob_effect" => Ty::MinecraftMobEffect,
+		"minecraft:nbt" => Ty::MinecraftNbt,
+		"minecraft:nbt_compound_tag" => Ty::MinecraftNbtCompoundTag,
+		"minecraft:nbt_path" => Ty::MinecraftNbtPath,
+		"minecraft:objective" => Ty::MinecraftObjective,
+		"minecraft:objective_criteria" => Ty::MinecraftObjectiveCriteria,
+		"minecraft:operation" => Ty::MinecraftOperation,
+		"minecraft:particle" => Ty::MinecraftParticle,
+		"minecraft:range" => Ty::MinecraftRange(::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?),
+		"minecraft:resource" => Ty::MinecraftResource(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?),
+		"minecraft:resource_location" => Ty::MinecraftResourceLocation,
+		"minecraft:resource_or_tag" => Ty::MinecraftResourceOrTag(
 			::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?,
-		)),
-		"minecraft:resource_location" => Ok(Ty::MinecraftResourceLocation),
-		"minecraft:resource_or_tag" => Ok(Ty::MinecraftResourceOrTag(
-			::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?,
-		)),
-		"minecraft:rotation" => Ok(Ty::MinecraftRotation),
-		"minecraft:score_holder" => Ok(Ty::MinecraftScoreHolder(
+		),
+		"minecraft:rotation" => Ty::MinecraftRotation,
+		"minecraft:score_holder" => Ty::MinecraftScoreHolder(
 			super::command_node_extra_node_data_v2_properties_minecraft_score_holder::deserialize_bytes(
 				input,
 			)?,
-		)),
-		"minecraft:scoreboard_slot" => Ok(Ty::MinecraftScoreboardSlot),
-		"minecraft:swizzle" => Ok(Ty::MinecraftSwizzle),
-		"minecraft:team" => Ok(Ty::MinecraftTeam),
-		"minecraft:time" => Ok(Ty::MinecraftTime),
-		"minecraft:uuid" => Ok(Ty::MinecraftUuid),
-		"minecraft:vec2" => Ok(Ty::MinecraftVec2),
-		"minecraft:vec3" => Ok(Ty::MinecraftVec3),
-		_ => Ok(Ty::Default(__tag.clone())),
-	}
+		),
+		"minecraft:scoreboard_slot" => Ty::MinecraftScoreboardSlot,
+		"minecraft:swizzle" => Ty::MinecraftSwizzle,
+		"minecraft:team" => Ty::MinecraftTeam,
+		"minecraft:time" => Ty::MinecraftTime,
+		"minecraft:uuid" => Ty::MinecraftUuid,
+		"minecraft:vec2" => Ty::MinecraftVec2,
+		"minecraft:vec3" => Ty::MinecraftVec3,
+		_ => Ty::Default(args.parser.clone()),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::BrigadierDouble(__v) => super::command_node_extra_node_data_v2_properties_brigadier_double::estimate_bytes(__v),
-		Ty::BrigadierFloat(__v) => super::command_node_extra_node_data_v2_properties_brigadier_float::estimate_bytes(__v),
-		Ty::BrigadierInteger(__v) => super::command_node_extra_node_data_v2_properties_brigadier_integer::estimate_bytes(__v),
-		Ty::BrigadierLong(__v) => super::command_node_extra_node_data_v2_properties_brigadier_long::estimate_bytes(__v),
-		Ty::BrigadierString(__v) => super::command_node_extra_node_data_v2_properties_brigadier_string::estimate_bytes(__v),
-		Ty::MinecraftResource(__v) => 1 + __v.len(),
-		Ty::MinecraftResourceOrTag(__v) => 1 + __v.len(),
-		Ty::BrigadierBool | Ty::MinecraftAngle | Ty::MinecraftBlockPos | Ty::MinecraftBlockPredicate | Ty::MinecraftBlockState | Ty::MinecraftColor | Ty::MinecraftColumnPos | Ty::MinecraftComponent | Ty::MinecraftDimension | Ty::MinecraftEntityAnchor | Ty::MinecraftEntitySummon | Ty::MinecraftFloatRange | Ty::MinecraftFunction | Ty::MinecraftGameProfile | Ty::MinecraftIntRange | Ty::MinecraftItemEnchantment | Ty::MinecraftItemPredicate | Ty::MinecraftItemSlot | Ty::MinecraftItemStack | Ty::MinecraftMessage | Ty::MinecraftMobEffect | Ty::MinecraftNbt | Ty::MinecraftNbtCompoundTag | Ty::MinecraftNbtPath | Ty::MinecraftObjective | Ty::MinecraftObjectiveCriteria | Ty::MinecraftOperation | Ty::MinecraftParticle | Ty::MinecraftResourceLocation | Ty::MinecraftRotation | Ty::MinecraftScoreboardSlot | Ty::MinecraftSwizzle | Ty::MinecraftTeam | Ty::MinecraftTime | Ty::MinecraftUuid | Ty::MinecraftVec2 | Ty::MinecraftVec3 | Ty::Default(_) => 0,
-		Ty::MinecraftEntity(_) | Ty::MinecraftRange(_) | Ty::MinecraftScoreHolder(_) => 1,
-	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::BrigadierBool => 0,
-		Ty::BrigadierDouble(__v) => {
-			super::command_node_extra_node_data_v2_properties_brigadier_double::size_of_bytes(__v)
-		}
-		Ty::BrigadierFloat(__v) => {
-			super::command_node_extra_node_data_v2_properties_brigadier_float::size_of_bytes(__v)
-		}
-		Ty::BrigadierInteger(__v) => {
-			super::command_node_extra_node_data_v2_properties_brigadier_integer::size_of_bytes(__v)
-		}
-		Ty::BrigadierLong(__v) => {
-			super::command_node_extra_node_data_v2_properties_brigadier_long::size_of_bytes(__v)
-		}
-		Ty::BrigadierString(__v) => {
-			super::command_node_extra_node_data_v2_properties_brigadier_string::size_of_bytes(__v)
-		}
+		Ty::BrigadierDouble(v) => super::command_node_extra_node_data_v2_properties_brigadier_double::estimate_bytes(v),
+		Ty::BrigadierFloat(v) => super::command_node_extra_node_data_v2_properties_brigadier_float::estimate_bytes(v),
+		Ty::BrigadierInteger(v) => super::command_node_extra_node_data_v2_properties_brigadier_integer::estimate_bytes(v),
+		Ty::BrigadierLong(v) => super::command_node_extra_node_data_v2_properties_brigadier_long::estimate_bytes(v),
+		Ty::BrigadierString(v) => super::command_node_extra_node_data_v2_properties_brigadier_string::estimate_bytes(v),
 		Ty::MinecraftAngle => 0,
 		Ty::MinecraftBlockPos => 0,
 		Ty::MinecraftBlockPredicate => 0,
@@ -354,9 +311,7 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		Ty::MinecraftColumnPos => 0,
 		Ty::MinecraftComponent => 0,
 		Ty::MinecraftDimension => 0,
-		Ty::MinecraftEntity(__v) => {
-			super::command_node_extra_node_data_v2_properties_minecraft_entity::size_of_bytes(__v)
-		}
+		Ty::MinecraftEntity(_) => 1,
 		Ty::MinecraftEntityAnchor => 0,
 		Ty::MinecraftEntitySummon => 0,
 		Ty::MinecraftFloatRange => 0,
@@ -376,18 +331,65 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		Ty::MinecraftObjectiveCriteria => 0,
 		Ty::MinecraftOperation => 0,
 		Ty::MinecraftParticle => 0,
-		Ty::MinecraftRange(__v) => ::bungeeoxide_minecraft_root::bool::size_of_bytes(__v),
-		Ty::MinecraftResource(__v) => {
-			::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v)
-		}
+		Ty::MinecraftRange(_) => 1,
+		Ty::MinecraftResource(v) => 1 + v.len(),
 		Ty::MinecraftResourceLocation => 0,
-		Ty::MinecraftResourceOrTag(__v) => {
-			::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v)
-		}
+		Ty::MinecraftResourceOrTag(v) => 1 + v.len(),
 		Ty::MinecraftRotation => 0,
-		Ty::MinecraftScoreHolder(__v) => {
-			super::command_node_extra_node_data_v2_properties_minecraft_score_holder::size_of_bytes(__v)
-		}
+		Ty::MinecraftScoreHolder(_) => 1,
+		Ty::MinecraftScoreboardSlot => 0,
+		Ty::MinecraftSwizzle => 0,
+		Ty::MinecraftTeam => 0,
+		Ty::MinecraftTime => 0,
+		Ty::MinecraftUuid => 0,
+		Ty::MinecraftVec2 => 0,
+		Ty::MinecraftVec3 => 0,
+		Ty::Default(_) => 0,
+	}
+}
+
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::BrigadierBool => 0,
+		Ty::BrigadierDouble(v) => super::command_node_extra_node_data_v2_properties_brigadier_double::size_of_bytes(v),
+		Ty::BrigadierFloat(v) => super::command_node_extra_node_data_v2_properties_brigadier_float::size_of_bytes(v),
+		Ty::BrigadierInteger(v) => super::command_node_extra_node_data_v2_properties_brigadier_integer::size_of_bytes(v),
+		Ty::BrigadierLong(v) => super::command_node_extra_node_data_v2_properties_brigadier_long::size_of_bytes(v),
+		Ty::BrigadierString(v) => super::command_node_extra_node_data_v2_properties_brigadier_string::size_of_bytes(v),
+		Ty::MinecraftAngle => 0,
+		Ty::MinecraftBlockPos => 0,
+		Ty::MinecraftBlockPredicate => 0,
+		Ty::MinecraftBlockState => 0,
+		Ty::MinecraftColor => 0,
+		Ty::MinecraftColumnPos => 0,
+		Ty::MinecraftComponent => 0,
+		Ty::MinecraftDimension => 0,
+		Ty::MinecraftEntity(_) => 1,
+		Ty::MinecraftEntityAnchor => 0,
+		Ty::MinecraftEntitySummon => 0,
+		Ty::MinecraftFloatRange => 0,
+		Ty::MinecraftFunction => 0,
+		Ty::MinecraftGameProfile => 0,
+		Ty::MinecraftIntRange => 0,
+		Ty::MinecraftItemEnchantment => 0,
+		Ty::MinecraftItemPredicate => 0,
+		Ty::MinecraftItemSlot => 0,
+		Ty::MinecraftItemStack => 0,
+		Ty::MinecraftMessage => 0,
+		Ty::MinecraftMobEffect => 0,
+		Ty::MinecraftNbt => 0,
+		Ty::MinecraftNbtCompoundTag => 0,
+		Ty::MinecraftNbtPath => 0,
+		Ty::MinecraftObjective => 0,
+		Ty::MinecraftObjectiveCriteria => 0,
+		Ty::MinecraftOperation => 0,
+		Ty::MinecraftParticle => 0,
+		Ty::MinecraftRange(_) => 1,
+		Ty::MinecraftResource(v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v),
+		Ty::MinecraftResourceLocation => 0,
+		Ty::MinecraftResourceOrTag(v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v),
+		Ty::MinecraftRotation => 0,
+		Ty::MinecraftScoreHolder(_) => 1,
 		Ty::MinecraftScoreboardSlot => 0,
 		Ty::MinecraftSwizzle => 0,
 		Ty::MinecraftTeam => 0,

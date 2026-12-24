@@ -24,98 +24,96 @@ pub struct PacketLogin {
 	pub portal_cooldown: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(30, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_hardcore, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.game_mode, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.previous_game_mode, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(30, || estimate_bytes(value));
+	output.fixed::<7>(|fixed| {
+		fixed.be(value.entity_id);
+		fixed.bool(value.is_hardcore);
+		fixed.be(value.game_mode);
+		fixed.be(value.previous_game_mode);
+	});
 	::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(
-		&_0.world_names,
+		&value.world_names,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::nbt::serialize_bytes(&_0.dimension_codec, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.world_type, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.world_name, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.hashed_seed, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.max_players, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.view_distance, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.simulation_distance, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.reduced_debug_info, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.enable_respawn_screen, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_debug, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_flat, output)?;
-	super::packet_login_death_value_option::serialize_bytes(&_0.death, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.portal_cooldown, output)?;
+	::bungeeoxide_minecraft_root::nbt::serialize_bytes(&value.dimension_codec, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.world_type, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.world_name, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&value.hashed_seed, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.max_players, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.view_distance, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.simulation_distance, output)?;
+	output.fixed::<4>(|fixed| {
+		fixed.bool(value.reduced_debug_info);
+		fixed.bool(value.enable_respawn_screen);
+		fixed.bool(value.is_debug);
+		fixed.bool(value.is_flat);
+	});
+	super::packet_login_death_value_option::serialize_bytes(&value.death, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.portal_cooldown, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(30)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_isHardcore = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_gameMode = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_previousGameMode = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_worldNames =
+	let mut fixed = input.fixed::<7>()?;
+	let entity_id = fixed.be::<i32>();
+	let is_hardcore = fixed.bool();
+	let game_mode = fixed.be::<u8>();
+	let previous_game_mode = fixed.be::<i8>();
+	let world_names =
 		::bungeeoxide_minecraft_v1_7::string_array_inline_varint::deserialize_bytes(input)?;
-	let f_dimensionCodec = ::bungeeoxide_minecraft_root::nbt::deserialize_bytes(input)?;
-	let f_worldType = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_worldName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_hashedSeed = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_maxPlayers = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_viewDistance = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_simulationDistance = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_reducedDebugInfo = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_enableRespawnScreen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_isDebug = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_isFlat = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_death = super::packet_login_death_value_option::deserialize_bytes(input)?;
-	let f_portalCooldown = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let dimension_codec = ::bungeeoxide_minecraft_root::nbt::deserialize_bytes(input)?;
+	let world_type = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let world_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let hashed_seed = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
+	let max_players = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let view_distance = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let simulation_distance = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<4>()?;
+	let reduced_debug_info = fixed.bool();
+	let enable_respawn_screen = fixed.bool();
+	let is_debug = fixed.bool();
+	let is_flat = fixed.bool();
+	let death = super::packet_login_death_value_option::deserialize_bytes(input)?;
+	let portal_cooldown = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		is_hardcore: f_isHardcore,
-		game_mode: f_gameMode,
-		previous_game_mode: f_previousGameMode,
-		world_names: f_worldNames,
-		dimension_codec: f_dimensionCodec,
-		world_type: f_worldType,
-		world_name: f_worldName,
-		hashed_seed: f_hashedSeed,
-		max_players: f_maxPlayers,
-		view_distance: f_viewDistance,
-		simulation_distance: f_simulationDistance,
-		reduced_debug_info: f_reducedDebugInfo,
-		enable_respawn_screen: f_enableRespawnScreen,
-		is_debug: f_isDebug,
-		is_flat: f_isFlat,
-		death: f_death,
-		portal_cooldown: f_portalCooldown,
+		entity_id,
+		is_hardcore,
+		game_mode,
+		previous_game_mode,
+		world_names,
+		dimension_codec,
+		world_type,
+		world_name,
+		hashed_seed,
+		max_players,
+		view_distance,
+		simulation_distance,
+		reduced_debug_info,
+		enable_respawn_screen,
+		is_debug,
+		is_flat,
+		death,
+		portal_cooldown,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	30 + _0.world_names.len() + _0.world_type.len() + _0.world_name.len() + _0.death.iter().map(|v| super::packet_login_death_value::estimate_bytes(v)).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	30 + value.world_names.len() + value.world_type.len() + value.world_name.len() + value.death.iter().map(|v| super::packet_login_death_value::estimate_bytes(v)).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_hardcore)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.game_mode)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.previous_game_mode)
-		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&_0.world_names)
-		+ ::bungeeoxide_minecraft_root::nbt::size_of_bytes(&_0.dimension_codec)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.world_type)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.world_name)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.hashed_seed)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.max_players)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.view_distance)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.simulation_distance)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.reduced_debug_info)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.enable_respawn_screen)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_debug)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_flat)
-		+ super::packet_login_death_value_option::size_of_bytes(&_0.death)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.portal_cooldown)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	19
+		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&value.world_names)
+		+ ::bungeeoxide_minecraft_root::nbt::size_of_bytes(&value.dimension_codec)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.world_type)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.world_name)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.max_players)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.view_distance)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.simulation_distance)
+		+ super::packet_login_death_value_option::size_of_bytes(&value.death)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.portal_cooldown)
 }
 
 pub use self::{

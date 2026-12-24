@@ -9,30 +9,35 @@ pub struct PacketBed {
 	pub location: super::super::super::PositionIbi,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(14);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.action, output)?;
-	super::super::super::position_ibi::serialize_bytes(&_0.location, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<14>(|fixed| {
+		fixed.be(value.entity_id);
+		fixed.be(value.action);
+		fixed.be(value.location.x);
+		fixed.be(value.location.y);
+		fixed.be(value.location.z);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(14)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_action = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_location = super::super::super::position_ibi::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<14>()?;
+	let entity_id = fixed.be::<i32>();
+	let action = fixed.be::<i8>();
+	let location = super::super::super::PositionIbi {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
 	Ok(Ty {
-		entity_id: f_entityId,
-		action: f_action,
-		location: f_location,
+		entity_id,
+		action,
+		location,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.action)
-		+ super::super::super::position_ibi::size_of_bytes(&_0.location)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	14
 }
 
 pub use self::{

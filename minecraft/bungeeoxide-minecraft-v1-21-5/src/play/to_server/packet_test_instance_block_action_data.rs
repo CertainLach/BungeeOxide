@@ -12,47 +12,56 @@ pub struct PacketTestInstanceBlockActionData {
 	pub error_message: Option<::bungeeoxide_minecraft_root::AnonymousNbt>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(8, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.test, output)?;
-	super::super::super::vec3i::serialize_bytes(&_0.size, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.rotation, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.ignore_entities, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.status, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(&_0.error_message, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.test, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.size.x, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.size.y, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.size.z, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.rotation, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.ignore_entities, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.status, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(
+		&value.error_message,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(8)?;
-	let f_test = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
-	let f_size = super::super::super::vec3i::deserialize_bytes(input)?;
-	let f_rotation = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_ignoreEntities = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_status = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_errorMessage =
+	let test = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	let size = super::super::super::Vec3i {
+		x: ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
+		y: ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
+		z: ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
+	};
+	let rotation = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let ignore_entities = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let status = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let error_message =
 		::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		test: f_test,
-		size: f_size,
-		rotation: f_rotation,
-		ignore_entities: f_ignoreEntities,
-		status: f_status,
-		error_message: f_errorMessage,
+		test,
+		size,
+		rotation,
+		ignore_entities,
+		status,
+		error_message,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	8 + _0.test.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.error_message.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	8 + value.test.iter().map(|v| 1 + v.len()).sum::<usize>() + value.error_message.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.test)
-		+ super::super::super::vec3i::size_of_bytes(&_0.size)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.rotation)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.ignore_entities)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.status)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&_0.error_message)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.test)
+		+ super::super::super::vec3i::size_of_bytes(&value.size)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.rotation)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.status)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&value.error_message)
 }
 
 pub use self::{

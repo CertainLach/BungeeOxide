@@ -10,20 +10,20 @@ export type Ty = {
 	velocity: pds$lpVec3.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
-	pds$lpVec3.serialize_bytes(_0.velocity, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
+	pds$lpVec3.serialize_bytes(value.velocity, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_velocity = pds$lpVec3.deserialize_bytes(input);
-	return { entityId: f_entityId, velocity: f_velocity };
+	const entityId = pds$varint.deserialize_bytes(input);
+	const velocity = pds$lpVec3.deserialize_bytes(input);
+	return { entityId, velocity };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
-		pds$lpVec3.size_of_bytes(_0.velocity);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.entityId) +
+		pds$lpVec3.size_of_bytes(value.velocity);
 }
 
 export {

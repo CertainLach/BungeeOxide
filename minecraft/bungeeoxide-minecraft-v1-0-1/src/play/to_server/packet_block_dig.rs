@@ -9,30 +9,35 @@ pub struct PacketBlockDig {
 	pub face: ::bungeeoxide_minecraft_root::I8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(11);
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.status, output)?;
-	super::super::super::position_ibi::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.face, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<11>(|fixed| {
+		fixed.be(value.status);
+		fixed.be(value.location.x);
+		fixed.be(value.location.y);
+		fixed.be(value.location.z);
+		fixed.be(value.face);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(11)?;
-	let f_status = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_location = super::super::super::position_ibi::deserialize_bytes(input)?;
-	let f_face = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<11>()?;
+	let status = fixed.be::<i8>();
+	let location = super::super::super::PositionIbi {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
+	let face = fixed.be::<i8>();
 	Ok(Ty {
-		status: f_status,
-		location: f_location,
-		face: f_face,
+		status,
+		location,
+		face,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.status)
-		+ super::super::super::position_ibi::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.face)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	11
 }
 
 pub use self::{

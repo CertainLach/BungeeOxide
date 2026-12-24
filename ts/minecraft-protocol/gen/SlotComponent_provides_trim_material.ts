@@ -10,8 +10,8 @@ export type Ty =
 	| { kind: "false"; value: string }
 	| { kind: "true"; value: pds$SlotComponent_provides_trim_material_true.Ty };
 
-export function virtual_tag(_0: Ty): pds$bool.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$bool.Ty {
+	switch (value.kind) {
 		case "false":
 			return false;
 		case "true":
@@ -19,43 +19,43 @@ export function virtual_tag(_0: Ty): pds$bool.Ty {
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$bool.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "false":
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$bool.serialize_bytes(false, output);
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 		case "true":
-			pds$SlotComponent_provides_trim_material_true.serialize_bytes(_0.value, output);
-			return;
+			pds$bool.serialize_bytes(true, output);
+			pds$SlotComponent_provides_trim_material_true.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$bool.deserialize_bytes(input);
-	if (__tag === false) {
-		return {
-			kind: "false",
-			value: pds$pstring_varint.deserialize_bytes(input),
-		};
+	switch (pds$bool.deserialize_bytes(input)) {
+		case false:
+			return { kind: "false", value: pds$pstring_varint.deserialize_bytes(input) };
+		case true:
+			return {
+				kind: "true",
+				value: pds$SlotComponent_provides_trim_material_true.deserialize_bytes(input),
+			};
+		default:
+			throw new errors.NoArmMatched.Error();
 	}
-	if (__tag === true) {
-		return {
-			kind: "true",
-			value: pds$SlotComponent_provides_trim_material_true.deserialize_bytes(input),
-		};
-	}
-	throw new errors.NoArmMatched.Error();
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "false":
-			return pds$bool.size_of_bytes(virtual_tag(_0)) +
-				pds$pstring_varint.size_of_bytes(_0.value);
+			return 1 + pds$pstring_varint.size_of_bytes(value.value);
 		case "true":
-			return pds$bool.size_of_bytes(virtual_tag(_0)) +
-				pds$SlotComponent_provides_trim_material_true.size_of_bytes(_0.value);
+			return 1 +
+				pds$SlotComponent_provides_trim_material_true.size_of_bytes(value.value);
 	}
 }
 

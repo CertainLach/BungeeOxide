@@ -9,30 +9,37 @@ pub struct PacketBlockPlace {
 	pub held_item: ::bungeeoxide_minecraft_root::LegacySlot,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(12);
-	super::super::super::position_ibi::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.direction, output)?;
-	::bungeeoxide_minecraft_root::legacy_slot::serialize_bytes(&_0.held_item, output)?;
+	output.fixed::<10>(|fixed| {
+		fixed.be(value.location.x);
+		fixed.be(value.location.y);
+		fixed.be(value.location.z);
+		fixed.be(value.direction);
+	});
+	::bungeeoxide_minecraft_root::legacy_slot::serialize_bytes(&value.held_item, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(12)?;
-	let f_location = super::super::super::position_ibi::deserialize_bytes(input)?;
-	let f_direction = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_heldItem = ::bungeeoxide_minecraft_root::legacy_slot::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<10>()?;
+	let location = super::super::super::PositionIbi {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
+	let direction = fixed.be::<i8>();
+	let held_item = ::bungeeoxide_minecraft_root::legacy_slot::deserialize_bytes(input)?;
 	Ok(Ty {
-		location: f_location,
-		direction: f_direction,
-		held_item: f_heldItem,
+		location,
+		direction,
+		held_item,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::position_ibi::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.direction)
-		+ ::bungeeoxide_minecraft_root::legacy_slot::size_of_bytes(&_0.held_item)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	10 + ::bungeeoxide_minecraft_root::legacy_slot::size_of_bytes(&value.held_item)
 }
 
 pub use self::{

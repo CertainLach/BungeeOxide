@@ -17,49 +17,48 @@ export type Ty = {
 	showAdvancements: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$bool.serialize_bytes(_0.reset, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$bool.serialize_bytes(value.reset, output);
 	pds$play$toClient$packet_advancements_advancementMapping_Value_array_inline_varint.serialize_bytes(
-		_0.advancementMapping,
+		value.advancementMapping,
 		output,
 	);
-	pds$string_array_inline_varint.serialize_bytes(_0.identifiers, output);
+	pds$string_array_inline_varint.serialize_bytes(value.identifiers, output);
 	pds$play$toClient$packet_advancements_progressMapping_Value_array_inline_varint.serialize_bytes(
-		_0.progressMapping,
+		value.progressMapping,
 		output,
 	);
-	pds$bool.serialize_bytes(_0.showAdvancements, output);
+	pds$bool.serialize_bytes(value.showAdvancements, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_reset = pds$bool.deserialize_bytes(input);
-	const f_advancementMapping = pds$play$toClient$packet_advancements_advancementMapping_Value_array_inline_varint.deserialize_bytes(
+	const reset = pds$bool.deserialize_bytes(input);
+	const advancementMapping = pds$play$toClient$packet_advancements_advancementMapping_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	const f_identifiers = pds$string_array_inline_varint.deserialize_bytes(input);
-	const f_progressMapping = pds$play$toClient$packet_advancements_progressMapping_Value_array_inline_varint.deserialize_bytes(
+	const identifiers = pds$string_array_inline_varint.deserialize_bytes(input);
+	const progressMapping = pds$play$toClient$packet_advancements_progressMapping_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	const f_showAdvancements = pds$bool.deserialize_bytes(input);
+	const showAdvancements = pds$bool.deserialize_bytes(input);
 	return {
-		reset: f_reset,
-		advancementMapping: f_advancementMapping,
-		identifiers: f_identifiers,
-		progressMapping: f_progressMapping,
-		showAdvancements: f_showAdvancements,
+		reset,
+		advancementMapping,
+		identifiers,
+		progressMapping,
+		showAdvancements,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$bool.size_of_bytes(_0.reset) +
+export function size_of_bytes(value: Ty): number {
+	return 2 +
 		pds$play$toClient$packet_advancements_advancementMapping_Value_array_inline_varint.size_of_bytes(
-			_0.advancementMapping,
+			value.advancementMapping,
 		) +
-		pds$string_array_inline_varint.size_of_bytes(_0.identifiers) +
+		pds$string_array_inline_varint.size_of_bytes(value.identifiers) +
 		pds$play$toClient$packet_advancements_progressMapping_Value_array_inline_varint.size_of_bytes(
-			_0.progressMapping,
-		) +
-		pds$bool.size_of_bytes(_0.showAdvancements);
+			value.progressMapping,
+		);
 }
 
 export {

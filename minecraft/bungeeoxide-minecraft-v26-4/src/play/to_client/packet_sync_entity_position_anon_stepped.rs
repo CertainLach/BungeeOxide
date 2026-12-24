@@ -8,37 +8,38 @@ pub struct PacketSyncEntityPositionAnonStepped {
 	pub start_immediately: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
 	super::packet_sync_entity_position_anon_stepped_steps_value_array_inline_varint::serialize_bytes(
-		&_0.steps,
+		&value.steps,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.start_immediately, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.start_immediately, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_steps = super::packet_sync_entity_position_anon_stepped_steps_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_startImmediately = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let steps =
+		super::packet_sync_entity_position_anon_stepped_steps_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let start_immediately = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		steps: f_steps,
-		start_immediately: f_startImmediately,
+		steps,
+		start_immediately,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.steps.len() * 25
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.steps.len() * 25
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::packet_sync_entity_position_anon_stepped_steps_value_array_inline_varint::size_of_bytes(
-		&_0.steps,
-	)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.start_immediately)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ super::packet_sync_entity_position_anon_stepped_steps_value_array_inline_varint::size_of_bytes(
+			&value.steps,
+		)
 }
 
 pub use self::{

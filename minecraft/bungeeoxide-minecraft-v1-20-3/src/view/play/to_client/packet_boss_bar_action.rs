@@ -12,8 +12,8 @@ pub enum PacketBossBarAction<'i> {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::V0(_) => "v0",
 		Ty::V2(_) => "v2",
 		Ty::V3(_) => "v3",
@@ -23,8 +23,8 @@ pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
 	}
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::V0(_) => 0_i32,
 		Ty::V2(_) => 2_i32,
 		Ty::V3(_) => 3_i32,
@@ -34,8 +34,8 @@ pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketBossBarAction) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketBossBarAction) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::PacketBossBarAction::V0(__v) => {
 			Ty::V0(super::packet_boss_bar_action_v0::view(__v))
 		}
@@ -57,8 +57,8 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketBossB
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketBossBarAction) -> Ty<'i> {
-	match _0 {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketBossBarAction) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::PacketBossBarAction::V0(__v) => {
 			Ty::V0(super::packet_boss_bar_action_v0::into_view(__v))
 		}
@@ -80,63 +80,76 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::V0(__v) => super::packet_boss_bar_action_v0::serialize_bytes(__v, output),
-		Ty::V2(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
-		Ty::V3(__v) => {
-			::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(__v, output)
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V0(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			super::packet_boss_bar_action_v0::serialize_bytes(v, output)?;
 		}
-		Ty::V4(__v) => {
-			super::super::super::super::play::to_client::packet_boss_bar_action_v4::serialize_bytes(__v, output)
+		Ty::V2(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(v, output)?;
 		}
-		Ty::V5(__v) => ::bungeeoxide_minecraft_root::u8::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+		Ty::V3(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?;
+			::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(v, output)?;
+		}
+		Ty::V4(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?;
+			super::super::super::super::play::to_client::packet_boss_bar_action_v4::serialize_bytes(
+				v,
+				output,
+			)?;
+		}
+		Ty::V5(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?;
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::V0(super::packet_boss_bar_action_v0::deserialize_bytes(input)?)),
-		2_i32 => Ok(Ty::V2(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?)),
-		3_i32 => Ok(Ty::V3(::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(
-			input,
-		)?)),
-		4_i32 => {
-			Ok(Ty::V4(super::super::super::super::play::to_client::packet_boss_bar_action_v4::deserialize_bytes(
-				input,
-			)?))
-		}
-		5_i32 => Ok(Ty::V5(::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::V0(super::packet_boss_bar_action_v0::deserialize_bytes(input)?),
+		2 => Ty::V2(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?),
+		3 => Ty::V3(::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?),
+		4 => Ty::V4(
+			super::super::super::super::play::to_client::packet_boss_bar_action_v4::deserialize_bytes(input)?,
+		),
+		5 => Ty::V5(::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::Default(_) => 1,
-		Ty::V3(_) | Ty::V5(_) => 2,
-		Ty::V4(_) => 3,
-		Ty::V2(_) => 5,
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
 		Ty::V0(_) => 9,
+		Ty::V2(_) => 5,
+		Ty::V3(_) => 2,
+		Ty::V4(_) => 3,
+		Ty::V5(_) => 2,
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::V0(__v) => super::packet_boss_bar_action_v0::size_of_bytes(__v),
-			Ty::V2(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
-			Ty::V3(__v) => ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(__v),
-			Ty::V4(__v) => {
-				super::super::super::super::play::to_client::packet_boss_bar_action_v4::size_of_bytes(__v)
-			}
-			Ty::V5(__v) => ::bungeeoxide_minecraft_root::u8::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::V0(v) => 1 + super::packet_boss_bar_action_v0::size_of_bytes(v),
+		Ty::V2(_) => 5,
+		Ty::V3(v) => 1 + ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(v),
+		Ty::V4(v) => 1 + super::super::super::super::play::to_client::packet_boss_bar_action_v4::size_of_bytes(v),
+		Ty::V5(_) => 2,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+	}
 }
 
 pub use self::{

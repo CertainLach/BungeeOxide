@@ -10,20 +10,20 @@ export type Ty = {
 	publicKey: pds$chat_session_Value_publicKey.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$UUID.serialize_bytes(_0.uuid, output);
-	pds$chat_session_Value_publicKey.serialize_bytes(_0.publicKey, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$UUID.serialize_bytes(value.uuid, output);
+	pds$chat_session_Value_publicKey.serialize_bytes(value.publicKey, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_uuid = pds$UUID.deserialize_bytes(input);
-	const f_publicKey = pds$chat_session_Value_publicKey.deserialize_bytes(input);
-	return { uuid: f_uuid, publicKey: f_publicKey };
+	const uuid = pds$UUID.deserialize_bytes(input);
+	const publicKey = pds$chat_session_Value_publicKey.deserialize_bytes(input);
+	return { uuid, publicKey };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$UUID.size_of_bytes(_0.uuid) +
-		pds$chat_session_Value_publicKey.size_of_bytes(_0.publicKey);
+export function size_of_bytes(value: Ty): number {
+	return pds$UUID.size_of_bytes(value.uuid) +
+		pds$chat_session_Value_publicKey.size_of_bytes(value.publicKey);
 }
 
 export {

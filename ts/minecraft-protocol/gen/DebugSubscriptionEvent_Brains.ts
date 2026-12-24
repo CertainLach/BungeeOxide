@@ -27,70 +27,69 @@ export type Ty = {
 	potentialPois: Array<pds$position.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.name, output);
-	pds$pstring_varint.serialize_bytes(_0.profession, output);
-	pds$i32be.serialize_bytes(_0.xp, output);
-	pds$f32be.serialize_bytes(_0.health, output);
-	pds$f32be.serialize_bytes(_0.maxHealth, output);
-	pds$pstring_varint.serialize_bytes(_0.inventory, output);
-	pds$bool.serialize_bytes(_0.wantsGolem, output);
-	pds$i32be.serialize_bytes(_0.angerLevel, output);
-	pds$string_array_inline_varint.serialize_bytes(_0.activities, output);
-	pds$string_array_inline_varint.serialize_bytes(_0.behaviors, output);
-	pds$string_array_inline_varint.serialize_bytes(_0.memories, output);
-	pds$string_array_inline_varint.serialize_bytes(_0.gossips, output);
-	pds$position_array_inline_varint.serialize_bytes(_0.pois, output);
-	pds$position_array_inline_varint.serialize_bytes(_0.potentialPois, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.name, output);
+	pds$pstring_varint.serialize_bytes(value.profession, output);
+	pds$i32be.serialize_bytes(value.xp, output);
+	pds$f32be.serialize_bytes(value.health, output);
+	pds$f32be.serialize_bytes(value.maxHealth, output);
+	pds$pstring_varint.serialize_bytes(value.inventory, output);
+	pds$bool.serialize_bytes(value.wantsGolem, output);
+	pds$i32be.serialize_bytes(value.angerLevel, output);
+	pds$string_array_inline_varint.serialize_bytes(value.activities, output);
+	pds$string_array_inline_varint.serialize_bytes(value.behaviors, output);
+	pds$string_array_inline_varint.serialize_bytes(value.memories, output);
+	pds$string_array_inline_varint.serialize_bytes(value.gossips, output);
+	pds$position_array_inline_varint.serialize_bytes(value.pois, output);
+	pds$position_array_inline_varint.serialize_bytes(
+		value.potentialPois,
+		output,
+	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_name = pds$pstring_varint.deserialize_bytes(input);
-	const f_profession = pds$pstring_varint.deserialize_bytes(input);
-	const f_xp = pds$i32be.deserialize_bytes(input);
-	const f_health = pds$f32be.deserialize_bytes(input);
-	const f_maxHealth = pds$f32be.deserialize_bytes(input);
-	const f_inventory = pds$pstring_varint.deserialize_bytes(input);
-	const f_wantsGolem = pds$bool.deserialize_bytes(input);
-	const f_angerLevel = pds$i32be.deserialize_bytes(input);
-	const f_activities = pds$string_array_inline_varint.deserialize_bytes(input);
-	const f_behaviors = pds$string_array_inline_varint.deserialize_bytes(input);
-	const f_memories = pds$string_array_inline_varint.deserialize_bytes(input);
-	const f_gossips = pds$string_array_inline_varint.deserialize_bytes(input);
-	const f_pois = pds$position_array_inline_varint.deserialize_bytes(input);
-	const f_potentialPois = pds$position_array_inline_varint.deserialize_bytes(input);
+	const name = pds$pstring_varint.deserialize_bytes(input);
+	const profession = pds$pstring_varint.deserialize_bytes(input);
+	const xp = pds$i32be.deserialize_bytes(input);
+	const health = pds$f32be.deserialize_bytes(input);
+	const maxHealth = pds$f32be.deserialize_bytes(input);
+	const inventory = pds$pstring_varint.deserialize_bytes(input);
+	const wantsGolem = pds$bool.deserialize_bytes(input);
+	const angerLevel = pds$i32be.deserialize_bytes(input);
+	const activities = pds$string_array_inline_varint.deserialize_bytes(input);
+	const behaviors = pds$string_array_inline_varint.deserialize_bytes(input);
+	const memories = pds$string_array_inline_varint.deserialize_bytes(input);
+	const gossips = pds$string_array_inline_varint.deserialize_bytes(input);
+	const pois = pds$position_array_inline_varint.deserialize_bytes(input);
+	const potentialPois = pds$position_array_inline_varint.deserialize_bytes(input);
 	return {
-		name: f_name,
-		profession: f_profession,
-		xp: f_xp,
-		health: f_health,
-		maxHealth: f_maxHealth,
-		inventory: f_inventory,
-		wantsGolem: f_wantsGolem,
-		angerLevel: f_angerLevel,
-		activities: f_activities,
-		behaviors: f_behaviors,
-		memories: f_memories,
-		gossips: f_gossips,
-		pois: f_pois,
-		potentialPois: f_potentialPois,
+		name,
+		profession,
+		xp,
+		health,
+		maxHealth,
+		inventory,
+		wantsGolem,
+		angerLevel,
+		activities,
+		behaviors,
+		memories,
+		gossips,
+		pois,
+		potentialPois,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.name) +
-		pds$pstring_varint.size_of_bytes(_0.profession) +
-		pds$i32be.size_of_bytes(_0.xp) + pds$f32be.size_of_bytes(_0.health) +
-		pds$f32be.size_of_bytes(_0.maxHealth) +
-		pds$pstring_varint.size_of_bytes(_0.inventory) +
-		pds$bool.size_of_bytes(_0.wantsGolem) +
-		pds$i32be.size_of_bytes(_0.angerLevel) +
-		pds$string_array_inline_varint.size_of_bytes(_0.activities) +
-		pds$string_array_inline_varint.size_of_bytes(_0.behaviors) +
-		pds$string_array_inline_varint.size_of_bytes(_0.memories) +
-		pds$string_array_inline_varint.size_of_bytes(_0.gossips) +
-		pds$position_array_inline_varint.size_of_bytes(_0.pois) +
-		pds$position_array_inline_varint.size_of_bytes(_0.potentialPois);
+export function size_of_bytes(value: Ty): number {
+	return 17 + pds$pstring_varint.size_of_bytes(value.name) +
+		pds$pstring_varint.size_of_bytes(value.profession) +
+		pds$pstring_varint.size_of_bytes(value.inventory) +
+		pds$string_array_inline_varint.size_of_bytes(value.activities) +
+		pds$string_array_inline_varint.size_of_bytes(value.behaviors) +
+		pds$string_array_inline_varint.size_of_bytes(value.memories) +
+		pds$string_array_inline_varint.size_of_bytes(value.gossips) +
+		pds$position_array_inline_varint.size_of_bytes(value.pois) +
+		pds$position_array_inline_varint.size_of_bytes(value.potentialPois);
 }
 
 export {

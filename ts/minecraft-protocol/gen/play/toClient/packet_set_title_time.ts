@@ -10,22 +10,21 @@ export type Ty = {
 	fadeOut: pds$i32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i32be.serialize_bytes(_0.fadeIn, output);
-	pds$i32be.serialize_bytes(_0.stay, output);
-	pds$i32be.serialize_bytes(_0.fadeOut, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i32be.serialize_bytes(value.fadeIn, output);
+	pds$i32be.serialize_bytes(value.stay, output);
+	pds$i32be.serialize_bytes(value.fadeOut, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_fadeIn = pds$i32be.deserialize_bytes(input);
-	const f_stay = pds$i32be.deserialize_bytes(input);
-	const f_fadeOut = pds$i32be.deserialize_bytes(input);
-	return { fadeIn: f_fadeIn, stay: f_stay, fadeOut: f_fadeOut };
+	const fadeIn = pds$i32be.deserialize_bytes(input);
+	const stay = pds$i32be.deserialize_bytes(input);
+	const fadeOut = pds$i32be.deserialize_bytes(input);
+	return { fadeIn, stay, fadeOut };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$i32be.size_of_bytes(_0.fadeIn) + pds$i32be.size_of_bytes(_0.stay) +
-		pds$i32be.size_of_bytes(_0.fadeOut);
+export function size_of_bytes(value: Ty): number {
+	return 12;
 }
 
 export {

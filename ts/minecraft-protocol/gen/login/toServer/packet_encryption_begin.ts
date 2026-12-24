@@ -9,20 +9,20 @@ export type Ty = {
 	verifyToken: Uint8Array;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$buffer_inline_varint.serialize_bytes(_0.sharedSecret, output);
-	pds$buffer_inline_varint.serialize_bytes(_0.verifyToken, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$buffer_inline_varint.serialize_bytes(value.sharedSecret, output);
+	pds$buffer_inline_varint.serialize_bytes(value.verifyToken, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_sharedSecret = pds$buffer_inline_varint.deserialize_bytes(input);
-	const f_verifyToken = pds$buffer_inline_varint.deserialize_bytes(input);
-	return { sharedSecret: f_sharedSecret, verifyToken: f_verifyToken };
+	const sharedSecret = pds$buffer_inline_varint.deserialize_bytes(input);
+	const verifyToken = pds$buffer_inline_varint.deserialize_bytes(input);
+	return { sharedSecret, verifyToken };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$buffer_inline_varint.size_of_bytes(_0.sharedSecret) +
-		pds$buffer_inline_varint.size_of_bytes(_0.verifyToken);
+export function size_of_bytes(value: Ty): number {
+	return pds$buffer_inline_varint.size_of_bytes(value.sharedSecret) +
+		pds$buffer_inline_varint.size_of_bytes(value.verifyToken);
 }
 
 export {

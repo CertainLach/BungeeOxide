@@ -13,11 +13,11 @@ pub fn up_v1_2_v1_play_toClient_packet_event(
 	v: ::mc::v1::play::to_client::PacketEvent,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketEvent> {
-	let _0 = &v;
-	let __f_data = match &_0.kind {
-		3_i32 => up_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(_0.data), cx)?.0,
-		5_i32 => up_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(_0.data), cx)?.0,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.kind {
+		3_i32 => up_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(value.data), cx)?.0,
+		5_i32 => up_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(value.data), cx)?.0,
+		_ => value.data,
 	};
 	let ::mc::v1::play::to_client::PacketEvent { kind, .. } = v;
 	Ok(::mc::v1::play::to_client::PacketEvent {
@@ -46,25 +46,27 @@ pub fn up_v1_2_v2_play_toClient_packet(
 			vec![::mc::v2::play::to_client::Packet::Event(up_v1_2_v1_play_toClient_packet_event(p, cx)?)]
 		}
 		::mc::v1::play::to_client::Packet::Open(p) => {
-			let _0 = &p;
-			match &_0.kind {
+			let value = &p;
+			match &value.kind {
 				7_i32 => vec![
-					::mc::v2::play::to_client::Packet::Open(up_v1_2_v2_play_toClient_packet_open(_0.clone(), cx)?),
-					::mc::v2::play::to_client::Packet::Total(_0.kind.wrapping_div(2_i32).wrapping_add(1_i32)),
+					::mc::v2::play::to_client::Packet::Open(
+						up_v1_2_v2_play_toClient_packet_open(value.clone(), cx)?,
+					),
+					::mc::v2::play::to_client::Packet::Total(value.kind.wrapping_div(2_i32).wrapping_add(1_i32)),
 				],
 				9_i32 => return Ok(vec![]),
 				_ => vec![::mc::v2::play::to_client::Packet::Open(up_v1_2_v2_play_toClient_packet_open(p, cx)?)],
 			}
 		}
 		::mc::v1::play::to_client::Packet::Many(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				for b_item_1 in &_0.items {
+				for b_item_1 in &value.items {
 					'item: {
 						items.push(match b_item_1 {
 							b_i => ::mc::v2::play::to_client::Packet::Single(::mc::v2::play::to_client::PacketSingle {
-								entity: _0.entity,
+								entity: value.entity,
 								item: match up_v1_2_v2_Item(b_i.clone(), cx) {
 									Err(crate::pds::convert::Error::Dropped) => break 'item,
 									r => r?,
@@ -80,11 +82,11 @@ pub fn up_v1_2_v2_play_toClient_packet(
 			vec![::mc::v2::play::to_client::Packet::Values(up_v1_2_v2_play_toClient_packet_values(p, cx)?)]
 		}
 		::mc::v1::play::to_client::Packet::Old(p) => {
-			let _0 = &p;
-			match _0 {
+			let value = &p;
+			match value {
 				0_i32 => return Ok(vec![]),
 				1_i32 => vec![::mc::v2::play::to_client::Packet::Default(4 as ::mc::Varint)],
-				_ => vec![::mc::v2::play::to_client::Packet::Total(*_0)],
+				_ => vec![::mc::v2::play::to_client::Packet::Total(*value)],
 			}
 		}
 		::mc::v1::play::to_client::Packet::Single(p) => {
@@ -100,8 +102,8 @@ pub fn up_v1_2_v2_play_toClient_packet_open(
 	v: ::mc::v1::play::to_client::PacketOpen,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketOpen> {
-	let _0 = &v;
-	let __f_title = match &_0.title {
+	let value = &v;
+	let __f_title = match &value.title {
 		None => String::from(""),
 		Some(b_some_1) => {
 			match b_some_1 {
@@ -132,18 +134,18 @@ pub fn up_v1_2_v2_play_toClient_packet_values(
 	v: ::mc::v1::play::to_client::PacketValues,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketValues> {
-	let _0 = &v;
-	let __f_speed = _0.speed as ::mc::F64be / 32.0_f64;
-	let __f_hand = match &_0.hand {
+	let value = &v;
+	let __f_speed = value.speed as ::mc::F64be / 32.0_f64;
+	let __f_hand = match &value.hand {
 		0_i32 => ::mc::v2::play::to_client::PacketValuesHand::Main,
 		1_i32 => ::mc::v2::play::to_client::PacketValuesHand::Off,
 		b_v => ::mc::v2::play::to_client::PacketValuesHand::Default(*b_v),
 	};
-	let __f_command = format!("/{}", &_0.command);
-	let __f_angle = (_0.angle * 2.0_f32).floor() as ::mc::I32be;
+	let __f_command = format!("/{}", &value.command);
+	let __f_angle = (value.angle * 2.0_f32).floor() as ::mc::I32be;
 	let __f_items = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.items {
+		for b_item_1 in &value.items {
 			'item: {
 				items.push(match b_item_1 {
 					::mc::v1::Item { count: 0_u8, .. } => break 'item,
@@ -227,11 +229,11 @@ pub fn down_v1_2_v1_play_toClient_packet_event(
 	v: ::mc::v1::play::to_client::PacketEvent,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketEvent> {
-	let _0 = &v;
-	let __f_data = match &_0.kind {
-		3_i32 => down_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(_0.data), cx)?.0,
-		5_i32 => down_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(_0.data), cx)?.0,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.kind {
+		3_i32 => down_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(value.data), cx)?.0,
+		5_i32 => down_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(value.data), cx)?.0,
+		_ => value.data,
 	};
 	let ::mc::v1::play::to_client::PacketEvent { kind, .. } = v;
 	Ok(::mc::v1::play::to_client::PacketEvent {
@@ -244,8 +246,8 @@ pub fn down_v1_2_v1_play_toClient_packet_open(
 	v: ::mc::v2::play::to_client::PacketOpen,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketOpen> {
-	let _0 = &v;
-	let __f_title = Some(_0.title.clone());
+	let value = &v;
+	let __f_title = Some(value.title.clone());
 	let ::mc::v2::play::to_client::PacketOpen { kind, slot, .. } = v;
 	Ok(::mc::v1::play::to_client::PacketOpen {
 		kind,
@@ -269,12 +271,16 @@ pub fn down_v1_2_v1_play_toClient_packet_values(
 	v: ::mc::v2::play::to_client::PacketValues,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketValues> {
-	let _0 = &v;
-	let __f_speed = (_0.speed * 32.0_f64) as ::mc::I32be;
-	let __f_hand = ::mc::v2::play::to_client::packet_values_hand::virtual_tag(&_0.hand);
-	let __f_command = (&_0.command).strip_prefix("/").unwrap_or(&_0.command).to_owned();
-	let __f_angle = _0.angle as ::mc::F32be;
-	let __f_kind = match &(&_0.kind).strip_prefix("minecraft:").unwrap_or(&_0.kind).to_owned() {
+	let value = &v;
+	let __f_speed = (value.speed * 32.0_f64) as ::mc::I32be;
+	let __f_hand = ::mc::v2::play::to_client::packet_values_hand::virtual_tag(&value.hand);
+	let __f_command = (&value.command).strip_prefix("/").unwrap_or(&value.command).to_owned();
+	let __f_angle = value.angle as ::mc::F32be;
+	let __f_kind = match &(&value.kind)
+		.strip_prefix("minecraft:")
+		.unwrap_or(&value.kind)
+		.to_owned()
+	 {
 		__p0 if __p0 == &"is_fire" => String::from("fire"),
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};

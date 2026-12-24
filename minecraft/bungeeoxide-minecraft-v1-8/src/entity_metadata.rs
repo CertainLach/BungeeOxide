@@ -4,38 +4,44 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub type Ty = Vec<super::EntityMetadataValue>;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	if _0.len() > 32 {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(1 + value.len());
+	if value.len() > 32 {
 		return Err(Error::from(InvalidLength {}).into());
 	}
-	output.reserve(1 + _0.len());
-	for e in _0.iter() {
-		super::entity_metadata_value::serialize_bytes(e, output)?;
+	for item in value.iter() {
+		let start = output.len();
+		super::entity_metadata_value::serialize_bytes(item, output)?;
+		if output.as_slice()[start..].starts_with(&[0x7f]) {
+			return Err(Error::from(InvalidLength {}).into());
+		}
 	}
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&127_u8, output)
+	output.write(&[0x7f]);
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let mut out = Vec::new();
+	let mut items = Vec::new();
 	loop {
 		let at = input.offset();
 		if ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)? == 127_u8 {
-			return Ok(out);
+			break;
 		}
 		input.rewind(at);
-		if out.len() == 32 {
+		if items.len() >= 32 {
 			return Err(Error::from(InvalidLength {}).into());
 		}
-		out.push(super::entity_metadata_value::deserialize_bytes(input)?);
+		items.push(super::entity_metadata_value::deserialize_bytes(input)?);
 	}
+	Ok(items)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	let mut n = ::bungeeoxide_minecraft_root::u8::size_of_bytes(&127_u8);
-	for e in _0.iter() {
-		n += super::entity_metadata_value::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ value
+			.iter()
+			.map(|item| super::entity_metadata_value::size_of_bytes(item))
+			.sum::<usize>()
 }
 
 pub use self::{

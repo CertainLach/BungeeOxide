@@ -10,48 +10,47 @@ pub struct PacketSetProtocol<'i> {
 	pub next_state: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::handshaking::to_server::PacketSetProtocol) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::handshaking::to_server::PacketSetProtocol) -> Ty<'i> {
 	Ty {
-		protocol_version: ::core::clone::Clone::clone(&_0.protocol_version),
-		server_host: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.server_host),
-		server_port: ::core::clone::Clone::clone(&_0.server_port),
-		next_state: ::core::clone::Clone::clone(&_0.next_state),
+		protocol_version: ::core::clone::Clone::clone(&value.protocol_version),
+		server_host: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.server_host),
+		server_port: ::core::clone::Clone::clone(&value.server_port),
+		next_state: ::core::clone::Clone::clone(&value.next_state),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.protocol_version, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.server_host, output)?;
-	::bungeeoxide_minecraft_root::u16be::serialize_bytes(&_0.server_port, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.next_state, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.protocol_version, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.server_host, output)?;
+	::bungeeoxide_minecraft_root::u16be::serialize_bytes(&value.server_port, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.next_state, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(5)?;
-	let f_protocolVersion = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_serverHost =
-		::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_serverPort = ::bungeeoxide_minecraft_root::u16be::deserialize_bytes(input)?;
-	let f_nextState = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let protocol_version = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let server_host = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let server_port = ::bungeeoxide_minecraft_root::u16be::deserialize_bytes(input)?;
+	let next_state = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		protocol_version: f_protocolVersion,
-		server_host: f_serverHost,
-		server_port: f_serverPort,
-		next_state: f_nextState,
+		protocol_version,
+		server_host,
+		server_port,
+		next_state,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	5 + _0.server_host.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	5 + value.server_host.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.protocol_version)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.server_host)
-		+ ::bungeeoxide_minecraft_root::u16be::size_of_bytes(&_0.server_port)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.next_state)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	2
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.protocol_version)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.server_host)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.next_state)
 }
 
 pub use self::{

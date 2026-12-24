@@ -5,7 +5,7 @@ import type * as pds$ItemSoundHolder from "./ItemSoundHolder.ts";
 import * as pds$ItemSoundHolder_option from "./ItemSoundHolder_option.ts";
 import type * as pds$SlotComponent_blocks_attacks_damageReductions_Value from "./SlotComponent_blocks_attacks_damageReductions_Value.ts";
 import * as pds$SlotComponent_blocks_attacks_damageReductions_Value_array_inline_varint from "./SlotComponent_blocks_attacks_damageReductions_Value_array_inline_varint.ts";
-import * as pds$SlotComponent_blocks_attacks_itemDamage from "./SlotComponent_blocks_attacks_itemDamage.ts";
+import type * as pds$SlotComponent_blocks_attacks_itemDamage from "./SlotComponent_blocks_attacks_itemDamage.ts";
 import * as pds$f32be from "./f32be.ts";
 import * as pds$string_option from "./string_option.ts";
 import type { Input, Output } from "../pds.ts";
@@ -20,53 +20,54 @@ export type Ty = {
 	disableSound: pds$ItemSoundHolder.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.blockDelaySeconds, output);
-	pds$f32be.serialize_bytes(_0.disableCooldownScale, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.blockDelaySeconds, output);
+	pds$f32be.serialize_bytes(value.disableCooldownScale, output);
 	pds$SlotComponent_blocks_attacks_damageReductions_Value_array_inline_varint.serialize_bytes(
-		_0.damageReductions,
+		value.damageReductions,
 		output,
 	);
-	pds$SlotComponent_blocks_attacks_itemDamage.serialize_bytes(
-		_0.itemDamage,
-		output,
-	);
-	pds$string_option.serialize_bytes(_0.bypassedBy, output);
-	pds$ItemSoundHolder_option.serialize_bytes(_0.blockSound, output);
-	pds$ItemSoundHolder_option.serialize_bytes(_0.disableSound, output);
+	pds$f32be.serialize_bytes(value.itemDamage.threshold, output);
+	pds$f32be.serialize_bytes(value.itemDamage.base, output);
+	pds$f32be.serialize_bytes(value.itemDamage.factor, output);
+	pds$string_option.serialize_bytes(value.bypassedBy, output);
+	pds$ItemSoundHolder_option.serialize_bytes(value.blockSound, output);
+	pds$ItemSoundHolder_option.serialize_bytes(value.disableSound, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_blockDelaySeconds = pds$f32be.deserialize_bytes(input);
-	const f_disableCooldownScale = pds$f32be.deserialize_bytes(input);
-	const f_damageReductions = pds$SlotComponent_blocks_attacks_damageReductions_Value_array_inline_varint.deserialize_bytes(
+	const blockDelaySeconds = pds$f32be.deserialize_bytes(input);
+	const disableCooldownScale = pds$f32be.deserialize_bytes(input);
+	const damageReductions = pds$SlotComponent_blocks_attacks_damageReductions_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	const f_itemDamage = pds$SlotComponent_blocks_attacks_itemDamage.deserialize_bytes(input);
-	const f_bypassedBy = pds$string_option.deserialize_bytes(input);
-	const f_blockSound = pds$ItemSoundHolder_option.deserialize_bytes(input);
-	const f_disableSound = pds$ItemSoundHolder_option.deserialize_bytes(input);
+	const itemDamage = {
+		threshold: pds$f32be.deserialize_bytes(input),
+		base: pds$f32be.deserialize_bytes(input),
+		factor: pds$f32be.deserialize_bytes(input),
+	};
+	const bypassedBy = pds$string_option.deserialize_bytes(input);
+	const blockSound = pds$ItemSoundHolder_option.deserialize_bytes(input);
+	const disableSound = pds$ItemSoundHolder_option.deserialize_bytes(input);
 	return {
-		blockDelaySeconds: f_blockDelaySeconds,
-		disableCooldownScale: f_disableCooldownScale,
-		damageReductions: f_damageReductions,
-		itemDamage: f_itemDamage,
-		bypassedBy: f_bypassedBy,
-		blockSound: f_blockSound,
-		disableSound: f_disableSound,
+		blockDelaySeconds,
+		disableCooldownScale,
+		damageReductions,
+		itemDamage,
+		bypassedBy,
+		blockSound,
+		disableSound,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.blockDelaySeconds) +
-		pds$f32be.size_of_bytes(_0.disableCooldownScale) +
+export function size_of_bytes(value: Ty): number {
+	return 20 +
 		pds$SlotComponent_blocks_attacks_damageReductions_Value_array_inline_varint.size_of_bytes(
-			_0.damageReductions,
+			value.damageReductions,
 		) +
-		pds$SlotComponent_blocks_attacks_itemDamage.size_of_bytes(_0.itemDamage) +
-		pds$string_option.size_of_bytes(_0.bypassedBy) +
-		pds$ItemSoundHolder_option.size_of_bytes(_0.blockSound) +
-		pds$ItemSoundHolder_option.size_of_bytes(_0.disableSound);
+		pds$string_option.size_of_bytes(value.bypassedBy) +
+		pds$ItemSoundHolder_option.size_of_bytes(value.blockSound) +
+		pds$ItemSoundHolder_option.size_of_bytes(value.disableSound);
 }
 
 export {

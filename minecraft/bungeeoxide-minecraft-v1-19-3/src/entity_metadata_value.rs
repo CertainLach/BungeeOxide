@@ -9,40 +9,34 @@ pub struct EntityMetadataValue {
 	pub value: super::EntityMetadataItem,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.key, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
-	super::entity_metadata_item::debug_assert_tag(&_0.value, &_0.r#type);
-	super::entity_metadata_item::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&value.key, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.r#type, output)?;
+	super::entity_metadata_item::debug_assert_tag(&value.value, &value.r#type);
+	super::entity_metadata_item::serialize_bytes(&value.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>> {
 	input.expect(2)?;
-	let f_key = plain(::bungeeoxide_minecraft_root::u8::deserialize_bytes)(input)?;
-	let f_type = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
-	let f_value = super::entity_metadata_item::deserialize_bytes(
+	let key = plain(::bungeeoxide_minecraft_root::u8::deserialize_bytes)(input)?;
+	let r#type = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
+	let value = super::entity_metadata_item::deserialize_bytes(
 		input,
-		super::entity_metadata_item::Args {
-			compare_to: &f_type,
-		},
+		super::entity_metadata_item::Args { compare_to: &r#type },
 	)?;
-	Ok(Ty {
-		key: f_key,
-		r#type: f_type,
-		value: f_value,
-	})
+	Ok(Ty { key, r#type, value })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + super::entity_metadata_item::estimate_bytes(&_0.value)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + super::entity_metadata_item::estimate_bytes(&value.value)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.key)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.r#type)
-		+ super::entity_metadata_item::size_of_bytes(&_0.value)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.r#type)
+		+ super::entity_metadata_item::size_of_bytes(&value.value)
 }
 
 pub use self::{

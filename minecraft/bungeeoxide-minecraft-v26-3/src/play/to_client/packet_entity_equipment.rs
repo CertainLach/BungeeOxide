@@ -8,11 +8,11 @@ pub struct PacketEntityEquipment {
 	pub equipments: Vec<super::PacketEntityEquipmentEquipmentsValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
 	super::packet_entity_equipment_equipments_value_top_bit_set_terminated_array::serialize_bytes(
-		&_0.equipments,
+		&value.equipments,
 		output,
 	)?;
 	Ok(())
@@ -20,24 +20,25 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_equipments = super::packet_entity_equipment_equipments_value_top_bit_set_terminated_array::deserialize_bytes(
-		input,
-	)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let equipments =
+		super::packet_entity_equipment_equipments_value_top_bit_set_terminated_array::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		equipments: f_equipments,
+		entity_id,
+		equipments,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + _0.equipments.len() * 2
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + value.equipments.len() * 2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
 		+ super::packet_entity_equipment_equipments_value_top_bit_set_terminated_array::size_of_bytes(
-			&_0.equipments,
+			&value.equipments,
 		)
 }
 

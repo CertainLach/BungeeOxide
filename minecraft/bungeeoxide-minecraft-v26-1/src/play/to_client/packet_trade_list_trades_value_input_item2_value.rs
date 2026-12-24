@@ -9,35 +9,38 @@ pub struct PacketTradeListTradesValueInputItem2Value {
 	pub components: Vec<super::super::super::SlotComponent>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&_0.item_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_count, output)?;
-	super::super::super::slot_component_array_inline_varint::serialize_bytes(&_0.components, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&value.item_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.item_count, output)?;
+	super::super::super::slot_component_array_inline_varint::serialize_bytes(
+		&value.components,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_itemId = ::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?;
-	let f_itemCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_components =
+	let item_id = ::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?;
+	let item_count = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let components =
 		super::super::super::slot_component_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		item_id: f_itemId,
-		item_count: f_itemCount,
-		components: f_components,
+		item_id,
+		item_count,
+		components,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.components.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.components.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(&_0.item_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.item_count)
-		+ super::super::super::slot_component_array_inline_varint::size_of_bytes(&_0.components)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(&value.item_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.item_count)
+		+ super::super::super::slot_component_array_inline_varint::size_of_bytes(&value.components)
 }
 
 pub use self::{

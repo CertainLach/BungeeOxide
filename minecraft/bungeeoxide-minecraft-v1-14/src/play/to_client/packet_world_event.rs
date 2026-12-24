@@ -10,34 +10,33 @@ pub struct PacketWorldEvent {
 	pub global: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(17);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.effect_id, output)?;
-	super::super::super::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.data, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.global, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.try_fixed::<17, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		fixed.be(value.effect_id);
+		super::super::super::position::serialize_fixed_bytes(&value.location, fixed)?;
+		fixed.be(value.data);
+		fixed.bool(value.global);
+		Ok(())
+	})?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(17)?;
-	let f_effectId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_location = super::super::super::position::deserialize_bytes(input)?;
-	let f_data = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_global = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<17>()?;
+	let effect_id = fixed.be::<i32>();
+	let location = super::super::super::position::deserialize_fixed_bytes(&mut fixed)?;
+	let data = fixed.be::<i32>();
+	let global = fixed.bool();
 	Ok(Ty {
-		effect_id: f_effectId,
-		location: f_location,
-		data: f_data,
-		global: f_global,
+		effect_id,
+		location,
+		data,
+		global,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.effect_id)
-		+ super::super::super::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.data)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.global)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	17
 }
 
 pub use self::{

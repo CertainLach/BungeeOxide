@@ -11,38 +11,41 @@ pub struct PacketTileEntityData {
 	pub custom3: ::bungeeoxide_minecraft_root::I32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(23);
-	::bungeeoxide_minecraft_v1_0_1::position_isi::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.action, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.custom1, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.custom2, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.custom3, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<23>(|fixed| {
+		fixed.be(value.location.x);
+		fixed.be(value.location.y);
+		fixed.be(value.location.z);
+		fixed.be(value.action);
+		fixed.be(value.custom1);
+		fixed.be(value.custom2);
+		fixed.be(value.custom3);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(23)?;
-	let f_location = ::bungeeoxide_minecraft_v1_0_1::position_isi::deserialize_bytes(input)?;
-	let f_action = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_custom1 = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_custom2 = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_custom3 = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<23>()?;
+	let location = ::bungeeoxide_minecraft_v1_0_1::PositionIsi {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
+	let action = fixed.be::<u8>();
+	let custom1 = fixed.be::<i32>();
+	let custom2 = fixed.be::<i32>();
+	let custom3 = fixed.be::<i32>();
 	Ok(Ty {
-		location: f_location,
-		action: f_action,
-		custom1: f_custom1,
-		custom2: f_custom2,
-		custom3: f_custom3,
+		location,
+		action,
+		custom1,
+		custom2,
+		custom3,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_0_1::position_isi::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.action)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.custom1)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.custom2)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.custom3)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	23
 }
 
 pub use self::{

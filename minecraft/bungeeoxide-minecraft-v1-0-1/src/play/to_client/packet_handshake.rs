@@ -7,26 +7,24 @@ pub struct PacketHandshake {
 	pub connection_hash: ::bungeeoxide_minecraft_root::String16,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.connection_hash, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.connection_hash, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(2)?;
-	let f_connectionHash = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
 	Ok(Ty {
-		connection_hash: f_connectionHash,
+		connection_hash: ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.connection_hash.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.connection_hash.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.connection_hash)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.connection_hash)
 }
 
 pub use self::{

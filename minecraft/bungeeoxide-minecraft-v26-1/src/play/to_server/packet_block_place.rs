@@ -15,58 +15,56 @@ pub struct PacketBlockPlace {
 	pub sequence: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(25, || estimate_bytes(_0));
-	super::packet_block_place_hand::serialize_bytes(&_0.hand, output)?;
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.direction, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.cursor_x, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.cursor_y, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.cursor_z, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.inside_block, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.world_border_hit, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.sequence, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(25, || estimate_bytes(value));
+	super::packet_block_place_hand::serialize_bytes(&value.hand, output)?;
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.location, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.direction, output)?;
+	output.fixed::<14>(|fixed| {
+		fixed.be(value.cursor_x);
+		fixed.be(value.cursor_y);
+		fixed.be(value.cursor_z);
+		fixed.bool(value.inside_block);
+		fixed.bool(value.world_border_hit);
+	});
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.sequence, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(25)?;
-	let f_hand = super::packet_block_place_hand::deserialize_bytes(input)?;
-	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_direction = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_cursorX = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_cursorY = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_cursorZ = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_insideBlock = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_worldBorderHit = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_sequence = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let hand = super::packet_block_place_hand::deserialize_bytes(input)?;
+	let location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let direction = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<14>()?;
+	let cursor_x = fixed.be::<f32>();
+	let cursor_y = fixed.be::<f32>();
+	let cursor_z = fixed.be::<f32>();
+	let inside_block = fixed.bool();
+	let world_border_hit = fixed.bool();
+	let sequence = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		hand: f_hand,
-		location: f_location,
-		direction: f_direction,
-		cursor_x: f_cursorX,
-		cursor_y: f_cursorY,
-		cursor_z: f_cursorZ,
-		inside_block: f_insideBlock,
-		world_border_hit: f_worldBorderHit,
-		sequence: f_sequence,
+		hand,
+		location,
+		direction,
+		cursor_x,
+		cursor_y,
+		cursor_z,
+		inside_block,
+		world_border_hit,
+		sequence,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	24 + super::packet_block_place_hand::estimate_bytes(&_0.hand)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	24 + super::packet_block_place_hand::estimate_bytes(&value.hand)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::packet_block_place_hand::size_of_bytes(&_0.hand)
-		+ ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.direction)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.cursor_x)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.cursor_y)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.cursor_z)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.inside_block)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.world_border_hit)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.sequence)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	22
+		+ super::packet_block_place_hand::size_of_bytes(&value.hand)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.direction)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.sequence)
 }
 
 pub use self::{

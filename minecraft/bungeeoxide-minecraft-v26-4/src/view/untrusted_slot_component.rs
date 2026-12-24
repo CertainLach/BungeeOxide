@@ -8,38 +8,34 @@ pub struct UntrustedSlotComponent<'i> {
 	pub data: ::bungeeoxide_minecraft_root::view::BufferInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::UntrustedSlotComponent) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::UntrustedSlotComponent) -> Ty<'i> {
 	Ty {
-		r#type: ::core::clone::Clone::clone(&_0.r#type),
-		data: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&_0.data),
+		r#type: ::core::clone::Clone::clone(&value.r#type),
+		data: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&value.data),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::super::slot_component_type::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes(&_0.data, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::super::slot_component_type::serialize_bytes(&value.r#type, output)?;
+	::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes(&value.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_type = super::super::slot_component_type::deserialize_bytes(input)?;
-	let f_data =
-		::bungeeoxide_minecraft_root::view::buffer_inline_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		r#type: f_type,
-		data: f_data,
-	})
+	let r#type = super::super::slot_component_type::deserialize_bytes(input)?;
+	let data = ::bungeeoxide_minecraft_root::view::buffer_inline_varint::deserialize_bytes(input)?;
+	Ok(Ty { r#type, data })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	1 + super::super::slot_component_type::estimate_bytes(&_0.r#type) + _0.data.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + super::super::slot_component_type::estimate_bytes(&value.r#type) + value.data.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::super::slot_component_type::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&_0.data)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::super::slot_component_type::size_of_bytes(&value.r#type)
+		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&value.data)
 }
 
 pub use self::{

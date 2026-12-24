@@ -9,44 +9,39 @@ pub struct List<'i> {
 	pub items: super::ListItems<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::List) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::List) -> Ty<'i> {
 	Ty {
-		items: super::list_items::view(&_0.items),
+		items: super::list_items::view(&value.items),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::List) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::List) -> Ty<'i> {
 	Ty {
-		items: super::list_items::into_view(&mut _0.items),
+		items: super::list_items::into_view(&mut value.items),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	super::super::u8::serialize_bytes(&super::list_items::virtual_tag(&_0.items), output)?;
-	super::list_items::serialize_bytes(&_0.items, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(value));
+	super::super::u8::serialize_bytes(&super::list_items::virtual_tag(&value.items), output)?;
+	super::list_items::serialize_bytes(&value.items, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	let f_type = super::super::u8::deserialize_bytes(input)?;
-	let f_items =
-		super::list_items::deserialize_bytes(input, super::list_items::Args { r#type: &f_type })?;
-	debug_assert!(
-		f_type == super::list_items::virtual_tag(&f_items),
-		"virtual field type does not match its value source",
-	);
-	Ok(Ty { items: f_items })
+	let r#type = super::super::u8::deserialize_bytes(input)?;
+	let items =
+		super::list_items::deserialize_bytes(input, super::list_items::Args { r#type: &r#type })?;
+	Ok(Ty { items })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	1 + super::list_items::estimate_bytes(&_0.items)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + super::list_items::estimate_bytes(&value.items)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::super::u8::size_of_bytes(&super::list_items::virtual_tag(&_0.items))
-		+ super::list_items::size_of_bytes(&_0.items)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + super::list_items::size_of_bytes(&value.items)
 }
 
 pub use self::{
@@ -56,9 +51,9 @@ pub use self::{
 
 pub type Ty<'i> = List<'i>;
 
-pub fn serialize_guarded_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+pub fn serialize_guarded_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
 	stack::check()?;
-	serialize_bytes(_0, output)
+	serialize_bytes(value, output)
 }
 
 pub fn deserialize_guarded_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult<Ty<'i>> {

@@ -8,37 +8,34 @@ pub struct PacketCommonCookieResponse<'i> {
 	pub value: ::bungeeoxide_minecraft_v1_7::view::ByteArrayOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::PacketCommonCookieResponse) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::PacketCommonCookieResponse) -> Ty<'i> {
 	Ty {
-		key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.key),
-		value: ::bungeeoxide_minecraft_v1_7::view::byte_array_option::view(&_0.value),
+		key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.key),
+		value: ::bungeeoxide_minecraft_v1_7::view::byte_array_option::view(&value.value),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.key, output)?;
-	::bungeeoxide_minecraft_v1_7::view::byte_array_option::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.key, output)?;
+	::bungeeoxide_minecraft_v1_7::view::byte_array_option::serialize_bytes(&value.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_key = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_value = ::bungeeoxide_minecraft_v1_7::view::byte_array_option::deserialize_bytes(input)?;
-	Ok(Ty {
-		key: f_key,
-		value: f_value,
-	})
+	let key = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let value = ::bungeeoxide_minecraft_v1_7::view::byte_array_option::deserialize_bytes(input)?;
+	Ok(Ty { key, value })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.key.len() + _0.value.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.key.len() + value.value.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.key)
-		+ ::bungeeoxide_minecraft_v1_7::view::byte_array_option::size_of_bytes(&_0.value)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.key)
+		+ ::bungeeoxide_minecraft_v1_7::view::byte_array_option::size_of_bytes(&value.value)
 }
 
 pub use self::{

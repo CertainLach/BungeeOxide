@@ -9,34 +9,34 @@ pub struct PacketEditBook {
 	pub hand: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_13::slot::serialize_bytes(&_0.new_book, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.signing, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_13::slot::serialize_bytes(&value.new_book, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.signing, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.hand, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_new_book = ::bungeeoxide_minecraft_v1_13::slot::deserialize_bytes(input)?;
-	let f_signing = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let new_book = ::bungeeoxide_minecraft_v1_13::slot::deserialize_bytes(input)?;
+	let signing = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		new_book: f_new_book,
-		signing: f_signing,
-		hand: f_hand,
+		new_book,
+		signing,
+		hand,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + ::bungeeoxide_minecraft_v1_13::slot::estimate_bytes(&_0.new_book)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + ::bungeeoxide_minecraft_v1_13::slot::estimate_bytes(&value.new_book)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_13::slot::size_of_bytes(&_0.new_book)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.signing)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.hand)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_v1_13::slot::size_of_bytes(&value.new_book)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.hand)
 }
 
 pub use self::{

@@ -17,56 +17,61 @@ export type Ty = {
 	blockLight: Array<Uint8Array>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.chunkX, output);
-	pds$varint.serialize_bytes(_0.chunkZ, output);
-	pds$i64be_array_inline_varint.serialize_bytes(_0.skyLightMask, output);
-	pds$i64be_array_inline_varint.serialize_bytes(_0.blockLightMask, output);
-	pds$i64be_array_inline_varint.serialize_bytes(_0.emptySkyLightMask, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.chunkX, output);
+	pds$varint.serialize_bytes(value.chunkZ, output);
+	pds$i64be_array_inline_varint.serialize_bytes(value.skyLightMask, output);
+	pds$i64be_array_inline_varint.serialize_bytes(value.blockLightMask, output);
 	pds$i64be_array_inline_varint.serialize_bytes(
-		_0.emptyBlockLightMask,
+		value.emptySkyLightMask,
+		output,
+	);
+	pds$i64be_array_inline_varint.serialize_bytes(
+		value.emptyBlockLightMask,
 		output,
 	);
 	pds$u8_array_inline_varint_array_inline_varint.serialize_bytes(
-		_0.skyLight,
+		value.skyLight,
 		output,
 	);
 	pds$u8_array_inline_varint_array_inline_varint.serialize_bytes(
-		_0.blockLight,
+		value.blockLight,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_chunkX = pds$varint.deserialize_bytes(input);
-	const f_chunkZ = pds$varint.deserialize_bytes(input);
-	const f_skyLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
-	const f_blockLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
-	const f_emptySkyLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
-	const f_emptyBlockLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
-	const f_skyLight = pds$u8_array_inline_varint_array_inline_varint.deserialize_bytes(input);
-	const f_blockLight = pds$u8_array_inline_varint_array_inline_varint.deserialize_bytes(input);
+	const chunkX = pds$varint.deserialize_bytes(input);
+	const chunkZ = pds$varint.deserialize_bytes(input);
+	const skyLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
+	const blockLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
+	const emptySkyLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
+	const emptyBlockLightMask = pds$i64be_array_inline_varint.deserialize_bytes(input);
+	const skyLight = pds$u8_array_inline_varint_array_inline_varint.deserialize_bytes(input);
+	const blockLight = pds$u8_array_inline_varint_array_inline_varint.deserialize_bytes(input);
 	return {
-		chunkX: f_chunkX,
-		chunkZ: f_chunkZ,
-		skyLightMask: f_skyLightMask,
-		blockLightMask: f_blockLightMask,
-		emptySkyLightMask: f_emptySkyLightMask,
-		emptyBlockLightMask: f_emptyBlockLightMask,
-		skyLight: f_skyLight,
-		blockLight: f_blockLight,
+		chunkX,
+		chunkZ,
+		skyLightMask,
+		blockLightMask,
+		emptySkyLightMask,
+		emptyBlockLightMask,
+		skyLight,
+		blockLight,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.chunkX) +
-		pds$varint.size_of_bytes(_0.chunkZ) +
-		pds$i64be_array_inline_varint.size_of_bytes(_0.skyLightMask) +
-		pds$i64be_array_inline_varint.size_of_bytes(_0.blockLightMask) +
-		pds$i64be_array_inline_varint.size_of_bytes(_0.emptySkyLightMask) +
-		pds$i64be_array_inline_varint.size_of_bytes(_0.emptyBlockLightMask) +
-		pds$u8_array_inline_varint_array_inline_varint.size_of_bytes(_0.skyLight) +
-		pds$u8_array_inline_varint_array_inline_varint.size_of_bytes(_0.blockLight);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.chunkX) +
+		pds$varint.size_of_bytes(value.chunkZ) +
+		pds$i64be_array_inline_varint.size_of_bytes(value.skyLightMask) +
+		pds$i64be_array_inline_varint.size_of_bytes(value.blockLightMask) +
+		pds$i64be_array_inline_varint.size_of_bytes(value.emptySkyLightMask) +
+		pds$i64be_array_inline_varint.size_of_bytes(value.emptyBlockLightMask) +
+		pds$u8_array_inline_varint_array_inline_varint.size_of_bytes(value.skyLight) +
+		pds$u8_array_inline_varint_array_inline_varint.size_of_bytes(
+			value.blockLight,
+		);
 }
 
 export {

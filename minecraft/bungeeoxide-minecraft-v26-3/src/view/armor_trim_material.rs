@@ -8,45 +8,44 @@ pub struct ArmorTrimMaterial<'i> {
 	pub description: ::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::ArmorTrimMaterial) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::ArmorTrimMaterial) -> Ty<'i> {
 	Ty {
-		palette_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.palette_id),
-		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.description),
+		palette_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.palette_id),
+		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.description),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::ArmorTrimMaterial) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::ArmorTrimMaterial) -> Ty<'i> {
 	Ty {
-		palette_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.palette_id),
-		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.description),
+		palette_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.palette_id),
+		description: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.description),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.palette_id, output)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.description, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.palette_id, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.description, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_paletteId = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_description =
-		::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let palette_id = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let description = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		palette_id: f_paletteId,
-		description: f_description,
+		palette_id,
+		description,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.palette_id.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.palette_id.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.palette_id)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.description)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.palette_id)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.description)
 }
 
 pub use self::{

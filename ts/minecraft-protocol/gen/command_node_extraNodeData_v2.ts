@@ -13,33 +13,33 @@ export type Ty = {
 	suggestionType: pds$command_node_extraNodeData_v2_suggestionType.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.name, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.name, output);
 	pds$command_node_extraNodeData_v2_properties.serialize_bytes(
-		_0.properties,
+		value.properties,
 		output,
 	);
 	pds$command_node_extraNodeData_v2_suggestionType.serialize_bytes(
-		_0.suggestionType,
+		value.suggestionType,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input, a_flags_has_custom_suggestions: pds$u8.Ty): Ty {
-	const f_name = pds$pstring_varint.deserialize_bytes(input);
-	const f_properties = pds$command_node_extraNodeData_v2_properties.deserialize_bytes(input);
-	const f_suggestionType = pds$command_node_extraNodeData_v2_suggestionType.deserialize_bytes(
+	const name = pds$pstring_varint.deserialize_bytes(input);
+	const properties = pds$command_node_extraNodeData_v2_properties.deserialize_bytes(input);
+	const suggestionType = pds$command_node_extraNodeData_v2_suggestionType.deserialize_bytes(
 		input,
 		a_flags_has_custom_suggestions,
 	);
-	return { name: f_name, properties: f_properties, suggestionType: f_suggestionType };
+	return { name, properties, suggestionType };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.name) +
-		pds$command_node_extraNodeData_v2_properties.size_of_bytes(_0.properties) +
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.name) +
+		pds$command_node_extraNodeData_v2_properties.size_of_bytes(value.properties) +
 		pds$command_node_extraNodeData_v2_suggestionType.size_of_bytes(
-			_0.suggestionType,
+			value.suggestionType,
 		);
 }
 

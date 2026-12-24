@@ -11,42 +11,44 @@ pub struct PacketOpenWindow {
 	pub use_provided_title: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(6, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.inventory_type, output)?;
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.window_title, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.slot_count, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.use_provided_title, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(value));
+	output.fixed::<2>(|fixed| {
+		fixed.be(value.window_id);
+		fixed.be(value.inventory_type);
+	});
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.window_title, output)?;
+	output.fixed::<2>(|fixed| {
+		fixed.be(value.slot_count);
+		fixed.bool(value.use_provided_title);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_inventoryType = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_windowTitle = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_slotCount = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_useProvidedTitle = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let window_id = fixed.be::<u8>();
+	let inventory_type = fixed.be::<u8>();
+	let window_title = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let slot_count = fixed.be::<u8>();
+	let use_provided_title = fixed.bool();
 	Ok(Ty {
-		window_id: f_windowId,
-		inventory_type: f_inventoryType,
-		window_title: f_windowTitle,
-		slot_count: f_slotCount,
-		use_provided_title: f_useProvidedTitle,
+		window_id,
+		inventory_type,
+		window_title,
+		slot_count,
+		use_provided_title,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	6 + _0.window_title.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	6 + value.window_title.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.inventory_type)
-		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.window_title)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.slot_count)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.use_provided_title)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4 + ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.window_title)
 }
 
 pub use self::{

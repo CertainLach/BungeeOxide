@@ -9,30 +9,29 @@ pub struct PacketTransaction {
 	pub accepted: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(4);
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.action, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.accepted, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<4>(|fixed| {
+		fixed.be(value.window_id);
+		fixed.be(value.action);
+		fixed.bool(value.accepted);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(4)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_action = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_accepted = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<4>()?;
+	let window_id = fixed.be::<u8>();
+	let action = fixed.be::<i16>();
+	let accepted = fixed.bool();
 	Ok(Ty {
-		window_id: f_windowId,
-		action: f_action,
-		accepted: f_accepted,
+		window_id,
+		action,
+		accepted,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.action)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.accepted)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	4
 }
 
 pub use self::{

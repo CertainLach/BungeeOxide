@@ -9,34 +9,34 @@ pub struct PacketCommonSelectKnownPacksValue {
 	pub version: String,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.namespace, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.id, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.version, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.namespace, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.id, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.version, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_namespace = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_id = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_version = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let namespace = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let id = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let version = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		namespace: f_namespace,
-		id: f_id,
-		version: f_version,
+		namespace,
+		id,
+		version,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.namespace.len() + _0.id.len() + _0.version.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.namespace.len() + value.id.len() + value.version.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.namespace)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.id)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.version)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.namespace)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.id)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.version)
 }
 
 pub use self::{

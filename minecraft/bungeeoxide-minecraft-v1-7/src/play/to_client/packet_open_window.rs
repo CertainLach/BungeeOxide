@@ -12,59 +12,52 @@ pub struct PacketOpenWindow {
 	pub entity_id: super::PacketOpenWindowEntityId,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&value.window_id, output)?;
 	::bungeeoxide_minecraft_root::u8::serialize_bytes(
-		&super::packet_open_window_entity_id::virtual_tag(&_0.entity_id),
+		&super::packet_open_window_entity_id::virtual_tag(&value.entity_id),
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.window_title, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.slot_count, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.use_provided_title, output)?;
-	super::packet_open_window_entity_id::serialize_bytes(&_0.entity_id, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.window_title, output)?;
+	output.fixed::<2>(|fixed| {
+		fixed.be(value.slot_count);
+		fixed.bool(value.use_provided_title);
+	});
+	super::packet_open_window_entity_id::serialize_bytes(&value.entity_id, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_inventoryType = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_windowTitle = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_slotCount = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_useProvidedTitle = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_entityId = super::packet_open_window_entity_id::deserialize_bytes(
+	let mut fixed = input.fixed::<2>()?;
+	let window_id = fixed.be::<u8>();
+	let inventory_type = fixed.be::<u8>();
+	let window_title = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let slot_count = fixed.be::<u8>();
+	let use_provided_title = fixed.bool();
+	let entity_id = super::packet_open_window_entity_id::deserialize_bytes(
 		input,
-		super::packet_open_window_entity_id::Args {
-			inventory_type: &f_inventoryType,
-		},
+		super::packet_open_window_entity_id::Args { inventory_type: &inventory_type },
 	)?;
-	debug_assert!(
-		f_inventoryType == super::packet_open_window_entity_id::virtual_tag(&f_entityId),
-		"virtual field inventoryType does not match its value source",
-	);
 	Ok(Ty {
-		window_id: f_windowId,
-		window_title: f_windowTitle,
-		slot_count: f_slotCount,
-		use_provided_title: f_useProvidedTitle,
-		entity_id: f_entityId,
+		window_id,
+		window_title,
+		slot_count,
+		use_provided_title,
+		entity_id,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.window_title.len() + super::packet_open_window_entity_id::estimate_bytes(&_0.entity_id)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.window_title.len() + super::packet_open_window_entity_id::estimate_bytes(&value.entity_id)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(
-			&super::packet_open_window_entity_id::virtual_tag(&_0.entity_id),
-		)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.window_title)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.slot_count)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.use_provided_title)
-		+ super::packet_open_window_entity_id::size_of_bytes(&_0.entity_id)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.window_title)
+		+ super::packet_open_window_entity_id::size_of_bytes(&value.entity_id)
 }
 
 pub use self::{

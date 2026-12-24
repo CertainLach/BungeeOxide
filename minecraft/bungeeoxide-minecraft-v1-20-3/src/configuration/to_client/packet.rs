@@ -17,8 +17,8 @@ pub enum Packet {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::CustomPayload(_) => "custom_payload",
 		Ty::Disconnect(_) => "disconnect",
 		Ty::FinishConfiguration(_) => "finish_configuration",
@@ -33,8 +33,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::CustomPayload(_) => 0_i32,
 		Ty::Disconnect(_) => 1_i32,
 		Ty::FinishConfiguration(_) => 2_i32,
@@ -49,118 +49,125 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::CustomPayload(__v) => {
-			::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_custom_payload::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::CustomPayload(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_custom_payload::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::Disconnect(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::Disconnect(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::FinishConfiguration(__v) => {
-			::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_finish_configuration::serialize_bytes(__v, output)
+		Ty::FinishConfiguration(v) => {
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_finish_configuration::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::serialize_bytes(__v, output),
-		Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::RegistryData(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::KeepAlive(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?;
+			::bungeeoxide_minecraft_root::i64be::serialize_bytes(v, output)?;
 		}
-		Ty::RemoveResourcePack(__v) => {
-			::bungeeoxide_minecraft_root::uuid_option::serialize_bytes(__v, output)
+		Ty::Ping(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?;
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
 		}
-		Ty::AddResourcePack(__v) => super::packet_add_resource_pack::serialize_bytes(__v, output),
-		Ty::FeatureFlags(__v) => {
-			::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(__v, output)
+		Ty::RegistryData(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::Tags(__v) => {
-			::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_tags_value_array_inline_varint::serialize_bytes(__v, output)
+		Ty::RemoveResourcePack(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?;
+			::bungeeoxide_minecraft_root::uuid_option::serialize_bytes(v, output)?;
 		}
-		Ty::Default(_) => Ok(()),
+		Ty::AddResourcePack(v) => {
+			output.reserve(21);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?;
+			super::packet_add_resource_pack::serialize_bytes(v, output)?;
+		}
+		Ty::FeatureFlags(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?;
+			::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(v, output)?;
+		}
+		Ty::Tags(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?;
+			::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_tags_value_array_inline_varint::serialize_bytes(
+				v,
+				output,
+			)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::CustomPayload(
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::CustomPayload(
 			::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_custom_payload::deserialize_bytes(
 				input,
 			)?,
-		)),
-		1_i32 => Ok(Ty::Disconnect(
-			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		2_i32 => Ok(Ty::FinishConfiguration(
+		),
+		1 => Ty::Disconnect(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?),
+		2 => Ty::FinishConfiguration(
 			::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_finish_configuration::deserialize_bytes(
 				input,
 			)?,
-		)),
-		3_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?)),
-		4_i32 => Ok(Ty::Ping(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
-		5_i32 => Ok(Ty::RegistryData(
-			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		6_i32 => Ok(Ty::RemoveResourcePack(
-			::bungeeoxide_minecraft_root::uuid_option::deserialize_bytes(input)?,
-		)),
-		7_i32 => {
-			Ok(Ty::AddResourcePack(super::packet_add_resource_pack::deserialize_bytes(input)?))
-		}
-		8_i32 => Ok(Ty::FeatureFlags(
+		),
+		3 => Ty::KeepAlive(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?),
+		4 => Ty::Ping(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		5 => Ty::RegistryData(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?),
+		6 => Ty::RemoveResourcePack(::bungeeoxide_minecraft_root::uuid_option::deserialize_bytes(input)?),
+		7 => Ty::AddResourcePack(super::packet_add_resource_pack::deserialize_bytes(input)?),
+		8 => Ty::FeatureFlags(
 			::bungeeoxide_minecraft_v1_7::string_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		9_i32 => {
-			Ok(Ty::Tags(::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_tags_value_array_inline_varint::deserialize_bytes(
+		),
+		9 => Ty::Tags(
+			::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_tags_value_array_inline_varint::deserialize_bytes(
 				input,
-			)?))
-		}
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+			)?,
+		),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::CustomPayload(__v) => 1 + ::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_custom_payload::estimate_bytes(__v),
-		Ty::RemoveResourcePack(__v) => 2 + __v.iter().map(|v| 16).sum::<usize>(),
-		Ty::AddResourcePack(__v) => 1 + super::packet_add_resource_pack::estimate_bytes(__v),
-		Ty::FeatureFlags(__v) => 2 + __v.len(),
-		Ty::Tags(__v) => 2 + __v.len() * 2,
-		Ty::FinishConfiguration(_) | Ty::Default(_) => 1,
-		Ty::Disconnect(_) | Ty::RegistryData(_) => 2,
-		Ty::Ping(_) => 5,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::CustomPayload(v) => 1
+			+ ::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_custom_payload::size_of_bytes(
+				v,
+			)
+		,
+		Ty::Disconnect(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::FinishConfiguration(_) => 1,
 		Ty::KeepAlive(_) => 9,
+		Ty::Ping(_) => 5,
+		Ty::RegistryData(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::RemoveResourcePack(v) => 1 + ::bungeeoxide_minecraft_root::uuid_option::size_of_bytes(v),
+		Ty::AddResourcePack(v) => 1 + super::packet_add_resource_pack::size_of_bytes(v),
+		Ty::FeatureFlags(v) => 1 + ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(v),
+		Ty::Tags(v) => 1
+			+ ::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_tags_value_array_inline_varint::size_of_bytes(
+				v,
+			)
+		,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::CustomPayload(__v) => {
-				::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_custom_payload::size_of_bytes(__v)
-			}
-			Ty::Disconnect(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),
-			Ty::FinishConfiguration(__v) => {
-				::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_finish_configuration::size_of_bytes(__v)
-			}
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
-			Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
-			Ty::RegistryData(__v) => {
-				::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v)
-			}
-			Ty::RemoveResourcePack(__v) => {
-				::bungeeoxide_minecraft_root::uuid_option::size_of_bytes(__v)
-			}
-			Ty::AddResourcePack(__v) => super::packet_add_resource_pack::size_of_bytes(__v),
-			Ty::FeatureFlags(__v) => {
-				::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::Tags(__v) => {
-				::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_tags_value_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

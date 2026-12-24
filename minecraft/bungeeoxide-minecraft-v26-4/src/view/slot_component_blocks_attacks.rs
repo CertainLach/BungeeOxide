@@ -13,49 +13,55 @@ pub struct SlotComponentBlocksAttacks<'i> {
 	pub disable_sound: ::bungeeoxide_minecraft_v1_19_3::view::ItemSoundHolderOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::SlotComponentBlocksAttacks) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::SlotComponentBlocksAttacks) -> Ty<'i> {
 	Ty {
-		block_delay_seconds: ::core::clone::Clone::clone(&_0.block_delay_seconds),
-		disable_cooldown_scale: ::core::clone::Clone::clone(&_0.disable_cooldown_scale),
-		damage_reductions: super::slot_component_blocks_attacks_damage_reductions_value_array_inline_varint::view(&_0.damage_reductions),
-		item_damage: ::core::clone::Clone::clone(&_0.item_damage),
-		bypassed_by: ::bungeeoxide_minecraft_v1_20_5::view::id_set_option::view(&_0.bypassed_by),
-		block_sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&_0.block_sound),
-		disable_sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&_0.disable_sound),
+		block_delay_seconds: ::core::clone::Clone::clone(&value.block_delay_seconds),
+		disable_cooldown_scale: ::core::clone::Clone::clone(&value.disable_cooldown_scale),
+		damage_reductions: super::slot_component_blocks_attacks_damage_reductions_value_array_inline_varint::view(&value.damage_reductions),
+		item_damage: ::core::clone::Clone::clone(&value.item_damage),
+		bypassed_by: ::bungeeoxide_minecraft_v1_20_5::view::id_set_option::view(&value.bypassed_by),
+		block_sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&value.block_sound),
+		disable_sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&value.disable_sound),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentBlocksAttacks) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::SlotComponentBlocksAttacks) -> Ty<'i> {
 	Ty {
-		block_delay_seconds: ::core::clone::Clone::clone(&mut _0.block_delay_seconds),
-		disable_cooldown_scale: ::core::clone::Clone::clone(&mut _0.disable_cooldown_scale),
-		damage_reductions: super::slot_component_blocks_attacks_damage_reductions_value_array_inline_varint::into_view(&mut _0.damage_reductions),
-		item_damage: ::core::clone::Clone::clone(&mut _0.item_damage),
-		bypassed_by: ::bungeeoxide_minecraft_v1_20_5::view::id_set_option::into_view(&mut _0.bypassed_by),
-		block_sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&mut _0.block_sound),
-		disable_sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&mut _0.disable_sound),
+		block_delay_seconds: ::core::clone::Clone::clone(&mut value.block_delay_seconds),
+		disable_cooldown_scale: ::core::clone::Clone::clone(&mut value.disable_cooldown_scale),
+		damage_reductions: super::slot_component_blocks_attacks_damage_reductions_value_array_inline_varint::into_view(&mut value.damage_reductions),
+		item_damage: ::core::clone::Clone::clone(&mut value.item_damage),
+		bypassed_by: ::bungeeoxide_minecraft_v1_20_5::view::id_set_option::into_view(&mut value.bypassed_by),
+		block_sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&mut value.block_sound),
+		disable_sound: ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::view(&mut value.disable_sound),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(24, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.block_delay_seconds, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.disable_cooldown_scale, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(24, || estimate_bytes(value));
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.block_delay_seconds);
+		fixed.be(value.disable_cooldown_scale);
+	});
 	super::slot_component_blocks_attacks_damage_reductions_value_array_inline_varint::serialize_bytes(
-		&_0.damage_reductions,
+		&value.damage_reductions,
 		output,
 	)?;
-	super::super::slot_component_blocks_attacks_item_damage::serialize_bytes(
-		&_0.item_damage,
+	output.fixed::<12>(|fixed| {
+		fixed.be(value.item_damage.threshold);
+		fixed.be(value.item_damage.base);
+		fixed.be(value.item_damage.factor);
+	});
+	::bungeeoxide_minecraft_v1_20_5::view::id_set_option::serialize_bytes(
+		&value.bypassed_by,
 		output,
 	)?;
-	::bungeeoxide_minecraft_v1_20_5::view::id_set_option::serialize_bytes(&_0.bypassed_by, output)?;
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::serialize_bytes(
-		&_0.block_sound,
+		&value.block_sound,
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::serialize_bytes(
-		&_0.disable_sound,
+		&value.disable_sound,
 		output,
 	)?;
 	Ok(())
@@ -63,45 +69,51 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(24)?;
-	let f_blockDelaySeconds = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_disableCooldownScale = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_damageReductions = super::slot_component_blocks_attacks_damage_reductions_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_itemDamage =
-		super::super::slot_component_blocks_attacks_item_damage::deserialize_bytes(input)?;
-	let f_bypassedBy =
+	let mut fixed = input.fixed::<8>()?;
+	let block_delay_seconds = fixed.be::<f32>();
+	let disable_cooldown_scale = fixed.be::<f32>();
+	let damage_reductions =
+		super::slot_component_blocks_attacks_damage_reductions_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let mut fixed = input.fixed::<12>()?;
+	let item_damage = super::super::SlotComponentBlocksAttacksItemDamage {
+		threshold: fixed.be(),
+		base: fixed.be(),
+		factor: fixed.be(),
+	};
+	let bypassed_by =
 		::bungeeoxide_minecraft_v1_20_5::view::id_set_option::deserialize_bytes(input)?;
-	let f_blockSound =
+	let block_sound =
 		::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::deserialize_bytes(input)?;
-	let f_disableSound =
+	let disable_sound =
 		::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		block_delay_seconds: f_blockDelaySeconds,
-		disable_cooldown_scale: f_disableCooldownScale,
-		damage_reductions: f_damageReductions,
-		item_damage: f_itemDamage,
-		bypassed_by: f_bypassedBy,
-		block_sound: f_blockSound,
-		disable_sound: f_disableSound,
+		block_delay_seconds,
+		disable_cooldown_scale,
+		damage_reductions,
+		item_damage,
+		bypassed_by,
+		block_sound,
+		disable_sound,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	24 + _0.damage_reductions.len() * 13 + _0.bypassed_by.iter().map(|v| 1).sum::<usize>() + _0.block_sound.iter().map(|v| 1).sum::<usize>() + _0.disable_sound.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	24 + value.damage_reductions.len() * 13 + value.bypassed_by.iter().map(|v| 1).sum::<usize>() + value.block_sound.iter().map(|v| 1).sum::<usize>() + value.disable_sound.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.block_delay_seconds)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.disable_cooldown_scale)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	20
 		+ super::slot_component_blocks_attacks_damage_reductions_value_array_inline_varint::size_of_bytes(
-			&_0.damage_reductions,
+			&value.damage_reductions,
 		)
-		+ super::super::slot_component_blocks_attacks_item_damage::size_of_bytes(&_0.item_damage)
-		+ ::bungeeoxide_minecraft_v1_20_5::view::id_set_option::size_of_bytes(&_0.bypassed_by)
-		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(&_0.block_sound)
+		+ ::bungeeoxide_minecraft_v1_20_5::view::id_set_option::size_of_bytes(&value.bypassed_by)
 		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(
-			&_0.disable_sound,
+			&value.block_sound,
+		)
+		+ ::bungeeoxide_minecraft_v1_19_3::view::item_sound_holder_option::size_of_bytes(
+			&value.disable_sound,
 		)
 }
 

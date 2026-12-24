@@ -12,16 +12,16 @@ pub enum PacketPlayerInfoDataValueDisplayName<'i> {
 	Default(::bungeeoxide_minecraft_root::Bool),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::True(_) => "true",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag<'i>(_0: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::Bool) {
+pub fn debug_assert_tag<'i>(value: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::Bool) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::True(_) => *__tag == true,
 			Ty::Default(_) => true,
 		},
@@ -29,8 +29,8 @@ pub fn debug_assert_tag<'i>(_0: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::B
 	);
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketPlayerInfoDataValueDisplayName) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketPlayerInfoDataValueDisplayName) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::PacketPlayerInfoDataValueDisplayName::True(__v) => {
 			Ty::True(::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(__v))
 		}
@@ -40,8 +40,8 @@ pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketPlaye
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketPlayerInfoDataValueDisplayName) -> Ty<'i> {
-	match _0 {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketPlayerInfoDataValueDisplayName) -> Ty<'i> {
+	match value {
 		super::super::super::super::play::to_client::PacketPlayerInfoDataValueDisplayName::True(__v) => {
 			Ty::True(::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(__v))
 		}
@@ -51,39 +51,31 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::Pa
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::True(__v) => {
-			::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(__v, output)
-		}
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::True(v) => ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(v, output)?,
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	let __tag = args.action_update_display_name;
-	match *__tag {
-		true => {
-			Ok(Ty::True(::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(
-				input,
-			)?))
-		}
-		_ => Ok(Ty::Default(*__tag)),
-	}
+	Ok(match *args.action_update_display_name {
+		true => Ty::True(::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(input)?),
+		_ => Ty::Default(*args.action_update_display_name),
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::True(__v) => 1 + __v.iter().map(|v| 1).sum::<usize>(),
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::True(v) => 1 + v.iter().map(|v| 1).sum::<usize>(),
 		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::True(__v) => {
-			::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(__v)
-		}
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::True(v) => ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

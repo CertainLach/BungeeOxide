@@ -15,58 +15,56 @@ pub struct PacketTradeListTradesValue {
 	pub price_multiplier: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(24, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&_0.input_item1, output)?;
-	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&_0.output_item, output)?;
-	::bungeeoxide_minecraft_v1_13_2::slot_option::serialize_bytes(&_0.input_item2, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.trade_disabled, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.nb_trade_uses, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.maximum_nb_trade_uses, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.xp, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.special_price, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.price_multiplier, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(24, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&value.input_item1, output)?;
+	::bungeeoxide_minecraft_v1_13_2::slot::serialize_bytes(&value.output_item, output)?;
+	::bungeeoxide_minecraft_v1_13_2::slot_option::serialize_bytes(&value.input_item2, output)?;
+	output.fixed::<21>(|fixed| {
+		fixed.bool(value.trade_disabled);
+		fixed.be(value.nb_trade_uses);
+		fixed.be(value.maximum_nb_trade_uses);
+		fixed.be(value.xp);
+		fixed.be(value.special_price);
+		fixed.be(value.price_multiplier);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(24)?;
-	let f_inputItem1 = ::bungeeoxide_minecraft_v1_13_2::slot::deserialize_bytes(input)?;
-	let f_outputItem = ::bungeeoxide_minecraft_v1_13_2::slot::deserialize_bytes(input)?;
-	let f_inputItem2 = ::bungeeoxide_minecraft_v1_13_2::slot_option::deserialize_bytes(input)?;
-	let f_tradeDisabled = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_nbTradeUses = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_maximumNbTradeUses = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_xp = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_specialPrice = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_priceMultiplier = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let input_item1 = ::bungeeoxide_minecraft_v1_13_2::slot::deserialize_bytes(input)?;
+	let output_item = ::bungeeoxide_minecraft_v1_13_2::slot::deserialize_bytes(input)?;
+	let input_item2 = ::bungeeoxide_minecraft_v1_13_2::slot_option::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<21>()?;
+	let trade_disabled = fixed.bool();
+	let nb_trade_uses = fixed.be::<i32>();
+	let maximum_nb_trade_uses = fixed.be::<i32>();
+	let xp = fixed.be::<i32>();
+	let special_price = fixed.be::<i32>();
+	let price_multiplier = fixed.be::<f32>();
 	Ok(Ty {
-		input_item1: f_inputItem1,
-		output_item: f_outputItem,
-		input_item2: f_inputItem2,
-		trade_disabled: f_tradeDisabled,
-		nb_trade_uses: f_nbTradeUses,
-		maximum_nb_trade_uses: f_maximumNbTradeUses,
-		xp: f_xp,
-		special_price: f_specialPrice,
-		price_multiplier: f_priceMultiplier,
+		input_item1,
+		output_item,
+		input_item2,
+		trade_disabled,
+		nb_trade_uses,
+		maximum_nb_trade_uses,
+		xp,
+		special_price,
+		price_multiplier,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	22 + ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(&_0.input_item1) + ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(&_0.output_item) + _0.input_item2.iter().map(|v| ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(v)).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	22 + ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(&value.input_item1) + ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(&value.output_item) + value.input_item2.iter().map(|v| ::bungeeoxide_minecraft_v1_13_2::slot::estimate_bytes(v)).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_13_2::slot::size_of_bytes(&_0.input_item1)
-		+ ::bungeeoxide_minecraft_v1_13_2::slot::size_of_bytes(&_0.output_item)
-		+ ::bungeeoxide_minecraft_v1_13_2::slot_option::size_of_bytes(&_0.input_item2)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.trade_disabled)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.nb_trade_uses)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.maximum_nb_trade_uses)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.xp)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.special_price)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.price_multiplier)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	21
+		+ ::bungeeoxide_minecraft_v1_13_2::slot::size_of_bytes(&value.input_item1)
+		+ ::bungeeoxide_minecraft_v1_13_2::slot::size_of_bytes(&value.output_item)
+		+ ::bungeeoxide_minecraft_v1_13_2::slot_option::size_of_bytes(&value.input_item2)
 }
 
 pub use self::{

@@ -10,20 +10,19 @@ export type Ty = {
 	isFrontText: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$position.serialize_bytes(_0.location, output);
-	pds$bool.serialize_bytes(_0.isFrontText, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$position.serialize_bytes(value.location, output);
+	pds$bool.serialize_bytes(value.isFrontText, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_location = pds$position.deserialize_bytes(input);
-	const f_isFrontText = pds$bool.deserialize_bytes(input);
-	return { location: f_location, isFrontText: f_isFrontText };
+	const location = pds$position.deserialize_bytes(input);
+	const isFrontText = pds$bool.deserialize_bytes(input);
+	return { location, isFrontText };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$position.size_of_bytes(_0.location) +
-		pds$bool.size_of_bytes(_0.isFrontText);
+export function size_of_bytes(value: Ty): number {
+	return 9;
 }
 
 export {

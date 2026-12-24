@@ -9,30 +9,35 @@ pub struct PacketWorldEvent {
 	pub data: ::bungeeoxide_minecraft_root::I32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(17);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.effect_id, output)?;
-	super::super::super::position_ibi::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.data, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<17>(|fixed| {
+		fixed.be(value.effect_id);
+		fixed.be(value.location.x);
+		fixed.be(value.location.y);
+		fixed.be(value.location.z);
+		fixed.be(value.data);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(17)?;
-	let f_effectId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_location = super::super::super::position_ibi::deserialize_bytes(input)?;
-	let f_data = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<17>()?;
+	let effect_id = fixed.be::<i32>();
+	let location = super::super::super::PositionIbi {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
+	let data = fixed.be::<i32>();
 	Ok(Ty {
-		effect_id: f_effectId,
-		location: f_location,
-		data: f_data,
+		effect_id,
+		location,
+		data,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.effect_id)
-		+ super::super::super::position_ibi::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.data)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	17
 }
 
 pub use self::{

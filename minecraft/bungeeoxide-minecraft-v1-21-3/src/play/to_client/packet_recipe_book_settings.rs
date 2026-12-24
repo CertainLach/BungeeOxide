@@ -14,52 +14,44 @@ pub struct PacketRecipeBookSettings {
 	pub smoker_filtering_craftable: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(8);
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.crafting_gui_open, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.crafting_filtering_craftable, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.smelting_gui_open, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.smelting_filtering_craftable, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.blast_gui_open, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.blast_filtering_craftable, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.smoker_gui_open, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.smoker_filtering_craftable, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<8>(|fixed| {
+		fixed.bool(value.crafting_gui_open);
+		fixed.bool(value.crafting_filtering_craftable);
+		fixed.bool(value.smelting_gui_open);
+		fixed.bool(value.smelting_filtering_craftable);
+		fixed.bool(value.blast_gui_open);
+		fixed.bool(value.blast_filtering_craftable);
+		fixed.bool(value.smoker_gui_open);
+		fixed.bool(value.smoker_filtering_craftable);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(8)?;
-	let f_craftingGuiOpen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_craftingFilteringCraftable =
-		::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_smeltingGuiOpen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_smeltingFilteringCraftable =
-		::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_blastGuiOpen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_blastFilteringCraftable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_smokerGuiOpen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_smokerFilteringCraftable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let crafting_gui_open = fixed.bool();
+	let crafting_filtering_craftable = fixed.bool();
+	let smelting_gui_open = fixed.bool();
+	let smelting_filtering_craftable = fixed.bool();
+	let blast_gui_open = fixed.bool();
+	let blast_filtering_craftable = fixed.bool();
+	let smoker_gui_open = fixed.bool();
+	let smoker_filtering_craftable = fixed.bool();
 	Ok(Ty {
-		crafting_gui_open: f_craftingGuiOpen,
-		crafting_filtering_craftable: f_craftingFilteringCraftable,
-		smelting_gui_open: f_smeltingGuiOpen,
-		smelting_filtering_craftable: f_smeltingFilteringCraftable,
-		blast_gui_open: f_blastGuiOpen,
-		blast_filtering_craftable: f_blastFilteringCraftable,
-		smoker_gui_open: f_smokerGuiOpen,
-		smoker_filtering_craftable: f_smokerFilteringCraftable,
+		crafting_gui_open,
+		crafting_filtering_craftable,
+		smelting_gui_open,
+		smelting_filtering_craftable,
+		blast_gui_open,
+		blast_filtering_craftable,
+		smoker_gui_open,
+		smoker_filtering_craftable,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.crafting_gui_open)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.crafting_filtering_craftable)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.smelting_gui_open)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.smelting_filtering_craftable)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.blast_gui_open)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.blast_filtering_craftable)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.smoker_gui_open)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.smoker_filtering_craftable)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	8
 }
 
 pub use self::{

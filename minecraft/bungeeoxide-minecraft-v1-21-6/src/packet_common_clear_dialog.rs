@@ -5,7 +5,7 @@ use crate::pds::{Input, Output};
 #[derive(Debug, Clone, PartialEq)]
 pub struct PacketCommonClearDialog {}
 
-pub fn serialize_bytes(_0: &Ty, _output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(_value: &Ty, _output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	Ok(())
 }
 
@@ -13,13 +13,6 @@ pub fn deserialize_bytes(_input: &mut Input) -> ::bungeeoxide_minecraft_root::By
 	Ok(Ty {})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	0
-}
-
-pub use self::{
-	deserialize_bytes as deserialize, serialize_bytes as serialize,
-	size_of_bytes as size_of,
-};
+pub use self::{deserialize_bytes as deserialize, serialize_bytes as serialize};
 
 pub type Ty = PacketCommonClearDialog;

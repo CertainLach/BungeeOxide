@@ -27,8 +27,8 @@ export type Ty =
 	| { kind: "composite"; value: Array<pds$play$toClient$SlotDisplay.Ty> }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "empty":
 			return 0;
 		case "any_fuel":
@@ -46,104 +46,113 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "composite":
 			return 7;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "empty":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "any_fuel":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "item":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(2, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "item_stack":
-			pds$Slot.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(3, output);
+			pds$Slot.serialize_bytes(value.value, output);
+			break;
 		case "tag":
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(4, output);
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 		case "smithing_trim":
-			pds$play$toClient$SlotDisplay_smithing_trim.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(5, output);
+			pds$play$toClient$SlotDisplay_smithing_trim.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "with_remainder":
-			pds$play$toClient$SlotDisplay_with_remainder.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(6, output);
+			pds$play$toClient$SlotDisplay_with_remainder.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "composite":
-			pds$play$toClient$SlotDisplay_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(7, output);
+			pds$play$toClient$SlotDisplay_array_inline_varint.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "empty" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "empty" };
+		case 1:
+			return { kind: "any_fuel" };
+		case 2:
+			return { kind: "item", value: pds$varint.deserialize_bytes(input) };
+		case 3:
+			return { kind: "item_stack", value: pds$Slot.deserialize_bytes(input) };
+		case 4:
+			return { kind: "tag", value: pds$pstring_varint.deserialize_bytes(input) };
+		case 5:
+			return {
+				kind: "smithing_trim",
+				value: pds$play$toClient$SlotDisplay_smithing_trim.deserialize_bytes(input),
+			};
+		case 6:
+			return {
+				kind: "with_remainder",
+				value: pds$play$toClient$SlotDisplay_with_remainder.deserialize_bytes(input),
+			};
+		case 7:
+			return {
+				kind: "composite",
+				value: pds$play$toClient$SlotDisplay_array_inline_varint.deserialize_bytes(input),
+			};
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "any_fuel" };
-	}
-	if (__tag === 2) {
-		return { kind: "item", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 3) {
-		return { kind: "item_stack", value: pds$Slot.deserialize_bytes(input) };
-	}
-	if (__tag === 4) {
-		return { kind: "tag", value: pds$pstring_varint.deserialize_bytes(input) };
-	}
-	if (__tag === 5) {
-		return {
-			kind: "smithing_trim",
-			value: pds$play$toClient$SlotDisplay_smithing_trim.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 6) {
-		return {
-			kind: "with_remainder",
-			value: pds$play$toClient$SlotDisplay_with_remainder.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 7) {
-		return {
-			kind: "composite",
-			value: pds$play$toClient$SlotDisplay_array_inline_varint.deserialize_bytes(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "empty":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "any_fuel":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "item":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "item_stack":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$Slot.size_of_bytes(_0.value);
+			return 1 + pds$Slot.size_of_bytes(value.value);
 		case "tag":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$pstring_varint.size_of_bytes(_0.value);
+			return 1 + pds$pstring_varint.size_of_bytes(value.value);
 		case "smithing_trim":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$SlotDisplay_smithing_trim.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$SlotDisplay_smithing_trim.size_of_bytes(value.value);
 		case "with_remainder":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$SlotDisplay_with_remainder.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$SlotDisplay_with_remainder.size_of_bytes(value.value);
 		case "composite":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$SlotDisplay_array_inline_varint.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$SlotDisplay_array_inline_varint.size_of_bytes(value.value);
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

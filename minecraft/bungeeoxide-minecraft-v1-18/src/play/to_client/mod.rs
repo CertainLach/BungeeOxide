@@ -5,8 +5,6 @@ pub mod packet_entity_metadata;
 pub mod packet_login;
 pub mod packet_map_chunk;
 pub mod packet_map_chunk_chunk_data;
-pub mod packet_multi_block_change;
-pub mod packet_multi_block_change_chunk_coordinates;
 pub mod packet_tile_entity_data;
 pub mod packet_world_particles;
 
@@ -59,8 +57,7 @@ pub use self::packet_login::PacketLogin;
 pub use self::packet_map::Ty as PacketMap;
 pub use self::packet_map_chunk::PacketMapChunk;
 pub use self::packet_map_chunk_chunk_data::Ty as PacketMapChunkChunkData;
-pub use self::packet_multi_block_change::PacketMultiBlockChange;
-pub use self::packet_multi_block_change_chunk_coordinates::PacketMultiBlockChangeChunkCoordinates;
+pub use self::packet_multi_block_change::Ty as PacketMultiBlockChange;
 pub use self::packet_named_entity_spawn::Ty as PacketNamedEntitySpawn;
 pub use self::packet_named_sound_effect::Ty as PacketNamedSoundEffect;
 pub use self::packet_nbt_query_response::Ty as PacketNbtQueryResponse;
@@ -193,6 +190,7 @@ pub use ::bungeeoxide_minecraft_v1_15::play::to_client::packet_spawn_entity_livi
 pub use ::bungeeoxide_minecraft_v1_16::play::to_client::packet_chat;
 pub use ::bungeeoxide_minecraft_v1_16::play::to_client::packet_declare_recipes_value_array_inline_varint as packet_declare_recipes;
 pub use ::bungeeoxide_minecraft_v1_16::play::to_client::packet_entity_equipment;
+pub use ::bungeeoxide_minecraft_v1_16_2::play::to_client::packet_multi_block_change;
 pub use ::bungeeoxide_minecraft_v1_16_2::play::to_client::packet_respawn;
 pub use ::bungeeoxide_minecraft_v1_16_2::play::to_client::packet_unlock_recipes;
 pub use ::bungeeoxide_minecraft_v1_17::play::to_client::packet_death_combat_event;

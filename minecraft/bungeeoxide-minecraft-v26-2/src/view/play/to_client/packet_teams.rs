@@ -8,44 +8,41 @@ pub struct PacketTeams<'i> {
 	pub mode: super::PacketTeamsMode<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTeams) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketTeams) -> Ty<'i> {
 	Ty {
-		team: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.team),
-		mode: super::packet_teams_mode::view(&_0.mode),
+		team: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.team),
+		mode: super::packet_teams_mode::view(&value.mode),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketTeams) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketTeams) -> Ty<'i> {
 	Ty {
-		team: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.team),
-		mode: super::packet_teams_mode::into_view(&mut _0.mode),
+		team: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.team),
+		mode: super::packet_teams_mode::into_view(&mut value.mode),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.team, output)?;
-	super::packet_teams_mode::serialize_bytes(&_0.mode, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.team, output)?;
+	super::packet_teams_mode::serialize_bytes(&value.mode, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_team = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_mode = super::packet_teams_mode::deserialize_bytes(input)?;
-	Ok(Ty {
-		team: f_team,
-		mode: f_mode,
-	})
+	let team = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let mode = super::packet_teams_mode::deserialize_bytes(input)?;
+	Ok(Ty { team, mode })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	1 + _0.team.len() + super::packet_teams_mode::estimate_bytes(&_0.mode)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + value.team.len() + super::packet_teams_mode::estimate_bytes(&value.mode)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.team)
-		+ super::packet_teams_mode::size_of_bytes(&_0.mode)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.team)
+		+ super::packet_teams_mode::size_of_bytes(&value.mode)
 }
 
 pub use self::{

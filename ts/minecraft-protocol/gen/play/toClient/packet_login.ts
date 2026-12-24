@@ -22,59 +22,53 @@ export type Ty = {
 	enforcesSecureChat: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i32be.serialize_bytes(_0.entityId, output);
-	pds$bool.serialize_bytes(_0.isHardcore, output);
-	pds$string_array_inline_varint.serialize_bytes(_0.worldNames, output);
-	pds$varint.serialize_bytes(_0.maxPlayers, output);
-	pds$varint.serialize_bytes(_0.viewDistance, output);
-	pds$varint.serialize_bytes(_0.simulationDistance, output);
-	pds$bool.serialize_bytes(_0.reducedDebugInfo, output);
-	pds$bool.serialize_bytes(_0.enableRespawnScreen, output);
-	pds$bool.serialize_bytes(_0.doLimitedCrafting, output);
-	pds$play$toClient$SpawnInfo.serialize_bytes(_0.worldState, output);
-	pds$bool.serialize_bytes(_0.enforcesSecureChat, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i32be.serialize_bytes(value.entityId, output);
+	pds$bool.serialize_bytes(value.isHardcore, output);
+	pds$string_array_inline_varint.serialize_bytes(value.worldNames, output);
+	pds$varint.serialize_bytes(value.maxPlayers, output);
+	pds$varint.serialize_bytes(value.viewDistance, output);
+	pds$varint.serialize_bytes(value.simulationDistance, output);
+	pds$bool.serialize_bytes(value.reducedDebugInfo, output);
+	pds$bool.serialize_bytes(value.enableRespawnScreen, output);
+	pds$bool.serialize_bytes(value.doLimitedCrafting, output);
+	pds$play$toClient$SpawnInfo.serialize_bytes(value.worldState, output);
+	pds$bool.serialize_bytes(value.enforcesSecureChat, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$i32be.deserialize_bytes(input);
-	const f_isHardcore = pds$bool.deserialize_bytes(input);
-	const f_worldNames = pds$string_array_inline_varint.deserialize_bytes(input);
-	const f_maxPlayers = pds$varint.deserialize_bytes(input);
-	const f_viewDistance = pds$varint.deserialize_bytes(input);
-	const f_simulationDistance = pds$varint.deserialize_bytes(input);
-	const f_reducedDebugInfo = pds$bool.deserialize_bytes(input);
-	const f_enableRespawnScreen = pds$bool.deserialize_bytes(input);
-	const f_doLimitedCrafting = pds$bool.deserialize_bytes(input);
-	const f_worldState = pds$play$toClient$SpawnInfo.deserialize_bytes(input);
-	const f_enforcesSecureChat = pds$bool.deserialize_bytes(input);
+	const entityId = pds$i32be.deserialize_bytes(input);
+	const isHardcore = pds$bool.deserialize_bytes(input);
+	const worldNames = pds$string_array_inline_varint.deserialize_bytes(input);
+	const maxPlayers = pds$varint.deserialize_bytes(input);
+	const viewDistance = pds$varint.deserialize_bytes(input);
+	const simulationDistance = pds$varint.deserialize_bytes(input);
+	const reducedDebugInfo = pds$bool.deserialize_bytes(input);
+	const enableRespawnScreen = pds$bool.deserialize_bytes(input);
+	const doLimitedCrafting = pds$bool.deserialize_bytes(input);
+	const worldState = pds$play$toClient$SpawnInfo.deserialize_bytes(input);
+	const enforcesSecureChat = pds$bool.deserialize_bytes(input);
 	return {
-		entityId: f_entityId,
-		isHardcore: f_isHardcore,
-		worldNames: f_worldNames,
-		maxPlayers: f_maxPlayers,
-		viewDistance: f_viewDistance,
-		simulationDistance: f_simulationDistance,
-		reducedDebugInfo: f_reducedDebugInfo,
-		enableRespawnScreen: f_enableRespawnScreen,
-		doLimitedCrafting: f_doLimitedCrafting,
-		worldState: f_worldState,
-		enforcesSecureChat: f_enforcesSecureChat,
+		entityId,
+		isHardcore,
+		worldNames,
+		maxPlayers,
+		viewDistance,
+		simulationDistance,
+		reducedDebugInfo,
+		enableRespawnScreen,
+		doLimitedCrafting,
+		worldState,
+		enforcesSecureChat,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$i32be.size_of_bytes(_0.entityId) +
-		pds$bool.size_of_bytes(_0.isHardcore) +
-		pds$string_array_inline_varint.size_of_bytes(_0.worldNames) +
-		pds$varint.size_of_bytes(_0.maxPlayers) +
-		pds$varint.size_of_bytes(_0.viewDistance) +
-		pds$varint.size_of_bytes(_0.simulationDistance) +
-		pds$bool.size_of_bytes(_0.reducedDebugInfo) +
-		pds$bool.size_of_bytes(_0.enableRespawnScreen) +
-		pds$bool.size_of_bytes(_0.doLimitedCrafting) +
-		pds$play$toClient$SpawnInfo.size_of_bytes(_0.worldState) +
-		pds$bool.size_of_bytes(_0.enforcesSecureChat);
+export function size_of_bytes(value: Ty): number {
+	return 9 + pds$string_array_inline_varint.size_of_bytes(value.worldNames) +
+		pds$varint.size_of_bytes(value.maxPlayers) +
+		pds$varint.size_of_bytes(value.viewDistance) +
+		pds$varint.size_of_bytes(value.simulationDistance) +
+		pds$play$toClient$SpawnInfo.size_of_bytes(value.worldState);
 }
 
 export {

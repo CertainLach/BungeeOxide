@@ -447,8 +447,8 @@ export type Ty =
 	| { kind: "show_dialog"; value: pds$play$toClient$packet_show_dialog.Ty }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "bundle_delimiter":
 			return 0;
 		case "spawn_entity":
@@ -728,1678 +728,1739 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "show_dialog":
 			return 138;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "bundle_delimiter":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "spawn_entity":
-			pds$play$toClient$packet_spawn_entity.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(1, output);
+			pds$play$toClient$packet_spawn_entity.serialize_bytes(value.value, output);
+			break;
 		case "animation":
-			pds$play$toClient$packet_animation.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(2, output);
+			pds$play$toClient$packet_animation.serialize_bytes(value.value, output);
+			break;
 		case "statistics":
-			pds$play$toClient$packet_statistics_Value_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(3, output);
+			pds$play$toClient$packet_statistics_Value_array_inline_varint.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "acknowledge_player_digging":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(4, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "block_break_animation":
-			pds$play$toClient$packet_block_break_animation.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(5, output);
+			pds$play$toClient$packet_block_break_animation.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "tile_entity_data":
-			pds$play$toClient$packet_tile_entity_data.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(6, output);
+			pds$play$toClient$packet_tile_entity_data.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "block_action":
-			pds$play$toClient$packet_block_action.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(7, output);
+			pds$play$toClient$packet_block_action.serialize_bytes(value.value, output);
+			break;
 		case "block_change":
-			pds$play$toClient$packet_block_change.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(8, output);
+			pds$play$toClient$packet_block_change.serialize_bytes(value.value, output);
+			break;
 		case "boss_bar":
-			pds$play$toClient$packet_boss_bar.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(9, output);
+			pds$play$toClient$packet_boss_bar.serialize_bytes(value.value, output);
+			break;
 		case "difficulty":
-			pds$play$toClient$packet_difficulty.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(10, output);
+			pds$play$toClient$packet_difficulty.serialize_bytes(value.value, output);
+			break;
 		case "chunk_batch_finished":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(11, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "chunk_batch_start":
-			pds$play$toClient$packet_chunk_batch_start.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(12, output);
+			pds$play$toClient$packet_chunk_batch_start.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "chunk_biomes":
-			pds$play$toClient$packet_chunk_biomes_Value_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(13, output);
+			pds$play$toClient$packet_chunk_biomes_Value_array_inline_varint.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "clear_titles":
-			pds$bool.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(14, output);
+			pds$bool.serialize_bytes(value.value, output);
+			break;
 		case "tab_complete":
-			pds$play$toClient$packet_tab_complete.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(15, output);
+			pds$play$toClient$packet_tab_complete.serialize_bytes(value.value, output);
+			break;
 		case "declare_commands":
-			pds$play$toClient$packet_declare_commands.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(16, output);
+			pds$play$toClient$packet_declare_commands.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "close_window":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(17, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "window_items":
-			pds$play$toClient$packet_window_items.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(18, output);
+			pds$play$toClient$packet_window_items.serialize_bytes(value.value, output);
+			break;
 		case "craft_progress_bar":
-			pds$play$toClient$packet_craft_progress_bar.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(19, output);
+			pds$play$toClient$packet_craft_progress_bar.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "set_slot":
-			pds$play$toClient$packet_set_slot.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(20, output);
+			pds$play$toClient$packet_set_slot.serialize_bytes(value.value, output);
+			break;
 		case "cookie_request":
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(21, output);
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 		case "set_cooldown":
-			pds$play$toClient$packet_set_cooldown.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(22, output);
+			pds$play$toClient$packet_set_cooldown.serialize_bytes(value.value, output);
+			break;
 		case "chat_suggestions":
-			pds$play$toClient$packet_chat_suggestions.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(23, output);
+			pds$play$toClient$packet_chat_suggestions.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "custom_payload":
-			pds$play$toClient$packet_custom_payload.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(24, output);
+			pds$play$toClient$packet_custom_payload.serialize_bytes(value.value, output);
+			break;
 		case "damage_event":
-			pds$play$toClient$packet_damage_event.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(25, output);
+			pds$play$toClient$packet_damage_event.serialize_bytes(value.value, output);
+			break;
 		case "debug_block_value":
-			pds$play$toClient$packet_debug_block_value.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(26, output);
+			pds$play$toClient$packet_debug_block_value.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "debug_chunk_value":
-			pds$play$toClient$packet_debug_chunk_value.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(27, output);
+			pds$play$toClient$packet_debug_chunk_value.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "debug_entity_value":
-			pds$play$toClient$packet_debug_entity_value.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(28, output);
+			pds$play$toClient$packet_debug_entity_value.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "debug_event":
-			pds$DebugSubscriptionEvent.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(29, output);
+			pds$DebugSubscriptionEvent.serialize_bytes(value.value, output);
+			break;
 		case "debug_sample":
-			pds$play$toClient$packet_debug_sample.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(30, output);
+			pds$play$toClient$packet_debug_sample.serialize_bytes(value.value, output);
+			break;
 		case "hide_message":
-			pds$play$toClient$packet_hide_message.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(31, output);
+			pds$play$toClient$packet_hide_message.serialize_bytes(value.value, output);
+			break;
 		case "kick_disconnect":
-			pds$anonymousNbt.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(32, output);
+			pds$anonymousNbt.serialize_bytes(value.value, output);
+			break;
 		case "profileless_chat":
-			pds$play$toClient$packet_profileless_chat.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(33, output);
+			pds$play$toClient$packet_profileless_chat.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "entity_status":
-			pds$play$toClient$packet_entity_status.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(34, output);
+			pds$play$toClient$packet_entity_status.serialize_bytes(value.value, output);
+			break;
 		case "sync_entity_position":
-			pds$play$toClient$packet_sync_entity_position.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(35, output);
+			pds$play$toClient$packet_sync_entity_position.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "explosion":
-			pds$play$toClient$packet_explosion.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(36, output);
+			pds$play$toClient$packet_explosion.serialize_bytes(value.value, output);
+			break;
 		case "unload_chunk":
-			pds$play$toClient$packet_unload_chunk.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(37, output);
+			pds$play$toClient$packet_unload_chunk.serialize_bytes(value.value, output);
+			break;
 		case "game_state_change":
-			pds$play$toClient$packet_game_state_change.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(38, output);
+			pds$play$toClient$packet_game_state_change.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "game_test_highlight_pos":
-			pds$play$toClient$packet_game_test_highlight_pos.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(39, output);
+			pds$play$toClient$packet_game_test_highlight_pos.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "open_horse_window":
-			pds$play$toClient$packet_open_horse_window.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(40, output);
+			pds$play$toClient$packet_open_horse_window.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "hurt_animation":
-			pds$play$toClient$packet_hurt_animation.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(41, output);
+			pds$play$toClient$packet_hurt_animation.serialize_bytes(value.value, output);
+			break;
 		case "initialize_world_border":
-			pds$play$toClient$packet_initialize_world_border.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(42, output);
+			pds$play$toClient$packet_initialize_world_border.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "keep_alive":
-			pds$i64be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(43, output);
+			pds$i64be.serialize_bytes(value.value, output);
+			break;
 		case "map_chunk":
-			pds$play$toClient$packet_map_chunk.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(44, output);
+			pds$play$toClient$packet_map_chunk.serialize_bytes(value.value, output);
+			break;
 		case "world_event":
-			pds$play$toClient$packet_world_event.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(45, output);
+			pds$play$toClient$packet_world_event.serialize_bytes(value.value, output);
+			break;
 		case "world_particles":
-			pds$play$toClient$packet_world_particles.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(46, output);
+			pds$play$toClient$packet_world_particles.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "update_light":
-			pds$play$toClient$packet_update_light.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(47, output);
+			pds$play$toClient$packet_update_light.serialize_bytes(value.value, output);
+			break;
 		case "login":
-			pds$play$toClient$packet_login.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(48, output);
+			pds$play$toClient$packet_login.serialize_bytes(value.value, output);
+			break;
 		case "map":
-			pds$play$toClient$packet_map.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(49, output);
+			pds$play$toClient$packet_map.serialize_bytes(value.value, output);
+			break;
 		case "trade_list":
-			pds$play$toClient$packet_trade_list.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(50, output);
+			pds$play$toClient$packet_trade_list.serialize_bytes(value.value, output);
+			break;
 		case "rel_entity_move":
-			pds$play$toClient$packet_rel_entity_move.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(51, output);
+			pds$play$toClient$packet_rel_entity_move.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "entity_move_look":
-			pds$play$toClient$packet_entity_move_look.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(52, output);
+			pds$play$toClient$packet_entity_move_look.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "move_minecart":
-			pds$play$toClient$packet_move_minecart.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(53, output);
+			pds$play$toClient$packet_move_minecart.serialize_bytes(value.value, output);
+			break;
 		case "entity_look":
-			pds$play$toClient$packet_entity_look.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(54, output);
+			pds$play$toClient$packet_entity_look.serialize_bytes(value.value, output);
+			break;
 		case "vehicle_move":
-			pds$play$toClient$packet_vehicle_move.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(55, output);
+			pds$play$toClient$packet_vehicle_move.serialize_bytes(value.value, output);
+			break;
 		case "open_book":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(56, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "open_window":
-			pds$play$toClient$packet_open_window.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(57, output);
+			pds$play$toClient$packet_open_window.serialize_bytes(value.value, output);
+			break;
 		case "open_sign_entity":
-			pds$play$toClient$packet_open_sign_entity.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(58, output);
+			pds$play$toClient$packet_open_sign_entity.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "ping":
-			pds$i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(59, output);
+			pds$i32be.serialize_bytes(value.value, output);
+			break;
 		case "ping_response":
-			pds$i64be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(60, output);
+			pds$i64be.serialize_bytes(value.value, output);
+			break;
 		case "craft_recipe_response":
-			pds$play$toClient$packet_craft_recipe_response.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(61, output);
+			pds$play$toClient$packet_craft_recipe_response.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "abilities":
-			pds$play$toClient$packet_abilities.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(62, output);
+			pds$play$toClient$packet_abilities.serialize_bytes(value.value, output);
+			break;
 		case "player_chat":
-			pds$play$toClient$packet_player_chat.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(63, output);
+			pds$play$toClient$packet_player_chat.serialize_bytes(value.value, output);
+			break;
 		case "end_combat_event":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(64, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "enter_combat_event":
-			pds$play$toClient$packet_enter_combat_event.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(65, output);
+			pds$play$toClient$packet_enter_combat_event.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "death_combat_event":
-			pds$play$toClient$packet_death_combat_event.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(66, output);
+			pds$play$toClient$packet_death_combat_event.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "player_remove":
-			pds$UUID_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(67, output);
+			pds$UUID_array_inline_varint.serialize_bytes(value.value, output);
+			break;
 		case "player_info":
-			pds$play$toClient$packet_player_info.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(68, output);
+			pds$play$toClient$packet_player_info.serialize_bytes(value.value, output);
+			break;
 		case "face_player":
-			pds$play$toClient$packet_face_player.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(69, output);
+			pds$play$toClient$packet_face_player.serialize_bytes(value.value, output);
+			break;
 		case "position":
-			pds$play$toClient$packet_position.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(70, output);
+			pds$play$toClient$packet_position.serialize_bytes(value.value, output);
+			break;
 		case "player_rotation":
-			pds$play$toClient$packet_player_rotation.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(71, output);
+			pds$play$toClient$packet_player_rotation.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "recipe_book_add":
-			pds$play$toClient$packet_recipe_book_add.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(72, output);
+			pds$play$toClient$packet_recipe_book_add.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "recipe_book_remove":
-			pds$varint_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(73, output);
+			pds$varint_array_inline_varint.serialize_bytes(value.value, output);
+			break;
 		case "recipe_book_settings":
-			pds$play$toClient$packet_recipe_book_settings.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(74, output);
+			pds$play$toClient$packet_recipe_book_settings.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "entity_destroy":
-			pds$varint_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(75, output);
+			pds$varint_array_inline_varint.serialize_bytes(value.value, output);
+			break;
 		case "remove_entity_effect":
-			pds$play$toClient$packet_remove_entity_effect.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(76, output);
+			pds$play$toClient$packet_remove_entity_effect.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "reset_score":
-			pds$play$toClient$packet_reset_score.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(77, output);
+			pds$play$toClient$packet_reset_score.serialize_bytes(value.value, output);
+			break;
 		case "remove_resource_pack":
-			pds$UUID_option.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(78, output);
+			pds$UUID_option.serialize_bytes(value.value, output);
+			break;
 		case "add_resource_pack":
-			pds$packet_common_add_resource_pack.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(79, output);
+			pds$packet_common_add_resource_pack.serialize_bytes(value.value, output);
+			break;
 		case "respawn":
-			pds$play$toClient$packet_respawn.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(80, output);
+			pds$play$toClient$packet_respawn.serialize_bytes(value.value, output);
+			break;
 		case "entity_head_rotation":
-			pds$play$toClient$packet_entity_head_rotation.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(81, output);
+			pds$play$toClient$packet_entity_head_rotation.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "multi_block_change":
-			pds$play$toClient$packet_multi_block_change.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(82, output);
+			pds$play$toClient$packet_multi_block_change.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "select_advancement_tab":
-			pds$string_option.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(83, output);
+			pds$string_option.serialize_bytes(value.value, output);
+			break;
 		case "server_data":
-			pds$play$toClient$packet_server_data.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(84, output);
+			pds$play$toClient$packet_server_data.serialize_bytes(value.value, output);
+			break;
 		case "action_bar":
-			pds$anonymousNbt.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(85, output);
+			pds$anonymousNbt.serialize_bytes(value.value, output);
+			break;
 		case "world_border_center":
-			pds$play$toClient$packet_world_border_center.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(86, output);
+			pds$play$toClient$packet_world_border_center.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "world_border_lerp_size":
-			pds$play$toClient$packet_world_border_lerp_size.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(87, output);
+			pds$play$toClient$packet_world_border_lerp_size.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "world_border_size":
-			pds$f64be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(88, output);
+			pds$f64be.serialize_bytes(value.value, output);
+			break;
 		case "world_border_warning_delay":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(89, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "world_border_warning_reach":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(90, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "camera":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(91, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "update_view_position":
-			pds$play$toClient$packet_update_view_position.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(92, output);
+			pds$play$toClient$packet_update_view_position.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "update_view_distance":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(93, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "set_cursor_item":
-			pds$Slot.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(94, output);
+			pds$Slot.serialize_bytes(value.value, output);
+			break;
 		case "spawn_position":
-			pds$RespawnData.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(95, output);
+			pds$RespawnData.serialize_bytes(value.value, output);
+			break;
 		case "scoreboard_display_objective":
-			pds$play$toClient$packet_scoreboard_display_objective.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(96, output);
+			pds$play$toClient$packet_scoreboard_display_objective.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "entity_metadata":
-			pds$play$toClient$packet_entity_metadata.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(97, output);
+			pds$play$toClient$packet_entity_metadata.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "attach_entity":
-			pds$play$toClient$packet_attach_entity.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(98, output);
+			pds$play$toClient$packet_attach_entity.serialize_bytes(value.value, output);
+			break;
 		case "entity_velocity":
-			pds$play$toClient$packet_entity_velocity.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(99, output);
+			pds$play$toClient$packet_entity_velocity.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "entity_equipment":
-			pds$play$toClient$packet_entity_equipment.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(100, output);
+			pds$play$toClient$packet_entity_equipment.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "experience":
-			pds$play$toClient$packet_experience.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(101, output);
+			pds$play$toClient$packet_experience.serialize_bytes(value.value, output);
+			break;
 		case "update_health":
-			pds$play$toClient$packet_update_health.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(102, output);
+			pds$play$toClient$packet_update_health.serialize_bytes(value.value, output);
+			break;
 		case "held_item_slot":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(103, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "scoreboard_objective":
-			pds$play$toClient$packet_scoreboard_objective.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(104, output);
+			pds$play$toClient$packet_scoreboard_objective.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "set_passengers":
-			pds$play$toClient$packet_set_passengers.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(105, output);
+			pds$play$toClient$packet_set_passengers.serialize_bytes(value.value, output);
+			break;
 		case "set_player_inventory":
-			pds$play$toClient$packet_set_player_inventory.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(106, output);
+			pds$play$toClient$packet_set_player_inventory.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "teams":
-			pds$play$toClient$packet_teams.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(107, output);
+			pds$play$toClient$packet_teams.serialize_bytes(value.value, output);
+			break;
 		case "scoreboard_score":
-			pds$play$toClient$packet_scoreboard_score.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(108, output);
+			pds$play$toClient$packet_scoreboard_score.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "simulation_distance":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(109, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "set_title_subtitle":
-			pds$anonymousNbt.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(110, output);
+			pds$anonymousNbt.serialize_bytes(value.value, output);
+			break;
 		case "update_time":
-			pds$play$toClient$packet_update_time.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(111, output);
+			pds$play$toClient$packet_update_time.serialize_bytes(value.value, output);
+			break;
 		case "set_title_text":
-			pds$anonymousNbt.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(112, output);
+			pds$anonymousNbt.serialize_bytes(value.value, output);
+			break;
 		case "set_title_time":
-			pds$play$toClient$packet_set_title_time.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(113, output);
+			pds$play$toClient$packet_set_title_time.serialize_bytes(value.value, output);
+			break;
 		case "entity_sound_effect":
-			pds$play$toClient$packet_entity_sound_effect.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(114, output);
+			pds$play$toClient$packet_entity_sound_effect.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "sound_effect":
-			pds$play$toClient$packet_sound_effect.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(115, output);
+			pds$play$toClient$packet_sound_effect.serialize_bytes(value.value, output);
+			break;
 		case "start_configuration":
-			pds$play$toClient$packet_start_configuration.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(116, output);
+			pds$play$toClient$packet_start_configuration.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "stop_sound":
-			pds$play$toClient$packet_stop_sound.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(117, output);
+			pds$play$toClient$packet_stop_sound.serialize_bytes(value.value, output);
+			break;
 		case "store_cookie":
-			pds$packet_common_store_cookie.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(118, output);
+			pds$packet_common_store_cookie.serialize_bytes(value.value, output);
+			break;
 		case "system_chat":
-			pds$play$toClient$packet_system_chat.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(119, output);
+			pds$play$toClient$packet_system_chat.serialize_bytes(value.value, output);
+			break;
 		case "playerlist_header":
-			pds$play$toClient$packet_playerlist_header.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(120, output);
+			pds$play$toClient$packet_playerlist_header.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "nbt_query_response":
-			pds$play$toClient$packet_nbt_query_response.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(121, output);
+			pds$play$toClient$packet_nbt_query_response.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "collect":
-			pds$play$toClient$packet_collect.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(122, output);
+			pds$play$toClient$packet_collect.serialize_bytes(value.value, output);
+			break;
 		case "entity_teleport":
-			pds$play$toClient$packet_entity_teleport.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(123, output);
+			pds$play$toClient$packet_entity_teleport.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "test_instance_block_status":
-			pds$play$toClient$packet_test_instance_block_status.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(124, output);
+			pds$play$toClient$packet_test_instance_block_status.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "set_ticking_state":
-			pds$play$toClient$packet_set_ticking_state.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(125, output);
+			pds$play$toClient$packet_set_ticking_state.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "step_tick":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(126, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "transfer":
-			pds$packet_common_transfer.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(127, output);
+			pds$packet_common_transfer.serialize_bytes(value.value, output);
+			break;
 		case "advancements":
-			pds$play$toClient$packet_advancements.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(128, output);
+			pds$play$toClient$packet_advancements.serialize_bytes(value.value, output);
+			break;
 		case "entity_update_attributes":
-			pds$play$toClient$packet_entity_update_attributes.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(129, output);
+			pds$play$toClient$packet_entity_update_attributes.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "entity_effect":
-			pds$play$toClient$packet_entity_effect.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(130, output);
+			pds$play$toClient$packet_entity_effect.serialize_bytes(value.value, output);
+			break;
 		case "declare_recipes":
-			pds$play$toClient$packet_declare_recipes.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(131, output);
+			pds$play$toClient$packet_declare_recipes.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "tags":
-			pds$play$toClient$packet_tags_Value_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(132, output);
+			pds$play$toClient$packet_tags_Value_array_inline_varint.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "set_projectile_power":
-			pds$play$toClient$packet_set_projectile_power.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(133, output);
+			pds$play$toClient$packet_set_projectile_power.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "custom_report_details":
-			pds$packet_common_custom_report_details_Value_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(134, output);
+			pds$packet_common_custom_report_details_Value_array_inline_varint.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "server_links":
-			pds$packet_common_server_links_Value_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(135, output);
+			pds$packet_common_server_links_Value_array_inline_varint.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "tracked_waypoint":
-			pds$play$toClient$packet_tracked_waypoint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(136, output);
+			pds$play$toClient$packet_tracked_waypoint.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "clear_dialog":
-			pds$packet_common_clear_dialog.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(137, output);
+			pds$packet_common_clear_dialog.serialize_bytes(value.value, output);
+			break;
 		case "show_dialog":
-			pds$play$toClient$packet_show_dialog.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(138, output);
+			pds$play$toClient$packet_show_dialog.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "bundle_delimiter" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "bundle_delimiter" };
+		case 1:
+			return {
+				kind: "spawn_entity",
+				value: pds$play$toClient$packet_spawn_entity.deserialize_bytes(input),
+			};
+		case 2:
+			return {
+				kind: "animation",
+				value: pds$play$toClient$packet_animation.deserialize_bytes(input),
+			};
+		case 3:
+			return {
+				kind: "statistics",
+				value: pds$play$toClient$packet_statistics_Value_array_inline_varint.deserialize_bytes(
+					input,
+				),
+			};
+		case 4:
+			return {
+				kind: "acknowledge_player_digging",
+				value: pds$varint.deserialize_bytes(input),
+			};
+		case 5:
+			return {
+				kind: "block_break_animation",
+				value: pds$play$toClient$packet_block_break_animation.deserialize_bytes(input),
+			};
+		case 6:
+			return {
+				kind: "tile_entity_data",
+				value: pds$play$toClient$packet_tile_entity_data.deserialize_bytes(input),
+			};
+		case 7:
+			return {
+				kind: "block_action",
+				value: pds$play$toClient$packet_block_action.deserialize_bytes(input),
+			};
+		case 8:
+			return {
+				kind: "block_change",
+				value: pds$play$toClient$packet_block_change.deserialize_bytes(input),
+			};
+		case 9:
+			return {
+				kind: "boss_bar",
+				value: pds$play$toClient$packet_boss_bar.deserialize_bytes(input),
+			};
+		case 10:
+			return {
+				kind: "difficulty",
+				value: pds$play$toClient$packet_difficulty.deserialize_bytes(input),
+			};
+		case 11:
+			return { kind: "chunk_batch_finished", value: pds$varint.deserialize_bytes(input) };
+		case 12:
+			return {
+				kind: "chunk_batch_start",
+				value: pds$play$toClient$packet_chunk_batch_start.deserialize_bytes(input),
+			};
+		case 13:
+			return {
+				kind: "chunk_biomes",
+				value: pds$play$toClient$packet_chunk_biomes_Value_array_inline_varint.deserialize_bytes(
+					input,
+				),
+			};
+		case 14:
+			return { kind: "clear_titles", value: pds$bool.deserialize_bytes(input) };
+		case 15:
+			return {
+				kind: "tab_complete",
+				value: pds$play$toClient$packet_tab_complete.deserialize_bytes(input),
+			};
+		case 16:
+			return {
+				kind: "declare_commands",
+				value: pds$play$toClient$packet_declare_commands.deserialize_bytes(input),
+			};
+		case 17:
+			return { kind: "close_window", value: pds$varint.deserialize_bytes(input) };
+		case 18:
+			return {
+				kind: "window_items",
+				value: pds$play$toClient$packet_window_items.deserialize_bytes(input),
+			};
+		case 19:
+			return {
+				kind: "craft_progress_bar",
+				value: pds$play$toClient$packet_craft_progress_bar.deserialize_bytes(input),
+			};
+		case 20:
+			return {
+				kind: "set_slot",
+				value: pds$play$toClient$packet_set_slot.deserialize_bytes(input),
+			};
+		case 21:
+			return {
+				kind: "cookie_request",
+				value: pds$pstring_varint.deserialize_bytes(input),
+			};
+		case 22:
+			return {
+				kind: "set_cooldown",
+				value: pds$play$toClient$packet_set_cooldown.deserialize_bytes(input),
+			};
+		case 23:
+			return {
+				kind: "chat_suggestions",
+				value: pds$play$toClient$packet_chat_suggestions.deserialize_bytes(input),
+			};
+		case 24:
+			return {
+				kind: "custom_payload",
+				value: pds$play$toClient$packet_custom_payload.deserialize_bytes(input),
+			};
+		case 25:
+			return {
+				kind: "damage_event",
+				value: pds$play$toClient$packet_damage_event.deserialize_bytes(input),
+			};
+		case 26:
+			return {
+				kind: "debug_block_value",
+				value: pds$play$toClient$packet_debug_block_value.deserialize_bytes(input),
+			};
+		case 27:
+			return {
+				kind: "debug_chunk_value",
+				value: pds$play$toClient$packet_debug_chunk_value.deserialize_bytes(input),
+			};
+		case 28:
+			return {
+				kind: "debug_entity_value",
+				value: pds$play$toClient$packet_debug_entity_value.deserialize_bytes(input),
+			};
+		case 29:
+			return {
+				kind: "debug_event",
+				value: pds$DebugSubscriptionEvent.deserialize_bytes(input),
+			};
+		case 30:
+			return {
+				kind: "debug_sample",
+				value: pds$play$toClient$packet_debug_sample.deserialize_bytes(input),
+			};
+		case 31:
+			return {
+				kind: "hide_message",
+				value: pds$play$toClient$packet_hide_message.deserialize_bytes(input),
+			};
+		case 32:
+			return {
+				kind: "kick_disconnect",
+				value: pds$anonymousNbt.deserialize_bytes(input),
+			};
+		case 33:
+			return {
+				kind: "profileless_chat",
+				value: pds$play$toClient$packet_profileless_chat.deserialize_bytes(input),
+			};
+		case 34:
+			return {
+				kind: "entity_status",
+				value: pds$play$toClient$packet_entity_status.deserialize_bytes(input),
+			};
+		case 35:
+			return {
+				kind: "sync_entity_position",
+				value: pds$play$toClient$packet_sync_entity_position.deserialize_bytes(input),
+			};
+		case 36:
+			return {
+				kind: "explosion",
+				value: pds$play$toClient$packet_explosion.deserialize_bytes(input),
+			};
+		case 37:
+			return {
+				kind: "unload_chunk",
+				value: pds$play$toClient$packet_unload_chunk.deserialize_bytes(input),
+			};
+		case 38:
+			return {
+				kind: "game_state_change",
+				value: pds$play$toClient$packet_game_state_change.deserialize_bytes(input),
+			};
+		case 39:
+			return {
+				kind: "game_test_highlight_pos",
+				value: pds$play$toClient$packet_game_test_highlight_pos.deserialize_bytes(input),
+			};
+		case 40:
+			return {
+				kind: "open_horse_window",
+				value: pds$play$toClient$packet_open_horse_window.deserialize_bytes(input),
+			};
+		case 41:
+			return {
+				kind: "hurt_animation",
+				value: pds$play$toClient$packet_hurt_animation.deserialize_bytes(input),
+			};
+		case 42:
+			return {
+				kind: "initialize_world_border",
+				value: pds$play$toClient$packet_initialize_world_border.deserialize_bytes(input),
+			};
+		case 43:
+			return { kind: "keep_alive", value: pds$i64be.deserialize_bytes(input) };
+		case 44:
+			return {
+				kind: "map_chunk",
+				value: pds$play$toClient$packet_map_chunk.deserialize_bytes(input),
+			};
+		case 45:
+			return {
+				kind: "world_event",
+				value: pds$play$toClient$packet_world_event.deserialize_bytes(input),
+			};
+		case 46:
+			return {
+				kind: "world_particles",
+				value: pds$play$toClient$packet_world_particles.deserialize_bytes(input),
+			};
+		case 47:
+			return {
+				kind: "update_light",
+				value: pds$play$toClient$packet_update_light.deserialize_bytes(input),
+			};
+		case 48:
+			return {
+				kind: "login",
+				value: pds$play$toClient$packet_login.deserialize_bytes(input),
+			};
+		case 49:
+			return {
+				kind: "map",
+				value: pds$play$toClient$packet_map.deserialize_bytes(input),
+			};
+		case 50:
+			return {
+				kind: "trade_list",
+				value: pds$play$toClient$packet_trade_list.deserialize_bytes(input),
+			};
+		case 51:
+			return {
+				kind: "rel_entity_move",
+				value: pds$play$toClient$packet_rel_entity_move.deserialize_bytes(input),
+			};
+		case 52:
+			return {
+				kind: "entity_move_look",
+				value: pds$play$toClient$packet_entity_move_look.deserialize_bytes(input),
+			};
+		case 53:
+			return {
+				kind: "move_minecart",
+				value: pds$play$toClient$packet_move_minecart.deserialize_bytes(input),
+			};
+		case 54:
+			return {
+				kind: "entity_look",
+				value: pds$play$toClient$packet_entity_look.deserialize_bytes(input),
+			};
+		case 55:
+			return {
+				kind: "vehicle_move",
+				value: pds$play$toClient$packet_vehicle_move.deserialize_bytes(input),
+			};
+		case 56:
+			return { kind: "open_book", value: pds$varint.deserialize_bytes(input) };
+		case 57:
+			return {
+				kind: "open_window",
+				value: pds$play$toClient$packet_open_window.deserialize_bytes(input),
+			};
+		case 58:
+			return {
+				kind: "open_sign_entity",
+				value: pds$play$toClient$packet_open_sign_entity.deserialize_bytes(input),
+			};
+		case 59:
+			return { kind: "ping", value: pds$i32be.deserialize_bytes(input) };
+		case 60:
+			return { kind: "ping_response", value: pds$i64be.deserialize_bytes(input) };
+		case 61:
+			return {
+				kind: "craft_recipe_response",
+				value: pds$play$toClient$packet_craft_recipe_response.deserialize_bytes(input),
+			};
+		case 62:
+			return {
+				kind: "abilities",
+				value: pds$play$toClient$packet_abilities.deserialize_bytes(input),
+			};
+		case 63:
+			return {
+				kind: "player_chat",
+				value: pds$play$toClient$packet_player_chat.deserialize_bytes(input),
+			};
+		case 64:
+			return { kind: "end_combat_event", value: pds$varint.deserialize_bytes(input) };
+		case 65:
+			return {
+				kind: "enter_combat_event",
+				value: pds$play$toClient$packet_enter_combat_event.deserialize_bytes(input),
+			};
+		case 66:
+			return {
+				kind: "death_combat_event",
+				value: pds$play$toClient$packet_death_combat_event.deserialize_bytes(input),
+			};
+		case 67:
+			return {
+				kind: "player_remove",
+				value: pds$UUID_array_inline_varint.deserialize_bytes(input),
+			};
+		case 68:
+			return {
+				kind: "player_info",
+				value: pds$play$toClient$packet_player_info.deserialize_bytes(input),
+			};
+		case 69:
+			return {
+				kind: "face_player",
+				value: pds$play$toClient$packet_face_player.deserialize_bytes(input),
+			};
+		case 70:
+			return {
+				kind: "position",
+				value: pds$play$toClient$packet_position.deserialize_bytes(input),
+			};
+		case 71:
+			return {
+				kind: "player_rotation",
+				value: pds$play$toClient$packet_player_rotation.deserialize_bytes(input),
+			};
+		case 72:
+			return {
+				kind: "recipe_book_add",
+				value: pds$play$toClient$packet_recipe_book_add.deserialize_bytes(input),
+			};
+		case 73:
+			return {
+				kind: "recipe_book_remove",
+				value: pds$varint_array_inline_varint.deserialize_bytes(input),
+			};
+		case 74:
+			return {
+				kind: "recipe_book_settings",
+				value: pds$play$toClient$packet_recipe_book_settings.deserialize_bytes(input),
+			};
+		case 75:
+			return {
+				kind: "entity_destroy",
+				value: pds$varint_array_inline_varint.deserialize_bytes(input),
+			};
+		case 76:
+			return {
+				kind: "remove_entity_effect",
+				value: pds$play$toClient$packet_remove_entity_effect.deserialize_bytes(input),
+			};
+		case 77:
+			return {
+				kind: "reset_score",
+				value: pds$play$toClient$packet_reset_score.deserialize_bytes(input),
+			};
+		case 78:
+			return {
+				kind: "remove_resource_pack",
+				value: pds$UUID_option.deserialize_bytes(input),
+			};
+		case 79:
+			return {
+				kind: "add_resource_pack",
+				value: pds$packet_common_add_resource_pack.deserialize_bytes(input),
+			};
+		case 80:
+			return {
+				kind: "respawn",
+				value: pds$play$toClient$packet_respawn.deserialize_bytes(input),
+			};
+		case 81:
+			return {
+				kind: "entity_head_rotation",
+				value: pds$play$toClient$packet_entity_head_rotation.deserialize_bytes(input),
+			};
+		case 82:
+			return {
+				kind: "multi_block_change",
+				value: pds$play$toClient$packet_multi_block_change.deserialize_bytes(input),
+			};
+		case 83:
+			return {
+				kind: "select_advancement_tab",
+				value: pds$string_option.deserialize_bytes(input),
+			};
+		case 84:
+			return {
+				kind: "server_data",
+				value: pds$play$toClient$packet_server_data.deserialize_bytes(input),
+			};
+		case 85:
+			return { kind: "action_bar", value: pds$anonymousNbt.deserialize_bytes(input) };
+		case 86:
+			return {
+				kind: "world_border_center",
+				value: pds$play$toClient$packet_world_border_center.deserialize_bytes(input),
+			};
+		case 87:
+			return {
+				kind: "world_border_lerp_size",
+				value: pds$play$toClient$packet_world_border_lerp_size.deserialize_bytes(input),
+			};
+		case 88:
+			return { kind: "world_border_size", value: pds$f64be.deserialize_bytes(input) };
+		case 89:
+			return {
+				kind: "world_border_warning_delay",
+				value: pds$varint.deserialize_bytes(input),
+			};
+		case 90:
+			return {
+				kind: "world_border_warning_reach",
+				value: pds$varint.deserialize_bytes(input),
+			};
+		case 91:
+			return { kind: "camera", value: pds$varint.deserialize_bytes(input) };
+		case 92:
+			return {
+				kind: "update_view_position",
+				value: pds$play$toClient$packet_update_view_position.deserialize_bytes(input),
+			};
+		case 93:
+			return { kind: "update_view_distance", value: pds$varint.deserialize_bytes(input) };
+		case 94:
+			return { kind: "set_cursor_item", value: pds$Slot.deserialize_bytes(input) };
+		case 95:
+			return { kind: "spawn_position", value: pds$RespawnData.deserialize_bytes(input) };
+		case 96:
+			return {
+				kind: "scoreboard_display_objective",
+				value: pds$play$toClient$packet_scoreboard_display_objective.deserialize_bytes(
+					input,
+				),
+			};
+		case 97:
+			return {
+				kind: "entity_metadata",
+				value: pds$play$toClient$packet_entity_metadata.deserialize_bytes(input),
+			};
+		case 98:
+			return {
+				kind: "attach_entity",
+				value: pds$play$toClient$packet_attach_entity.deserialize_bytes(input),
+			};
+		case 99:
+			return {
+				kind: "entity_velocity",
+				value: pds$play$toClient$packet_entity_velocity.deserialize_bytes(input),
+			};
+		case 100:
+			return {
+				kind: "entity_equipment",
+				value: pds$play$toClient$packet_entity_equipment.deserialize_bytes(input),
+			};
+		case 101:
+			return {
+				kind: "experience",
+				value: pds$play$toClient$packet_experience.deserialize_bytes(input),
+			};
+		case 102:
+			return {
+				kind: "update_health",
+				value: pds$play$toClient$packet_update_health.deserialize_bytes(input),
+			};
+		case 103:
+			return { kind: "held_item_slot", value: pds$varint.deserialize_bytes(input) };
+		case 104:
+			return {
+				kind: "scoreboard_objective",
+				value: pds$play$toClient$packet_scoreboard_objective.deserialize_bytes(input),
+			};
+		case 105:
+			return {
+				kind: "set_passengers",
+				value: pds$play$toClient$packet_set_passengers.deserialize_bytes(input),
+			};
+		case 106:
+			return {
+				kind: "set_player_inventory",
+				value: pds$play$toClient$packet_set_player_inventory.deserialize_bytes(input),
+			};
+		case 107:
+			return {
+				kind: "teams",
+				value: pds$play$toClient$packet_teams.deserialize_bytes(input),
+			};
+		case 108:
+			return {
+				kind: "scoreboard_score",
+				value: pds$play$toClient$packet_scoreboard_score.deserialize_bytes(input),
+			};
+		case 109:
+			return { kind: "simulation_distance", value: pds$varint.deserialize_bytes(input) };
+		case 110:
+			return {
+				kind: "set_title_subtitle",
+				value: pds$anonymousNbt.deserialize_bytes(input),
+			};
+		case 111:
+			return {
+				kind: "update_time",
+				value: pds$play$toClient$packet_update_time.deserialize_bytes(input),
+			};
+		case 112:
+			return { kind: "set_title_text", value: pds$anonymousNbt.deserialize_bytes(input) };
+		case 113:
+			return {
+				kind: "set_title_time",
+				value: pds$play$toClient$packet_set_title_time.deserialize_bytes(input),
+			};
+		case 114:
+			return {
+				kind: "entity_sound_effect",
+				value: pds$play$toClient$packet_entity_sound_effect.deserialize_bytes(input),
+			};
+		case 115:
+			return {
+				kind: "sound_effect",
+				value: pds$play$toClient$packet_sound_effect.deserialize_bytes(input),
+			};
+		case 116:
+			return {
+				kind: "start_configuration",
+				value: pds$play$toClient$packet_start_configuration.deserialize_bytes(input),
+			};
+		case 117:
+			return {
+				kind: "stop_sound",
+				value: pds$play$toClient$packet_stop_sound.deserialize_bytes(input),
+			};
+		case 118:
+			return {
+				kind: "store_cookie",
+				value: pds$packet_common_store_cookie.deserialize_bytes(input),
+			};
+		case 119:
+			return {
+				kind: "system_chat",
+				value: pds$play$toClient$packet_system_chat.deserialize_bytes(input),
+			};
+		case 120:
+			return {
+				kind: "playerlist_header",
+				value: pds$play$toClient$packet_playerlist_header.deserialize_bytes(input),
+			};
+		case 121:
+			return {
+				kind: "nbt_query_response",
+				value: pds$play$toClient$packet_nbt_query_response.deserialize_bytes(input),
+			};
+		case 122:
+			return {
+				kind: "collect",
+				value: pds$play$toClient$packet_collect.deserialize_bytes(input),
+			};
+		case 123:
+			return {
+				kind: "entity_teleport",
+				value: pds$play$toClient$packet_entity_teleport.deserialize_bytes(input),
+			};
+		case 124:
+			return {
+				kind: "test_instance_block_status",
+				value: pds$play$toClient$packet_test_instance_block_status.deserialize_bytes(input),
+			};
+		case 125:
+			return {
+				kind: "set_ticking_state",
+				value: pds$play$toClient$packet_set_ticking_state.deserialize_bytes(input),
+			};
+		case 126:
+			return { kind: "step_tick", value: pds$varint.deserialize_bytes(input) };
+		case 127:
+			return {
+				kind: "transfer",
+				value: pds$packet_common_transfer.deserialize_bytes(input),
+			};
+		case 128:
+			return {
+				kind: "advancements",
+				value: pds$play$toClient$packet_advancements.deserialize_bytes(input),
+			};
+		case 129:
+			return {
+				kind: "entity_update_attributes",
+				value: pds$play$toClient$packet_entity_update_attributes.deserialize_bytes(input),
+			};
+		case 130:
+			return {
+				kind: "entity_effect",
+				value: pds$play$toClient$packet_entity_effect.deserialize_bytes(input),
+			};
+		case 131:
+			return {
+				kind: "declare_recipes",
+				value: pds$play$toClient$packet_declare_recipes.deserialize_bytes(input),
+			};
+		case 132:
+			return {
+				kind: "tags",
+				value: pds$play$toClient$packet_tags_Value_array_inline_varint.deserialize_bytes(
+					input,
+				),
+			};
+		case 133:
+			return {
+				kind: "set_projectile_power",
+				value: pds$play$toClient$packet_set_projectile_power.deserialize_bytes(input),
+			};
+		case 134:
+			return {
+				kind: "custom_report_details",
+				value: pds$packet_common_custom_report_details_Value_array_inline_varint.deserialize_bytes(
+					input,
+				),
+			};
+		case 135:
+			return {
+				kind: "server_links",
+				value: pds$packet_common_server_links_Value_array_inline_varint.deserialize_bytes(
+					input,
+				),
+			};
+		case 136:
+			return {
+				kind: "tracked_waypoint",
+				value: pds$play$toClient$packet_tracked_waypoint.deserialize_bytes(input),
+			};
+		case 137:
+			return {
+				kind: "clear_dialog",
+				value: pds$packet_common_clear_dialog.deserialize_bytes(input),
+			};
+		case 138:
+			return {
+				kind: "show_dialog",
+				value: pds$play$toClient$packet_show_dialog.deserialize_bytes(input),
+			};
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return {
-			kind: "spawn_entity",
-			value: pds$play$toClient$packet_spawn_entity.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 2) {
-		return {
-			kind: "animation",
-			value: pds$play$toClient$packet_animation.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 3) {
-		return {
-			kind: "statistics",
-			value: pds$play$toClient$packet_statistics_Value_array_inline_varint.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 4) {
-		return {
-			kind: "acknowledge_player_digging",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 5) {
-		return {
-			kind: "block_break_animation",
-			value: pds$play$toClient$packet_block_break_animation.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 6) {
-		return {
-			kind: "tile_entity_data",
-			value: pds$play$toClient$packet_tile_entity_data.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 7) {
-		return {
-			kind: "block_action",
-			value: pds$play$toClient$packet_block_action.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 8) {
-		return {
-			kind: "block_change",
-			value: pds$play$toClient$packet_block_change.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 9) {
-		return {
-			kind: "boss_bar",
-			value: pds$play$toClient$packet_boss_bar.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 10) {
-		return {
-			kind: "difficulty",
-			value: pds$play$toClient$packet_difficulty.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 11) {
-		return {
-			kind: "chunk_batch_finished",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 12) {
-		return {
-			kind: "chunk_batch_start",
-			value: pds$play$toClient$packet_chunk_batch_start.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 13) {
-		return {
-			kind: "chunk_biomes",
-			value: pds$play$toClient$packet_chunk_biomes_Value_array_inline_varint.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 14) {
-		return { kind: "clear_titles", value: pds$bool.deserialize_bytes(input) };
-	}
-	if (__tag === 15) {
-		return {
-			kind: "tab_complete",
-			value: pds$play$toClient$packet_tab_complete.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 16) {
-		return {
-			kind: "declare_commands",
-			value: pds$play$toClient$packet_declare_commands.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 17) {
-		return { kind: "close_window", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 18) {
-		return {
-			kind: "window_items",
-			value: pds$play$toClient$packet_window_items.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 19) {
-		return {
-			kind: "craft_progress_bar",
-			value: pds$play$toClient$packet_craft_progress_bar.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 20) {
-		return {
-			kind: "set_slot",
-			value: pds$play$toClient$packet_set_slot.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 21) {
-		return {
-			kind: "cookie_request",
-			value: pds$pstring_varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 22) {
-		return {
-			kind: "set_cooldown",
-			value: pds$play$toClient$packet_set_cooldown.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 23) {
-		return {
-			kind: "chat_suggestions",
-			value: pds$play$toClient$packet_chat_suggestions.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 24) {
-		return {
-			kind: "custom_payload",
-			value: pds$play$toClient$packet_custom_payload.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 25) {
-		return {
-			kind: "damage_event",
-			value: pds$play$toClient$packet_damage_event.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 26) {
-		return {
-			kind: "debug_block_value",
-			value: pds$play$toClient$packet_debug_block_value.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 27) {
-		return {
-			kind: "debug_chunk_value",
-			value: pds$play$toClient$packet_debug_chunk_value.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 28) {
-		return {
-			kind: "debug_entity_value",
-			value: pds$play$toClient$packet_debug_entity_value.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 29) {
-		return {
-			kind: "debug_event",
-			value: pds$DebugSubscriptionEvent.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 30) {
-		return {
-			kind: "debug_sample",
-			value: pds$play$toClient$packet_debug_sample.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 31) {
-		return {
-			kind: "hide_message",
-			value: pds$play$toClient$packet_hide_message.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 32) {
-		return {
-			kind: "kick_disconnect",
-			value: pds$anonymousNbt.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 33) {
-		return {
-			kind: "profileless_chat",
-			value: pds$play$toClient$packet_profileless_chat.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 34) {
-		return {
-			kind: "entity_status",
-			value: pds$play$toClient$packet_entity_status.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 35) {
-		return {
-			kind: "sync_entity_position",
-			value: pds$play$toClient$packet_sync_entity_position.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 36) {
-		return {
-			kind: "explosion",
-			value: pds$play$toClient$packet_explosion.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 37) {
-		return {
-			kind: "unload_chunk",
-			value: pds$play$toClient$packet_unload_chunk.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 38) {
-		return {
-			kind: "game_state_change",
-			value: pds$play$toClient$packet_game_state_change.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 39) {
-		return {
-			kind: "game_test_highlight_pos",
-			value: pds$play$toClient$packet_game_test_highlight_pos.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 40) {
-		return {
-			kind: "open_horse_window",
-			value: pds$play$toClient$packet_open_horse_window.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 41) {
-		return {
-			kind: "hurt_animation",
-			value: pds$play$toClient$packet_hurt_animation.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 42) {
-		return {
-			kind: "initialize_world_border",
-			value: pds$play$toClient$packet_initialize_world_border.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 43) {
-		return { kind: "keep_alive", value: pds$i64be.deserialize_bytes(input) };
-	}
-	if (__tag === 44) {
-		return {
-			kind: "map_chunk",
-			value: pds$play$toClient$packet_map_chunk.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 45) {
-		return {
-			kind: "world_event",
-			value: pds$play$toClient$packet_world_event.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 46) {
-		return {
-			kind: "world_particles",
-			value: pds$play$toClient$packet_world_particles.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 47) {
-		return {
-			kind: "update_light",
-			value: pds$play$toClient$packet_update_light.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 48) {
-		return {
-			kind: "login",
-			value: pds$play$toClient$packet_login.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 49) {
-		return {
-			kind: "map",
-			value: pds$play$toClient$packet_map.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 50) {
-		return {
-			kind: "trade_list",
-			value: pds$play$toClient$packet_trade_list.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 51) {
-		return {
-			kind: "rel_entity_move",
-			value: pds$play$toClient$packet_rel_entity_move.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 52) {
-		return {
-			kind: "entity_move_look",
-			value: pds$play$toClient$packet_entity_move_look.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 53) {
-		return {
-			kind: "move_minecart",
-			value: pds$play$toClient$packet_move_minecart.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 54) {
-		return {
-			kind: "entity_look",
-			value: pds$play$toClient$packet_entity_look.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 55) {
-		return {
-			kind: "vehicle_move",
-			value: pds$play$toClient$packet_vehicle_move.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 56) {
-		return { kind: "open_book", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 57) {
-		return {
-			kind: "open_window",
-			value: pds$play$toClient$packet_open_window.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 58) {
-		return {
-			kind: "open_sign_entity",
-			value: pds$play$toClient$packet_open_sign_entity.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 59) {
-		return { kind: "ping", value: pds$i32be.deserialize_bytes(input) };
-	}
-	if (__tag === 60) {
-		return { kind: "ping_response", value: pds$i64be.deserialize_bytes(input) };
-	}
-	if (__tag === 61) {
-		return {
-			kind: "craft_recipe_response",
-			value: pds$play$toClient$packet_craft_recipe_response.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 62) {
-		return {
-			kind: "abilities",
-			value: pds$play$toClient$packet_abilities.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 63) {
-		return {
-			kind: "player_chat",
-			value: pds$play$toClient$packet_player_chat.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 64) {
-		return {
-			kind: "end_combat_event",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 65) {
-		return {
-			kind: "enter_combat_event",
-			value: pds$play$toClient$packet_enter_combat_event.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 66) {
-		return {
-			kind: "death_combat_event",
-			value: pds$play$toClient$packet_death_combat_event.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 67) {
-		return {
-			kind: "player_remove",
-			value: pds$UUID_array_inline_varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 68) {
-		return {
-			kind: "player_info",
-			value: pds$play$toClient$packet_player_info.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 69) {
-		return {
-			kind: "face_player",
-			value: pds$play$toClient$packet_face_player.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 70) {
-		return {
-			kind: "position",
-			value: pds$play$toClient$packet_position.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 71) {
-		return {
-			kind: "player_rotation",
-			value: pds$play$toClient$packet_player_rotation.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 72) {
-		return {
-			kind: "recipe_book_add",
-			value: pds$play$toClient$packet_recipe_book_add.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 73) {
-		return {
-			kind: "recipe_book_remove",
-			value: pds$varint_array_inline_varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 74) {
-		return {
-			kind: "recipe_book_settings",
-			value: pds$play$toClient$packet_recipe_book_settings.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 75) {
-		return {
-			kind: "entity_destroy",
-			value: pds$varint_array_inline_varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 76) {
-		return {
-			kind: "remove_entity_effect",
-			value: pds$play$toClient$packet_remove_entity_effect.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 77) {
-		return {
-			kind: "reset_score",
-			value: pds$play$toClient$packet_reset_score.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 78) {
-		return {
-			kind: "remove_resource_pack",
-			value: pds$UUID_option.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 79) {
-		return {
-			kind: "add_resource_pack",
-			value: pds$packet_common_add_resource_pack.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 80) {
-		return {
-			kind: "respawn",
-			value: pds$play$toClient$packet_respawn.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 81) {
-		return {
-			kind: "entity_head_rotation",
-			value: pds$play$toClient$packet_entity_head_rotation.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 82) {
-		return {
-			kind: "multi_block_change",
-			value: pds$play$toClient$packet_multi_block_change.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 83) {
-		return {
-			kind: "select_advancement_tab",
-			value: pds$string_option.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 84) {
-		return {
-			kind: "server_data",
-			value: pds$play$toClient$packet_server_data.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 85) {
-		return {
-			kind: "action_bar",
-			value: pds$anonymousNbt.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 86) {
-		return {
-			kind: "world_border_center",
-			value: pds$play$toClient$packet_world_border_center.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 87) {
-		return {
-			kind: "world_border_lerp_size",
-			value: pds$play$toClient$packet_world_border_lerp_size.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 88) {
-		return {
-			kind: "world_border_size",
-			value: pds$f64be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 89) {
-		return {
-			kind: "world_border_warning_delay",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 90) {
-		return {
-			kind: "world_border_warning_reach",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 91) {
-		return { kind: "camera", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 92) {
-		return {
-			kind: "update_view_position",
-			value: pds$play$toClient$packet_update_view_position.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 93) {
-		return {
-			kind: "update_view_distance",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 94) {
-		return {
-			kind: "set_cursor_item",
-			value: pds$Slot.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 95) {
-		return {
-			kind: "spawn_position",
-			value: pds$RespawnData.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 96) {
-		return {
-			kind: "scoreboard_display_objective",
-			value: pds$play$toClient$packet_scoreboard_display_objective.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 97) {
-		return {
-			kind: "entity_metadata",
-			value: pds$play$toClient$packet_entity_metadata.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 98) {
-		return {
-			kind: "attach_entity",
-			value: pds$play$toClient$packet_attach_entity.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 99) {
-		return {
-			kind: "entity_velocity",
-			value: pds$play$toClient$packet_entity_velocity.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 100) {
-		return {
-			kind: "entity_equipment",
-			value: pds$play$toClient$packet_entity_equipment.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 101) {
-		return {
-			kind: "experience",
-			value: pds$play$toClient$packet_experience.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 102) {
-		return {
-			kind: "update_health",
-			value: pds$play$toClient$packet_update_health.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 103) {
-		return {
-			kind: "held_item_slot",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 104) {
-		return {
-			kind: "scoreboard_objective",
-			value: pds$play$toClient$packet_scoreboard_objective.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 105) {
-		return {
-			kind: "set_passengers",
-			value: pds$play$toClient$packet_set_passengers.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 106) {
-		return {
-			kind: "set_player_inventory",
-			value: pds$play$toClient$packet_set_player_inventory.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 107) {
-		return {
-			kind: "teams",
-			value: pds$play$toClient$packet_teams.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 108) {
-		return {
-			kind: "scoreboard_score",
-			value: pds$play$toClient$packet_scoreboard_score.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 109) {
-		return {
-			kind: "simulation_distance",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 110) {
-		return {
-			kind: "set_title_subtitle",
-			value: pds$anonymousNbt.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 111) {
-		return {
-			kind: "update_time",
-			value: pds$play$toClient$packet_update_time.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 112) {
-		return {
-			kind: "set_title_text",
-			value: pds$anonymousNbt.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 113) {
-		return {
-			kind: "set_title_time",
-			value: pds$play$toClient$packet_set_title_time.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 114) {
-		return {
-			kind: "entity_sound_effect",
-			value: pds$play$toClient$packet_entity_sound_effect.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 115) {
-		return {
-			kind: "sound_effect",
-			value: pds$play$toClient$packet_sound_effect.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 116) {
-		return {
-			kind: "start_configuration",
-			value: pds$play$toClient$packet_start_configuration.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 117) {
-		return {
-			kind: "stop_sound",
-			value: pds$play$toClient$packet_stop_sound.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 118) {
-		return {
-			kind: "store_cookie",
-			value: pds$packet_common_store_cookie.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 119) {
-		return {
-			kind: "system_chat",
-			value: pds$play$toClient$packet_system_chat.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 120) {
-		return {
-			kind: "playerlist_header",
-			value: pds$play$toClient$packet_playerlist_header.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 121) {
-		return {
-			kind: "nbt_query_response",
-			value: pds$play$toClient$packet_nbt_query_response.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 122) {
-		return {
-			kind: "collect",
-			value: pds$play$toClient$packet_collect.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 123) {
-		return {
-			kind: "entity_teleport",
-			value: pds$play$toClient$packet_entity_teleport.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 124) {
-		return {
-			kind: "test_instance_block_status",
-			value: pds$play$toClient$packet_test_instance_block_status.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 125) {
-		return {
-			kind: "set_ticking_state",
-			value: pds$play$toClient$packet_set_ticking_state.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 126) {
-		return { kind: "step_tick", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 127) {
-		return {
-			kind: "transfer",
-			value: pds$packet_common_transfer.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 128) {
-		return {
-			kind: "advancements",
-			value: pds$play$toClient$packet_advancements.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 129) {
-		return {
-			kind: "entity_update_attributes",
-			value: pds$play$toClient$packet_entity_update_attributes.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 130) {
-		return {
-			kind: "entity_effect",
-			value: pds$play$toClient$packet_entity_effect.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 131) {
-		return {
-			kind: "declare_recipes",
-			value: pds$play$toClient$packet_declare_recipes.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 132) {
-		return {
-			kind: "tags",
-			value: pds$play$toClient$packet_tags_Value_array_inline_varint.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 133) {
-		return {
-			kind: "set_projectile_power",
-			value: pds$play$toClient$packet_set_projectile_power.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 134) {
-		return {
-			kind: "custom_report_details",
-			value: pds$packet_common_custom_report_details_Value_array_inline_varint.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 135) {
-		return {
-			kind: "server_links",
-			value: pds$packet_common_server_links_Value_array_inline_varint.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	if (__tag === 136) {
-		return {
-			kind: "tracked_waypoint",
-			value: pds$play$toClient$packet_tracked_waypoint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 137) {
-		return {
-			kind: "clear_dialog",
-			value: pds$packet_common_clear_dialog.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 138) {
-		return {
-			kind: "show_dialog",
-			value: pds$play$toClient$packet_show_dialog.deserialize_bytes(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "bundle_delimiter":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "spawn_entity":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_spawn_entity.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_spawn_entity.size_of_bytes(value.value);
 		case "animation":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_animation.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_animation.size_of_bytes(value.value);
 		case "statistics":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_statistics_Value_array_inline_varint.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_statistics_Value_array_inline_varint.size_of_bytes(
+					value.value,
+				);
 		case "acknowledge_player_digging":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "block_break_animation":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_block_break_animation.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_block_break_animation.size_of_bytes(value.value);
 		case "tile_entity_data":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_tile_entity_data.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_tile_entity_data.size_of_bytes(value.value);
 		case "block_action":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_block_action.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_block_action.size_of_bytes(value.value);
 		case "block_change":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_block_change.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_block_change.size_of_bytes(value.value);
 		case "boss_bar":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_boss_bar.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_boss_bar.size_of_bytes(value.value);
 		case "difficulty":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_difficulty.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_difficulty.size_of_bytes(value.value);
 		case "chunk_batch_finished":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "chunk_batch_start":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_chunk_batch_start.size_of_bytes(_0.value);
+			return 1;
 		case "chunk_biomes":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_chunk_biomes_Value_array_inline_varint.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_chunk_biomes_Value_array_inline_varint.size_of_bytes(
+					value.value,
+				);
 		case "clear_titles":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$bool.size_of_bytes(_0.value);
+			return 2;
 		case "tab_complete":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_tab_complete.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_tab_complete.size_of_bytes(value.value);
 		case "declare_commands":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_declare_commands.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_declare_commands.size_of_bytes(value.value);
 		case "close_window":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "window_items":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_window_items.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_window_items.size_of_bytes(value.value);
 		case "craft_progress_bar":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_craft_progress_bar.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_craft_progress_bar.size_of_bytes(value.value);
 		case "set_slot":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_set_slot.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_set_slot.size_of_bytes(value.value);
 		case "cookie_request":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$pstring_varint.size_of_bytes(_0.value);
+			return 1 + pds$pstring_varint.size_of_bytes(value.value);
 		case "set_cooldown":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_set_cooldown.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_set_cooldown.size_of_bytes(value.value);
 		case "chat_suggestions":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_chat_suggestions.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_chat_suggestions.size_of_bytes(value.value);
 		case "custom_payload":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_custom_payload.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_custom_payload.size_of_bytes(value.value);
 		case "damage_event":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_damage_event.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_damage_event.size_of_bytes(value.value);
 		case "debug_block_value":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_debug_block_value.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_debug_block_value.size_of_bytes(value.value);
 		case "debug_chunk_value":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_debug_chunk_value.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_debug_chunk_value.size_of_bytes(value.value);
 		case "debug_entity_value":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_debug_entity_value.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_debug_entity_value.size_of_bytes(value.value);
 		case "debug_event":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$DebugSubscriptionEvent.size_of_bytes(_0.value);
+			return 1 + pds$DebugSubscriptionEvent.size_of_bytes(value.value);
 		case "debug_sample":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_debug_sample.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_debug_sample.size_of_bytes(value.value);
 		case "hide_message":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_hide_message.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_hide_message.size_of_bytes(value.value);
 		case "kick_disconnect":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of_bytes(_0.value);
+			return 1 + pds$anonymousNbt.size_of_bytes(value.value);
 		case "profileless_chat":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_profileless_chat.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_profileless_chat.size_of_bytes(value.value);
 		case "entity_status":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_entity_status.size_of_bytes(_0.value);
+			return 6;
 		case "sync_entity_position":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_sync_entity_position.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_sync_entity_position.size_of_bytes(value.value);
 		case "explosion":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_explosion.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_explosion.size_of_bytes(value.value);
 		case "unload_chunk":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_unload_chunk.size_of_bytes(_0.value);
+			return 9;
 		case "game_state_change":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_game_state_change.size_of_bytes(_0.value);
+			return 6;
 		case "game_test_highlight_pos":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_game_test_highlight_pos.size_of_bytes(_0.value);
+			return 17;
 		case "open_horse_window":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_open_horse_window.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_open_horse_window.size_of_bytes(value.value);
 		case "hurt_animation":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_hurt_animation.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_hurt_animation.size_of_bytes(value.value);
 		case "initialize_world_border":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_initialize_world_border.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_initialize_world_border.size_of_bytes(value.value);
 		case "keep_alive":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i64be.size_of_bytes(_0.value);
+			return 9;
 		case "map_chunk":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_map_chunk.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_map_chunk.size_of_bytes(value.value);
 		case "world_event":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_world_event.size_of_bytes(_0.value);
+			return 18;
 		case "world_particles":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_world_particles.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_world_particles.size_of_bytes(value.value);
 		case "update_light":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_update_light.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_update_light.size_of_bytes(value.value);
 		case "login":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_login.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_login.size_of_bytes(value.value);
 		case "map":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_map.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_map.size_of_bytes(value.value);
 		case "trade_list":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_trade_list.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_trade_list.size_of_bytes(value.value);
 		case "rel_entity_move":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_rel_entity_move.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_rel_entity_move.size_of_bytes(value.value);
 		case "entity_move_look":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_entity_move_look.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_entity_move_look.size_of_bytes(value.value);
 		case "move_minecart":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_move_minecart.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_move_minecart.size_of_bytes(value.value);
 		case "entity_look":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_entity_look.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_entity_look.size_of_bytes(value.value);
 		case "vehicle_move":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_vehicle_move.size_of_bytes(_0.value);
+			return 33;
 		case "open_book":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "open_window":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_open_window.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_open_window.size_of_bytes(value.value);
 		case "open_sign_entity":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_open_sign_entity.size_of_bytes(_0.value);
+			return 10;
 		case "ping":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32be.size_of_bytes(_0.value);
+			return 5;
 		case "ping_response":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i64be.size_of_bytes(_0.value);
+			return 9;
 		case "craft_recipe_response":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_craft_recipe_response.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_craft_recipe_response.size_of_bytes(value.value);
 		case "abilities":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_abilities.size_of_bytes(_0.value);
+			return 10;
 		case "player_chat":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_player_chat.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_player_chat.size_of_bytes(value.value);
 		case "end_combat_event":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "enter_combat_event":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_enter_combat_event.size_of_bytes(_0.value);
+			return 1;
 		case "death_combat_event":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_death_combat_event.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_death_combat_event.size_of_bytes(value.value);
 		case "player_remove":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$UUID_array_inline_varint.size_of_bytes(_0.value);
+			return 1 + pds$UUID_array_inline_varint.size_of_bytes(value.value);
 		case "player_info":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_player_info.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_player_info.size_of_bytes(value.value);
 		case "face_player":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_face_player.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_face_player.size_of_bytes(value.value);
 		case "position":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_position.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_position.size_of_bytes(value.value);
 		case "player_rotation":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_player_rotation.size_of_bytes(_0.value);
+			return 11;
 		case "recipe_book_add":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_recipe_book_add.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_recipe_book_add.size_of_bytes(value.value);
 		case "recipe_book_remove":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint_array_inline_varint.size_of_bytes(_0.value);
+			return 1 + pds$varint_array_inline_varint.size_of_bytes(value.value);
 		case "recipe_book_settings":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_recipe_book_settings.size_of_bytes(_0.value);
+			return 9;
 		case "entity_destroy":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint_array_inline_varint.size_of_bytes(_0.value);
+			return 1 + pds$varint_array_inline_varint.size_of_bytes(value.value);
 		case "remove_entity_effect":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_remove_entity_effect.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_remove_entity_effect.size_of_bytes(value.value);
 		case "reset_score":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_reset_score.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_reset_score.size_of_bytes(value.value);
 		case "remove_resource_pack":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$UUID_option.size_of_bytes(_0.value);
+			return 1 + pds$UUID_option.size_of_bytes(value.value);
 		case "add_resource_pack":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$packet_common_add_resource_pack.size_of_bytes(_0.value);
+			return 1 + pds$packet_common_add_resource_pack.size_of_bytes(value.value);
 		case "respawn":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_respawn.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_respawn.size_of_bytes(value.value);
 		case "entity_head_rotation":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_entity_head_rotation.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_entity_head_rotation.size_of_bytes(value.value);
 		case "multi_block_change":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_multi_block_change.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_multi_block_change.size_of_bytes(value.value);
 		case "select_advancement_tab":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$string_option.size_of_bytes(_0.value);
+			return 1 + pds$string_option.size_of_bytes(value.value);
 		case "server_data":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_server_data.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_server_data.size_of_bytes(value.value);
 		case "action_bar":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of_bytes(_0.value);
+			return 1 + pds$anonymousNbt.size_of_bytes(value.value);
 		case "world_border_center":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_world_border_center.size_of_bytes(_0.value);
+			return 17;
 		case "world_border_lerp_size":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_world_border_lerp_size.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_world_border_lerp_size.size_of_bytes(value.value);
 		case "world_border_size":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f64be.size_of_bytes(_0.value);
+			return 9;
 		case "world_border_warning_delay":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "world_border_warning_reach":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "camera":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "update_view_position":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_update_view_position.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_update_view_position.size_of_bytes(value.value);
 		case "update_view_distance":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "set_cursor_item":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$Slot.size_of_bytes(_0.value);
+			return 1 + pds$Slot.size_of_bytes(value.value);
 		case "spawn_position":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$RespawnData.size_of_bytes(_0.value);
+			return 1 + pds$RespawnData.size_of_bytes(value.value);
 		case "scoreboard_display_objective":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_scoreboard_display_objective.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_scoreboard_display_objective.size_of_bytes(
+					value.value,
+				);
 		case "entity_metadata":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_entity_metadata.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_entity_metadata.size_of_bytes(value.value);
 		case "attach_entity":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_attach_entity.size_of_bytes(_0.value);
+			return 9;
 		case "entity_velocity":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_entity_velocity.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_entity_velocity.size_of_bytes(value.value);
 		case "entity_equipment":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_entity_equipment.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_entity_equipment.size_of_bytes(value.value);
 		case "experience":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_experience.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_experience.size_of_bytes(value.value);
 		case "update_health":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_update_health.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_update_health.size_of_bytes(value.value);
 		case "held_item_slot":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "scoreboard_objective":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_scoreboard_objective.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_scoreboard_objective.size_of_bytes(value.value);
 		case "set_passengers":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_set_passengers.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_set_passengers.size_of_bytes(value.value);
 		case "set_player_inventory":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_set_player_inventory.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_set_player_inventory.size_of_bytes(value.value);
 		case "teams":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_teams.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_teams.size_of_bytes(value.value);
 		case "scoreboard_score":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_scoreboard_score.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_scoreboard_score.size_of_bytes(value.value);
 		case "simulation_distance":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "set_title_subtitle":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of_bytes(_0.value);
+			return 1 + pds$anonymousNbt.size_of_bytes(value.value);
 		case "update_time":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_update_time.size_of_bytes(_0.value);
+			return 18;
 		case "set_title_text":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of_bytes(_0.value);
+			return 1 + pds$anonymousNbt.size_of_bytes(value.value);
 		case "set_title_time":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_set_title_time.size_of_bytes(_0.value);
+			return 13;
 		case "entity_sound_effect":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_entity_sound_effect.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_entity_sound_effect.size_of_bytes(value.value);
 		case "sound_effect":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_sound_effect.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_sound_effect.size_of_bytes(value.value);
 		case "start_configuration":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_start_configuration.size_of_bytes(_0.value);
+			return 1;
 		case "stop_sound":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_stop_sound.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_stop_sound.size_of_bytes(value.value);
 		case "store_cookie":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$packet_common_store_cookie.size_of_bytes(_0.value);
+			return 1 + pds$packet_common_store_cookie.size_of_bytes(value.value);
 		case "system_chat":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_system_chat.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_system_chat.size_of_bytes(value.value);
 		case "playerlist_header":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_playerlist_header.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_playerlist_header.size_of_bytes(value.value);
 		case "nbt_query_response":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_nbt_query_response.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_nbt_query_response.size_of_bytes(value.value);
 		case "collect":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_collect.size_of_bytes(_0.value);
+			return 1 + pds$play$toClient$packet_collect.size_of_bytes(value.value);
 		case "entity_teleport":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_entity_teleport.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_entity_teleport.size_of_bytes(value.value);
 		case "test_instance_block_status":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_test_instance_block_status.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_test_instance_block_status.size_of_bytes(
+					value.value,
+				);
 		case "set_ticking_state":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_set_ticking_state.size_of_bytes(_0.value);
+			return 6;
 		case "step_tick":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "transfer":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$packet_common_transfer.size_of_bytes(_0.value);
+			return 1 + pds$packet_common_transfer.size_of_bytes(value.value);
 		case "advancements":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_advancements.size_of_bytes(_0.value);
+			return 2 + pds$play$toClient$packet_advancements.size_of_bytes(value.value);
 		case "entity_update_attributes":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_entity_update_attributes.size_of_bytes(_0.value);
+			return 2 +
+				pds$play$toClient$packet_entity_update_attributes.size_of_bytes(value.value);
 		case "entity_effect":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_entity_effect.size_of_bytes(_0.value);
+			return 2 +
+				pds$play$toClient$packet_entity_effect.size_of_bytes(value.value);
 		case "declare_recipes":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_declare_recipes.size_of_bytes(_0.value);
+			return 2 +
+				pds$play$toClient$packet_declare_recipes.size_of_bytes(value.value);
 		case "tags":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_tags_Value_array_inline_varint.size_of_bytes(_0.value);
+			return 2 +
+				pds$play$toClient$packet_tags_Value_array_inline_varint.size_of_bytes(
+					value.value,
+				);
 		case "set_projectile_power":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_set_projectile_power.size_of_bytes(_0.value);
+			return 2 +
+				pds$play$toClient$packet_set_projectile_power.size_of_bytes(value.value);
 		case "custom_report_details":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$packet_common_custom_report_details_Value_array_inline_varint.size_of_bytes(_0.value);
+			return 2 +
+				pds$packet_common_custom_report_details_Value_array_inline_varint.size_of_bytes(
+					value.value,
+				);
 		case "server_links":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$packet_common_server_links_Value_array_inline_varint.size_of_bytes(_0.value);
+			return 2 +
+				pds$packet_common_server_links_Value_array_inline_varint.size_of_bytes(
+					value.value,
+				);
 		case "tracked_waypoint":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_tracked_waypoint.size_of_bytes(_0.value);
+			return 2 +
+				pds$play$toClient$packet_tracked_waypoint.size_of_bytes(value.value);
 		case "clear_dialog":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$packet_common_clear_dialog.size_of_bytes(_0.value);
+			return 2;
 		case "show_dialog":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_show_dialog.size_of_bytes(_0.value);
+			return 2 + pds$play$toClient$packet_show_dialog.size_of_bytes(value.value);
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

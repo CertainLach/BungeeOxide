@@ -622,10 +622,10 @@ impl<'a> Gen<'a> {
 			Action::Unsupported => Some(self.unsupported(at)),
 			Action::Custom(f) => {
 				let f = self.custom(f);
-				Some(quote!($f(_0, cx)?))
+				Some(quote!($f(value, cx)?))
 			}
 			Action::Both(f) => {
-				let call = self.both(place.step, place.dir, f, quote!(_0));
+				let call = self.both(place.step, place.dir, f, quote!(value));
 				Some(quote!($call?))
 			}
 			Action::Expr(v) => self.rule_value(place, v, to_field),
@@ -1132,7 +1132,7 @@ impl<'a> Gen<'a> {
 						at,
 					};
 					let value = self.field_value(action, &place, to)?;
-					let bind = mentions_self(&layout::text(&value)).then(|| quote!(let _0 = &v;));
+					let bind = mentions_self(&layout::text(&value)).then(|| quote!(let value = &v;));
 					Some(layout::lines(
 						bind.into_iter()
 							.chain([layout::call(quote!(Ok), vec![value])]),
@@ -1654,7 +1654,7 @@ impl<'a> Gen<'a> {
 		let (from_ty, to_ty) = (self.names.ty(from), self.names.ty(to));
 		let mut stmts = Vec::new();
 		if computed.iter().any(|c| mentions_self(&layout::text(c))) {
-			stmts.push(quote!(let _0 = &v;));
+			stmts.push(quote!(let value = &v;));
 		}
 		stmts.extend(computed);
 		if !moved.is_empty() {
@@ -1837,9 +1837,9 @@ impl<'a> Gen<'a> {
 					}
 					Action::Expr(v) => {
 						let bind = match (void(ty.target), self.names.boxed(from, name)) {
-							(true, _) => quote!(let _0 = &();),
-							(false, true) => quote!(let _0 = &*p;),
-							(false, false) => quote!(let _0 = &p;),
+							(true, _) => quote!(let value = &();),
+							(false, true) => quote!(let value = &*p;),
+							(false, false) => quote!(let value = &p;),
 						};
 						let payload = to_arm.payload.as_ref().map(|(ty, _, _)| *ty);
 						if root && self.sends_several(v, to, payload) {
@@ -2099,8 +2099,11 @@ impl<'a> Gen<'a> {
 
 fn mentions_self(text: &str) -> bool {
 	let ident = |c: char| c.is_alphanumeric() || c == '_';
-	text.match_indices("_0")
-		.any(|(i, _)| !text[..i].ends_with(ident) && !text[i + 2..].starts_with(ident))
+	text.match_indices("value").any(|(i, name)| {
+		let (before, after) = (&text[..i], &text[i + name.len()..]);
+		let field = before.ends_with('.') || after.starts_with(": ");
+		!field && !before.ends_with(ident) && !after.starts_with(ident)
+	})
 }
 
 fn rest_pattern(path: rust::Tokens, fields: Vec<String>) -> rust::Tokens {

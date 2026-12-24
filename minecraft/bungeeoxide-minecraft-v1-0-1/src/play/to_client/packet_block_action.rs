@@ -9,30 +9,35 @@ pub struct PacketBlockAction {
 	pub byte2: ::bungeeoxide_minecraft_root::U8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(12);
-	super::super::super::position_isi::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.byte1, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.byte2, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<12>(|fixed| {
+		fixed.be(value.location.x);
+		fixed.be(value.location.y);
+		fixed.be(value.location.z);
+		fixed.be(value.byte1);
+		fixed.be(value.byte2);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(12)?;
-	let f_location = super::super::super::position_isi::deserialize_bytes(input)?;
-	let f_byte1 = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_byte2 = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<12>()?;
+	let location = super::super::super::PositionIsi {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
+	let byte1 = fixed.be::<u8>();
+	let byte2 = fixed.be::<u8>();
 	Ok(Ty {
-		location: f_location,
-		byte1: f_byte1,
-		byte2: f_byte2,
+		location,
+		byte1,
+		byte2,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::position_isi::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.byte1)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.byte2)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	12
 }
 
 pub use self::{

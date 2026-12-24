@@ -10,20 +10,23 @@ export type Ty = {
 	action: pds$play$toClient$packet_boss_bar_action.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$UUID.serialize_bytes(_0.entityUUID, output);
-	pds$play$toClient$packet_boss_bar_action.serialize_bytes(_0.action, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$UUID.serialize_bytes(value.entityUUID, output);
+	pds$play$toClient$packet_boss_bar_action.serialize_bytes(
+		value.action,
+		output,
+	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityUUID = pds$UUID.deserialize_bytes(input);
-	const f_action = pds$play$toClient$packet_boss_bar_action.deserialize_bytes(input);
-	return { entityUUID: f_entityUUID, action: f_action };
+	const entityUUID = pds$UUID.deserialize_bytes(input);
+	const action = pds$play$toClient$packet_boss_bar_action.deserialize_bytes(input);
+	return { entityUUID, action };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$UUID.size_of_bytes(_0.entityUUID) +
-		pds$play$toClient$packet_boss_bar_action.size_of_bytes(_0.action);
+export function size_of_bytes(value: Ty): number {
+	return pds$UUID.size_of_bytes(value.entityUUID) +
+		pds$play$toClient$packet_boss_bar_action.size_of_bytes(value.action);
 }
 
 export {

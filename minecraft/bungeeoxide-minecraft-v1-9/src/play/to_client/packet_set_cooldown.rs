@@ -8,26 +8,26 @@ pub struct PacketSetCooldown {
 	pub cooldown_ticks: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	super::super::super::legacy_item_id::serialize_bytes(&_0.item_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.cooldown_ticks, output)?;
+	super::super::super::legacy_item_id::serialize_bytes(&value.item_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.cooldown_ticks, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_itemID = super::super::super::legacy_item_id::deserialize_bytes(input)?;
-	let f_cooldownTicks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let item_id = super::super::super::legacy_item_id::deserialize_bytes(input)?;
+	let cooldown_ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		item_id: f_itemID,
-		cooldown_ticks: f_cooldownTicks,
+		item_id,
+		cooldown_ticks,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::legacy_item_id::size_of_bytes(&_0.item_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.cooldown_ticks)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::super::super::legacy_item_id::size_of_bytes(&value.item_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.cooldown_ticks)
 }
 
 pub use self::{

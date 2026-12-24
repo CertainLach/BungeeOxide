@@ -10,20 +10,20 @@ export type Ty = {
 	iconBytes: Uint8Array | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$anonymousNbt.serialize_bytes(_0.motd, output);
-	pds$ByteArray_option.serialize_bytes(_0.iconBytes, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$anonymousNbt.serialize_bytes(value.motd, output);
+	pds$ByteArray_option.serialize_bytes(value.iconBytes, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_motd = pds$anonymousNbt.deserialize_bytes(input);
-	const f_iconBytes = pds$ByteArray_option.deserialize_bytes(input);
-	return { motd: f_motd, iconBytes: f_iconBytes };
+	const motd = pds$anonymousNbt.deserialize_bytes(input);
+	const iconBytes = pds$ByteArray_option.deserialize_bytes(input);
+	return { motd, iconBytes };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$anonymousNbt.size_of_bytes(_0.motd) +
-		pds$ByteArray_option.size_of_bytes(_0.iconBytes);
+export function size_of_bytes(value: Ty): number {
+	return pds$anonymousNbt.size_of_bytes(value.motd) +
+		pds$ByteArray_option.size_of_bytes(value.iconBytes);
 }
 
 export {

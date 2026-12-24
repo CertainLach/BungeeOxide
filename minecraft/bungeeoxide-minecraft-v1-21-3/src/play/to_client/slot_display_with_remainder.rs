@@ -8,26 +8,24 @@ pub struct SlotDisplayWithRemainder {
 	pub remainder: super::SlotDisplay,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(2);
-	super::slot_display::serialize_guarded_bytes(&_0.input, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.remainder, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	super::slot_display::serialize_guarded_bytes(&value.input, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.remainder, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(2)?;
-	let f_input = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_remainder = super::slot_display::deserialize_guarded_bytes(input)?;
+	let input_2 = super::slot_display::deserialize_guarded_bytes(input)?;
+	let remainder = super::slot_display::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
-		input: f_input,
-		remainder: f_remainder,
+		input: input_2,
+		remainder,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::slot_display::size_of_bytes(&_0.input)
-		+ super::slot_display::size_of_bytes(&_0.remainder)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::slot_display::size_of_bytes(&value.input)
+		+ super::slot_display::size_of_bytes(&value.remainder)
 }
 
 pub use self::{

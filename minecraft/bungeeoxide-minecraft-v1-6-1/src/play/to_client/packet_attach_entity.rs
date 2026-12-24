@@ -9,30 +9,29 @@ pub struct PacketAttachEntity {
 	pub leash: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(9);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.vehicle_id, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.leash, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<9>(|fixed| {
+		fixed.be(value.entity_id);
+		fixed.be(value.vehicle_id);
+		fixed.bool(value.leash);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(9)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_vehicleId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_leash = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<9>()?;
+	let entity_id = fixed.be::<i32>();
+	let vehicle_id = fixed.be::<i32>();
+	let leash = fixed.bool();
 	Ok(Ty {
-		entity_id: f_entityId,
-		vehicle_id: f_vehicleId,
-		leash: f_leash,
+		entity_id,
+		vehicle_id,
+		leash,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.vehicle_id)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.leash)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	9
 }
 
 pub use self::{

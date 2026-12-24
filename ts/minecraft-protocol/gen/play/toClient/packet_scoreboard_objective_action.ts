@@ -17,62 +17,75 @@ export type Ty =
 	}
 	| { kind: "default"; tag: pds$i8.Ty };
 
-export function virtual_tag(_0: Ty): pds$i8.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$i8.Ty {
+	switch (value.kind) {
 		case "v0":
 			return 0;
 		case "v2":
 			return 2;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i8.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "v0":
-			pds$play$toClient$packet_scoreboard_objective_action_v0.serialize_bytes(_0.value, output);
-			return;
+			pds$i8.serialize_bytes(0, output);
+			pds$play$toClient$packet_scoreboard_objective_action_v0.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "v2":
-			pds$play$toClient$packet_scoreboard_objective_action_v2.serialize_bytes(_0.value, output);
-			return;
+			pds$i8.serialize_bytes(2, output);
+			pds$play$toClient$packet_scoreboard_objective_action_v2.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "default":
-			return;
+			pds$i8.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$i8.deserialize_bytes(input);
-	if (__tag === 0) {
-		return {
-			kind: "v0",
-			value: pds$play$toClient$packet_scoreboard_objective_action_v0.deserialize_bytes(
-				input,
-			),
-		};
+	const tag = pds$i8.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return {
+				kind: "v0",
+				value: pds$play$toClient$packet_scoreboard_objective_action_v0.deserialize_bytes(
+					input,
+				),
+			};
+		case 2:
+			return {
+				kind: "v2",
+				value: pds$play$toClient$packet_scoreboard_objective_action_v2.deserialize_bytes(
+					input,
+				),
+			};
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 2) {
-		return {
-			kind: "v2",
-			value: pds$play$toClient$packet_scoreboard_objective_action_v2.deserialize_bytes(
-				input,
-			),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "v0":
-			return pds$i8.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_scoreboard_objective_action_v0.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_scoreboard_objective_action_v0.size_of_bytes(
+					value.value,
+				);
 		case "v2":
-			return pds$i8.size_of_bytes(virtual_tag(_0)) +
-				pds$play$toClient$packet_scoreboard_objective_action_v2.size_of_bytes(_0.value);
+			return 1 +
+				pds$play$toClient$packet_scoreboard_objective_action_v2.size_of_bytes(
+					value.value,
+				);
 		case "default":
-			return pds$i8.size_of_bytes(virtual_tag(_0));
+			return 1;
 	}
 }
 

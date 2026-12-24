@@ -11,42 +11,42 @@ pub struct PacketDamageEvent {
 	pub source_position: Option<super::super::super::Vec3f64>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.source_type_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.source_cause_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.source_direct_id, output)?;
-	super::super::super::vec3f64_option::serialize_bytes(&_0.source_position, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.source_type_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.source_cause_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.source_direct_id, output)?;
+	super::super::super::vec3f64_option::serialize_bytes(&value.source_position, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_sourceTypeId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_sourceCauseId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_sourceDirectId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_sourcePosition = super::super::super::vec3f64_option::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let source_type_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let source_cause_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let source_direct_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let source_position = super::super::super::vec3f64_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		source_type_id: f_sourceTypeId,
-		source_cause_id: f_sourceCauseId,
-		source_direct_id: f_sourceDirectId,
-		source_position: f_sourcePosition,
+		entity_id,
+		source_type_id,
+		source_cause_id,
+		source_direct_id,
+		source_position,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.source_position.iter().map(|v| 24).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.source_position.iter().map(|v| 24).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.source_type_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.source_cause_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.source_direct_id)
-		+ super::super::super::vec3f64_option::size_of_bytes(&_0.source_position)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.source_type_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.source_cause_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.source_direct_id)
+		+ super::super::super::vec3f64_option::size_of_bytes(&value.source_position)
 }
 
 pub use self::{

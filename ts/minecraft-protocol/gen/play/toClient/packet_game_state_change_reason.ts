@@ -21,8 +21,8 @@ export type Ty =
 	| { kind: "puffer_fish_sting" }
 	| { kind: "default"; tag: pds$u8.Ty };
 
-export function virtual_tag(_0: Ty): pds$u8.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$u8.Ty {
+	switch (value.kind) {
 		case "no_respawn_block_available":
 			return 0;
 		case "start_raining":
@@ -52,125 +52,128 @@ export function virtual_tag(_0: Ty): pds$u8.Ty {
 		case "puffer_fish_sting":
 			return 9;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$u8.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "no_respawn_block_available":
-			return;
+			pds$u8.serialize_bytes(0, output);
+			break;
 		case "start_raining":
-			return;
+			pds$u8.serialize_bytes(1, output);
+			break;
 		case "guardian_elder_effect":
-			return;
+			pds$u8.serialize_bytes(10, output);
+			break;
 		case "immediate_respawn":
-			return;
+			pds$u8.serialize_bytes(11, output);
+			break;
 		case "limited_crafting":
-			return;
+			pds$u8.serialize_bytes(12, output);
+			break;
 		case "level_chunks_load_start":
-			return;
+			pds$u8.serialize_bytes(13, output);
+			break;
 		case "stop_raining":
-			return;
+			pds$u8.serialize_bytes(2, output);
+			break;
 		case "change_game_mode":
-			return;
+			pds$u8.serialize_bytes(3, output);
+			break;
 		case "win_game":
-			return;
+			pds$u8.serialize_bytes(4, output);
+			break;
 		case "demo_event":
-			return;
+			pds$u8.serialize_bytes(5, output);
+			break;
 		case "play_arrow_hit_sound":
-			return;
+			pds$u8.serialize_bytes(6, output);
+			break;
 		case "rain_level_change":
-			return;
+			pds$u8.serialize_bytes(7, output);
+			break;
 		case "thunder_level_change":
-			return;
+			pds$u8.serialize_bytes(8, output);
+			break;
 		case "puffer_fish_sting":
-			return;
+			pds$u8.serialize_bytes(9, output);
+			break;
 		case "default":
-			return;
+			pds$u8.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$u8.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "no_respawn_block_available" };
+	const tag = pds$u8.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "no_respawn_block_available" };
+		case 1:
+			return { kind: "start_raining" };
+		case 10:
+			return { kind: "guardian_elder_effect" };
+		case 11:
+			return { kind: "immediate_respawn" };
+		case 12:
+			return { kind: "limited_crafting" };
+		case 13:
+			return { kind: "level_chunks_load_start" };
+		case 2:
+			return { kind: "stop_raining" };
+		case 3:
+			return { kind: "change_game_mode" };
+		case 4:
+			return { kind: "win_game" };
+		case 5:
+			return { kind: "demo_event" };
+		case 6:
+			return { kind: "play_arrow_hit_sound" };
+		case 7:
+			return { kind: "rain_level_change" };
+		case 8:
+			return { kind: "thunder_level_change" };
+		case 9:
+			return { kind: "puffer_fish_sting" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "start_raining" };
-	}
-	if (__tag === 10) {
-		return { kind: "guardian_elder_effect" };
-	}
-	if (__tag === 11) {
-		return { kind: "immediate_respawn" };
-	}
-	if (__tag === 12) {
-		return { kind: "limited_crafting" };
-	}
-	if (__tag === 13) {
-		return { kind: "level_chunks_load_start" };
-	}
-	if (__tag === 2) {
-		return { kind: "stop_raining" };
-	}
-	if (__tag === 3) {
-		return { kind: "change_game_mode" };
-	}
-	if (__tag === 4) {
-		return { kind: "win_game" };
-	}
-	if (__tag === 5) {
-		return { kind: "demo_event" };
-	}
-	if (__tag === 6) {
-		return { kind: "play_arrow_hit_sound" };
-	}
-	if (__tag === 7) {
-		return { kind: "rain_level_change" };
-	}
-	if (__tag === 8) {
-		return { kind: "thunder_level_change" };
-	}
-	if (__tag === 9) {
-		return { kind: "puffer_fish_sting" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "no_respawn_block_available":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "start_raining":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "guardian_elder_effect":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "immediate_respawn":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "limited_crafting":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "level_chunks_load_start":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "stop_raining":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "change_game_mode":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "win_game":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "demo_event":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "play_arrow_hit_sound":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "rain_level_change":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "thunder_level_change":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "puffer_fish_sting":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 	}
 }
 

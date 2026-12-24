@@ -11,27 +11,22 @@ export type Ty = {
 	totalExperience: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.experienceBar, output);
-	pds$varint.serialize_bytes(_0.level, output);
-	pds$varint.serialize_bytes(_0.totalExperience, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.experienceBar, output);
+	pds$varint.serialize_bytes(value.level, output);
+	pds$varint.serialize_bytes(value.totalExperience, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_experienceBar = pds$f32be.deserialize_bytes(input);
-	const f_level = pds$varint.deserialize_bytes(input);
-	const f_totalExperience = pds$varint.deserialize_bytes(input);
-	return {
-		experienceBar: f_experienceBar,
-		level: f_level,
-		totalExperience: f_totalExperience,
-	};
+	const experienceBar = pds$f32be.deserialize_bytes(input);
+	const level = pds$varint.deserialize_bytes(input);
+	const totalExperience = pds$varint.deserialize_bytes(input);
+	return { experienceBar, level, totalExperience };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.experienceBar) +
-		pds$varint.size_of_bytes(_0.level) +
-		pds$varint.size_of_bytes(_0.totalExperience);
+export function size_of_bytes(value: Ty): number {
+	return 4 + pds$varint.size_of_bytes(value.level) +
+		pds$varint.size_of_bytes(value.totalExperience);
 }
 
 export {

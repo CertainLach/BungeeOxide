@@ -11,17 +11,17 @@ pub struct PacketRecipeBookAddEntriesValueRecipe {
 	pub crafting_requirements: Option<Vec<super::super::super::ItemSet>>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.display_id, output)?;
-	super::recipe_display::serialize_bytes(&_0.display, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.group, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.display_id, output)?;
+	super::recipe_display::serialize_bytes(&value.display, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.group, output)?;
 	super::packet_recipe_book_add_entries_value_recipe_category::serialize_bytes(
-		&_0.category,
+		&value.category,
 		output,
 	)?;
 	super::super::super::item_set_array_inline_varint_option::serialize_bytes(
-		&_0.crafting_requirements,
+		&value.crafting_requirements,
 		output,
 	)?;
 	Ok(())
@@ -29,33 +29,33 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_displayId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_display = super::recipe_display::deserialize_bytes(input)?;
-	let f_group = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_category =
+	let display_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let display = super::recipe_display::deserialize_bytes(input)?;
+	let group = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let category =
 		super::packet_recipe_book_add_entries_value_recipe_category::deserialize_bytes(input)?;
-	let f_craftingRequirements =
+	let crafting_requirements =
 		super::super::super::item_set_array_inline_varint_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		display_id: f_displayId,
-		display: f_display,
-		group: f_group,
-		category: f_category,
-		crafting_requirements: f_craftingRequirements,
+		display_id,
+		display,
+		group,
+		category,
+		crafting_requirements,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + super::recipe_display::estimate_bytes(&_0.display) + super::packet_recipe_book_add_entries_value_recipe_category::estimate_bytes(&_0.category) + _0.crafting_requirements.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + super::recipe_display::estimate_bytes(&value.display) + super::packet_recipe_book_add_entries_value_recipe_category::estimate_bytes(&value.category) + value.crafting_requirements.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.display_id)
-		+ super::recipe_display::size_of_bytes(&_0.display)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.group)
-		+ super::packet_recipe_book_add_entries_value_recipe_category::size_of_bytes(&_0.category)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.display_id)
+		+ super::recipe_display::size_of_bytes(&value.display)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.group)
+		+ super::packet_recipe_book_add_entries_value_recipe_category::size_of_bytes(&value.category)
 		+ super::super::super::item_set_array_inline_varint_option::size_of_bytes(
-			&_0.crafting_requirements,
+			&value.crafting_requirements,
 		)
 }
 

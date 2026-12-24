@@ -9,58 +9,63 @@ pub enum ParticleVibrationPosition {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Block(_) => "block",
 		Ty::Entity(_) => "entity",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::Block(_) => 0_i32,
 		Ty::Entity(_) => 1_i32,
 		Ty::Default(__t) => *__t,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::Block(__v) => ::bungeeoxide_minecraft_v1_14::position::serialize_bytes(__v, output),
-		Ty::Entity(__v) => super::particle_vibration_position_entity::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Block(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			::bungeeoxide_minecraft_v1_14::position::serialize_bytes(v, output)?;
+		}
+		Ty::Entity(v) => {
+			output.reserve(6);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			super::particle_vibration_position_entity::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::Block(::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?)),
-		1_i32 => {
-			Ok(Ty::Entity(super::particle_vibration_position_entity::deserialize_bytes(input)?))
-		}
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::Block(::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?),
+		1 => Ty::Entity(super::particle_vibration_position_entity::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Default(_) => 1,
-		Ty::Entity(_) => 6,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::Block(_) => 9,
+		Ty::Entity(_) => 6,
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::Block(__v) => ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(__v),
-			Ty::Entity(__v) => super::particle_vibration_position_entity::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Block(_) => 9,
+		Ty::Entity(v) => 1 + super::particle_vibration_position_entity::size_of_bytes(v),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+	}
 }
 
 pub use self::{

@@ -4,38 +4,43 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub type Ty<'i> = Vec<super::StringArrayInlineVarint<'i>>;
 
-pub fn view<'i>(_0: &'i super::super::StringArrayInlineVarintArrayInlineVarint) -> Ty<'i> {
-	_0.iter()
+pub fn view<'i>(value: &'i super::super::StringArrayInlineVarintArrayInlineVarint) -> Ty<'i> {
+	value
+		.iter()
 		.map(|e| super::string_array_inline_varint::view(e))
 		.collect()
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(1 + _0.len());
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(1 + value.len());
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(
-		&_0.len().try_into().map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
+		&::bungeeoxide_minecraft_root::Varint::try_from(value.len()).map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
 		output,
 	)?;
-	for e in _0.iter() {
-		super::string_array_inline_varint::serialize_bytes(e, output)?;
+	for item in value.iter() {
+		super::string_array_inline_varint::serialize_bytes(item, output)?;
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	let count: usize = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?
-		.try_into()
+	let count = usize::try_from(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
-	input.list(count, 1, super::string_array_inline_varint::deserialize_bytes)
+	input.list(
+		count,
+		1,
+		super::string_array_inline_varint::deserialize_bytes,
+	)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	let mut n =
-		::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.len().try_into().unwrap_or_default());
-	for e in _0.iter() {
-		n += super::string_array_inline_varint::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(
+		&::bungeeoxide_minecraft_root::Varint::try_from(value.len()).unwrap_or_default(),
+	)
+		+ value
+			.iter()
+			.map(|item| super::string_array_inline_varint::size_of_bytes(item))
+			.sum::<usize>()
 }
 
 pub use self::{

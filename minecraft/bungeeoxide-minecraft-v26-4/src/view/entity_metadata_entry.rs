@@ -8,44 +8,40 @@ pub struct EntityMetadataEntry<'i> {
 	pub value: super::EntityMetadataEntryValue<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::EntityMetadataEntry) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::EntityMetadataEntry) -> Ty<'i> {
 	Ty {
-		key: ::core::clone::Clone::clone(&_0.key),
-		value: super::entity_metadata_entry_value::view(&_0.value),
+		key: ::core::clone::Clone::clone(&value.key),
+		value: super::entity_metadata_entry_value::view(&value.value),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::EntityMetadataEntry) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::EntityMetadataEntry) -> Ty<'i> {
 	Ty {
-		key: ::core::clone::Clone::clone(&mut _0.key),
-		value: super::entity_metadata_entry_value::into_view(&mut _0.value),
+		key: ::core::clone::Clone::clone(&mut value.key),
+		value: super::entity_metadata_entry_value::into_view(&mut value.value),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.key, output)?;
-	super::entity_metadata_entry_value::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&value.key, output)?;
+	super::entity_metadata_entry_value::serialize_bytes(&value.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>> {
 	input.expect(2)?;
-	let f_key = plain(::bungeeoxide_minecraft_root::u8::deserialize_bytes)(input)?;
-	let f_value = super::entity_metadata_entry_value::deserialize_bytes(input)?;
-	Ok(Ty {
-		key: f_key,
-		value: f_value,
-	})
+	let key = plain(::bungeeoxide_minecraft_root::u8::deserialize_bytes)(input)?;
+	let value = super::entity_metadata_entry_value::deserialize_bytes(input)?;
+	Ok(Ty { key, value })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	1 + super::entity_metadata_entry_value::estimate_bytes(&_0.value)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + super::entity_metadata_entry_value::estimate_bytes(&value.value)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.key)
-		+ super::entity_metadata_entry_value::size_of_bytes(&_0.value)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + super::entity_metadata_entry_value::size_of_bytes(&value.value)
 }
 
 pub use self::{

@@ -6,21 +6,21 @@ import { errors, type Input, type Output } from "../pds.ts";
 
 export type Ty = Uint8Array;
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.length, output);
-	output.write(_0);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.length, output);
+	output.write(value);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const count = Number(pds$varint.deserialize_bytes(input));
-	if (!Number.isSafeInteger(count) || count < 0) {
+	const count = pds$varint.deserialize_bytes(input);
+	if (count < 0) {
 		throw new errors.InvalidLength.Error();
 	}
 	return input.copy_bytes(count);
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.length) + _0.length;
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.length) + value.length;
 }
 
 export {

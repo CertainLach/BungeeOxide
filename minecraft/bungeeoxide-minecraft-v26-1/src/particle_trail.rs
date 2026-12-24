@@ -9,30 +9,37 @@ pub struct ParticleTrail {
 	pub duration: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(29);
-	::bungeeoxide_minecraft_v1_19_4::vec3f64::serialize_bytes(&_0.target, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.color, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.duration, output)?;
+	output.fixed::<28>(|fixed| {
+		fixed.be(value.target.x);
+		fixed.be(value.target.y);
+		fixed.be(value.target.z);
+		fixed.be(value.color);
+	});
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.duration, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(29)?;
-	let f_target = ::bungeeoxide_minecraft_v1_19_4::vec3f64::deserialize_bytes(input)?;
-	let f_color = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<28>()?;
+	let target = ::bungeeoxide_minecraft_v1_19_4::Vec3f64 {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
+	let color = fixed.be::<i32>();
+	let duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		target: f_target,
-		color: f_color,
-		duration: f_duration,
+		target,
+		color,
+		duration,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_19_4::vec3f64::size_of_bytes(&_0.target)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.color)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.duration)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	28 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.duration)
 }
 
 pub use self::{

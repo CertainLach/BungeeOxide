@@ -9,30 +9,30 @@ pub struct EntityMetadataItemVillagerData {
 	pub level: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(3);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.villager_type, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.villager_profession, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.level, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.villager_type, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.villager_profession, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.level, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_villagerType = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_villagerProfession = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_level = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let villager_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let villager_profession = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let level = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		villager_type: f_villagerType,
-		villager_profession: f_villagerProfession,
-		level: f_level,
+		villager_type,
+		villager_profession,
+		level,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.villager_type)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.villager_profession)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.level)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.villager_type)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.villager_profession)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.level)
 }
 
 pub use self::{

@@ -18,27 +18,29 @@ pub struct PacketPlayerChat {
 	pub network_target_name: Option<::bungeeoxide_minecraft_root::AnonymousNbt>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(41, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.sender_uuid, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.index, output)?;
-	::bungeeoxide_minecraft_root::buffer::sized_option::serialize_bytes(&_0.signature, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.plain_message, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.timestamp, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.salt, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(41, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.sender_uuid, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.index, output)?;
+	::bungeeoxide_minecraft_root::buffer::sized_option::serialize_bytes(&value.signature, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.plain_message, output)?;
+	output.fixed::<16>(|fixed| {
+		fixed.be(value.timestamp);
+		fixed.be(value.salt);
+	});
 	::bungeeoxide_minecraft_v1_19_3::previous_messages_value_array_inline_varint::serialize_bytes(
-		&_0.previous_messages,
+		&value.previous_messages,
 		output,
 	)?;
 	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(
-		&_0.unsigned_chat_content,
+		&value.unsigned_chat_content,
 		output,
 	)?;
-	super::packet_player_chat_filter_type_mask::serialize_bytes(&_0.filter_type_mask, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&_0.network_name, output)?;
+	super::packet_player_chat_filter_type_mask::serialize_bytes(&value.filter_type_mask, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.r#type, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(&value.network_name, output)?;
 	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(
-		&_0.network_target_name,
+		&value.network_target_name,
 		output,
 	)?;
 	Ok(())
@@ -46,57 +48,58 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(41)?;
-	let f_senderUuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_index = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_signature = ::bungeeoxide_minecraft_root::buffer::sized_option::deserialize_bytes(input)?;
-	let f_plainMessage = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_timestamp = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_salt = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_previousMessages = ::bungeeoxide_minecraft_v1_19_3::previous_messages_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_unsignedChatContent =
+	let sender_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let index = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let signature = ::bungeeoxide_minecraft_root::buffer::sized_option::deserialize_bytes(input)?;
+	let plain_message = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<16>()?;
+	let timestamp = fixed.be::<i64>();
+	let salt = fixed.be::<i64>();
+	let previous_messages =
+		::bungeeoxide_minecraft_v1_19_3::previous_messages_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let unsigned_chat_content =
 		::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
-	let f_filterTypeMask = super::packet_player_chat_filter_type_mask::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_networkName = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
-	let f_networkTargetName =
+	let filter_type_mask = super::packet_player_chat_filter_type_mask::deserialize_bytes(input)?;
+	let r#type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let network_name = ::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?;
+	let network_target_name =
 		::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		sender_uuid: f_senderUuid,
-		index: f_index,
-		signature: f_signature,
-		plain_message: f_plainMessage,
-		timestamp: f_timestamp,
-		salt: f_salt,
-		previous_messages: f_previousMessages,
-		unsigned_chat_content: f_unsignedChatContent,
-		filter_type_mask: f_filterTypeMask,
-		r#type: f_type,
-		network_name: f_networkName,
-		network_target_name: f_networkTargetName,
+		sender_uuid,
+		index,
+		signature,
+		plain_message,
+		timestamp,
+		salt,
+		previous_messages,
+		unsigned_chat_content,
+		filter_type_mask,
+		r#type,
+		network_name,
+		network_target_name,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	40 + _0.signature.iter().map(|v| v.len()).sum::<usize>() + _0.plain_message.len() + _0.previous_messages.len() + _0.unsigned_chat_content.iter().map(|v| 1).sum::<usize>() + super::packet_player_chat_filter_type_mask::estimate_bytes(&_0.filter_type_mask) + _0.network_target_name.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	40 + value.signature.iter().map(|v| v.len()).sum::<usize>() + value.plain_message.len() + value.previous_messages.len() + value.unsigned_chat_content.iter().map(|v| 1).sum::<usize>() + super::packet_player_chat_filter_type_mask::estimate_bytes(&value.filter_type_mask) + value.network_target_name.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.sender_uuid)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.index)
-		+ ::bungeeoxide_minecraft_root::buffer::sized_option::size_of_bytes(&_0.signature)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.plain_message)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.timestamp)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.salt)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	16
+		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.sender_uuid)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.index)
+		+ ::bungeeoxide_minecraft_root::buffer::sized_option::size_of_bytes(&value.signature)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.plain_message)
 		+ ::bungeeoxide_minecraft_v1_19_3::previous_messages_value_array_inline_varint::size_of_bytes(
-			&_0.previous_messages,
+			&value.previous_messages,
 		)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&_0.unsigned_chat_content)
-		+ super::packet_player_chat_filter_type_mask::size_of_bytes(&_0.filter_type_mask)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&_0.network_name)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&_0.network_target_name)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&value.unsigned_chat_content)
+		+ super::packet_player_chat_filter_type_mask::size_of_bytes(&value.filter_type_mask)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.r#type)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(&value.network_name)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&value.network_target_name)
 }
 
 pub use self::{

@@ -8,26 +8,23 @@ pub struct PacketUpdateEntityNbt {
 	pub tag: ::bungeeoxide_minecraft_root::Nbt,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(4);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::nbt::serialize_bytes(&_0.tag, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_root::nbt::serialize_bytes(&value.tag, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_tag = ::bungeeoxide_minecraft_root::nbt::deserialize_bytes(input)?;
-	Ok(Ty {
-		entity_id: f_entityId,
-		tag: f_tag,
-	})
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let tag = ::bungeeoxide_minecraft_root::nbt::deserialize_bytes(input)?;
+	Ok(Ty { entity_id, tag })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::nbt::size_of_bytes(&_0.tag)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ ::bungeeoxide_minecraft_root::nbt::size_of_bytes(&value.tag)
 }
 
 pub use self::{

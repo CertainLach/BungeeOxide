@@ -12,35 +12,30 @@ pub struct PacketPlayerInfoDataValue {
 	pub anon: super::PacketPlayerInfoDataValueAnon,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(16, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
-	super::packet_player_info_data_value_anon::serialize_bytes(&_0.anon, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(16, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.uuid, output)?;
+	super::packet_player_info_data_value_anon::serialize_bytes(&value.anon, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(16)?;
-	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_ANON = super::packet_player_info_data_value_anon::deserialize_bytes(
+	let uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let anon = super::packet_player_info_data_value_anon::deserialize_bytes(
 		input,
-		super::packet_player_info_data_value_anon::Args {
-			action: args.action,
-		},
+		super::packet_player_info_data_value_anon::Args { action: args.action },
 	)?;
-	Ok(Ty {
-		uuid: f_uuid,
-		anon: f_ANON,
-	})
+	Ok(Ty { uuid, anon })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	16 + super::packet_player_info_data_value_anon::estimate_bytes(&_0.anon)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	16 + super::packet_player_info_data_value_anon::estimate_bytes(&value.anon)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.uuid)
-		+ super::packet_player_info_data_value_anon::size_of_bytes(&_0.anon)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.uuid)
+		+ super::packet_player_info_data_value_anon::size_of_bytes(&value.anon)
 }
 
 pub use self::{

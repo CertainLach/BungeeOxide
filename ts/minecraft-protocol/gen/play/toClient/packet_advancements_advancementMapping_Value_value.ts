@@ -15,43 +15,37 @@ export type Ty = {
 	sendsTelemtryData: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$string_option.serialize_bytes(_0.parentId, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$string_option.serialize_bytes(value.parentId, output);
 	pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_option.serialize_bytes(
-		_0.displayData,
+		value.displayData,
 		output,
 	);
 	pds$string_array_inline_varint_array_inline_varint.serialize_bytes(
-		_0.requirements,
+		value.requirements,
 		output,
 	);
-	pds$bool.serialize_bytes(_0.sendsTelemtryData, output);
+	pds$bool.serialize_bytes(value.sendsTelemtryData, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_parentId = pds$string_option.deserialize_bytes(input);
-	const f_displayData = pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_option.deserialize_bytes(
+	const parentId = pds$string_option.deserialize_bytes(input);
+	const displayData = pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_option.deserialize_bytes(
 		input,
 	);
-	const f_requirements = pds$string_array_inline_varint_array_inline_varint.deserialize_bytes(input);
-	const f_sendsTelemtryData = pds$bool.deserialize_bytes(input);
-	return {
-		parentId: f_parentId,
-		displayData: f_displayData,
-		requirements: f_requirements,
-		sendsTelemtryData: f_sendsTelemtryData,
-	};
+	const requirements = pds$string_array_inline_varint_array_inline_varint.deserialize_bytes(input);
+	const sendsTelemtryData = pds$bool.deserialize_bytes(input);
+	return { parentId, displayData, requirements, sendsTelemtryData };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$string_option.size_of_bytes(_0.parentId) +
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$string_option.size_of_bytes(value.parentId) +
 		pds$play$toClient$packet_advancements_advancementMapping_Value_value_displayData_Value_option.size_of_bytes(
-			_0.displayData,
+			value.displayData,
 		) +
 		pds$string_array_inline_varint_array_inline_varint.size_of_bytes(
-			_0.requirements,
-		) +
-		pds$bool.size_of_bytes(_0.sendsTelemtryData);
+			value.requirements,
+		);
 }
 
 export {

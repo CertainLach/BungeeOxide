@@ -15,58 +15,55 @@ pub struct PacketNamedEntitySpawn {
 	pub metadata: Vec<super::super::super::EntityMetadataValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(23, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.player_name, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.pitch, output)?;
-	::bungeeoxide_minecraft_v1_0_1::legacy_item_id::serialize_bytes(&_0.current_item, output)?;
-	super::super::super::entity_metadata::serialize_bytes(&_0.metadata, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(23, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.player_name, output)?;
+	output.fixed::<16>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+		fixed.be(value.yaw);
+		fixed.be(value.pitch);
+		fixed.be(value.current_item.0);
+	});
+	super::super::super::entity_metadata::serialize_bytes(&value.metadata, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(23)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_playerName = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_currentItem = ::bungeeoxide_minecraft_v1_0_1::legacy_item_id::deserialize_bytes(input)?;
-	let f_metadata = super::super::super::entity_metadata::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let player_name = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<16>()?;
+	let x = fixed.be::<i32>();
+	let y = fixed.be::<i32>();
+	let z = fixed.be::<i32>();
+	let yaw = fixed.be::<i8>();
+	let pitch = fixed.be::<i8>();
+	let current_item = ::bungeeoxide_minecraft_v1_0_1::LegacyItemId(fixed.be());
+	let metadata = super::super::super::entity_metadata::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		player_name: f_playerName,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		yaw: f_yaw,
-		pitch: f_pitch,
-		current_item: f_currentItem,
-		metadata: f_metadata,
+		entity_id,
+		player_name,
+		x,
+		y,
+		z,
+		yaw,
+		pitch,
+		current_item,
+		metadata,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	23 + _0.player_name.len() + _0.metadata.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	23 + value.player_name.len() + value.metadata.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.player_name)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.pitch)
-		+ ::bungeeoxide_minecraft_v1_0_1::legacy_item_id::size_of_bytes(&_0.current_item)
-		+ super::super::super::entity_metadata::size_of_bytes(&_0.metadata)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	20
+		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.player_name)
+		+ super::super::super::entity_metadata::size_of_bytes(&value.metadata)
 }
 
 pub use self::{

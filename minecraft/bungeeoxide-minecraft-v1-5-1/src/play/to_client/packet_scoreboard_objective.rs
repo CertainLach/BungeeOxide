@@ -9,34 +9,34 @@ pub struct PacketScoreboardObjective {
 	pub action: ::bungeeoxide_minecraft_root::I8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.display_text, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.action, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.name, output)?;
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.display_text, output)?;
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.action, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_name = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_displayText = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_action = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let display_text = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let action = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	Ok(Ty {
-		name: f_name,
-		display_text: f_displayText,
-		action: f_action,
+		name,
+		display_text,
+		action,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.name.len() + _0.display_text.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.name.len() + value.display_text.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.display_text)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.action)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.name)
+		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.display_text)
 }
 
 pub use self::{

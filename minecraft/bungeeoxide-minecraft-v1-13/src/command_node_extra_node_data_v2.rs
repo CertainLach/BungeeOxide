@@ -14,14 +14,17 @@ pub struct CommandNodeExtraNodeDataV2 {
 	pub suggestion_type: super::CommandNodeExtraNodeDataV2SuggestionType,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.parser, output)?;
-	super::command_node_extra_node_data_v2_properties::debug_assert_tag(&_0.properties, &_0.parser);
-	super::command_node_extra_node_data_v2_properties::serialize_bytes(&_0.properties, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.name, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.parser, output)?;
+	super::command_node_extra_node_data_v2_properties::debug_assert_tag(
+		&value.properties,
+		&value.parser,
+	);
+	super::command_node_extra_node_data_v2_properties::serialize_bytes(&value.properties, output)?;
 	super::command_node_extra_node_data_v2_suggestion_type::serialize_bytes(
-		&_0.suggestion_type,
+		&value.suggestion_type,
 		output,
 	)?;
 	Ok(())
@@ -29,35 +32,35 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_parser = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_properties = super::command_node_extra_node_data_v2_properties::deserialize_bytes(
+	let name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let parser = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let properties = super::command_node_extra_node_data_v2_properties::deserialize_bytes(
 		input,
-		super::command_node_extra_node_data_v2_properties::Args { parser: &f_parser },
+		super::command_node_extra_node_data_v2_properties::Args { parser: &parser },
 	)?;
-	let f_suggestionType = super::command_node_extra_node_data_v2_suggestion_type::deserialize_bytes(
+	let suggestion_type = super::command_node_extra_node_data_v2_suggestion_type::deserialize_bytes(
 		input,
 		super::command_node_extra_node_data_v2_suggestion_type::Args {
 			flags_has_custom_suggestions: args.flags_has_custom_suggestions,
 		},
 	)?;
 	Ok(Ty {
-		name: f_name,
-		parser: f_parser,
-		properties: f_properties,
-		suggestion_type: f_suggestionType,
+		name,
+		parser,
+		properties,
+		suggestion_type,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.name.len() + _0.parser.len() + super::command_node_extra_node_data_v2_properties::estimate_bytes(&_0.properties) + super::command_node_extra_node_data_v2_suggestion_type::estimate_bytes(&_0.suggestion_type)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.name.len() + value.parser.len() + super::command_node_extra_node_data_v2_properties::estimate_bytes(&value.properties) + super::command_node_extra_node_data_v2_suggestion_type::estimate_bytes(&value.suggestion_type)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.parser)
-		+ super::command_node_extra_node_data_v2_properties::size_of_bytes(&_0.properties)
-		+ super::command_node_extra_node_data_v2_suggestion_type::size_of_bytes(&_0.suggestion_type)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.name)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.parser)
+		+ super::command_node_extra_node_data_v2_properties::size_of_bytes(&value.properties)
+		+ super::command_node_extra_node_data_v2_suggestion_type::size_of_bytes(&value.suggestion_type)
 }
 
 pub use self::{

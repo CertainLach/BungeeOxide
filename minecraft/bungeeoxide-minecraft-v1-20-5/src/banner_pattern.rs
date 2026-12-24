@@ -8,30 +8,30 @@ pub struct BannerPattern {
 	pub translation_key: String,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.asset_id, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.translation_key, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.asset_id, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.translation_key, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_assetId = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_translationKey = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let asset_id = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let translation_key = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		asset_id: f_assetId,
-		translation_key: f_translationKey,
+		asset_id,
+		translation_key,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.asset_id.len() + _0.translation_key.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.asset_id.len() + value.translation_key.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.asset_id)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.translation_key)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.asset_id)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.translation_key)
 }
 
 pub use self::{

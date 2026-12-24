@@ -18,53 +18,45 @@ export type Ty = {
 	display: pds$SlotComponent_attribute_modifiers_Value_display.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.typeId, output);
-	pds$pstring_varint.serialize_bytes(_0.name, output);
-	pds$f64be.serialize_bytes(_0.value, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.typeId, output);
+	pds$pstring_varint.serialize_bytes(value.name, output);
+	pds$f64be.serialize_bytes(value.value, output);
 	pds$SlotComponent_attribute_modifiers_Value_operation.serialize_bytes(
-		_0.operation,
+		value.operation,
 		output,
 	);
 	pds$SlotComponent_attribute_modifiers_Value_slot.serialize_bytes(
-		_0.slot,
+		value.slot,
 		output,
 	);
 	pds$SlotComponent_attribute_modifiers_Value_display.serialize_bytes(
-		_0.display,
+		value.display,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_typeId = pds$varint.deserialize_bytes(input);
-	const f_name = pds$pstring_varint.deserialize_bytes(input);
-	const f_value = pds$f64be.deserialize_bytes(input);
-	const f_operation = pds$SlotComponent_attribute_modifiers_Value_operation.deserialize_bytes(
+	const typeId = pds$varint.deserialize_bytes(input);
+	const name = pds$pstring_varint.deserialize_bytes(input);
+	const value = pds$f64be.deserialize_bytes(input);
+	const operation = pds$SlotComponent_attribute_modifiers_Value_operation.deserialize_bytes(
 		input,
 	);
-	const f_slot = pds$SlotComponent_attribute_modifiers_Value_slot.deserialize_bytes(input);
-	const f_display = pds$SlotComponent_attribute_modifiers_Value_display.deserialize_bytes(input);
-	return {
-		typeId: f_typeId,
-		name: f_name,
-		value: f_value,
-		operation: f_operation,
-		slot: f_slot,
-		display: f_display,
-	};
+	const slot = pds$SlotComponent_attribute_modifiers_Value_slot.deserialize_bytes(input);
+	const display = pds$SlotComponent_attribute_modifiers_Value_display.deserialize_bytes(input);
+	return { typeId, name, value, operation, slot, display };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.typeId) +
-		pds$pstring_varint.size_of_bytes(_0.name) +
-		pds$f64be.size_of_bytes(_0.value) +
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$varint.size_of_bytes(value.typeId) +
+		pds$pstring_varint.size_of_bytes(value.name) +
 		pds$SlotComponent_attribute_modifiers_Value_operation.size_of_bytes(
-			_0.operation,
+			value.operation,
 		) +
-		pds$SlotComponent_attribute_modifiers_Value_slot.size_of_bytes(_0.slot) +
+		pds$SlotComponent_attribute_modifiers_Value_slot.size_of_bytes(value.slot) +
 		pds$SlotComponent_attribute_modifiers_Value_display.size_of_bytes(
-			_0.display,
+			value.display,
 		);
 }
 

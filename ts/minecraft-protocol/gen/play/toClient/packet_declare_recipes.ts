@@ -12,33 +12,33 @@ export type Ty = {
 	stoneCutterRecipes: Array<pds$play$toClient$packet_declare_recipes_stoneCutterRecipes_Value.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$play$toClient$packet_declare_recipes_recipes_Value_array_inline_varint.serialize_bytes(
-		_0.recipes,
+		value.recipes,
 		output,
 	);
 	pds$play$toClient$packet_declare_recipes_stoneCutterRecipes_Value_array_inline_varint.serialize_bytes(
-		_0.stoneCutterRecipes,
+		value.stoneCutterRecipes,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_recipes = pds$play$toClient$packet_declare_recipes_recipes_Value_array_inline_varint.deserialize_bytes(
+	const recipes = pds$play$toClient$packet_declare_recipes_recipes_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	const f_stoneCutterRecipes = pds$play$toClient$packet_declare_recipes_stoneCutterRecipes_Value_array_inline_varint.deserialize_bytes(
+	const stoneCutterRecipes = pds$play$toClient$packet_declare_recipes_stoneCutterRecipes_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	return { recipes: f_recipes, stoneCutterRecipes: f_stoneCutterRecipes };
+	return { recipes, stoneCutterRecipes };
 }
 
-export function size_of_bytes(_0: Ty): number {
+export function size_of_bytes(value: Ty): number {
 	return pds$play$toClient$packet_declare_recipes_recipes_Value_array_inline_varint.size_of_bytes(
-		_0.recipes,
+		value.recipes,
 	) +
 		pds$play$toClient$packet_declare_recipes_stoneCutterRecipes_Value_array_inline_varint.size_of_bytes(
-			_0.stoneCutterRecipes,
+			value.stoneCutterRecipes,
 		);
 }
 

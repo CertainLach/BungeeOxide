@@ -9,30 +9,31 @@ pub struct PacketWorldBorderV1 {
 	pub speed: ::bungeeoxide_minecraft_root::Varlong,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(17);
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.old_radius, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.new_radius, output)?;
-	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&_0.speed, output)?;
+	output.fixed::<16>(|fixed| {
+		fixed.be(value.old_radius);
+		fixed.be(value.new_radius);
+	});
+	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&value.speed, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
-	let f_old_radius = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_new_radius = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_speed = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<16>()?;
+	let old_radius = fixed.be::<f64>();
+	let new_radius = fixed.be::<f64>();
+	let speed = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
 	Ok(Ty {
-		old_radius: f_old_radius,
-		new_radius: f_new_radius,
-		speed: f_speed,
+		old_radius,
+		new_radius,
+		speed,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.old_radius)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.new_radius)
-		+ ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&_0.speed)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	16 + ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&value.speed)
 }
 
 pub use self::{

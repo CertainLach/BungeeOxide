@@ -8,11 +8,11 @@ pub struct PacketAdvancementsProgressMappingValue {
 	pub value: Vec<super::PacketAdvancementsProgressMappingValueValueValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.key, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.key, output)?;
 	super::packet_advancements_progress_mapping_value_value_value_array_inline_varint::serialize_bytes(
-		&_0.value,
+		&value.value,
 		output,
 	)?;
 	Ok(())
@@ -20,24 +20,22 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_key = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_value = super::packet_advancements_progress_mapping_value_value_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	Ok(Ty {
-		key: f_key,
-		value: f_value,
-	})
+	let key = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let value =
+		super::packet_advancements_progress_mapping_value_value_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	Ok(Ty { key, value })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.key.len() + _0.value.len() * 2
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.key.len() + value.value.len() * 2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.key)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.key)
 		+ super::packet_advancements_progress_mapping_value_value_value_array_inline_varint::size_of_bytes(
-			&_0.value,
+			&value.value,
 		)
 }
 

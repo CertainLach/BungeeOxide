@@ -9,35 +9,30 @@ pub struct PacketEditBook {
 	pub title: Option<String>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
-	::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(&_0.pages, output)?;
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.title, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.hand, output)?;
+	::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(&value.pages, output)?;
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.title, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_pages =
-		::bungeeoxide_minecraft_v1_7::string_array_inline_varint::deserialize_bytes(input)?;
-	let f_title = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
-	Ok(Ty {
-		hand: f_hand,
-		pages: f_pages,
-		title: f_title,
-	})
+	let hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let pages = ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::deserialize_bytes(input)?;
+	let title = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	Ok(Ty { hand, pages, title })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.pages.len() + _0.title.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.pages.len() + value.title.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.hand)
-		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&_0.pages)
-		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.title)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.hand)
+		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&value.pages)
+		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.title)
 }
 
 pub use self::{

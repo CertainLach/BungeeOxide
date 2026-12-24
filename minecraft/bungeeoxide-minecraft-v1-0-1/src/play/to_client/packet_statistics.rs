@@ -8,26 +8,26 @@ pub struct PacketStatistics {
 	pub amount: ::bungeeoxide_minecraft_root::I8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(5);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.statistic_id, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.amount, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<5>(|fixed| {
+		fixed.be(value.statistic_id);
+		fixed.be(value.amount);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(5)?;
-	let f_statisticId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_amount = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<5>()?;
+	let statistic_id = fixed.be::<i32>();
+	let amount = fixed.be::<i8>();
 	Ok(Ty {
-		statistic_id: f_statisticId,
-		amount: f_amount,
+		statistic_id,
+		amount,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.statistic_id)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.amount)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	5
 }
 
 pub use self::{

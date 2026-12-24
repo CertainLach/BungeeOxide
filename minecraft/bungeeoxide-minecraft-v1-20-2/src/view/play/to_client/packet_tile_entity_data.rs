@@ -9,47 +9,46 @@ pub struct PacketTileEntityData<'i> {
 	pub nbt_data: ::bungeeoxide_minecraft_root::view::AnonOptionalNbt<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTileEntityData) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketTileEntityData) -> Ty<'i> {
 	Ty {
-		location: ::core::clone::Clone::clone(&_0.location),
-		action: ::core::clone::Clone::clone(&_0.action),
-		nbt_data: ::bungeeoxide_minecraft_root::view::anon_optional_nbt::view(&_0.nbt_data),
+		location: ::core::clone::Clone::clone(&value.location),
+		action: ::core::clone::Clone::clone(&value.action),
+		nbt_data: ::bungeeoxide_minecraft_root::view::anon_optional_nbt::view(&value.nbt_data),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketTileEntityData) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketTileEntityData) -> Ty<'i> {
 	Ty {
-		location: ::core::clone::Clone::clone(&mut _0.location),
-		action: ::core::clone::Clone::clone(&mut _0.action),
-		nbt_data: ::bungeeoxide_minecraft_root::view::anon_optional_nbt::into_view(&mut _0.nbt_data),
+		location: ::core::clone::Clone::clone(&mut value.location),
+		action: ::core::clone::Clone::clone(&mut value.action),
+		nbt_data: ::bungeeoxide_minecraft_root::view::anon_optional_nbt::into_view(&mut value.nbt_data),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(10);
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_v1_18::block_entity_type::serialize_bytes(&_0.action, output)?;
-	::bungeeoxide_minecraft_root::view::anon_optional_nbt::serialize_bytes(&_0.nbt_data, output)?;
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.location, output)?;
+	::bungeeoxide_minecraft_v1_18::block_entity_type::serialize_bytes(&value.action, output)?;
+	::bungeeoxide_minecraft_root::view::anon_optional_nbt::serialize_bytes(&value.nbt_data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(10)?;
-	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_action = ::bungeeoxide_minecraft_v1_18::block_entity_type::deserialize_bytes(input)?;
-	let f_nbtData =
-		::bungeeoxide_minecraft_root::view::anon_optional_nbt::deserialize_bytes(input)?;
+	let location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let action = ::bungeeoxide_minecraft_v1_18::block_entity_type::deserialize_bytes(input)?;
+	let nbt_data = ::bungeeoxide_minecraft_root::view::anon_optional_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		location: f_location,
-		action: f_action,
-		nbt_data: f_nbtData,
+		location,
+		action,
+		nbt_data,
 	})
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_v1_18::block_entity_type::size_of_bytes(&_0.action)
-		+ ::bungeeoxide_minecraft_root::view::anon_optional_nbt::size_of_bytes(&_0.nbt_data)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_v1_18::block_entity_type::size_of_bytes(&value.action)
+		+ ::bungeeoxide_minecraft_root::view::anon_optional_nbt::size_of_bytes(&value.nbt_data)
 }
 
 pub use self::{

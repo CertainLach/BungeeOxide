@@ -8,30 +8,27 @@ pub struct PacketScoreboardTeam {
 	pub mode: super::PacketScoreboardTeamMode,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.team, output)?;
-	super::packet_scoreboard_team_mode::serialize_bytes(&_0.mode, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.team, output)?;
+	super::packet_scoreboard_team_mode::serialize_bytes(&value.mode, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_team = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_mode = super::packet_scoreboard_team_mode::deserialize_bytes(input)?;
-	Ok(Ty {
-		team: f_team,
-		mode: f_mode,
-	})
+	let team = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let mode = super::packet_scoreboard_team_mode::deserialize_bytes(input)?;
+	Ok(Ty { team, mode })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.team.len() + super::packet_scoreboard_team_mode::estimate_bytes(&_0.mode)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.team.len() + super::packet_scoreboard_team_mode::estimate_bytes(&value.mode)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.team)
-		+ super::packet_scoreboard_team_mode::size_of_bytes(&_0.mode)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.team)
+		+ super::packet_scoreboard_team_mode::size_of_bytes(&value.mode)
 }
 
 pub use self::{

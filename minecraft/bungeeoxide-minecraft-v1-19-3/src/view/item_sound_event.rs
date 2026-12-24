@@ -8,37 +8,37 @@ pub struct ItemSoundEvent<'i> {
 	pub fixed_range: ::bungeeoxide_minecraft_root::F32beOption,
 }
 
-pub fn view<'i>(_0: &'i super::super::ItemSoundEvent) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::ItemSoundEvent) -> Ty<'i> {
 	Ty {
-		sound_name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.sound_name),
-		fixed_range: ::core::clone::Clone::clone(&_0.fixed_range),
+		sound_name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.sound_name),
+		fixed_range: ::core::clone::Clone::clone(&value.fixed_range),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.sound_name, output)?;
-	::bungeeoxide_minecraft_root::f32be_option::serialize_bytes(&_0.fixed_range, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.sound_name, output)?;
+	::bungeeoxide_minecraft_root::f32be_option::serialize_bytes(&value.fixed_range, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_soundName = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_fixedRange = ::bungeeoxide_minecraft_root::f32be_option::deserialize_bytes(input)?;
+	let sound_name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let fixed_range = ::bungeeoxide_minecraft_root::f32be_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		sound_name: f_soundName,
-		fixed_range: f_fixedRange,
+		sound_name,
+		fixed_range,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.sound_name.len() + _0.fixed_range.iter().map(|v| 4).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.sound_name.len() + value.fixed_range.iter().map(|v| 4).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.sound_name)
-		+ ::bungeeoxide_minecraft_root::f32be_option::size_of_bytes(&_0.fixed_range)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.sound_name)
+		+ ::bungeeoxide_minecraft_root::f32be_option::size_of_bytes(&value.fixed_range)
 }
 
 pub use self::{

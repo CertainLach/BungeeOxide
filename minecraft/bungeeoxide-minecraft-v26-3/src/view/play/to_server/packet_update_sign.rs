@@ -12,57 +12,56 @@ pub struct PacketUpdateSign<'i> {
 	pub is_front_text: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_server::PacketUpdateSign) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_server::PacketUpdateSign) -> Ty<'i> {
 	Ty {
-		location: ::core::clone::Clone::clone(&_0.location),
-		text1: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.text1),
-		text2: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.text2),
-		text3: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.text3),
-		text4: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.text4),
-		is_front_text: ::core::clone::Clone::clone(&_0.is_front_text),
+		location: ::core::clone::Clone::clone(&value.location),
+		text1: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.text1),
+		text2: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.text2),
+		text3: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.text3),
+		text4: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.text4),
+		is_front_text: ::core::clone::Clone::clone(&value.is_front_text),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(13, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.text1, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.text2, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.text3, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.text4, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_front_text, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(13, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.location, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.text1, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.text2, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.text3, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.text4, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.is_front_text, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(13)?;
-	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_text1 = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_text2 = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_text3 = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_text4 = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_isFrontText = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let text1 = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let text2 = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let text3 = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let text4 = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let is_front_text = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		location: f_location,
-		text1: f_text1,
-		text2: f_text2,
-		text3: f_text3,
-		text4: f_text4,
-		is_front_text: f_isFrontText,
+		location,
+		text1,
+		text2,
+		text3,
+		text4,
+		is_front_text,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	13 + _0.text1.len() + _0.text2.len() + _0.text3.len() + _0.text4.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	13 + value.text1.len() + value.text2.len() + value.text3.len() + value.text4.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.text1)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.text2)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.text3)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.text4)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_front_text)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	9
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.text1)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.text2)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.text3)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.text4)
 }
 
 pub use self::{

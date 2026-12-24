@@ -14,35 +14,29 @@ export type Ty = {
 	sourcePosition: pds$vec3f64.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
-	pds$varint.serialize_bytes(_0.sourceTypeId, output);
-	pds$varint.serialize_bytes(_0.sourceCauseId, output);
-	pds$varint.serialize_bytes(_0.sourceDirectId, output);
-	pds$vec3f64_option.serialize_bytes(_0.sourcePosition, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
+	pds$varint.serialize_bytes(value.sourceTypeId, output);
+	pds$varint.serialize_bytes(value.sourceCauseId, output);
+	pds$varint.serialize_bytes(value.sourceDirectId, output);
+	pds$vec3f64_option.serialize_bytes(value.sourcePosition, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_sourceTypeId = pds$varint.deserialize_bytes(input);
-	const f_sourceCauseId = pds$varint.deserialize_bytes(input);
-	const f_sourceDirectId = pds$varint.deserialize_bytes(input);
-	const f_sourcePosition = pds$vec3f64_option.deserialize_bytes(input);
-	return {
-		entityId: f_entityId,
-		sourceTypeId: f_sourceTypeId,
-		sourceCauseId: f_sourceCauseId,
-		sourceDirectId: f_sourceDirectId,
-		sourcePosition: f_sourcePosition,
-	};
+	const entityId = pds$varint.deserialize_bytes(input);
+	const sourceTypeId = pds$varint.deserialize_bytes(input);
+	const sourceCauseId = pds$varint.deserialize_bytes(input);
+	const sourceDirectId = pds$varint.deserialize_bytes(input);
+	const sourcePosition = pds$vec3f64_option.deserialize_bytes(input);
+	return { entityId, sourceTypeId, sourceCauseId, sourceDirectId, sourcePosition };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
-		pds$varint.size_of_bytes(_0.sourceTypeId) +
-		pds$varint.size_of_bytes(_0.sourceCauseId) +
-		pds$varint.size_of_bytes(_0.sourceDirectId) +
-		pds$vec3f64_option.size_of_bytes(_0.sourcePosition);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.entityId) +
+		pds$varint.size_of_bytes(value.sourceTypeId) +
+		pds$varint.size_of_bytes(value.sourceCauseId) +
+		pds$varint.size_of_bytes(value.sourceDirectId) +
+		pds$vec3f64_option.size_of_bytes(value.sourcePosition);
 }
 
 export {

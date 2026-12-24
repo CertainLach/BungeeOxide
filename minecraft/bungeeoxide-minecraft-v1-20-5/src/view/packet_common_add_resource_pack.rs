@@ -11,34 +11,34 @@ pub struct PacketCommonAddResourcePack<'i> {
 	pub prompt_message: ::bungeeoxide_minecraft_root::view::AnonymousNbtOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::PacketCommonAddResourcePack) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::PacketCommonAddResourcePack) -> Ty<'i> {
 	Ty {
-		uuid: ::core::clone::Clone::clone(&_0.uuid),
-		url: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.url),
-		hash: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.hash),
-		forced: ::core::clone::Clone::clone(&_0.forced),
-		prompt_message: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&_0.prompt_message),
+		uuid: ::core::clone::Clone::clone(&value.uuid),
+		url: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.url),
+		hash: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.hash),
+		forced: ::core::clone::Clone::clone(&value.forced),
+		prompt_message: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&value.prompt_message),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::PacketCommonAddResourcePack) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::PacketCommonAddResourcePack) -> Ty<'i> {
 	Ty {
-		uuid: ::core::clone::Clone::clone(&mut _0.uuid),
-		url: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.url),
-		hash: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.hash),
-		forced: ::core::clone::Clone::clone(&mut _0.forced),
-		prompt_message: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut _0.prompt_message),
+		uuid: ::core::clone::Clone::clone(&mut value.uuid),
+		url: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.url),
+		hash: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.hash),
+		forced: ::core::clone::Clone::clone(&mut value.forced),
+		prompt_message: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut value.prompt_message),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(20, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.url, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.hash, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.forced, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(20, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.uuid, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.url, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.hash, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.forced, output)?;
 	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(
-		&_0.prompt_message,
+		&value.prompt_message,
 		output,
 	)?;
 	Ok(())
@@ -46,31 +46,31 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(20)?;
-	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_url = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_hash = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_forced = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_promptMessage =
+	let uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let url = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let hash = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let forced = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let prompt_message =
 		::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		uuid: f_uuid,
-		url: f_url,
-		hash: f_hash,
-		forced: f_forced,
-		prompt_message: f_promptMessage,
+		uuid,
+		url,
+		hash,
+		forced,
+		prompt_message,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	20 + _0.url.len() + _0.hash.len() + _0.prompt_message.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	20 + value.url.len() + value.hash.len() + value.prompt_message.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.uuid)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.url)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.hash)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.forced)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&_0.prompt_message)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.uuid)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.url)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.hash)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&value.prompt_message)
 }
 
 pub use self::{

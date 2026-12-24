@@ -8,30 +8,30 @@ pub struct ItemBookPage {
 	pub filtered_content: Option<String>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.content, output)?;
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.filtered_content, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.content, output)?;
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.filtered_content, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_content = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_filteredContent = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	let content = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let filtered_content = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		content: f_content,
-		filtered_content: f_filteredContent,
+		content,
+		filtered_content,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.content.len() + _0.filtered_content.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.content.len() + value.filtered_content.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.content)
-		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.filtered_content)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.content)
+		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.filtered_content)
 }
 
 pub use self::{

@@ -13,8 +13,8 @@ export type Ty =
 	| { kind: "motion_blocking_no_leaves" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "world_surface_wg":
 			return 0;
 		case "world_surface":
@@ -28,69 +28,72 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "motion_blocking_no_leaves":
 			return 5;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "world_surface_wg":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "world_surface":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "ocean_floor_wg":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "ocean_floor":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "motion_blocking":
-			return;
+			pds$varint.serialize_bytes(4, output);
+			break;
 		case "motion_blocking_no_leaves":
-			return;
+			pds$varint.serialize_bytes(5, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "world_surface_wg" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "world_surface_wg" };
+		case 1:
+			return { kind: "world_surface" };
+		case 2:
+			return { kind: "ocean_floor_wg" };
+		case 3:
+			return { kind: "ocean_floor" };
+		case 4:
+			return { kind: "motion_blocking" };
+		case 5:
+			return { kind: "motion_blocking_no_leaves" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "world_surface" };
-	}
-	if (__tag === 2) {
-		return { kind: "ocean_floor_wg" };
-	}
-	if (__tag === 3) {
-		return { kind: "ocean_floor" };
-	}
-	if (__tag === 4) {
-		return { kind: "motion_blocking" };
-	}
-	if (__tag === 5) {
-		return { kind: "motion_blocking_no_leaves" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "world_surface_wg":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "world_surface":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "ocean_floor_wg":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "ocean_floor":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "motion_blocking":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "motion_blocking_no_leaves":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

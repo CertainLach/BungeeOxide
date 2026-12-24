@@ -17,38 +17,34 @@ export type Ty = {
 	effects: Array<pds$ItemConsumeEffect.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.consume_seconds, output);
-	pds$SlotComponent_consumable_animation.serialize_bytes(_0.animation, output);
-	pds$ItemSoundHolder.serialize_bytes(_0.sound, output);
-	pds$bool.serialize_bytes(_0.makes_particles, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.consume_seconds, output);
+	pds$SlotComponent_consumable_animation.serialize_bytes(
+		value.animation,
+		output,
+	);
+	pds$ItemSoundHolder.serialize_bytes(value.sound, output);
+	pds$bool.serialize_bytes(value.makes_particles, output);
 	pds$ItemConsumeEffect_array_inline_varint.serialize_bytes(
-		_0.effects,
+		value.effects,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_consume_seconds = pds$f32be.deserialize_bytes(input);
-	const f_animation = pds$SlotComponent_consumable_animation.deserialize_bytes(input);
-	const f_sound = pds$ItemSoundHolder.deserialize_bytes(input);
-	const f_makes_particles = pds$bool.deserialize_bytes(input);
-	const f_effects = pds$ItemConsumeEffect_array_inline_varint.deserialize_bytes(input);
-	return {
-		consume_seconds: f_consume_seconds,
-		animation: f_animation,
-		sound: f_sound,
-		makes_particles: f_makes_particles,
-		effects: f_effects,
-	};
+	const consume_seconds = pds$f32be.deserialize_bytes(input);
+	const animation = pds$SlotComponent_consumable_animation.deserialize_bytes(input);
+	const sound = pds$ItemSoundHolder.deserialize_bytes(input);
+	const makes_particles = pds$bool.deserialize_bytes(input);
+	const effects = pds$ItemConsumeEffect_array_inline_varint.deserialize_bytes(input);
+	return { consume_seconds, animation, sound, makes_particles, effects };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.consume_seconds) +
-		pds$SlotComponent_consumable_animation.size_of_bytes(_0.animation) +
-		pds$ItemSoundHolder.size_of_bytes(_0.sound) +
-		pds$bool.size_of_bytes(_0.makes_particles) +
-		pds$ItemConsumeEffect_array_inline_varint.size_of_bytes(_0.effects);
+export function size_of_bytes(value: Ty): number {
+	return 5 +
+		pds$SlotComponent_consumable_animation.size_of_bytes(value.animation) +
+		pds$ItemSoundHolder.size_of_bytes(value.sound) +
+		pds$ItemConsumeEffect_array_inline_varint.size_of_bytes(value.effects);
 }
 
 export {

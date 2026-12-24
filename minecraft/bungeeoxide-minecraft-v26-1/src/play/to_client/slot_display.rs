@@ -19,8 +19,8 @@ pub enum SlotDisplay {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Empty => "empty",
 		Ty::AnyFuel => "any_fuel",
 		Ty::Composite(_) => "composite",
@@ -36,8 +36,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::Empty => 0_i32,
 		Ty::AnyFuel => 1_i32,
 		Ty::Composite(_) => 10_i32,
@@ -53,78 +53,94 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::Empty => Ok(()),
-		Ty::AnyFuel => Ok(()),
-		Ty::Composite(__v) => super::slot_display_array_inline_varint::serialize_bytes(__v, output),
-		Ty::WithAnyPotion(__v) => self::serialize_guarded_bytes(__v, output),
-		Ty::OnlyWithComponent(__v) => {
-			super::slot_display_only_with_component::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Empty => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::AnyFuel => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::Composite(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&10, output)?;
+			super::slot_display_array_inline_varint::serialize_bytes(v, output)?;
 		}
-		Ty::Item(__v) => ::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(__v, output),
-		Ty::ItemStack(__v) => {
-			super::super::super::item_stack_template::serialize_bytes(__v, output)
+		Ty::WithAnyPotion(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			self::serialize_guarded_bytes(v, output)?;
 		}
-		Ty::Tag(__v) => ::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output),
-		Ty::DyedSlotDemo(__v) => super::slot_display_dyed_slot_demo::serialize_bytes(__v, output),
-		Ty::SmithingTrim(__v) => super::slot_display_smithing_trim::serialize_bytes(__v, output),
-		Ty::WithRemainder(__v) => super::slot_display_with_remainder::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+		Ty::OnlyWithComponent(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?;
+			super::slot_display_only_with_component::serialize_bytes(v, output)?;
+		}
+		Ty::Item(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?;
+			::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(v, output)?;
+		}
+		Ty::ItemStack(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?;
+			super::super::super::item_stack_template::serialize_bytes(v, output)?;
+		}
+		Ty::Tag(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?;
+			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)?;
+		}
+		Ty::DyedSlotDemo(v) => {
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?;
+			super::slot_display_dyed_slot_demo::serialize_bytes(v, output)?;
+		}
+		Ty::SmithingTrim(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?;
+			super::slot_display_smithing_trim::serialize_bytes(v, output)?;
+		}
+		Ty::WithRemainder(v) => {
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?;
+			super::slot_display_with_remainder::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::Empty),
-		1_i32 => Ok(Ty::AnyFuel),
-		10_i32 => Ok(Ty::Composite(
-			super::slot_display_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		2_i32 => Ok(Ty::WithAnyPotion(Box::new(self::deserialize_guarded_bytes(input)?))),
-		3_i32 => Ok(Ty::OnlyWithComponent(
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::Empty,
+		1 => Ty::AnyFuel,
+		10 => Ty::Composite(super::slot_display_array_inline_varint::deserialize_bytes(input)?),
+		2 => Ty::WithAnyPotion(Box::new(self::deserialize_guarded_bytes(input)?)),
+		3 => Ty::OnlyWithComponent(
 			Box::new(super::slot_display_only_with_component::deserialize_bytes(input)?),
-		)),
-		4_i32 => Ok(Ty::Item(::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?)),
-		5_i32 => Ok(Ty::ItemStack(
-			Box::new(super::super::super::item_stack_template::deserialize_bytes(input)?),
-		)),
-		6_i32 => {
-			Ok(Ty::Tag(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?))
-		}
-		7_i32 => Ok(Ty::DyedSlotDemo(
-			Box::new(super::slot_display_dyed_slot_demo::deserialize_bytes(input)?),
-		)),
-		8_i32 => Ok(Ty::SmithingTrim(
-			Box::new(super::slot_display_smithing_trim::deserialize_bytes(input)?),
-		)),
-		9_i32 => Ok(Ty::WithRemainder(
-			Box::new(super::slot_display_with_remainder::deserialize_bytes(input)?),
-		)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+		),
+		4 => Ty::Item(::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?),
+		5 => Ty::ItemStack(Box::new(super::super::super::item_stack_template::deserialize_bytes(input)?)),
+		6 => Ty::Tag(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?),
+		7 => Ty::DyedSlotDemo(Box::new(super::slot_display_dyed_slot_demo::deserialize_bytes(input)?)),
+		8 => Ty::SmithingTrim(Box::new(super::slot_display_smithing_trim::deserialize_bytes(input)?)),
+		9 => Ty::WithRemainder(Box::new(super::slot_display_with_remainder::deserialize_bytes(input)?)),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::Empty => 0,
-			Ty::AnyFuel => 0,
-			Ty::Composite(__v) => super::slot_display_array_inline_varint::size_of_bytes(__v),
-			Ty::WithAnyPotion(__v) => self::size_of_bytes(__v),
-			Ty::OnlyWithComponent(__v) => {
-				super::slot_display_only_with_component::size_of_bytes(__v)
-			}
-			Ty::Item(__v) => ::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(__v),
-			Ty::ItemStack(__v) => super::super::super::item_stack_template::size_of_bytes(__v),
-			Ty::Tag(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
-			Ty::DyedSlotDemo(__v) => super::slot_display_dyed_slot_demo::size_of_bytes(__v),
-			Ty::SmithingTrim(__v) => super::slot_display_smithing_trim::size_of_bytes(__v),
-			Ty::WithRemainder(__v) => super::slot_display_with_remainder::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Empty => 1,
+		Ty::AnyFuel => 1,
+		Ty::Composite(v) => 1 + super::slot_display_array_inline_varint::size_of_bytes(v),
+		Ty::WithAnyPotion(v) => 1 + self::size_of_bytes(v),
+		Ty::OnlyWithComponent(v) => 1 + super::slot_display_only_with_component::size_of_bytes(v),
+		Ty::Item(v) => 1 + ::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(v),
+		Ty::ItemStack(v) => 1 + super::super::super::item_stack_template::size_of_bytes(v),
+		Ty::Tag(v) => 1 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v),
+		Ty::DyedSlotDemo(v) => 1 + super::slot_display_dyed_slot_demo::size_of_bytes(v),
+		Ty::SmithingTrim(v) => 1 + super::slot_display_smithing_trim::size_of_bytes(v),
+		Ty::WithRemainder(v) => 1 + super::slot_display_with_remainder::size_of_bytes(v),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+	}
 }
 
 pub use self::{
@@ -134,9 +150,9 @@ pub use self::{
 
 pub type Ty = SlotDisplay;
 
-pub fn serialize_guarded_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_guarded_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	stack::check()?;
-	serialize_bytes(_0, output)
+	serialize_bytes(value, output)
 }
 
 pub fn deserialize_guarded_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {

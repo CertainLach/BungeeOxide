@@ -12,23 +12,22 @@ export type Ty = {
 	name: string;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.priority, output);
-	pds$bool.serialize_bytes(_0.running, output);
-	pds$pstring_varint.serialize_bytes(_0.name, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.priority, output);
+	pds$bool.serialize_bytes(value.running, output);
+	pds$pstring_varint.serialize_bytes(value.name, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_priority = pds$varint.deserialize_bytes(input);
-	const f_running = pds$bool.deserialize_bytes(input);
-	const f_name = pds$pstring_varint.deserialize_bytes(input);
-	return { priority: f_priority, running: f_running, name: f_name };
+	const priority = pds$varint.deserialize_bytes(input);
+	const running = pds$bool.deserialize_bytes(input);
+	const name = pds$pstring_varint.deserialize_bytes(input);
+	return { priority, running, name };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.priority) +
-		pds$bool.size_of_bytes(_0.running) +
-		pds$pstring_varint.size_of_bytes(_0.name);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$varint.size_of_bytes(value.priority) +
+		pds$pstring_varint.size_of_bytes(value.name);
 }
 
 export {

@@ -4,26 +4,24 @@ use crate::pds::{Input, Output};
 
 pub type Ty = ::bungeeoxide_minecraft_root::Varint;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	if *_0 > 10 {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	if (*value) > 10 {
 		return Err(::bungeeoxide_minecraft_root::AssertionFailed {}.into());
 	}
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(_0, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __v0_inner = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	if __v0_inner > 10 {
+	let inner = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	if inner > 10 {
 		return Err(::bungeeoxide_minecraft_root::AssertionFailed {}.into());
 	}
-	Ok(__v0_inner)
+	Ok(inner)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	let mut __size: usize = 0;
-	__size += ::bungeeoxide_minecraft_root::varint::size_of_bytes(_0);
-	__size
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(value)
 }
 
 pub use self::{

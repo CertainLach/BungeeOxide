@@ -554,8 +554,8 @@ pub fn up_v1_2_v2_entity(
 	v: ::mc::v1::Entity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::Entity> {
-	let _0 = &v;
-	let __f_x = _0.x as ::mc::F64 / 32.0_f64;
+	let value = &v;
+	let __f_x = value.x as ::mc::F64 / 32.0_f64;
 	let ::mc::v1::Entity { id, .. } = v;
 	Ok(::mc::v2::Entity { id, x: __f_x })
 }
@@ -578,8 +578,8 @@ pub fn down_v1_2_v1_entity(
 	v: ::mc::v2::Entity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::Entity> {
-	let _0 = &v;
-	let __f_x = (_0.x * 32.0_f64) as ::mc::I32;
+	let value = &v;
+	let __f_x = (value.x * 32.0_f64) as ::mc::I32;
 	let ::mc::v2::Entity { id, .. } = v;
 	Ok(::mc::v1::Entity { id, x: __f_x })
 }

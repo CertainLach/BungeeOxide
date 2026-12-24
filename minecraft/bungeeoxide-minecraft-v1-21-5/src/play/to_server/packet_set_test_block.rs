@@ -9,34 +9,34 @@ pub struct PacketSetTestBlock {
 	pub message: String,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(10, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.position, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.mode, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.message, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(10, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.position, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.mode, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.message, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_position = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_mode = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_message = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let position = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let mode = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let message = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		position: f_position,
-		mode: f_mode,
-		message: f_message,
+		position,
+		mode,
+		message,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	10 + _0.message.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	10 + value.message.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.position)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.mode)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.message)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.mode)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.message)
 }
 
 pub use self::{

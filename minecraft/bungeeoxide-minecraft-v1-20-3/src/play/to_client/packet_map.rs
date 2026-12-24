@@ -11,46 +11,48 @@ pub struct PacketMap {
 	pub columns: super::PacketMapColumns,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_damage, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.scale, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.locked, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.item_damage, output)?;
+	output.fixed::<2>(|fixed| {
+		fixed.be(value.scale);
+		fixed.bool(value.locked);
+	});
 	super::packet_map_icons_value_value_array_inline_varint_option::serialize_bytes(
-		&_0.icons,
+		&value.icons,
 		output,
 	)?;
-	super::packet_map_columns::serialize_bytes(&_0.columns, output)?;
+	super::packet_map_columns::serialize_bytes(&value.columns, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_itemDamage = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_scale = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_locked = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_icons =
+	let item_damage = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let scale = fixed.be::<i8>();
+	let locked = fixed.bool();
+	let icons =
 		super::packet_map_icons_value_value_array_inline_varint_option::deserialize_bytes(input)?;
-	let f_columns = super::packet_map_columns::deserialize_bytes(input)?;
+	let columns = super::packet_map_columns::deserialize_bytes(input)?;
 	Ok(Ty {
-		item_damage: f_itemDamage,
-		scale: f_scale,
-		locked: f_locked,
-		icons: f_icons,
-		columns: f_columns,
+		item_damage,
+		scale,
+		locked,
+		icons,
+		columns,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	4 + _0.icons.iter().map(|v| 1 + v.len() * 5).sum::<usize>() + super::packet_map_columns::estimate_bytes(&_0.columns)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	4 + value.icons.iter().map(|v| 1 + v.len() * 5).sum::<usize>() + super::packet_map_columns::estimate_bytes(&value.columns)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.item_damage)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.scale)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.locked)
-		+ super::packet_map_icons_value_value_array_inline_varint_option::size_of_bytes(&_0.icons)
-		+ super::packet_map_columns::size_of_bytes(&_0.columns)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.item_damage)
+		+ super::packet_map_icons_value_value_array_inline_varint_option::size_of_bytes(&value.icons)
+		+ super::packet_map_columns::size_of_bytes(&value.columns)
 }
 
 pub use self::{

@@ -8,50 +8,53 @@ pub enum PacketFacePlayerIsEntity {
 	Default(::bungeeoxide_minecraft_root::Bool),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::True(_) => "true",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Bool {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Bool {
+	match value {
 		Ty::True(_) => true,
 		Ty::Default(__t) => *__t,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::True(__v) => super::packet_face_player_is_entity_true::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::True(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(&true, output)?;
+			super::packet_face_player_is_entity_true::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::bool::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
-		true => Ok(Ty::True(super::packet_face_player_is_entity_true::deserialize_bytes(input)?)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	Ok(match tag {
+		true => Ty::True(super::packet_face_player_is_entity_true::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::True(__v) => 1 + super::packet_face_player_is_entity_true::estimate_bytes(__v),
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::True(v) => 1 + super::packet_face_player_is_entity_true::estimate_bytes(v),
 		Ty::Default(_) => 1,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::True(__v) => super::packet_face_player_is_entity_true::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::True(v) => 1 + super::packet_face_player_is_entity_true::size_of_bytes(v),
+		Ty::Default(_) => 1,
+	}
 }
 
 pub use self::{

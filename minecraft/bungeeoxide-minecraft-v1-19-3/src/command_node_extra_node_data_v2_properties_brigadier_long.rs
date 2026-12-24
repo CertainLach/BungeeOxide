@@ -9,26 +9,26 @@ pub struct CommandNodeExtraNodeDataV2PropertiesBrigadierLong {
 	pub max: super::CommandNodeExtraNodeDataV2PropertiesBrigadierLongMax,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(value));
 	super::command_node_extra_node_data_v2_properties_brigadier_long_flags::serialize_bytes(
-		&_0.flags,
+		&value.flags,
 		output,
 	)?;
 	super::command_node_extra_node_data_v2_properties_brigadier_long_min::debug_assert_tag(
-		&_0.min,
-		&_0.flags.min_present,
+		&value.min,
+		&value.flags.min_present,
 	);
 	super::command_node_extra_node_data_v2_properties_brigadier_long_min::serialize_bytes(
-		&_0.min,
+		&value.min,
 		output,
 	)?;
 	super::command_node_extra_node_data_v2_properties_brigadier_long_max::debug_assert_tag(
-		&_0.max,
-		&_0.flags.max_present,
+		&value.max,
+		&value.flags.max_present,
 	);
 	super::command_node_extra_node_data_v2_properties_brigadier_long_max::serialize_bytes(
-		&_0.max,
+		&value.max,
 		output,
 	)?;
 	Ok(())
@@ -36,36 +36,29 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	let f_flags = super::command_node_extra_node_data_v2_properties_brigadier_long_flags::deserialize_bytes(
-		input,
-	)?;
-	let f_min = super::command_node_extra_node_data_v2_properties_brigadier_long_min::deserialize_bytes(
-		input,
-		super::command_node_extra_node_data_v2_properties_brigadier_long_min::Args {
-			flags_min_present: &f_flags.min_present,
-		},
-	)?;
-	let f_max = super::command_node_extra_node_data_v2_properties_brigadier_long_max::deserialize_bytes(
-		input,
-		super::command_node_extra_node_data_v2_properties_brigadier_long_max::Args {
-			flags_max_present: &f_flags.max_present,
-		},
-	)?;
-	Ok(Ty {
-		flags: f_flags,
-		min: f_min,
-		max: f_max,
-	})
+	let flags =
+		super::command_node_extra_node_data_v2_properties_brigadier_long_flags::deserialize_bytes(input)?;
+	let min =
+		super::command_node_extra_node_data_v2_properties_brigadier_long_min::deserialize_bytes(
+			input,
+			super::command_node_extra_node_data_v2_properties_brigadier_long_min::Args { flags_min_present: &flags.min_present },
+		)?;
+	let max =
+		super::command_node_extra_node_data_v2_properties_brigadier_long_max::deserialize_bytes(
+			input,
+			super::command_node_extra_node_data_v2_properties_brigadier_long_max::Args { flags_max_present: &flags.max_present },
+		)?;
+	Ok(Ty { flags, min, max })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::command_node_extra_node_data_v2_properties_brigadier_long_min::estimate_bytes(&_0.min) + super::command_node_extra_node_data_v2_properties_brigadier_long_max::estimate_bytes(&_0.max)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::command_node_extra_node_data_v2_properties_brigadier_long_min::estimate_bytes(&value.min) + super::command_node_extra_node_data_v2_properties_brigadier_long_max::estimate_bytes(&value.max)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::command_node_extra_node_data_v2_properties_brigadier_long_flags::size_of_bytes(&_0.flags)
-		+ super::command_node_extra_node_data_v2_properties_brigadier_long_min::size_of_bytes(&_0.min)
-		+ super::command_node_extra_node_data_v2_properties_brigadier_long_max::size_of_bytes(&_0.max)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ super::command_node_extra_node_data_v2_properties_brigadier_long_min::size_of_bytes(&value.min)
+		+ super::command_node_extra_node_data_v2_properties_brigadier_long_max::size_of_bytes(&value.max)
 }
 
 pub use self::{

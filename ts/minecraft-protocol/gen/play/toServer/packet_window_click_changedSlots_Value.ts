@@ -11,20 +11,19 @@ export type Ty = {
 	item: pds$HashedSlot.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i16be.serialize_bytes(_0.location, output);
-	pds$HashedSlot_option.serialize_bytes(_0.item, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i16be.serialize_bytes(value.location, output);
+	pds$HashedSlot_option.serialize_bytes(value.item, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_location = pds$i16be.deserialize_bytes(input);
-	const f_item = pds$HashedSlot_option.deserialize_bytes(input);
-	return { location: f_location, item: f_item };
+	const location = pds$i16be.deserialize_bytes(input);
+	const item = pds$HashedSlot_option.deserialize_bytes(input);
+	return { location, item };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$i16be.size_of_bytes(_0.location) +
-		pds$HashedSlot_option.size_of_bytes(_0.item);
+export function size_of_bytes(value: Ty): number {
+	return 2 + pds$HashedSlot_option.size_of_bytes(value.item);
 }
 
 export {

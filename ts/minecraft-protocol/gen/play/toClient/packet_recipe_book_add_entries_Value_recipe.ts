@@ -16,45 +16,41 @@ export type Ty = {
 	craftingRequirements: Array<pds$IDSet.Ty> | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.displayId, output);
-	pds$play$toClient$RecipeDisplay.serialize_bytes(_0.display, output);
-	pds$varint.serialize_bytes(_0.group, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.displayId, output);
+	pds$play$toClient$RecipeDisplay.serialize_bytes(value.display, output);
+	pds$varint.serialize_bytes(value.group, output);
 	pds$play$toClient$packet_recipe_book_add_entries_Value_recipe_category.serialize_bytes(
-		_0.category,
+		value.category,
 		output,
 	);
 	pds$IDSet_array_inline_varint_option.serialize_bytes(
-		_0.craftingRequirements,
+		value.craftingRequirements,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_displayId = pds$varint.deserialize_bytes(input);
-	const f_display = pds$play$toClient$RecipeDisplay.deserialize_bytes(input);
-	const f_group = pds$varint.deserialize_bytes(input);
-	const f_category = pds$play$toClient$packet_recipe_book_add_entries_Value_recipe_category.deserialize_bytes(
+	const displayId = pds$varint.deserialize_bytes(input);
+	const display = pds$play$toClient$RecipeDisplay.deserialize_bytes(input);
+	const group = pds$varint.deserialize_bytes(input);
+	const category = pds$play$toClient$packet_recipe_book_add_entries_Value_recipe_category.deserialize_bytes(
 		input,
 	);
-	const f_craftingRequirements = pds$IDSet_array_inline_varint_option.deserialize_bytes(input);
-	return {
-		displayId: f_displayId,
-		display: f_display,
-		group: f_group,
-		category: f_category,
-		craftingRequirements: f_craftingRequirements,
-	};
+	const craftingRequirements = pds$IDSet_array_inline_varint_option.deserialize_bytes(input);
+	return { displayId, display, group, category, craftingRequirements };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.displayId) +
-		pds$play$toClient$RecipeDisplay.size_of_bytes(_0.display) +
-		pds$varint.size_of_bytes(_0.group) +
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.displayId) +
+		pds$play$toClient$RecipeDisplay.size_of_bytes(value.display) +
+		pds$varint.size_of_bytes(value.group) +
 		pds$play$toClient$packet_recipe_book_add_entries_Value_recipe_category.size_of_bytes(
-			_0.category,
+			value.category,
 		) +
-		pds$IDSet_array_inline_varint_option.size_of_bytes(_0.craftingRequirements);
+		pds$IDSet_array_inline_varint_option.size_of_bytes(
+			value.craftingRequirements,
+		);
 }
 
 export {

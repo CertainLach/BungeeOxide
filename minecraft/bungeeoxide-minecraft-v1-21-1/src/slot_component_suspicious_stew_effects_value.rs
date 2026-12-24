@@ -8,26 +8,23 @@ pub struct SlotComponentSuspiciousStewEffectsValue {
 	pub duration: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_v1_18_2::effect_id::serialize_bytes(&_0.effect, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.duration, output)?;
+	::bungeeoxide_minecraft_v1_18_2::effect_id::serialize_bytes(&value.effect, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.duration, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_effect = ::bungeeoxide_minecraft_v1_18_2::effect_id::deserialize_bytes(input)?;
-	let f_duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		effect: f_effect,
-		duration: f_duration,
-	})
+	let effect = ::bungeeoxide_minecraft_v1_18_2::effect_id::deserialize_bytes(input)?;
+	let duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(Ty { effect, duration })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_18_2::effect_id::size_of_bytes(&_0.effect)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.duration)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_v1_18_2::effect_id::size_of_bytes(&value.effect)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.duration)
 }
 
 pub use self::{

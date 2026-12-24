@@ -9,32 +9,27 @@ pub struct List {
 	pub items: super::ListItems,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	super::u8::serialize_bytes(&super::list_items::virtual_tag(&_0.items), output)?;
-	super::list_items::serialize_bytes(&_0.items, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(value));
+	super::u8::serialize_bytes(&super::list_items::virtual_tag(&value.items), output)?;
+	super::list_items::serialize_bytes(&value.items, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
 	input.expect(1)?;
-	let f_type = super::u8::deserialize_bytes(input)?;
-	let f_items =
-		super::list_items::deserialize_bytes(input, super::list_items::Args { r#type: &f_type })?;
-	debug_assert!(
-		f_type == super::list_items::virtual_tag(&f_items),
-		"virtual field type does not match its value source",
-	);
-	Ok(Ty { items: f_items })
+	let r#type = super::u8::deserialize_bytes(input)?;
+	let items =
+		super::list_items::deserialize_bytes(input, super::list_items::Args { r#type: &r#type })?;
+	Ok(Ty { items })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::list_items::estimate_bytes(&_0.items)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::list_items::estimate_bytes(&value.items)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::u8::size_of_bytes(&super::list_items::virtual_tag(&_0.items))
-		+ super::list_items::size_of_bytes(&_0.items)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1 + super::list_items::size_of_bytes(&value.items)
 }
 
 pub use self::{
@@ -44,9 +39,9 @@ pub use self::{
 
 pub type Ty = List;
 
-pub fn serialize_guarded_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
+pub fn serialize_guarded_bytes(value: &Ty, output: &mut Output) -> super::BytesResult<()> {
 	stack::check()?;
-	serialize_bytes(_0, output)
+	serialize_bytes(value, output)
 }
 
 pub fn deserialize_guarded_bytes(input: &mut Input) -> super::BytesResult<Ty> {

@@ -8,38 +8,41 @@ pub struct PacketSetCooldown<'i> {
 	pub cooldown_ticks: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketSetCooldown) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketSetCooldown) -> Ty<'i> {
 	Ty {
-		cooldown_group: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.cooldown_group),
-		cooldown_ticks: ::core::clone::Clone::clone(&_0.cooldown_ticks),
+		cooldown_group: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.cooldown_group),
+		cooldown_ticks: ::core::clone::Clone::clone(&value.cooldown_ticks),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.cooldown_group, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.cooldown_ticks, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(
+		&value.cooldown_group,
+		output,
+	)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.cooldown_ticks, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_cooldownGroup =
+	let cooldown_group =
 		::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_cooldownTicks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let cooldown_ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		cooldown_group: f_cooldownGroup,
-		cooldown_ticks: f_cooldownTicks,
+		cooldown_group,
+		cooldown_ticks,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.cooldown_group.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.cooldown_group.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.cooldown_group)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.cooldown_ticks)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.cooldown_group)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.cooldown_ticks)
 }
 
 pub use self::{

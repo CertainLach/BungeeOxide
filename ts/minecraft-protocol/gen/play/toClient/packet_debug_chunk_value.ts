@@ -2,7 +2,8 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$DebugSubscriptionUpdate from "../../DebugSubscriptionUpdate.ts";
-import * as pds$packedChunkPos from "../../packedChunkPos.ts";
+import * as pds$i32be from "../../i32be.ts";
+import type * as pds$packedChunkPos from "../../packedChunkPos.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
@@ -10,20 +11,23 @@ export type Ty = {
 	update: pds$DebugSubscriptionUpdate.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$packedChunkPos.serialize_bytes(_0.chunkPos, output);
-	pds$DebugSubscriptionUpdate.serialize_bytes(_0.update, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i32be.serialize_bytes(value.chunkPos.z, output);
+	pds$i32be.serialize_bytes(value.chunkPos.x, output);
+	pds$DebugSubscriptionUpdate.serialize_bytes(value.update, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_chunkPos = pds$packedChunkPos.deserialize_bytes(input);
-	const f_update = pds$DebugSubscriptionUpdate.deserialize_bytes(input);
-	return { chunkPos: f_chunkPos, update: f_update };
+	const chunkPos = {
+		z: pds$i32be.deserialize_bytes(input),
+		x: pds$i32be.deserialize_bytes(input),
+	};
+	const update = pds$DebugSubscriptionUpdate.deserialize_bytes(input);
+	return { chunkPos, update };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$packedChunkPos.size_of_bytes(_0.chunkPos) +
-		pds$DebugSubscriptionUpdate.size_of_bytes(_0.update);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$DebugSubscriptionUpdate.size_of_bytes(value.update);
 }
 
 export {

@@ -10,26 +10,26 @@ export type Ty = {
 	action: pds$play$toClient$packet_scoreboard_objective_action.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.name, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.name, output);
 	pds$play$toClient$packet_scoreboard_objective_action.serialize_bytes(
-		_0.action,
+		value.action,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_name = pds$pstring_varint.deserialize_bytes(input);
-	const f_action = pds$play$toClient$packet_scoreboard_objective_action.deserialize_bytes(
+	const name = pds$pstring_varint.deserialize_bytes(input);
+	const action = pds$play$toClient$packet_scoreboard_objective_action.deserialize_bytes(
 		input,
 	);
-	return { name: f_name, action: f_action };
+	return { name, action };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.name) +
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.name) +
 		pds$play$toClient$packet_scoreboard_objective_action.size_of_bytes(
-			_0.action,
+			value.action,
 		);
 }
 

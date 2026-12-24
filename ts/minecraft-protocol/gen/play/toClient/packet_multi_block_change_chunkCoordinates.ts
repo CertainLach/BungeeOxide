@@ -2,8 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$i32be from "../../i32be.ts";
-import * as pds$u8 from "../../u8.ts";
-import type { Input, Output } from "../../../pds.ts";
+import { errors, type Input, type Output } from "../../../pds.ts";
 
 export type Ty = {
 	x: pds$i32be.Ty;
@@ -11,29 +10,37 @@ export type Ty = {
 	y: pds$i32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	let acc = 0n;
-	acc = (acc << 22n) | (BigInt(_0.x) & 0x3fffffn);
-	acc = (acc << 22n) | (BigInt(_0.z) & 0x3fffffn);
-	acc = (acc << 20n) | (BigInt(_0.y) & 0xfffffn);
-	for (let i = 8 - 1; i >= 0; i--) {
-		pds$u8.serialize_bytes(Number((acc >> BigInt(i * 8)) & 0xffn), output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	if (value.x < -2097152 || value.x > 2097151) {
+		throw new errors.IntegerOverflow.Error();
+	}
+	if (value.z < -2097152 || value.z > 2097151) {
+		throw new errors.IntegerOverflow.Error();
+	}
+	if (value.y < -524288 || value.y > 524287) {
+		throw new errors.IntegerOverflow.Error();
+	}
+	const packed = ((BigInt(value.x) & 0x3fffffn) << 42n) |
+		((BigInt(value.z) & 0x3fffffn) << 20n) | (BigInt(value.y) & 0xfffffn);
+	for (let i = 7; i >= 0; i--) {
+		output.write_byte(Number((packed >> BigInt(i * 8)) & 0xffn));
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	let acc = 0n;
+	input.expect(8);
+	let packed = 0n;
 	for (let i = 0; i < 8; i++) {
-		acc = (acc << 8n) | BigInt(pds$u8.deserialize_bytes(input));
+		packed = (packed << 8n) | BigInt(input.read());
 	}
 	return {
-		x: Number(BigInt.asIntN(22, (acc >> 42n) & 0x3fffffn)),
-		z: Number(BigInt.asIntN(22, (acc >> 20n) & 0x3fffffn)),
-		y: Number(BigInt.asIntN(20, (acc >> 0n) & 0xfffffn)),
+		x: (Number(packed >> 42n) << 10) >> 10,
+		z: (Number((packed >> 20n) & 0x3fffffn) << 10) >> 10,
+		y: (Number(packed & 0xfffffn) << 12) >> 12,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
+export function size_of_bytes(value: Ty): number {
 	return 8;
 }
 

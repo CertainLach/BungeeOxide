@@ -8,30 +8,27 @@ pub struct PacketChatMessageLastRejectedMessageValue {
 	pub signature: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(17, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.sender, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.signature, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.sender, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.signature, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
-	let f_sender = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_signature = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		sender: f_sender,
-		signature: f_signature,
-	})
+	let sender = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let signature = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	Ok(Ty { sender, signature })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	17 + _0.signature.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	17 + value.signature.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.sender)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.signature)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.sender)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.signature)
 }
 
 pub use self::{

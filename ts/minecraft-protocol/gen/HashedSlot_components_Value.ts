@@ -10,20 +10,19 @@ export type Ty = {
 	hash: pds$i32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$SlotComponentType.serialize_bytes(_0.type, output);
-	pds$i32be.serialize_bytes(_0.hash, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$SlotComponentType.serialize_bytes(value.type, output);
+	pds$i32be.serialize_bytes(value.hash, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_type = pds$SlotComponentType.deserialize_bytes(input);
-	const f_hash = pds$i32be.deserialize_bytes(input);
-	return { type: f_type, hash: f_hash };
+	const type = pds$SlotComponentType.deserialize_bytes(input);
+	const hash = pds$i32be.deserialize_bytes(input);
+	return { type, hash };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$SlotComponentType.size_of_bytes(_0.type) +
-		pds$i32be.size_of_bytes(_0.hash);
+export function size_of_bytes(value: Ty): number {
+	return 4 + pds$SlotComponentType.size_of_bytes(value.type);
 }
 
 export {

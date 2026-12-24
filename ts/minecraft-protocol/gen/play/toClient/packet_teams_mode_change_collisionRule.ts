@@ -11,8 +11,8 @@ export type Ty =
 	| { kind: "push_own_team" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "always":
 			return 0;
 		case "never":
@@ -22,55 +22,58 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "push_own_team":
 			return 3;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "always":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "never":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "push_other_teams":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "push_own_team":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "always" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "always" };
+		case 1:
+			return { kind: "never" };
+		case 2:
+			return { kind: "push_other_teams" };
+		case 3:
+			return { kind: "push_own_team" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "never" };
-	}
-	if (__tag === 2) {
-		return { kind: "push_other_teams" };
-	}
-	if (__tag === 3) {
-		return { kind: "push_own_team" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "always":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "never":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "push_other_teams":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "push_own_team":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

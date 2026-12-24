@@ -11,20 +11,20 @@ export type Ty = {
 	size: pds$vec3i.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$anonymousNbt.serialize_bytes(_0.status, output);
-	pds$vec3i_option.serialize_bytes(_0.size, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$anonymousNbt.serialize_bytes(value.status, output);
+	pds$vec3i_option.serialize_bytes(value.size, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_status = pds$anonymousNbt.deserialize_bytes(input);
-	const f_size = pds$vec3i_option.deserialize_bytes(input);
-	return { status: f_status, size: f_size };
+	const status = pds$anonymousNbt.deserialize_bytes(input);
+	const size = pds$vec3i_option.deserialize_bytes(input);
+	return { status, size };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$anonymousNbt.size_of_bytes(_0.status) +
-		pds$vec3i_option.size_of_bytes(_0.size);
+export function size_of_bytes(value: Ty): number {
+	return pds$anonymousNbt.size_of_bytes(value.status) +
+		pds$vec3i_option.size_of_bytes(value.size);
 }
 
 export {

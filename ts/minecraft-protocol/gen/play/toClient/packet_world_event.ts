@@ -13,30 +13,23 @@ export type Ty = {
 	global: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i32be.serialize_bytes(_0.effectId, output);
-	pds$position.serialize_bytes(_0.location, output);
-	pds$i32be.serialize_bytes(_0.data, output);
-	pds$bool.serialize_bytes(_0.global, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i32be.serialize_bytes(value.effectId, output);
+	pds$position.serialize_bytes(value.location, output);
+	pds$i32be.serialize_bytes(value.data, output);
+	pds$bool.serialize_bytes(value.global, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_effectId = pds$i32be.deserialize_bytes(input);
-	const f_location = pds$position.deserialize_bytes(input);
-	const f_data = pds$i32be.deserialize_bytes(input);
-	const f_global = pds$bool.deserialize_bytes(input);
-	return {
-		effectId: f_effectId,
-		location: f_location,
-		data: f_data,
-		global: f_global,
-	};
+	const effectId = pds$i32be.deserialize_bytes(input);
+	const location = pds$position.deserialize_bytes(input);
+	const data = pds$i32be.deserialize_bytes(input);
+	const global = pds$bool.deserialize_bytes(input);
+	return { effectId, location, data, global };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$i32be.size_of_bytes(_0.effectId) +
-		pds$position.size_of_bytes(_0.location) + pds$i32be.size_of_bytes(_0.data) +
-		pds$bool.size_of_bytes(_0.global);
+export function size_of_bytes(value: Ty): number {
+	return 17;
 }
 
 export {

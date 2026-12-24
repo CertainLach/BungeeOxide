@@ -15,39 +15,36 @@ export type Ty = {
 	removeComponents: Array<pds$SlotComponentType.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.itemId, output);
-	pds$varint.serialize_bytes(_0.itemCount, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.itemId, output);
+	pds$varint.serialize_bytes(value.itemCount, output);
 	pds$HashedSlot_components_Value_array_inline_varint.serialize_bytes(
-		_0.components,
+		value.components,
 		output,
 	);
 	pds$SlotComponentType_array_inline_varint.serialize_bytes(
-		_0.removeComponents,
+		value.removeComponents,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_itemId = pds$varint.deserialize_bytes(input);
-	const f_itemCount = pds$varint.deserialize_bytes(input);
-	const f_components = pds$HashedSlot_components_Value_array_inline_varint.deserialize_bytes(input);
-	const f_removeComponents = pds$SlotComponentType_array_inline_varint.deserialize_bytes(input);
-	return {
-		itemId: f_itemId,
-		itemCount: f_itemCount,
-		components: f_components,
-		removeComponents: f_removeComponents,
-	};
+	const itemId = pds$varint.deserialize_bytes(input);
+	const itemCount = pds$varint.deserialize_bytes(input);
+	const components = pds$HashedSlot_components_Value_array_inline_varint.deserialize_bytes(input);
+	const removeComponents = pds$SlotComponentType_array_inline_varint.deserialize_bytes(input);
+	return { itemId, itemCount, components, removeComponents };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.itemId) +
-		pds$varint.size_of_bytes(_0.itemCount) +
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.itemId) +
+		pds$varint.size_of_bytes(value.itemCount) +
 		pds$HashedSlot_components_Value_array_inline_varint.size_of_bytes(
-			_0.components,
+			value.components,
 		) +
-		pds$SlotComponentType_array_inline_varint.size_of_bytes(_0.removeComponents);
+		pds$SlotComponentType_array_inline_varint.size_of_bytes(
+			value.removeComponents,
+		);
 }
 
 export {

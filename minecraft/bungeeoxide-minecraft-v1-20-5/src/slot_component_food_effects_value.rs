@@ -8,30 +8,29 @@ pub struct SlotComponentFoodEffectsValue {
 	pub probability: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(11, || estimate_bytes(_0));
-	super::item_potion_effect::serialize_bytes(&_0.effect, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.probability, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(11, || estimate_bytes(value));
+	super::item_potion_effect::serialize_bytes(&value.effect, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.probability, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(11)?;
-	let f_effect = super::item_potion_effect::deserialize_bytes(input)?;
-	let f_probability = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let effect = super::item_potion_effect::deserialize_bytes(input)?;
+	let probability = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
-		effect: f_effect,
-		probability: f_probability,
+		effect,
+		probability,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	4 + super::item_potion_effect::estimate_bytes(&_0.effect)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	4 + super::item_potion_effect::estimate_bytes(&value.effect)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::item_potion_effect::size_of_bytes(&_0.effect)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.probability)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4 + super::item_potion_effect::size_of_bytes(&value.effect)
 }
 
 pub use self::{

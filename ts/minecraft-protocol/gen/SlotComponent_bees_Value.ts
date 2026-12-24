@@ -11,27 +11,23 @@ export type Ty = {
 	minTicksInHive: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$anonymousNbt.serialize_bytes(_0.nbtData, output);
-	pds$varint.serialize_bytes(_0.ticksInHive, output);
-	pds$varint.serialize_bytes(_0.minTicksInHive, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$anonymousNbt.serialize_bytes(value.nbtData, output);
+	pds$varint.serialize_bytes(value.ticksInHive, output);
+	pds$varint.serialize_bytes(value.minTicksInHive, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_nbtData = pds$anonymousNbt.deserialize_bytes(input);
-	const f_ticksInHive = pds$varint.deserialize_bytes(input);
-	const f_minTicksInHive = pds$varint.deserialize_bytes(input);
-	return {
-		nbtData: f_nbtData,
-		ticksInHive: f_ticksInHive,
-		minTicksInHive: f_minTicksInHive,
-	};
+	const nbtData = pds$anonymousNbt.deserialize_bytes(input);
+	const ticksInHive = pds$varint.deserialize_bytes(input);
+	const minTicksInHive = pds$varint.deserialize_bytes(input);
+	return { nbtData, ticksInHive, minTicksInHive };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$anonymousNbt.size_of_bytes(_0.nbtData) +
-		pds$varint.size_of_bytes(_0.ticksInHive) +
-		pds$varint.size_of_bytes(_0.minTicksInHive);
+export function size_of_bytes(value: Ty): number {
+	return pds$anonymousNbt.size_of_bytes(value.nbtData) +
+		pds$varint.size_of_bytes(value.ticksInHive) +
+		pds$varint.size_of_bytes(value.minTicksInHive);
 }
 
 export {

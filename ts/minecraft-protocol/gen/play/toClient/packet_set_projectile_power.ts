@@ -10,20 +10,19 @@ export type Ty = {
 	accelerationPower: pds$f64be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.id, output);
-	pds$f64be.serialize_bytes(_0.accelerationPower, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.id, output);
+	pds$f64be.serialize_bytes(value.accelerationPower, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_id = pds$varint.deserialize_bytes(input);
-	const f_accelerationPower = pds$f64be.deserialize_bytes(input);
-	return { id: f_id, accelerationPower: f_accelerationPower };
+	const id = pds$varint.deserialize_bytes(input);
+	const accelerationPower = pds$f64be.deserialize_bytes(input);
+	return { id, accelerationPower };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.id) +
-		pds$f64be.size_of_bytes(_0.accelerationPower);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$varint.size_of_bytes(value.id);
 }
 
 export {

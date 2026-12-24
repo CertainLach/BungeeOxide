@@ -8,30 +8,30 @@ pub struct DebugSubscriptionUpdateBreezesValue {
 	pub jump_target: Option<::bungeeoxide_minecraft_v1_14::Position>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint_option::serialize_bytes(&_0.attack_target, output)?;
-	::bungeeoxide_minecraft_v1_14::position_option::serialize_bytes(&_0.jump_target, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint_option::serialize_bytes(&value.attack_target, output)?;
+	::bungeeoxide_minecraft_v1_14::position_option::serialize_bytes(&value.jump_target, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_attackTarget = ::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?;
-	let f_jumpTarget = ::bungeeoxide_minecraft_v1_14::position_option::deserialize_bytes(input)?;
+	let attack_target = ::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?;
+	let jump_target = ::bungeeoxide_minecraft_v1_14::position_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		attack_target: f_attackTarget,
-		jump_target: f_jumpTarget,
+		attack_target,
+		jump_target,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.attack_target.iter().map(|v| 1).sum::<usize>() + _0.jump_target.iter().map(|v| 8).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.attack_target.iter().map(|v| 1).sum::<usize>() + value.jump_target.iter().map(|v| 8).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint_option::size_of_bytes(&_0.attack_target)
-		+ ::bungeeoxide_minecraft_v1_14::position_option::size_of_bytes(&_0.jump_target)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint_option::size_of_bytes(&value.attack_target)
+		+ ::bungeeoxide_minecraft_v1_14::position_option::size_of_bytes(&value.jump_target)
 }
 
 pub use self::{

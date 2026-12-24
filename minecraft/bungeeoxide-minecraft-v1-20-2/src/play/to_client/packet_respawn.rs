@@ -16,62 +16,60 @@ pub struct PacketRespawn {
 	pub copy_metadata: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(17, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.dimension, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.world_name, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.hashed_seed, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.gamemode, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.previous_gamemode, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_debug, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_flat, output)?;
-	super::packet_respawn_death_value_option::serialize_bytes(&_0.death, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.portal_cooldown, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.copy_metadata, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(17, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.dimension, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.world_name, output)?;
+	output.fixed::<12>(|fixed| {
+		fixed.be(value.hashed_seed);
+		fixed.be(value.gamemode);
+		fixed.be(value.previous_gamemode);
+		fixed.bool(value.is_debug);
+		fixed.bool(value.is_flat);
+	});
+	super::packet_respawn_death_value_option::serialize_bytes(&value.death, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.portal_cooldown, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.copy_metadata, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(17)?;
-	let f_dimension = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_worldName = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_hashedSeed = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_gamemode = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_previousGamemode = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_isDebug = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_isFlat = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_death = super::packet_respawn_death_value_option::deserialize_bytes(input)?;
-	let f_portalCooldown = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_copyMetadata = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let dimension = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let world_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<12>()?;
+	let hashed_seed = fixed.be::<i64>();
+	let gamemode = fixed.be::<i8>();
+	let previous_gamemode = fixed.be::<u8>();
+	let is_debug = fixed.bool();
+	let is_flat = fixed.bool();
+	let death = super::packet_respawn_death_value_option::deserialize_bytes(input)?;
+	let portal_cooldown = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let copy_metadata = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		dimension: f_dimension,
-		world_name: f_worldName,
-		hashed_seed: f_hashedSeed,
-		gamemode: f_gamemode,
-		previous_gamemode: f_previousGamemode,
-		is_debug: f_isDebug,
-		is_flat: f_isFlat,
-		death: f_death,
-		portal_cooldown: f_portalCooldown,
-		copy_metadata: f_copyMetadata,
+		dimension,
+		world_name,
+		hashed_seed,
+		gamemode,
+		previous_gamemode,
+		is_debug,
+		is_flat,
+		death,
+		portal_cooldown,
+		copy_metadata,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	17 + _0.dimension.len() + _0.world_name.len() + _0.death.iter().map(|v| super::packet_respawn_death_value::estimate_bytes(v)).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	17 + value.dimension.len() + value.world_name.len() + value.death.iter().map(|v| super::packet_respawn_death_value::estimate_bytes(v)).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.dimension)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.world_name)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.hashed_seed)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.gamemode)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.previous_gamemode)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_debug)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_flat)
-		+ super::packet_respawn_death_value_option::size_of_bytes(&_0.death)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.portal_cooldown)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.copy_metadata)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	13
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.dimension)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.world_name)
+		+ super::packet_respawn_death_value_option::size_of_bytes(&value.death)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.portal_cooldown)
 }
 
 pub use self::{

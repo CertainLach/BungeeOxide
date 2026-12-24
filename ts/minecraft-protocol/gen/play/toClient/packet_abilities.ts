@@ -11,23 +11,21 @@ export type Ty = {
 	walkingSpeed: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i8.serialize_bytes(_0.flags, output);
-	pds$f32be.serialize_bytes(_0.flyingSpeed, output);
-	pds$f32be.serialize_bytes(_0.walkingSpeed, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i8.serialize_bytes(value.flags, output);
+	pds$f32be.serialize_bytes(value.flyingSpeed, output);
+	pds$f32be.serialize_bytes(value.walkingSpeed, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_flags = pds$i8.deserialize_bytes(input);
-	const f_flyingSpeed = pds$f32be.deserialize_bytes(input);
-	const f_walkingSpeed = pds$f32be.deserialize_bytes(input);
-	return { flags: f_flags, flyingSpeed: f_flyingSpeed, walkingSpeed: f_walkingSpeed };
+	const flags = pds$i8.deserialize_bytes(input);
+	const flyingSpeed = pds$f32be.deserialize_bytes(input);
+	const walkingSpeed = pds$f32be.deserialize_bytes(input);
+	return { flags, flyingSpeed, walkingSpeed };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$i8.size_of_bytes(_0.flags) +
-		pds$f32be.size_of_bytes(_0.flyingSpeed) +
-		pds$f32be.size_of_bytes(_0.walkingSpeed);
+export function size_of_bytes(value: Ty): number {
+	return 9;
 }
 
 export {

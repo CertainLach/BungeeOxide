@@ -12,31 +12,25 @@ export type Ty = {
 	sedated: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.type, output);
-	pds$varint.serialize_bytes(_0.occupantCount, output);
-	pds$varint.serialize_bytes(_0.honeyLevel, output);
-	pds$bool.serialize_bytes(_0.sedated, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.type, output);
+	pds$varint.serialize_bytes(value.occupantCount, output);
+	pds$varint.serialize_bytes(value.honeyLevel, output);
+	pds$bool.serialize_bytes(value.sedated, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_type = pds$varint.deserialize_bytes(input);
-	const f_occupantCount = pds$varint.deserialize_bytes(input);
-	const f_honeyLevel = pds$varint.deserialize_bytes(input);
-	const f_sedated = pds$bool.deserialize_bytes(input);
-	return {
-		type: f_type,
-		occupantCount: f_occupantCount,
-		honeyLevel: f_honeyLevel,
-		sedated: f_sedated,
-	};
+	const type = pds$varint.deserialize_bytes(input);
+	const occupantCount = pds$varint.deserialize_bytes(input);
+	const honeyLevel = pds$varint.deserialize_bytes(input);
+	const sedated = pds$bool.deserialize_bytes(input);
+	return { type, occupantCount, honeyLevel, sedated };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.type) +
-		pds$varint.size_of_bytes(_0.occupantCount) +
-		pds$varint.size_of_bytes(_0.honeyLevel) +
-		pds$bool.size_of_bytes(_0.sedated);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$varint.size_of_bytes(value.type) +
+		pds$varint.size_of_bytes(value.occupantCount) +
+		pds$varint.size_of_bytes(value.honeyLevel);
 }
 
 export {

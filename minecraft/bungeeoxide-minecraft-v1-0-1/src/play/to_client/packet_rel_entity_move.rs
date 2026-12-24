@@ -10,34 +10,32 @@ pub struct PacketRelEntityMove {
 	pub d_z: ::bungeeoxide_minecraft_root::I8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(7);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.d_x, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.d_y, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.d_z, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<7>(|fixed| {
+		fixed.be(value.entity_id);
+		fixed.be(value.d_x);
+		fixed.be(value.d_y);
+		fixed.be(value.d_z);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(7)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_dX = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_dY = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_dZ = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<7>()?;
+	let entity_id = fixed.be::<i32>();
+	let d_x = fixed.be::<i8>();
+	let d_y = fixed.be::<i8>();
+	let d_z = fixed.be::<i8>();
 	Ok(Ty {
-		entity_id: f_entityId,
-		d_x: f_dX,
-		d_y: f_dY,
-		d_z: f_dZ,
+		entity_id,
+		d_x,
+		d_y,
+		d_z,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.d_x)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.d_y)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.d_z)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	7
 }
 
 pub use self::{

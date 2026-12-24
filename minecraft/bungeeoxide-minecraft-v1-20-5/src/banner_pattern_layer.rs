@@ -8,30 +8,27 @@ pub struct BannerPatternLayer {
 	pub color_id: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::banner_pattern_layer_pattern::serialize_bytes(&_0.pattern, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.color_id, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::banner_pattern_layer_pattern::serialize_bytes(&value.pattern, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.color_id, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_pattern = super::banner_pattern_layer_pattern::deserialize_bytes(input)?;
-	let f_colorId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		pattern: f_pattern,
-		color_id: f_colorId,
-	})
+	let pattern = super::banner_pattern_layer_pattern::deserialize_bytes(input)?;
+	let color_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(Ty { pattern, color_id })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
+pub fn estimate_bytes(_value: &Ty) -> usize {
 	2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::banner_pattern_layer_pattern::size_of_bytes(&_0.pattern)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.color_id)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::banner_pattern_layer_pattern::size_of_bytes(&value.pattern)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.color_id)
 }
 
 pub use self::{

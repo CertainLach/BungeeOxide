@@ -20,8 +20,8 @@ pub enum PacketRecipeBookAddEntriesValueRecipeCategory {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::CraftingBuildingBlocks => "crafting_building_blocks",
 		Ty::CraftingRedstone => "crafting_redstone",
 		Ty::Stonecutter => "stonecutter",
@@ -39,8 +39,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::CraftingBuildingBlocks => 0_i32,
 		Ty::CraftingRedstone => 1_i32,
 		Ty::Stonecutter => 10_i32,
@@ -58,71 +58,83 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::CraftingBuildingBlocks => Ok(()),
-		Ty::CraftingRedstone => Ok(()),
-		Ty::Stonecutter => Ok(()),
-		Ty::Smithing => Ok(()),
-		Ty::Campfire => Ok(()),
-		Ty::CraftingEquipment => Ok(()),
-		Ty::CraftingMisc => Ok(()),
-		Ty::FurnaceFood => Ok(()),
-		Ty::FurnaceBlocks => Ok(()),
-		Ty::FurnaceMisc => Ok(()),
-		Ty::BlastFurnaceBlocks => Ok(()),
-		Ty::BlastFurnaceMisc => Ok(()),
-		Ty::SmokerFood => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::CraftingBuildingBlocks => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::CraftingRedstone => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::Stonecutter => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&10, output)?,
+		Ty::Smithing => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&11, output)?,
+		Ty::Campfire => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&12, output)?,
+		Ty::CraftingEquipment => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::CraftingMisc => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?,
+		Ty::FurnaceFood => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?,
+		Ty::FurnaceBlocks => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?,
+		Ty::FurnaceMisc => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?,
+		Ty::BlastFurnaceBlocks => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?,
+		Ty::BlastFurnaceMisc => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?,
+		Ty::SmokerFood => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::CraftingBuildingBlocks),
-		1_i32 => Ok(Ty::CraftingRedstone),
-		10_i32 => Ok(Ty::Stonecutter),
-		11_i32 => Ok(Ty::Smithing),
-		12_i32 => Ok(Ty::Campfire),
-		2_i32 => Ok(Ty::CraftingEquipment),
-		3_i32 => Ok(Ty::CraftingMisc),
-		4_i32 => Ok(Ty::FurnaceFood),
-		5_i32 => Ok(Ty::FurnaceBlocks),
-		6_i32 => Ok(Ty::FurnaceMisc),
-		7_i32 => Ok(Ty::BlastFurnaceBlocks),
-		8_i32 => Ok(Ty::BlastFurnaceMisc),
-		9_i32 => Ok(Ty::SmokerFood),
-		__tagv => Ok(Ty::Default(__tagv)),
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::CraftingBuildingBlocks,
+		1 => Ty::CraftingRedstone,
+		10 => Ty::Stonecutter,
+		11 => Ty::Smithing,
+		12 => Ty::Campfire,
+		2 => Ty::CraftingEquipment,
+		3 => Ty::CraftingMisc,
+		4 => Ty::FurnaceFood,
+		5 => Ty::FurnaceBlocks,
+		6 => Ty::FurnaceMisc,
+		7 => Ty::BlastFurnaceBlocks,
+		8 => Ty::BlastFurnaceMisc,
+		9 => Ty::SmokerFood,
+		_ => Ty::Default(tag),
+	})
+}
+
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::CraftingBuildingBlocks => 1,
+		Ty::CraftingRedstone => 1,
+		Ty::Stonecutter => 1,
+		Ty::Smithing => 1,
+		Ty::Campfire => 1,
+		Ty::CraftingEquipment => 1,
+		Ty::CraftingMisc => 1,
+		Ty::FurnaceFood => 1,
+		Ty::FurnaceBlocks => 1,
+		Ty::FurnaceMisc => 1,
+		Ty::BlastFurnaceBlocks => 1,
+		Ty::BlastFurnaceMisc => 1,
+		Ty::SmokerFood => 1,
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::CraftingBuildingBlocks | Ty::CraftingRedstone | Ty::Stonecutter | Ty::Smithing | Ty::Campfire | Ty::CraftingEquipment | Ty::CraftingMisc | Ty::FurnaceFood | Ty::FurnaceBlocks | Ty::FurnaceMisc | Ty::BlastFurnaceBlocks | Ty::BlastFurnaceMisc | Ty::SmokerFood | Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::CraftingBuildingBlocks => 1,
+		Ty::CraftingRedstone => 1,
+		Ty::Stonecutter => 1,
+		Ty::Smithing => 1,
+		Ty::Campfire => 1,
+		Ty::CraftingEquipment => 1,
+		Ty::CraftingMisc => 1,
+		Ty::FurnaceFood => 1,
+		Ty::FurnaceBlocks => 1,
+		Ty::FurnaceMisc => 1,
+		Ty::BlastFurnaceBlocks => 1,
+		Ty::BlastFurnaceMisc => 1,
+		Ty::SmokerFood => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::CraftingBuildingBlocks => 0,
-			Ty::CraftingRedstone => 0,
-			Ty::Stonecutter => 0,
-			Ty::Smithing => 0,
-			Ty::Campfire => 0,
-			Ty::CraftingEquipment => 0,
-			Ty::CraftingMisc => 0,
-			Ty::FurnaceFood => 0,
-			Ty::FurnaceBlocks => 0,
-			Ty::FurnaceMisc => 0,
-			Ty::BlastFurnaceBlocks => 0,
-			Ty::BlastFurnaceMisc => 0,
-			Ty::SmokerFood => 0,
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

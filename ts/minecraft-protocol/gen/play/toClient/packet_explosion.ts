@@ -4,8 +4,9 @@
 import * as pds$ItemSoundHolder from "../../ItemSoundHolder.ts";
 import * as pds$Particle from "../../Particle.ts";
 import * as pds$f32be from "../../f32be.ts";
+import * as pds$f64be from "../../f64be.ts";
 import * as pds$i32be from "../../i32be.ts";
-import * as pds$vec3f64 from "../../vec3f64.ts";
+import type * as pds$vec3f64 from "../../vec3f64.ts";
 import * as pds$vec3f64_option from "../../vec3f64_option.ts";
 import type * as pds$play$toClient$ExplosionParticleEntry from "./ExplosionParticleEntry.ts";
 import * as pds$play$toClient$ExplosionParticleEntry_array_inline_varint from "./ExplosionParticleEntry_array_inline_varint.ts";
@@ -21,49 +22,52 @@ export type Ty = {
 	blockParticles: Array<pds$play$toClient$ExplosionParticleEntry.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$vec3f64.serialize_bytes(_0.center, output);
-	pds$f32be.serialize_bytes(_0.radius, output);
-	pds$i32be.serialize_bytes(_0.blockCount, output);
-	pds$vec3f64_option.serialize_bytes(_0.playerKnockback, output);
-	pds$Particle.serialize_bytes(_0.explosionParticle, output);
-	pds$ItemSoundHolder.serialize_bytes(_0.sound, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f64be.serialize_bytes(value.center.x, output);
+	pds$f64be.serialize_bytes(value.center.y, output);
+	pds$f64be.serialize_bytes(value.center.z, output);
+	pds$f32be.serialize_bytes(value.radius, output);
+	pds$i32be.serialize_bytes(value.blockCount, output);
+	pds$vec3f64_option.serialize_bytes(value.playerKnockback, output);
+	pds$Particle.serialize_bytes(value.explosionParticle, output);
+	pds$ItemSoundHolder.serialize_bytes(value.sound, output);
 	pds$play$toClient$ExplosionParticleEntry_array_inline_varint.serialize_bytes(
-		_0.blockParticles,
+		value.blockParticles,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_center = pds$vec3f64.deserialize_bytes(input);
-	const f_radius = pds$f32be.deserialize_bytes(input);
-	const f_blockCount = pds$i32be.deserialize_bytes(input);
-	const f_playerKnockback = pds$vec3f64_option.deserialize_bytes(input);
-	const f_explosionParticle = pds$Particle.deserialize_bytes(input);
-	const f_sound = pds$ItemSoundHolder.deserialize_bytes(input);
-	const f_blockParticles = pds$play$toClient$ExplosionParticleEntry_array_inline_varint.deserialize_bytes(
+	const center = {
+		x: pds$f64be.deserialize_bytes(input),
+		y: pds$f64be.deserialize_bytes(input),
+		z: pds$f64be.deserialize_bytes(input),
+	};
+	const radius = pds$f32be.deserialize_bytes(input);
+	const blockCount = pds$i32be.deserialize_bytes(input);
+	const playerKnockback = pds$vec3f64_option.deserialize_bytes(input);
+	const explosionParticle = pds$Particle.deserialize_bytes(input);
+	const sound = pds$ItemSoundHolder.deserialize_bytes(input);
+	const blockParticles = pds$play$toClient$ExplosionParticleEntry_array_inline_varint.deserialize_bytes(
 		input,
 	);
 	return {
-		center: f_center,
-		radius: f_radius,
-		blockCount: f_blockCount,
-		playerKnockback: f_playerKnockback,
-		explosionParticle: f_explosionParticle,
-		sound: f_sound,
-		blockParticles: f_blockParticles,
+		center,
+		radius,
+		blockCount,
+		playerKnockback,
+		explosionParticle,
+		sound,
+		blockParticles,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$vec3f64.size_of_bytes(_0.center) +
-		pds$f32be.size_of_bytes(_0.radius) +
-		pds$i32be.size_of_bytes(_0.blockCount) +
-		pds$vec3f64_option.size_of_bytes(_0.playerKnockback) +
-		pds$Particle.size_of_bytes(_0.explosionParticle) +
-		pds$ItemSoundHolder.size_of_bytes(_0.sound) +
+export function size_of_bytes(value: Ty): number {
+	return 32 + pds$vec3f64_option.size_of_bytes(value.playerKnockback) +
+		pds$Particle.size_of_bytes(value.explosionParticle) +
+		pds$ItemSoundHolder.size_of_bytes(value.sound) +
 		pds$play$toClient$ExplosionParticleEntry_array_inline_varint.size_of_bytes(
-			_0.blockParticles,
+			value.blockParticles,
 		);
 }
 

@@ -11,64 +11,63 @@ pub struct EntityMetadataPaintingVariant<'i> {
 	pub author: ::bungeeoxide_minecraft_root::view::AnonymousNbtOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::EntityMetadataPaintingVariant) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::EntityMetadataPaintingVariant) -> Ty<'i> {
 	Ty {
-		width: ::core::clone::Clone::clone(&_0.width),
-		height: ::core::clone::Clone::clone(&_0.height),
-		asset_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.asset_id),
-		title: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&_0.title),
-		author: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&_0.author),
+		width: ::core::clone::Clone::clone(&value.width),
+		height: ::core::clone::Clone::clone(&value.height),
+		asset_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.asset_id),
+		title: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&value.title),
+		author: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&value.author),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::EntityMetadataPaintingVariant) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::EntityMetadataPaintingVariant) -> Ty<'i> {
 	Ty {
-		width: ::core::clone::Clone::clone(&mut _0.width),
-		height: ::core::clone::Clone::clone(&mut _0.height),
-		asset_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.asset_id),
-		title: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut _0.title),
-		author: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut _0.author),
+		width: ::core::clone::Clone::clone(&mut value.width),
+		height: ::core::clone::Clone::clone(&mut value.height),
+		asset_id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.asset_id),
+		title: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut value.title),
+		author: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut value.author),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.width, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.height, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.asset_id, output)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(&_0.title, output)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(&_0.author, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.width, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.height, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.asset_id, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(&value.title, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(&value.author, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(5)?;
-	let f_width = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_height = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_assetId = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_title =
-		::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(input)?;
-	let f_author =
+	let width = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let height = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let asset_id = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let title = ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(input)?;
+	let author =
 		::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		width: f_width,
-		height: f_height,
-		asset_id: f_assetId,
-		title: f_title,
-		author: f_author,
+		width,
+		height,
+		asset_id,
+		title,
+		author,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	5 + _0.asset_id.len() + _0.title.iter().map(|v| 1).sum::<usize>() + _0.author.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	5 + value.asset_id.len() + value.title.iter().map(|v| 1).sum::<usize>() + value.author.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.width)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.height)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.asset_id)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&_0.title)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&_0.author)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.width)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.height)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.asset_id)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&value.title)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&value.author)
 }
 
 pub use self::{

@@ -10,20 +10,20 @@ export type Ty = {
 	skinPatch: pds$PlayerSkinPatch.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$ResolvableProfile_ANON.serialize_bytes(_0.ANON, output);
-	pds$PlayerSkinPatch.serialize_bytes(_0.skinPatch, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$ResolvableProfile_ANON.serialize_bytes(value.ANON, output);
+	pds$PlayerSkinPatch.serialize_bytes(value.skinPatch, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_ANON = pds$ResolvableProfile_ANON.deserialize_bytes(input);
-	const f_skinPatch = pds$PlayerSkinPatch.deserialize_bytes(input);
-	return { ANON: f_ANON, skinPatch: f_skinPatch };
+	const ANON = pds$ResolvableProfile_ANON.deserialize_bytes(input);
+	const skinPatch = pds$PlayerSkinPatch.deserialize_bytes(input);
+	return { ANON, skinPatch };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$ResolvableProfile_ANON.size_of_bytes(_0.ANON) +
-		pds$PlayerSkinPatch.size_of_bytes(_0.skinPatch);
+export function size_of_bytes(value: Ty): number {
+	return pds$ResolvableProfile_ANON.size_of_bytes(value.ANON) +
+		pds$PlayerSkinPatch.size_of_bytes(value.skinPatch);
 }
 
 export {

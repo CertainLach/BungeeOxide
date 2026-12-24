@@ -8,36 +8,30 @@ pub struct EntityMetadataValue {
 	pub value: super::EntityMetadataItem,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	super::entity_metadata_value_anon::serialize_bytes(&_0.anon, output)?;
-	super::entity_metadata_item::debug_assert_tag(&_0.value, &_0.anon.r#type);
-	super::entity_metadata_item::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(1, || estimate_bytes(value));
+	super::entity_metadata_value_anon::serialize_bytes(&value.anon, output)?;
+	super::entity_metadata_item::debug_assert_tag(&value.value, &value.anon.r#type);
+	super::entity_metadata_item::serialize_bytes(&value.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	let f_ANON = super::entity_metadata_value_anon::deserialize_bytes(input)?;
-	let f_value = super::entity_metadata_item::deserialize_bytes(
+	let anon = super::entity_metadata_value_anon::deserialize_bytes(input)?;
+	let value = super::entity_metadata_item::deserialize_bytes(
 		input,
-		super::entity_metadata_item::Args {
-			compare_to: &f_ANON.r#type,
-		},
+		super::entity_metadata_item::Args { compare_to: &anon.r#type },
 	)?;
-	Ok(Ty {
-		anon: f_ANON,
-		value: f_value,
-	})
+	Ok(Ty { anon, value })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::entity_metadata_item::estimate_bytes(&_0.value)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::entity_metadata_item::estimate_bytes(&value.value)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::entity_metadata_value_anon::size_of_bytes(&_0.anon)
-		+ super::entity_metadata_item::size_of_bytes(&_0.value)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1 + super::entity_metadata_item::size_of_bytes(&value.value)
 }
 
 pub use self::{

@@ -8,30 +8,27 @@ pub struct PacketDebugEntityValue {
 	pub update: super::super::super::DebugSubscriptionUpdate,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	super::super::super::debug_subscription_update::serialize_bytes(&_0.update, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	super::super::super::debug_subscription_update::serialize_bytes(&value.update, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_update = super::super::super::debug_subscription_update::deserialize_bytes(input)?;
-	Ok(Ty {
-		entity_id: f_entityId,
-		update: f_update,
-	})
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let update = super::super::super::debug_subscription_update::deserialize_bytes(input)?;
+	Ok(Ty { entity_id, update })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::super::super::debug_subscription_update::estimate_bytes(&_0.update)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::super::super::debug_subscription_update::estimate_bytes(&value.update)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ super::super::super::debug_subscription_update::size_of_bytes(&_0.update)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ super::super::super::debug_subscription_update::size_of_bytes(&value.update)
 }
 
 pub use self::{

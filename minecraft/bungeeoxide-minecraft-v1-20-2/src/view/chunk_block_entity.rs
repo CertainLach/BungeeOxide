@@ -10,53 +10,51 @@ pub struct ChunkBlockEntity<'i> {
 	pub nbt_data: ::bungeeoxide_minecraft_root::view::AnonOptionalNbt<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::ChunkBlockEntity) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::ChunkBlockEntity) -> Ty<'i> {
 	Ty {
-		anon: ::core::clone::Clone::clone(&_0.anon),
-		y: ::core::clone::Clone::clone(&_0.y),
-		r#type: ::core::clone::Clone::clone(&_0.r#type),
-		nbt_data: ::bungeeoxide_minecraft_root::view::anon_optional_nbt::view(&_0.nbt_data),
+		anon: ::core::clone::Clone::clone(&value.anon),
+		y: ::core::clone::Clone::clone(&value.y),
+		r#type: ::core::clone::Clone::clone(&value.r#type),
+		nbt_data: ::bungeeoxide_minecraft_root::view::anon_optional_nbt::view(&value.nbt_data),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::ChunkBlockEntity) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::ChunkBlockEntity) -> Ty<'i> {
 	Ty {
-		anon: ::core::clone::Clone::clone(&mut _0.anon),
-		y: ::core::clone::Clone::clone(&mut _0.y),
-		r#type: ::core::clone::Clone::clone(&mut _0.r#type),
-		nbt_data: ::bungeeoxide_minecraft_root::view::anon_optional_nbt::into_view(&mut _0.nbt_data),
+		anon: ::core::clone::Clone::clone(&mut value.anon),
+		y: ::core::clone::Clone::clone(&mut value.y),
+		r#type: ::core::clone::Clone::clone(&mut value.r#type),
+		nbt_data: ::bungeeoxide_minecraft_root::view::anon_optional_nbt::into_view(&mut value.nbt_data),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(5);
-	super::super::chunk_block_entity_anon::serialize_bytes(&_0.anon, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_v1_18::block_entity_type::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::view::anon_optional_nbt::serialize_bytes(&_0.nbt_data, output)?;
+	super::super::chunk_block_entity_anon::serialize_bytes(&value.anon, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&value.y, output)?;
+	::bungeeoxide_minecraft_v1_18::block_entity_type::serialize_bytes(&value.r#type, output)?;
+	::bungeeoxide_minecraft_root::view::anon_optional_nbt::serialize_bytes(&value.nbt_data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(5)?;
-	let f_ANON = super::super::chunk_block_entity_anon::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_v1_18::block_entity_type::deserialize_bytes(input)?;
-	let f_nbtData =
-		::bungeeoxide_minecraft_root::view::anon_optional_nbt::deserialize_bytes(input)?;
+	let anon = super::super::chunk_block_entity_anon::deserialize_bytes(input)?;
+	let y = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let r#type = ::bungeeoxide_minecraft_v1_18::block_entity_type::deserialize_bytes(input)?;
+	let nbt_data = ::bungeeoxide_minecraft_root::view::anon_optional_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		anon: f_ANON,
-		y: f_y,
-		r#type: f_type,
-		nbt_data: f_nbtData,
+		anon,
+		y,
+		r#type,
+		nbt_data,
 	})
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::super::chunk_block_entity_anon::size_of_bytes(&_0.anon)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_v1_18::block_entity_type::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::view::anon_optional_nbt::size_of_bytes(&_0.nbt_data)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	3
+		+ ::bungeeoxide_minecraft_v1_18::block_entity_type::size_of_bytes(&value.r#type)
+		+ ::bungeeoxide_minecraft_root::view::anon_optional_nbt::size_of_bytes(&value.nbt_data)
 }
 
 pub use self::{

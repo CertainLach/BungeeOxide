@@ -13,36 +13,36 @@ export type Ty = {
 	modifiers: Array<pds$play$toClient$packet_entity_update_attributes_properties_Value_modifiers_Value.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$play$toClient$packet_entity_update_attributes_properties_Value_key.serialize_bytes(
-		_0.key,
+		value.key,
 		output,
 	);
-	pds$f64be.serialize_bytes(_0.value, output);
+	pds$f64be.serialize_bytes(value.value, output);
 	pds$play$toClient$packet_entity_update_attributes_properties_Value_modifiers_Value_array_inline_varint.serialize_bytes(
-		_0.modifiers,
+		value.modifiers,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_key = pds$play$toClient$packet_entity_update_attributes_properties_Value_key.deserialize_bytes(
+	const key = pds$play$toClient$packet_entity_update_attributes_properties_Value_key.deserialize_bytes(
 		input,
 	);
-	const f_value = pds$f64be.deserialize_bytes(input);
-	const f_modifiers = pds$play$toClient$packet_entity_update_attributes_properties_Value_modifiers_Value_array_inline_varint.deserialize_bytes(
+	const value = pds$f64be.deserialize_bytes(input);
+	const modifiers = pds$play$toClient$packet_entity_update_attributes_properties_Value_modifiers_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	return { key: f_key, value: f_value, modifiers: f_modifiers };
+	return { key, value, modifiers };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$packet_entity_update_attributes_properties_Value_key.size_of_bytes(
-		_0.key,
-	) +
-		pds$f64be.size_of_bytes(_0.value) +
+export function size_of_bytes(value: Ty): number {
+	return 8 +
+		pds$play$toClient$packet_entity_update_attributes_properties_Value_key.size_of_bytes(
+			value.key,
+		) +
 		pds$play$toClient$packet_entity_update_attributes_properties_Value_modifiers_Value_array_inline_varint.size_of_bytes(
-			_0.modifiers,
+			value.modifiers,
 		);
 }
 

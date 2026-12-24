@@ -9,30 +9,26 @@ pub struct Vec3i {
 	pub z: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(3);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.z, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.x, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.y, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.z, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_x = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		x: f_x,
-		y: f_y,
-		z: f_z,
-	})
+	let x = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let y = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let z = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(Ty { x, y, z })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.z)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.x)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.y)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.z)
 }
 
 pub use self::{

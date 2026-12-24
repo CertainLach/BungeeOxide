@@ -12,46 +12,49 @@ pub struct PacketUpdateSign {
 	pub text4: String,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(13, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_front_text, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.text1, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.text2, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.text3, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.text4, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(13, || estimate_bytes(value));
+	output.try_fixed::<9, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		::bungeeoxide_minecraft_v1_14::position::serialize_fixed_bytes(&value.location, fixed)?;
+		fixed.bool(value.is_front_text);
+		Ok(())
+	})?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.text1, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.text2, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.text3, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.text4, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(13)?;
-	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_isFrontText = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_text1 = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_text2 = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_text3 = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_text4 = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<9>()?;
+	let location = ::bungeeoxide_minecraft_v1_14::position::deserialize_fixed_bytes(&mut fixed)?;
+	let is_front_text = fixed.bool();
+	let text1 = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let text2 = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let text3 = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let text4 = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		location: f_location,
-		is_front_text: f_isFrontText,
-		text1: f_text1,
-		text2: f_text2,
-		text3: f_text3,
-		text4: f_text4,
+		location,
+		is_front_text,
+		text1,
+		text2,
+		text3,
+		text4,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	13 + _0.text1.len() + _0.text2.len() + _0.text3.len() + _0.text4.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	13 + value.text1.len() + value.text2.len() + value.text3.len() + value.text4.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_front_text)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.text1)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.text2)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.text3)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.text4)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	9
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.text1)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.text2)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.text3)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.text4)
 }
 
 pub use self::{

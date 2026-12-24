@@ -14,50 +14,50 @@ pub struct PacketInitializeWorldBorder {
 	pub warning_time: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(36);
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.old_diameter, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.new_diameter, output)?;
-	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&_0.speed, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.portal_teleport_boundary, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.warning_blocks, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.warning_time, output)?;
+	output.fixed::<32>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.z);
+		fixed.be(value.old_diameter);
+		fixed.be(value.new_diameter);
+	});
+	::bungeeoxide_minecraft_root::varlong::serialize_bytes(&value.speed, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.portal_teleport_boundary, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.warning_blocks, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.warning_time, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(36)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_oldDiameter = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_newDiameter = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_speed = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
-	let f_portalTeleportBoundary = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_warningBlocks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_warningTime = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<32>()?;
+	let x = fixed.be::<f64>();
+	let z = fixed.be::<f64>();
+	let old_diameter = fixed.be::<f64>();
+	let new_diameter = fixed.be::<f64>();
+	let speed = ::bungeeoxide_minecraft_root::varlong::deserialize_bytes(input)?;
+	let portal_teleport_boundary = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let warning_blocks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let warning_time = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		x: f_x,
-		z: f_z,
-		old_diameter: f_oldDiameter,
-		new_diameter: f_newDiameter,
-		speed: f_speed,
-		portal_teleport_boundary: f_portalTeleportBoundary,
-		warning_blocks: f_warningBlocks,
-		warning_time: f_warningTime,
+		x,
+		z,
+		old_diameter,
+		new_diameter,
+		speed,
+		portal_teleport_boundary,
+		warning_blocks,
+		warning_time,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.old_diameter)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.new_diameter)
-		+ ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&_0.speed)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.portal_teleport_boundary)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.warning_blocks)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.warning_time)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	32
+		+ ::bungeeoxide_minecraft_root::varlong::size_of_bytes(&value.speed)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.portal_teleport_boundary)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.warning_blocks)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.warning_time)
 }
 
 pub use self::{

@@ -7,7 +7,7 @@ import * as pds$pstring_varint from "../../pstring_varint.ts";
 import * as pds$varint from "../../varint.ts";
 import * as pds$varint_option from "../../varint_option.ts";
 import * as pds$play$toClient$packet_scoreboard_score_styling from "./packet_scoreboard_score_styling.ts";
-import { equal, errors, type Input, type Output } from "../../../pds.ts";
+import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
 	itemName: string;
@@ -17,52 +17,45 @@ export type Ty = {
 	styling: pds$play$toClient$packet_scoreboard_score_styling.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.itemName, output);
-	pds$pstring_varint.serialize_bytes(_0.scoreName, output);
-	pds$varint.serialize_bytes(_0.value, output);
-	pds$anonymousNbt_option.serialize_bytes(_0.display_name, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.itemName, output);
+	pds$pstring_varint.serialize_bytes(value.scoreName, output);
+	pds$varint.serialize_bytes(value.value, output);
+	pds$anonymousNbt_option.serialize_bytes(value.display_name, output);
 	pds$varint_option.serialize_bytes(
-		pds$play$toClient$packet_scoreboard_score_styling.virtual_tag(_0.styling),
+		pds$play$toClient$packet_scoreboard_score_styling.virtual_tag(value.styling),
 		output,
 	);
 	pds$play$toClient$packet_scoreboard_score_styling.serialize_bytes(
-		_0.styling,
+		value.styling,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_itemName = pds$pstring_varint.deserialize_bytes(input);
-	const f_scoreName = pds$pstring_varint.deserialize_bytes(input);
-	const f_value = pds$varint.deserialize_bytes(input);
-	const f_display_name = pds$anonymousNbt_option.deserialize_bytes(input);
-	const f_number_format = pds$varint_option.deserialize_bytes(input);
-	const f_styling = pds$play$toClient$packet_scoreboard_score_styling.deserialize_bytes(
+	const itemName = pds$pstring_varint.deserialize_bytes(input);
+	const scoreName = pds$pstring_varint.deserialize_bytes(input);
+	const value = pds$varint.deserialize_bytes(input);
+	const display_name = pds$anonymousNbt_option.deserialize_bytes(input);
+	const number_format = pds$varint_option.deserialize_bytes(input);
+	const styling = pds$play$toClient$packet_scoreboard_score_styling.deserialize_bytes(
 		input,
-		f_number_format,
+		number_format,
 	);
-	if (!equal(f_number_format, pds$play$toClient$packet_scoreboard_score_styling.virtual_tag(f_styling))) {
-		throw new errors.VirtualFieldMismatch.Error();
-	}
-	return {
-		itemName: f_itemName,
-		scoreName: f_scoreName,
-		value: f_value,
-		display_name: f_display_name,
-		styling: f_styling,
-	};
+	return { itemName, scoreName, value, display_name, styling };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.itemName) +
-		pds$pstring_varint.size_of_bytes(_0.scoreName) +
-		pds$varint.size_of_bytes(_0.value) +
-		pds$anonymousNbt_option.size_of_bytes(_0.display_name) +
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.itemName) +
+		pds$pstring_varint.size_of_bytes(value.scoreName) +
+		pds$varint.size_of_bytes(value.value) +
+		pds$anonymousNbt_option.size_of_bytes(value.display_name) +
 		pds$varint_option.size_of_bytes(
-			pds$play$toClient$packet_scoreboard_score_styling.virtual_tag(_0.styling),
+			pds$play$toClient$packet_scoreboard_score_styling.virtual_tag(value.styling),
 		) +
-		pds$play$toClient$packet_scoreboard_score_styling.size_of_bytes(_0.styling);
+		pds$play$toClient$packet_scoreboard_score_styling.size_of_bytes(
+			value.styling,
+		);
 }
 
 export {

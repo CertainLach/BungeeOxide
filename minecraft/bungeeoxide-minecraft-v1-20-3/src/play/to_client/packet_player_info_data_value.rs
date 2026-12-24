@@ -22,80 +22,78 @@ pub struct PacketPlayerInfoDataValue {
 	pub display_name: super::PacketPlayerInfoDataValueDisplayName,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(16, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.uuid, output)?;
-	super::packet_player_info_data_value_player::serialize_bytes(&_0.player, output)?;
-	super::packet_player_info_data_value_chat_session::serialize_bytes(&_0.chat_session, output)?;
-	super::packet_player_info_data_value_gamemode::serialize_bytes(&_0.gamemode, output)?;
-	super::packet_player_info_data_value_listed::serialize_bytes(&_0.listed, output)?;
-	super::packet_player_info_data_value_latency::serialize_bytes(&_0.latency, output)?;
-	super::packet_player_info_data_value_display_name::serialize_bytes(&_0.display_name, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(16, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.uuid, output)?;
+	super::packet_player_info_data_value_player::serialize_bytes(&value.player, output)?;
+	super::packet_player_info_data_value_chat_session::serialize_bytes(&value.chat_session, output)?;
+	super::packet_player_info_data_value_gamemode::serialize_bytes(&value.gamemode, output)?;
+	super::packet_player_info_data_value_listed::serialize_bytes(&value.listed, output)?;
+	super::packet_player_info_data_value_latency::serialize_bytes(&value.latency, output)?;
+	super::packet_player_info_data_value_display_name::serialize_bytes(&value.display_name, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(16)?;
-	let f_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_player = super::packet_player_info_data_value_player::deserialize_bytes(
+	let uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let player = super::packet_player_info_data_value_player::deserialize_bytes(
 		input,
-		super::packet_player_info_data_value_player::Args {
-			action_add_player: args.action_add_player,
-		},
+		super::packet_player_info_data_value_player::Args { action_add_player: args.action_add_player },
 	)?;
-	let f_chatSession = super::packet_player_info_data_value_chat_session::deserialize_bytes(
+	let chat_session = super::packet_player_info_data_value_chat_session::deserialize_bytes(
 		input,
 		super::packet_player_info_data_value_chat_session::Args {
 			action_initialize_chat: args.action_initialize_chat,
 		},
 	)?;
-	let f_gamemode = super::packet_player_info_data_value_gamemode::deserialize_bytes(
+	let gamemode = super::packet_player_info_data_value_gamemode::deserialize_bytes(
 		input,
 		super::packet_player_info_data_value_gamemode::Args {
 			action_update_game_mode: args.action_update_game_mode,
 		},
 	)?;
-	let f_listed = super::packet_player_info_data_value_listed::deserialize_bytes(
+	let listed = super::packet_player_info_data_value_listed::deserialize_bytes(
 		input,
 		super::packet_player_info_data_value_listed::Args {
 			action_update_listed: args.action_update_listed,
 		},
 	)?;
-	let f_latency = super::packet_player_info_data_value_latency::deserialize_bytes(
+	let latency = super::packet_player_info_data_value_latency::deserialize_bytes(
 		input,
 		super::packet_player_info_data_value_latency::Args {
 			action_update_latency: args.action_update_latency,
 		},
 	)?;
-	let f_displayName = super::packet_player_info_data_value_display_name::deserialize_bytes(
+	let display_name = super::packet_player_info_data_value_display_name::deserialize_bytes(
 		input,
 		super::packet_player_info_data_value_display_name::Args {
 			action_update_display_name: args.action_update_display_name,
 		},
 	)?;
 	Ok(Ty {
-		uuid: f_uuid,
-		player: f_player,
-		chat_session: f_chatSession,
-		gamemode: f_gamemode,
-		listed: f_listed,
-		latency: f_latency,
-		display_name: f_displayName,
+		uuid,
+		player,
+		chat_session,
+		gamemode,
+		listed,
+		latency,
+		display_name,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	16 + super::packet_player_info_data_value_player::estimate_bytes(&_0.player) + super::packet_player_info_data_value_chat_session::estimate_bytes(&_0.chat_session) + super::packet_player_info_data_value_gamemode::estimate_bytes(&_0.gamemode) + super::packet_player_info_data_value_listed::estimate_bytes(&_0.listed) + super::packet_player_info_data_value_latency::estimate_bytes(&_0.latency) + super::packet_player_info_data_value_display_name::estimate_bytes(&_0.display_name)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	16 + super::packet_player_info_data_value_player::estimate_bytes(&value.player) + super::packet_player_info_data_value_chat_session::estimate_bytes(&value.chat_session) + super::packet_player_info_data_value_gamemode::estimate_bytes(&value.gamemode) + super::packet_player_info_data_value_listed::estimate_bytes(&value.listed) + super::packet_player_info_data_value_latency::estimate_bytes(&value.latency) + super::packet_player_info_data_value_display_name::estimate_bytes(&value.display_name)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.uuid)
-		+ super::packet_player_info_data_value_player::size_of_bytes(&_0.player)
-		+ super::packet_player_info_data_value_chat_session::size_of_bytes(&_0.chat_session)
-		+ super::packet_player_info_data_value_gamemode::size_of_bytes(&_0.gamemode)
-		+ super::packet_player_info_data_value_listed::size_of_bytes(&_0.listed)
-		+ super::packet_player_info_data_value_latency::size_of_bytes(&_0.latency)
-		+ super::packet_player_info_data_value_display_name::size_of_bytes(&_0.display_name)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.uuid)
+		+ super::packet_player_info_data_value_player::size_of_bytes(&value.player)
+		+ super::packet_player_info_data_value_chat_session::size_of_bytes(&value.chat_session)
+		+ super::packet_player_info_data_value_gamemode::size_of_bytes(&value.gamemode)
+		+ super::packet_player_info_data_value_listed::size_of_bytes(&value.listed)
+		+ super::packet_player_info_data_value_latency::size_of_bytes(&value.latency)
+		+ super::packet_player_info_data_value_display_name::size_of_bytes(&value.display_name)
 }
 
 pub use self::{

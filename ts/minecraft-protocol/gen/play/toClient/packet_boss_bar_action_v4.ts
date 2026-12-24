@@ -9,20 +9,20 @@ export type Ty = {
 	dividers: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.color, output);
-	pds$varint.serialize_bytes(_0.dividers, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.color, output);
+	pds$varint.serialize_bytes(value.dividers, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_color = pds$varint.deserialize_bytes(input);
-	const f_dividers = pds$varint.deserialize_bytes(input);
-	return { color: f_color, dividers: f_dividers };
+	const color = pds$varint.deserialize_bytes(input);
+	const dividers = pds$varint.deserialize_bytes(input);
+	return { color, dividers };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.color) +
-		pds$varint.size_of_bytes(_0.dividers);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.color) +
+		pds$varint.size_of_bytes(value.dividers);
 }
 
 export {

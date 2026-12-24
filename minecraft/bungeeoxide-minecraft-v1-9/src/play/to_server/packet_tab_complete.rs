@@ -9,34 +9,34 @@ pub struct PacketTabComplete {
 	pub looked_at_block: Option<::bungeeoxide_minecraft_v1_8::Position>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.text, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.assume_command, output)?;
-	::bungeeoxide_minecraft_v1_8::position_option::serialize_bytes(&_0.looked_at_block, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.text, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.assume_command, output)?;
+	::bungeeoxide_minecraft_v1_8::position_option::serialize_bytes(&value.looked_at_block, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_text = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_assumeCommand = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_lookedAtBlock = ::bungeeoxide_minecraft_v1_8::position_option::deserialize_bytes(input)?;
+	let text = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let assume_command = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let looked_at_block = ::bungeeoxide_minecraft_v1_8::position_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		text: f_text,
-		assume_command: f_assumeCommand,
-		looked_at_block: f_lookedAtBlock,
+		text,
+		assume_command,
+		looked_at_block,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.text.len() + _0.looked_at_block.iter().map(|v| 8).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.text.len() + value.looked_at_block.iter().map(|v| 8).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.text)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.assume_command)
-		+ ::bungeeoxide_minecraft_v1_8::position_option::size_of_bytes(&_0.looked_at_block)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.text)
+		+ ::bungeeoxide_minecraft_v1_8::position_option::size_of_bytes(&value.looked_at_block)
 }
 
 pub use self::{

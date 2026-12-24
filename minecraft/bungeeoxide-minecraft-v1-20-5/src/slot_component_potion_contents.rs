@@ -9,34 +9,34 @@ pub struct SlotComponentPotionContents {
 	pub custom_effects: Vec<super::ItemPotionEffect>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	super::potion_id_option::serialize_bytes(&_0.potion_id, output)?;
-	::bungeeoxide_minecraft_root::i32be_option::serialize_bytes(&_0.custom_color, output)?;
-	super::item_potion_effect_array_inline_varint::serialize_bytes(&_0.custom_effects, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	super::potion_id_option::serialize_bytes(&value.potion_id, output)?;
+	::bungeeoxide_minecraft_root::i32be_option::serialize_bytes(&value.custom_color, output)?;
+	super::item_potion_effect_array_inline_varint::serialize_bytes(&value.custom_effects, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_potionId = super::potion_id_option::deserialize_bytes(input)?;
-	let f_customColor = ::bungeeoxide_minecraft_root::i32be_option::deserialize_bytes(input)?;
-	let f_customEffects = super::item_potion_effect_array_inline_varint::deserialize_bytes(input)?;
+	let potion_id = super::potion_id_option::deserialize_bytes(input)?;
+	let custom_color = ::bungeeoxide_minecraft_root::i32be_option::deserialize_bytes(input)?;
+	let custom_effects = super::item_potion_effect_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		potion_id: f_potionId,
-		custom_color: f_customColor,
-		custom_effects: f_customEffects,
+		potion_id,
+		custom_color,
+		custom_effects,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.potion_id.iter().map(|v| 1).sum::<usize>() + _0.custom_color.iter().map(|v| 4).sum::<usize>() + _0.custom_effects.len() * 7
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.potion_id.iter().map(|v| 1).sum::<usize>() + value.custom_color.iter().map(|v| 4).sum::<usize>() + value.custom_effects.len() * 7
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::potion_id_option::size_of_bytes(&_0.potion_id)
-		+ ::bungeeoxide_minecraft_root::i32be_option::size_of_bytes(&_0.custom_color)
-		+ super::item_potion_effect_array_inline_varint::size_of_bytes(&_0.custom_effects)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::potion_id_option::size_of_bytes(&value.potion_id)
+		+ ::bungeeoxide_minecraft_root::i32be_option::size_of_bytes(&value.custom_color)
+		+ super::item_potion_effect_array_inline_varint::size_of_bytes(&value.custom_effects)
 }
 
 pub use self::{

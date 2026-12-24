@@ -10,40 +10,46 @@ pub struct HashedSlot {
 	pub remove_components: Vec<super::SlotComponentType>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&_0.item_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.item_count, output)?;
-	super::hashed_slot_components_value_array_inline_varint::serialize_bytes(&_0.components, output)?;
-	super::slot_component_type_array_inline_varint::serialize_bytes(&_0.remove_components, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_13::item_id::serialize_bytes(&value.item_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.item_count, output)?;
+	super::hashed_slot_components_value_array_inline_varint::serialize_bytes(
+		&value.components,
+		output,
+	)?;
+	super::slot_component_type_array_inline_varint::serialize_bytes(
+		&value.remove_components,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_itemId = ::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?;
-	let f_itemCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_components =
+	let item_id = ::bungeeoxide_minecraft_v1_13::item_id::deserialize_bytes(input)?;
+	let item_count = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let components =
 		super::hashed_slot_components_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_removeComponents =
+	let remove_components =
 		super::slot_component_type_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		item_id: f_itemId,
-		item_count: f_itemCount,
-		components: f_components,
-		remove_components: f_removeComponents,
+		item_id,
+		item_count,
+		components,
+		remove_components,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	4 + _0.components.len() * 5 + _0.remove_components.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	4 + value.components.len() * 5 + value.remove_components.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(&_0.item_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.item_count)
-		+ super::hashed_slot_components_value_array_inline_varint::size_of_bytes(&_0.components)
-		+ super::slot_component_type_array_inline_varint::size_of_bytes(&_0.remove_components)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_v1_13::item_id::size_of_bytes(&value.item_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.item_count)
+		+ super::hashed_slot_components_value_array_inline_varint::size_of_bytes(&value.components)
+		+ super::slot_component_type_array_inline_varint::size_of_bytes(&value.remove_components)
 }
 
 pub use self::{

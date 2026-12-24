@@ -12,27 +12,21 @@ export type Ty = {
 	canAlwaysEat: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.nutrition, output);
-	pds$f32be.serialize_bytes(_0.saturationModifier, output);
-	pds$bool.serialize_bytes(_0.canAlwaysEat, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.nutrition, output);
+	pds$f32be.serialize_bytes(value.saturationModifier, output);
+	pds$bool.serialize_bytes(value.canAlwaysEat, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_nutrition = pds$varint.deserialize_bytes(input);
-	const f_saturationModifier = pds$f32be.deserialize_bytes(input);
-	const f_canAlwaysEat = pds$bool.deserialize_bytes(input);
-	return {
-		nutrition: f_nutrition,
-		saturationModifier: f_saturationModifier,
-		canAlwaysEat: f_canAlwaysEat,
-	};
+	const nutrition = pds$varint.deserialize_bytes(input);
+	const saturationModifier = pds$f32be.deserialize_bytes(input);
+	const canAlwaysEat = pds$bool.deserialize_bytes(input);
+	return { nutrition, saturationModifier, canAlwaysEat };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.nutrition) +
-		pds$f32be.size_of_bytes(_0.saturationModifier) +
-		pds$bool.size_of_bytes(_0.canAlwaysEat);
+export function size_of_bytes(value: Ty): number {
+	return 5 + pds$varint.size_of_bytes(value.nutrition);
 }
 
 export {

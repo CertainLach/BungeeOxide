@@ -8,25 +8,25 @@ pub struct PacketRegistryData<'i> {
 	pub entries: super::PacketRegistryDataEntriesValueArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::configuration::to_client::PacketRegistryData) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::configuration::to_client::PacketRegistryData) -> Ty<'i> {
 	Ty {
-		id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.id),
-		entries: super::packet_registry_data_entries_value_array_inline_varint::view(&_0.entries),
+		id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.id),
+		entries: super::packet_registry_data_entries_value_array_inline_varint::view(&value.entries),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::configuration::to_client::PacketRegistryData) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::configuration::to_client::PacketRegistryData) -> Ty<'i> {
 	Ty {
-		id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.id),
-		entries: super::packet_registry_data_entries_value_array_inline_varint::into_view(&mut _0.entries),
+		id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.id),
+		entries: super::packet_registry_data_entries_value_array_inline_varint::into_view(&mut value.entries),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.id, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.id, output)?;
 	super::packet_registry_data_entries_value_array_inline_varint::serialize_bytes(
-		&_0.entries,
+		&value.entries,
 		output,
 	)?;
 	Ok(())
@@ -34,22 +34,19 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_id = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_entries =
+	let id = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let entries =
 		super::packet_registry_data_entries_value_array_inline_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		id: f_id,
-		entries: f_entries,
-	})
+	Ok(Ty { id, entries })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.id.len() + _0.entries.len() * 2
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.id.len() + value.entries.len() * 2
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.id)
-		+ super::packet_registry_data_entries_value_array_inline_varint::size_of_bytes(&_0.entries)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.id)
+		+ super::packet_registry_data_entries_value_array_inline_varint::size_of_bytes(&value.entries)
 }
 
 pub use self::{

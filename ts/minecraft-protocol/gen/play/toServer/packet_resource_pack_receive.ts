@@ -10,19 +10,20 @@ export type Ty = {
 	result: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$UUID.serialize_bytes(_0.uuid, output);
-	pds$varint.serialize_bytes(_0.result, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$UUID.serialize_bytes(value.uuid, output);
+	pds$varint.serialize_bytes(value.result, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_uuid = pds$UUID.deserialize_bytes(input);
-	const f_result = pds$varint.deserialize_bytes(input);
-	return { uuid: f_uuid, result: f_result };
+	const uuid = pds$UUID.deserialize_bytes(input);
+	const result = pds$varint.deserialize_bytes(input);
+	return { uuid, result };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$UUID.size_of_bytes(_0.uuid) + pds$varint.size_of_bytes(_0.result);
+export function size_of_bytes(value: Ty): number {
+	return pds$UUID.size_of_bytes(value.uuid) +
+		pds$varint.size_of_bytes(value.result);
 }
 
 export {

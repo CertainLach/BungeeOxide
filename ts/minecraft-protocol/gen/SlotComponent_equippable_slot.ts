@@ -15,8 +15,8 @@ export type Ty =
 	| { kind: "saddle" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "main_hand":
 			return 0;
 		case "off_hand":
@@ -34,83 +34,86 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "saddle":
 			return 7;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "main_hand":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "off_hand":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "feet":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "legs":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "chest":
-			return;
+			pds$varint.serialize_bytes(4, output);
+			break;
 		case "head":
-			return;
+			pds$varint.serialize_bytes(5, output);
+			break;
 		case "body":
-			return;
+			pds$varint.serialize_bytes(6, output);
+			break;
 		case "saddle":
-			return;
+			pds$varint.serialize_bytes(7, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "main_hand" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "main_hand" };
+		case 1:
+			return { kind: "off_hand" };
+		case 2:
+			return { kind: "feet" };
+		case 3:
+			return { kind: "legs" };
+		case 4:
+			return { kind: "chest" };
+		case 5:
+			return { kind: "head" };
+		case 6:
+			return { kind: "body" };
+		case 7:
+			return { kind: "saddle" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "off_hand" };
-	}
-	if (__tag === 2) {
-		return { kind: "feet" };
-	}
-	if (__tag === 3) {
-		return { kind: "legs" };
-	}
-	if (__tag === 4) {
-		return { kind: "chest" };
-	}
-	if (__tag === 5) {
-		return { kind: "head" };
-	}
-	if (__tag === 6) {
-		return { kind: "body" };
-	}
-	if (__tag === 7) {
-		return { kind: "saddle" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "main_hand":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "off_hand":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "feet":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "legs":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "chest":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "head":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "body":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "saddle":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

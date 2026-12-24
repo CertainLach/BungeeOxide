@@ -135,8 +135,8 @@ pub enum Particle {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::AngryVillager => "angry_villager",
 		Ty::Block(_) => "block",
 		Ty::GeyserPlume(_) => "geyser_plume",
@@ -269,8 +269,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::AngryVillager => 0_i32,
 		Ty::Block(_) => 1_i32,
 		Ty::GeyserPlume(_) => 10_i32,
@@ -403,463 +403,682 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::AngryVillager => Ok(()),
-		Ty::Block(__v) => ::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output),
-		Ty::GeyserPlume(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::LandingObsidianTear => Ok(()),
-		Ty::ReversePortal => Ok(()),
-		Ty::WhiteAsh => Ok(()),
-		Ty::SmallFlame => Ok(()),
-		Ty::Snowflake => Ok(()),
-		Ty::DrippingDripstoneLava => Ok(()),
-		Ty::FallingDripstoneLava => Ok(()),
-		Ty::DrippingDripstoneWater => Ok(()),
-		Ty::FallingDripstoneWater => Ok(()),
-		Ty::GlowSquidInk => Ok(()),
-		Ty::Cloud => Ok(()),
-		Ty::Glow => Ok(()),
-		Ty::WaxOn => Ok(()),
-		Ty::WaxOff => Ok(()),
-		Ty::ElectricSpark => Ok(()),
-		Ty::Scrape => Ok(()),
-		Ty::Shriek(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::EggCrack => Ok(()),
-		Ty::DustPlume => Ok(()),
-		Ty::TrialSpawnerDetection => Ok(()),
-		Ty::TrialSpawnerDetectionOminous => Ok(()),
-		Ty::CopperFireFlame => Ok(()),
-		Ty::VaultConnection => Ok(()),
-		Ty::DustPillar(__v) => {
-			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::AngryVillager => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::Block(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(v, output)?;
 		}
-		Ty::OminousSpawning => Ok(()),
-		Ty::RaidOmen => Ok(()),
-		Ty::TrialOmen => Ok(()),
-		Ty::BlockCrumble(__v) => {
-			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+		Ty::GeyserPlume(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&10, output)?;
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
 		}
-		Ty::Firefly => Ok(()),
-		Ty::SulfurCubeGoo => Ok(()),
-		Ty::Crit => Ok(()),
-		Ty::DamageIndicator => Ok(()),
-		Ty::DragonBreath(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
-		Ty::DrippingLava => Ok(()),
-		Ty::FallingLava => Ok(()),
-		Ty::LandingLava => Ok(()),
-		Ty::DrippingWater => Ok(()),
-		Ty::BlockMarker(__v) => {
-			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+		Ty::LandingObsidianTear => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&100, output)?,
+		Ty::ReversePortal => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&101, output)?,
+		Ty::WhiteAsh => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&102, output)?,
+		Ty::SmallFlame => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&103, output)?,
+		Ty::Snowflake => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&104, output)?,
+		Ty::DrippingDripstoneLava => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&105, output)?,
+		Ty::FallingDripstoneLava => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&106, output)?,
+		Ty::DrippingDripstoneWater => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&107, output)?,
+		Ty::FallingDripstoneWater => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&108, output)?,
+		Ty::GlowSquidInk => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&109, output)?,
+		Ty::Cloud => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&11, output)?,
+		Ty::Glow => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&110, output)?,
+		Ty::WaxOn => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&111, output)?,
+		Ty::WaxOff => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&112, output)?,
+		Ty::ElectricSpark => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&113, output)?,
+		Ty::Scrape => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&114, output)?,
+		Ty::Shriek(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&115, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::FallingWater => Ok(()),
-		Ty::Dust(__v) => super::particle_dust::serialize_bytes(__v, output),
-		Ty::DustColorTransition(__v) => {
-			super::particle_dust_color_transition::serialize_bytes(__v, output)
+		Ty::EggCrack => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&116, output)?,
+		Ty::DustPlume => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&117, output)?,
+		Ty::TrialSpawnerDetection => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&118, output)?,
+		Ty::TrialSpawnerDetectionOminous => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&119, output)?,
+		Ty::CopperFireFlame => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&12, output)?,
+		Ty::VaultConnection => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&120, output)?,
+		Ty::DustPillar(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&121, output)?;
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(v, output)?;
 		}
-		Ty::Effect(__v) => super::particle_effect::serialize_bytes(__v, output),
-		Ty::ElderGuardian => Ok(()),
-		Ty::EnchantedHit => Ok(()),
-		Ty::Enchant => Ok(()),
-		Ty::EndRod => Ok(()),
-		Ty::EntityEffect(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::ExplosionEmitter => Ok(()),
-		Ty::Bubble => Ok(()),
-		Ty::Explosion => Ok(()),
-		Ty::Freezing => Ok(()),
-		Ty::Gust => Ok(()),
-		Ty::SmallGust => Ok(()),
-		Ty::GustEmitterLarge => Ok(()),
-		Ty::GustEmitterSmall => Ok(()),
-		Ty::SonicBoom => Ok(()),
-		Ty::FallingDust(__v) => {
-			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(__v, output)
+		Ty::OminousSpawning => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&122, output)?,
+		Ty::RaidOmen => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&123, output)?,
+		Ty::TrialOmen => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&124, output)?,
+		Ty::BlockCrumble(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&125, output)?;
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(v, output)?;
 		}
-		Ty::Firework => Ok(()),
-		Ty::Fishing => Ok(()),
-		Ty::SulfurBubbles => Ok(()),
-		Ty::Flame => Ok(()),
-		Ty::Infested => Ok(()),
-		Ty::CherryLeaves => Ok(()),
-		Ty::PaleOakLeaves => Ok(()),
-		Ty::RedPoplarLeaves => Ok(()),
-		Ty::OrangePoplarLeaves => Ok(()),
-		Ty::YellowPoplarLeaves => Ok(()),
-		Ty::TintedLeaves(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::SculkSoul => Ok(()),
-		Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
-		Ty::NoxiousGas => Ok(()),
-		Ty::SculkChargePop => Ok(()),
-		Ty::SoulFireFlame => Ok(()),
-		Ty::Soul => Ok(()),
-		Ty::Flash(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::HappyVillager => Ok(()),
-		Ty::Composter => Ok(()),
-		Ty::Heart => Ok(()),
-		Ty::InstantEffect(__v) => super::particle_instant_effect::serialize_bytes(__v, output),
-		Ty::Item(__v) => super::item_stack_template::serialize_bytes(__v, output),
-		Ty::Vibration(__v) => super::particle_vibration::serialize_bytes(__v, output),
-		Ty::NoxiousGasCloud => Ok(()),
-		Ty::Trail(__v) => super::particle_trail::serialize_bytes(__v, output),
-		Ty::PauseMobGrowth => Ok(()),
-		Ty::ResetMobGrowth => Ok(()),
-		Ty::ItemSlime => Ok(()),
-		Ty::ItemCobweb => Ok(()),
-		Ty::LargeSmoke => Ok(()),
-		Ty::Lava => Ok(()),
-		Ty::Mycelium => Ok(()),
-		Ty::Note => Ok(()),
-		Ty::Poof => Ok(()),
-		Ty::Geyser(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::Portal => Ok(()),
-		Ty::Rain => Ok(()),
-		Ty::Smoke => Ok(()),
-		Ty::WhiteSmoke => Ok(()),
-		Ty::Sneeze => Ok(()),
-		Ty::Spit => Ok(()),
-		Ty::SquidInk => Ok(()),
-		Ty::SweepAttack => Ok(()),
-		Ty::TotemOfUndying => Ok(()),
-		Ty::Underwater => Ok(()),
-		Ty::GeyserBase(__v) => super::particle_geyser_base::serialize_bytes(__v, output),
-		Ty::Splash => Ok(()),
-		Ty::Witch => Ok(()),
-		Ty::BubblePop => Ok(()),
-		Ty::CurrentDown(__v) => ::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output),
-		Ty::BubbleColumnUp(__v) => {
-			::bungeeoxide_minecraft_root::f32be::serialize_bytes(__v, output)
+		Ty::Firefly => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&126, output)?,
+		Ty::SulfurCubeGoo => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&127, output)?,
+		Ty::Crit => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&13, output)?,
+		Ty::DamageIndicator => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&14, output)?,
+		Ty::DragonBreath(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&15, output)?;
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(v, output)?;
 		}
-		Ty::Nautilus => Ok(()),
-		Ty::Dolphin => Ok(()),
-		Ty::CampfireCosySmoke => Ok(()),
-		Ty::CampfireSignalSmoke => Ok(()),
-		Ty::DrippingHoney => Ok(()),
-		Ty::GeyserPoof(__v) => super::particle_geyser_poof::serialize_bytes(__v, output),
-		Ty::FallingHoney => Ok(()),
-		Ty::LandingHoney => Ok(()),
-		Ty::FallingNectar => Ok(()),
-		Ty::FallingSporeBlossom => Ok(()),
-		Ty::Ash => Ok(()),
-		Ty::CrimsonSpore => Ok(()),
-		Ty::WarpedSpore => Ok(()),
-		Ty::SporeBlossomAir => Ok(()),
-		Ty::DrippingObsidianTear => Ok(()),
-		Ty::FallingObsidianTear => Ok(()),
-		Ty::Default(_) => Ok(()),
+		Ty::DrippingLava => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&16, output)?,
+		Ty::FallingLava => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&17, output)?,
+		Ty::LandingLava => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&18, output)?,
+		Ty::DrippingWater => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&19, output)?,
+		Ty::BlockMarker(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(v, output)?;
+		}
+		Ty::FallingWater => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&20, output)?,
+		Ty::Dust(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&21, output)?;
+			super::particle_dust::serialize_bytes(v, output)?;
+		}
+		Ty::DustColorTransition(v) => {
+			output.reserve(13);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&22, output)?;
+			super::particle_dust_color_transition::serialize_bytes(v, output)?;
+		}
+		Ty::Effect(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&23, output)?;
+			super::particle_effect::serialize_bytes(v, output)?;
+		}
+		Ty::ElderGuardian => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&24, output)?,
+		Ty::EnchantedHit => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&25, output)?,
+		Ty::Enchant => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&26, output)?,
+		Ty::EndRod => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&27, output)?,
+		Ty::EntityEffect(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&28, output)?;
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
+		}
+		Ty::ExplosionEmitter => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&29, output)?,
+		Ty::Bubble => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?,
+		Ty::Explosion => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&30, output)?,
+		Ty::Freezing => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&31, output)?,
+		Ty::Gust => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&32, output)?,
+		Ty::SmallGust => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&33, output)?,
+		Ty::GustEmitterLarge => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&34, output)?,
+		Ty::GustEmitterSmall => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&35, output)?,
+		Ty::SonicBoom => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&36, output)?,
+		Ty::FallingDust(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&37, output)?;
+			::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(v, output)?;
+		}
+		Ty::Firework => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&38, output)?,
+		Ty::Fishing => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&39, output)?,
+		Ty::SulfurBubbles => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?,
+		Ty::Flame => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&40, output)?,
+		Ty::Infested => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&41, output)?,
+		Ty::CherryLeaves => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&42, output)?,
+		Ty::PaleOakLeaves => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&43, output)?,
+		Ty::RedPoplarLeaves => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&44, output)?,
+		Ty::OrangePoplarLeaves => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&45, output)?,
+		Ty::YellowPoplarLeaves => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&46, output)?,
+		Ty::TintedLeaves(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&47, output)?;
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
+		}
+		Ty::SculkSoul => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&48, output)?,
+		Ty::SculkCharge(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&49, output)?;
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(v, output)?;
+		}
+		Ty::NoxiousGas => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?,
+		Ty::SculkChargePop => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&50, output)?,
+		Ty::SoulFireFlame => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&51, output)?,
+		Ty::Soul => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&52, output)?,
+		Ty::Flash(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&53, output)?;
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
+		}
+		Ty::HappyVillager => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&54, output)?,
+		Ty::Composter => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&55, output)?,
+		Ty::Heart => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&56, output)?,
+		Ty::InstantEffect(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&57, output)?;
+			super::particle_instant_effect::serialize_bytes(v, output)?;
+		}
+		Ty::Item(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&58, output)?;
+			super::item_stack_template::serialize_bytes(v, output)?;
+		}
+		Ty::Vibration(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&59, output)?;
+			super::particle_vibration::serialize_bytes(v, output)?;
+		}
+		Ty::NoxiousGasCloud => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?,
+		Ty::Trail(v) => {
+			output.reserve(30);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&60, output)?;
+			super::particle_trail::serialize_bytes(v, output)?;
+		}
+		Ty::PauseMobGrowth => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&61, output)?,
+		Ty::ResetMobGrowth => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&62, output)?,
+		Ty::ItemSlime => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&63, output)?,
+		Ty::ItemCobweb => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&64, output)?,
+		Ty::LargeSmoke => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&65, output)?,
+		Ty::Lava => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&66, output)?,
+		Ty::Mycelium => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&67, output)?,
+		Ty::Note => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&68, output)?,
+		Ty::Poof => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&69, output)?,
+		Ty::Geyser(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?;
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
+		}
+		Ty::Portal => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&70, output)?,
+		Ty::Rain => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&71, output)?,
+		Ty::Smoke => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&72, output)?,
+		Ty::WhiteSmoke => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&73, output)?,
+		Ty::Sneeze => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&74, output)?,
+		Ty::Spit => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&75, output)?,
+		Ty::SquidInk => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&76, output)?,
+		Ty::SweepAttack => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&77, output)?,
+		Ty::TotemOfUndying => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&78, output)?,
+		Ty::Underwater => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&79, output)?,
+		Ty::GeyserBase(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?;
+			super::particle_geyser_base::serialize_bytes(v, output)?;
+		}
+		Ty::Splash => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&80, output)?,
+		Ty::Witch => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&81, output)?,
+		Ty::BubblePop => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&82, output)?,
+		Ty::CurrentDown(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&83, output)?;
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(v, output)?;
+		}
+		Ty::BubbleColumnUp(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&84, output)?;
+			::bungeeoxide_minecraft_root::f32be::serialize_bytes(v, output)?;
+		}
+		Ty::Nautilus => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&85, output)?,
+		Ty::Dolphin => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&86, output)?,
+		Ty::CampfireCosySmoke => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&87, output)?,
+		Ty::CampfireSignalSmoke => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&88, output)?,
+		Ty::DrippingHoney => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&89, output)?,
+		Ty::GeyserPoof(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?;
+			super::particle_geyser_poof::serialize_bytes(v, output)?;
+		}
+		Ty::FallingHoney => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&90, output)?,
+		Ty::LandingHoney => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&91, output)?,
+		Ty::FallingNectar => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&92, output)?,
+		Ty::FallingSporeBlossom => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&93, output)?,
+		Ty::Ash => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&94, output)?,
+		Ty::CrimsonSpore => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&95, output)?,
+		Ty::WarpedSpore => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&96, output)?,
+		Ty::SporeBlossomAir => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&97, output)?,
+		Ty::DrippingObsidianTear => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&98, output)?,
+		Ty::FallingObsidianTear => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&99, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::AngryVillager),
-		1_i32 => {
-			Ok(Ty::Block(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?))
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::AngryVillager,
+		1 => Ty::Block(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?),
+		10 => Ty::GeyserPlume(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		100 => Ty::LandingObsidianTear,
+		101 => Ty::ReversePortal,
+		102 => Ty::WhiteAsh,
+		103 => Ty::SmallFlame,
+		104 => Ty::Snowflake,
+		105 => Ty::DrippingDripstoneLava,
+		106 => Ty::FallingDripstoneLava,
+		107 => Ty::DrippingDripstoneWater,
+		108 => Ty::FallingDripstoneWater,
+		109 => Ty::GlowSquidInk,
+		11 => Ty::Cloud,
+		110 => Ty::Glow,
+		111 => Ty::WaxOn,
+		112 => Ty::WaxOff,
+		113 => Ty::ElectricSpark,
+		114 => Ty::Scrape,
+		115 => Ty::Shriek(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		116 => Ty::EggCrack,
+		117 => Ty::DustPlume,
+		118 => Ty::TrialSpawnerDetection,
+		119 => Ty::TrialSpawnerDetectionOminous,
+		12 => Ty::CopperFireFlame,
+		120 => Ty::VaultConnection,
+		121 => Ty::DustPillar(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?),
+		122 => Ty::OminousSpawning,
+		123 => Ty::RaidOmen,
+		124 => Ty::TrialOmen,
+		125 => Ty::BlockCrumble(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?),
+		126 => Ty::Firefly,
+		127 => Ty::SulfurCubeGoo,
+		13 => Ty::Crit,
+		14 => Ty::DamageIndicator,
+		15 => Ty::DragonBreath(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?),
+		16 => Ty::DrippingLava,
+		17 => Ty::FallingLava,
+		18 => Ty::LandingLava,
+		19 => Ty::DrippingWater,
+		2 => Ty::BlockMarker(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?),
+		20 => Ty::FallingWater,
+		21 => {
+			let mut fixed = input.fixed::<8>()?;
+			let dust = super::ParticleDust {
+				color: fixed.be(),
+				scale: fixed.be(),
+			};
+			Ty::Dust(dust)
 		}
-		10_i32 => {
-			Ok(Ty::GeyserPlume(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?))
+		22 => {
+			let mut fixed = input.fixed::<12>()?;
+			let dust_color_transition = super::ParticleDustColorTransition {
+				from_color: fixed.be(),
+				to_color: fixed.be(),
+				scale: fixed.be(),
+			};
+			Ty::DustColorTransition(dust_color_transition)
 		}
-		100_i32 => Ok(Ty::LandingObsidianTear),
-		101_i32 => Ok(Ty::ReversePortal),
-		102_i32 => Ok(Ty::WhiteAsh),
-		103_i32 => Ok(Ty::SmallFlame),
-		104_i32 => Ok(Ty::Snowflake),
-		105_i32 => Ok(Ty::DrippingDripstoneLava),
-		106_i32 => Ok(Ty::FallingDripstoneLava),
-		107_i32 => Ok(Ty::DrippingDripstoneWater),
-		108_i32 => Ok(Ty::FallingDripstoneWater),
-		109_i32 => Ok(Ty::GlowSquidInk),
-		11_i32 => Ok(Ty::Cloud),
-		110_i32 => Ok(Ty::Glow),
-		111_i32 => Ok(Ty::WaxOn),
-		112_i32 => Ok(Ty::WaxOff),
-		113_i32 => Ok(Ty::ElectricSpark),
-		114_i32 => Ok(Ty::Scrape),
-		115_i32 => Ok(Ty::Shriek(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
-		116_i32 => Ok(Ty::EggCrack),
-		117_i32 => Ok(Ty::DustPlume),
-		118_i32 => Ok(Ty::TrialSpawnerDetection),
-		119_i32 => Ok(Ty::TrialSpawnerDetectionOminous),
-		12_i32 => Ok(Ty::CopperFireFlame),
-		120_i32 => Ok(Ty::VaultConnection),
-		121_i32 => Ok(Ty::DustPillar(
-			::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?,
-		)),
-		122_i32 => Ok(Ty::OminousSpawning),
-		123_i32 => Ok(Ty::RaidOmen),
-		124_i32 => Ok(Ty::TrialOmen),
-		125_i32 => Ok(Ty::BlockCrumble(
-			::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?,
-		)),
-		126_i32 => Ok(Ty::Firefly),
-		127_i32 => Ok(Ty::SulfurCubeGoo),
-		13_i32 => Ok(Ty::Crit),
-		14_i32 => Ok(Ty::DamageIndicator),
-		15_i32 => {
-			Ok(Ty::DragonBreath(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?))
+		23 => {
+			let mut fixed = input.fixed::<8>()?;
+			let effect = super::ParticleEffect {
+				color: fixed.be(),
+				power: fixed.be(),
+			};
+			Ty::Effect(effect)
 		}
-		16_i32 => Ok(Ty::DrippingLava),
-		17_i32 => Ok(Ty::FallingLava),
-		18_i32 => Ok(Ty::LandingLava),
-		19_i32 => Ok(Ty::DrippingWater),
-		2_i32 => Ok(Ty::BlockMarker(
-			::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?,
-		)),
-		20_i32 => Ok(Ty::FallingWater),
-		21_i32 => Ok(Ty::Dust(super::particle_dust::deserialize_bytes(input)?)),
-		22_i32 => Ok(Ty::DustColorTransition(
-			super::particle_dust_color_transition::deserialize_bytes(input)?,
-		)),
-		23_i32 => Ok(Ty::Effect(super::particle_effect::deserialize_bytes(input)?)),
-		24_i32 => Ok(Ty::ElderGuardian),
-		25_i32 => Ok(Ty::EnchantedHit),
-		26_i32 => Ok(Ty::Enchant),
-		27_i32 => Ok(Ty::EndRod),
-		28_i32 => {
-			Ok(Ty::EntityEffect(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?))
+		24 => Ty::ElderGuardian,
+		25 => Ty::EnchantedHit,
+		26 => Ty::Enchant,
+		27 => Ty::EndRod,
+		28 => Ty::EntityEffect(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		29 => Ty::ExplosionEmitter,
+		3 => Ty::Bubble,
+		30 => Ty::Explosion,
+		31 => Ty::Freezing,
+		32 => Ty::Gust,
+		33 => Ty::SmallGust,
+		34 => Ty::GustEmitterLarge,
+		35 => Ty::GustEmitterSmall,
+		36 => Ty::SonicBoom,
+		37 => Ty::FallingDust(::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?),
+		38 => Ty::Firework,
+		39 => Ty::Fishing,
+		4 => Ty::SulfurBubbles,
+		40 => Ty::Flame,
+		41 => Ty::Infested,
+		42 => Ty::CherryLeaves,
+		43 => Ty::PaleOakLeaves,
+		44 => Ty::RedPoplarLeaves,
+		45 => Ty::OrangePoplarLeaves,
+		46 => Ty::YellowPoplarLeaves,
+		47 => Ty::TintedLeaves(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		48 => Ty::SculkSoul,
+		49 => Ty::SculkCharge(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?),
+		5 => Ty::NoxiousGas,
+		50 => Ty::SculkChargePop,
+		51 => Ty::SoulFireFlame,
+		52 => Ty::Soul,
+		53 => Ty::Flash(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		54 => Ty::HappyVillager,
+		55 => Ty::Composter,
+		56 => Ty::Heart,
+		57 => {
+			let mut fixed = input.fixed::<8>()?;
+			let instant_effect = super::ParticleInstantEffect {
+				color: fixed.be(),
+				power: fixed.be(),
+			};
+			Ty::InstantEffect(instant_effect)
 		}
-		29_i32 => Ok(Ty::ExplosionEmitter),
-		3_i32 => Ok(Ty::Bubble),
-		30_i32 => Ok(Ty::Explosion),
-		31_i32 => Ok(Ty::Freezing),
-		32_i32 => Ok(Ty::Gust),
-		33_i32 => Ok(Ty::SmallGust),
-		34_i32 => Ok(Ty::GustEmitterLarge),
-		35_i32 => Ok(Ty::GustEmitterSmall),
-		36_i32 => Ok(Ty::SonicBoom),
-		37_i32 => Ok(Ty::FallingDust(
-			::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?,
-		)),
-		38_i32 => Ok(Ty::Firework),
-		39_i32 => Ok(Ty::Fishing),
-		4_i32 => Ok(Ty::SulfurBubbles),
-		40_i32 => Ok(Ty::Flame),
-		41_i32 => Ok(Ty::Infested),
-		42_i32 => Ok(Ty::CherryLeaves),
-		43_i32 => Ok(Ty::PaleOakLeaves),
-		44_i32 => Ok(Ty::RedPoplarLeaves),
-		45_i32 => Ok(Ty::OrangePoplarLeaves),
-		46_i32 => Ok(Ty::YellowPoplarLeaves),
-		47_i32 => {
-			Ok(Ty::TintedLeaves(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?))
+		58 => Ty::Item(Box::new(super::item_stack_template::deserialize_bytes(input)?)),
+		59 => Ty::Vibration(super::particle_vibration::deserialize_bytes(input)?),
+		6 => Ty::NoxiousGasCloud,
+		60 => Ty::Trail(super::particle_trail::deserialize_bytes(input)?),
+		61 => Ty::PauseMobGrowth,
+		62 => Ty::ResetMobGrowth,
+		63 => Ty::ItemSlime,
+		64 => Ty::ItemCobweb,
+		65 => Ty::LargeSmoke,
+		66 => Ty::Lava,
+		67 => Ty::Mycelium,
+		68 => Ty::Note,
+		69 => Ty::Poof,
+		7 => Ty::Geyser(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		70 => Ty::Portal,
+		71 => Ty::Rain,
+		72 => Ty::Smoke,
+		73 => Ty::WhiteSmoke,
+		74 => Ty::Sneeze,
+		75 => Ty::Spit,
+		76 => Ty::SquidInk,
+		77 => Ty::SweepAttack,
+		78 => Ty::TotemOfUndying,
+		79 => Ty::Underwater,
+		8 => {
+			let mut fixed = input.fixed::<8>()?;
+			let geyser_base = super::ParticleGeyserBase {
+				water_blocks: fixed.be(),
+				burst_impulse_base: fixed.be(),
+			};
+			Ty::GeyserBase(geyser_base)
 		}
-		48_i32 => Ok(Ty::SculkSoul),
-		49_i32 => {
-			Ok(Ty::SculkCharge(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?))
+		80 => Ty::Splash,
+		81 => Ty::Witch,
+		82 => Ty::BubblePop,
+		83 => Ty::CurrentDown(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?),
+		84 => Ty::BubbleColumnUp(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?),
+		85 => Ty::Nautilus,
+		86 => Ty::Dolphin,
+		87 => Ty::CampfireCosySmoke,
+		88 => Ty::CampfireSignalSmoke,
+		89 => Ty::DrippingHoney,
+		9 => {
+			let mut fixed = input.fixed::<8>()?;
+			let geyser_poof = super::ParticleGeyserPoof {
+				water_blocks: fixed.be(),
+				burst_impulse_base: fixed.be(),
+			};
+			Ty::GeyserPoof(geyser_poof)
 		}
-		5_i32 => Ok(Ty::NoxiousGas),
-		50_i32 => Ok(Ty::SculkChargePop),
-		51_i32 => Ok(Ty::SoulFireFlame),
-		52_i32 => Ok(Ty::Soul),
-		53_i32 => Ok(Ty::Flash(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
-		54_i32 => Ok(Ty::HappyVillager),
-		55_i32 => Ok(Ty::Composter),
-		56_i32 => Ok(Ty::Heart),
-		57_i32 => Ok(Ty::InstantEffect(super::particle_instant_effect::deserialize_bytes(input)?)),
-		58_i32 => Ok(Ty::Item(Box::new(super::item_stack_template::deserialize_bytes(input)?))),
-		59_i32 => Ok(Ty::Vibration(super::particle_vibration::deserialize_bytes(input)?)),
-		6_i32 => Ok(Ty::NoxiousGasCloud),
-		60_i32 => Ok(Ty::Trail(super::particle_trail::deserialize_bytes(input)?)),
-		61_i32 => Ok(Ty::PauseMobGrowth),
-		62_i32 => Ok(Ty::ResetMobGrowth),
-		63_i32 => Ok(Ty::ItemSlime),
-		64_i32 => Ok(Ty::ItemCobweb),
-		65_i32 => Ok(Ty::LargeSmoke),
-		66_i32 => Ok(Ty::Lava),
-		67_i32 => Ok(Ty::Mycelium),
-		68_i32 => Ok(Ty::Note),
-		69_i32 => Ok(Ty::Poof),
-		7_i32 => Ok(Ty::Geyser(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
-		70_i32 => Ok(Ty::Portal),
-		71_i32 => Ok(Ty::Rain),
-		72_i32 => Ok(Ty::Smoke),
-		73_i32 => Ok(Ty::WhiteSmoke),
-		74_i32 => Ok(Ty::Sneeze),
-		75_i32 => Ok(Ty::Spit),
-		76_i32 => Ok(Ty::SquidInk),
-		77_i32 => Ok(Ty::SweepAttack),
-		78_i32 => Ok(Ty::TotemOfUndying),
-		79_i32 => Ok(Ty::Underwater),
-		8_i32 => Ok(Ty::GeyserBase(super::particle_geyser_base::deserialize_bytes(input)?)),
-		80_i32 => Ok(Ty::Splash),
-		81_i32 => Ok(Ty::Witch),
-		82_i32 => Ok(Ty::BubblePop),
-		83_i32 => {
-			Ok(Ty::CurrentDown(::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?))
-		}
-		84_i32 => Ok(Ty::BubbleColumnUp(
-			::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?,
-		)),
-		85_i32 => Ok(Ty::Nautilus),
-		86_i32 => Ok(Ty::Dolphin),
-		87_i32 => Ok(Ty::CampfireCosySmoke),
-		88_i32 => Ok(Ty::CampfireSignalSmoke),
-		89_i32 => Ok(Ty::DrippingHoney),
-		9_i32 => Ok(Ty::GeyserPoof(super::particle_geyser_poof::deserialize_bytes(input)?)),
-		90_i32 => Ok(Ty::FallingHoney),
-		91_i32 => Ok(Ty::LandingHoney),
-		92_i32 => Ok(Ty::FallingNectar),
-		93_i32 => Ok(Ty::FallingSporeBlossom),
-		94_i32 => Ok(Ty::Ash),
-		95_i32 => Ok(Ty::CrimsonSpore),
-		96_i32 => Ok(Ty::WarpedSpore),
-		97_i32 => Ok(Ty::SporeBlossomAir),
-		98_i32 => Ok(Ty::DrippingObsidianTear),
-		99_i32 => Ok(Ty::FallingObsidianTear),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+		90 => Ty::FallingHoney,
+		91 => Ty::LandingHoney,
+		92 => Ty::FallingNectar,
+		93 => Ty::FallingSporeBlossom,
+		94 => Ty::Ash,
+		95 => Ty::CrimsonSpore,
+		96 => Ty::WarpedSpore,
+		97 => Ty::SporeBlossomAir,
+		98 => Ty::DrippingObsidianTear,
+		99 => Ty::FallingObsidianTear,
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Item(__v) => 1 + super::item_stack_template::estimate_bytes(__v),
-		Ty::Vibration(__v) => 1 + super::particle_vibration::estimate_bytes(__v),
-		Ty::AngryVillager | Ty::LandingObsidianTear | Ty::ReversePortal | Ty::WhiteAsh | Ty::SmallFlame | Ty::Snowflake | Ty::DrippingDripstoneLava | Ty::FallingDripstoneLava | Ty::DrippingDripstoneWater | Ty::FallingDripstoneWater | Ty::GlowSquidInk | Ty::Cloud | Ty::Glow | Ty::WaxOn | Ty::WaxOff | Ty::ElectricSpark | Ty::Scrape | Ty::EggCrack | Ty::DustPlume | Ty::TrialSpawnerDetection | Ty::TrialSpawnerDetectionOminous | Ty::CopperFireFlame | Ty::VaultConnection | Ty::OminousSpawning | Ty::RaidOmen | Ty::TrialOmen | Ty::Firefly | Ty::SulfurCubeGoo | Ty::Crit | Ty::DamageIndicator | Ty::DrippingLava | Ty::FallingLava | Ty::LandingLava | Ty::DrippingWater | Ty::FallingWater | Ty::ElderGuardian | Ty::EnchantedHit | Ty::Enchant | Ty::EndRod | Ty::ExplosionEmitter | Ty::Bubble | Ty::Explosion | Ty::Freezing | Ty::Gust | Ty::SmallGust | Ty::GustEmitterLarge | Ty::GustEmitterSmall | Ty::SonicBoom | Ty::Firework | Ty::Fishing | Ty::SulfurBubbles | Ty::Flame | Ty::Infested | Ty::CherryLeaves | Ty::PaleOakLeaves | Ty::RedPoplarLeaves | Ty::OrangePoplarLeaves | Ty::YellowPoplarLeaves | Ty::SculkSoul | Ty::NoxiousGas | Ty::SculkChargePop | Ty::SoulFireFlame | Ty::Soul | Ty::HappyVillager | Ty::Composter | Ty::Heart | Ty::NoxiousGasCloud | Ty::PauseMobGrowth | Ty::ResetMobGrowth | Ty::ItemSlime | Ty::ItemCobweb | Ty::LargeSmoke | Ty::Lava | Ty::Mycelium | Ty::Note | Ty::Poof | Ty::Portal | Ty::Rain | Ty::Smoke | Ty::WhiteSmoke | Ty::Sneeze | Ty::Spit | Ty::SquidInk | Ty::SweepAttack | Ty::TotemOfUndying | Ty::Underwater | Ty::Splash | Ty::Witch | Ty::BubblePop | Ty::Nautilus | Ty::Dolphin | Ty::CampfireCosySmoke | Ty::CampfireSignalSmoke | Ty::DrippingHoney | Ty::FallingHoney | Ty::LandingHoney | Ty::FallingNectar | Ty::FallingSporeBlossom | Ty::Ash | Ty::CrimsonSpore | Ty::WarpedSpore | Ty::SporeBlossomAir | Ty::DrippingObsidianTear | Ty::FallingObsidianTear | Ty::Default(_) => 1,
-		Ty::Block(_) | Ty::Shriek(_) | Ty::DustPillar(_) | Ty::BlockCrumble(_) | Ty::BlockMarker(_) | Ty::FallingDust(_) => 2,
-		Ty::GeyserPlume(_) | Ty::DragonBreath(_) | Ty::EntityEffect(_) | Ty::TintedLeaves(_) | Ty::SculkCharge(_) | Ty::Flash(_) | Ty::Geyser(_) | Ty::CurrentDown(_) | Ty::BubbleColumnUp(_) => 5,
-		Ty::Dust(_) | Ty::Effect(_) | Ty::InstantEffect(_) | Ty::GeyserBase(_) | Ty::GeyserPoof(_) => 9,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::AngryVillager => 1,
+		Ty::Block(_) => 2,
+		Ty::GeyserPlume(_) => 5,
+		Ty::LandingObsidianTear => 1,
+		Ty::ReversePortal => 1,
+		Ty::WhiteAsh => 1,
+		Ty::SmallFlame => 1,
+		Ty::Snowflake => 1,
+		Ty::DrippingDripstoneLava => 1,
+		Ty::FallingDripstoneLava => 1,
+		Ty::DrippingDripstoneWater => 1,
+		Ty::FallingDripstoneWater => 1,
+		Ty::GlowSquidInk => 1,
+		Ty::Cloud => 1,
+		Ty::Glow => 1,
+		Ty::WaxOn => 1,
+		Ty::WaxOff => 1,
+		Ty::ElectricSpark => 1,
+		Ty::Scrape => 1,
+		Ty::Shriek(_) => 2,
+		Ty::EggCrack => 1,
+		Ty::DustPlume => 1,
+		Ty::TrialSpawnerDetection => 1,
+		Ty::TrialSpawnerDetectionOminous => 1,
+		Ty::CopperFireFlame => 1,
+		Ty::VaultConnection => 1,
+		Ty::DustPillar(_) => 2,
+		Ty::OminousSpawning => 1,
+		Ty::RaidOmen => 1,
+		Ty::TrialOmen => 1,
+		Ty::BlockCrumble(_) => 2,
+		Ty::Firefly => 1,
+		Ty::SulfurCubeGoo => 1,
+		Ty::Crit => 1,
+		Ty::DamageIndicator => 1,
+		Ty::DragonBreath(_) => 5,
+		Ty::DrippingLava => 1,
+		Ty::FallingLava => 1,
+		Ty::LandingLava => 1,
+		Ty::DrippingWater => 1,
+		Ty::BlockMarker(_) => 2,
+		Ty::FallingWater => 1,
+		Ty::Dust(_) => 9,
 		Ty::DustColorTransition(_) => 13,
+		Ty::Effect(_) => 9,
+		Ty::ElderGuardian => 1,
+		Ty::EnchantedHit => 1,
+		Ty::Enchant => 1,
+		Ty::EndRod => 1,
+		Ty::EntityEffect(_) => 5,
+		Ty::ExplosionEmitter => 1,
+		Ty::Bubble => 1,
+		Ty::Explosion => 1,
+		Ty::Freezing => 1,
+		Ty::Gust => 1,
+		Ty::SmallGust => 1,
+		Ty::GustEmitterLarge => 1,
+		Ty::GustEmitterSmall => 1,
+		Ty::SonicBoom => 1,
+		Ty::FallingDust(_) => 2,
+		Ty::Firework => 1,
+		Ty::Fishing => 1,
+		Ty::SulfurBubbles => 1,
+		Ty::Flame => 1,
+		Ty::Infested => 1,
+		Ty::CherryLeaves => 1,
+		Ty::PaleOakLeaves => 1,
+		Ty::RedPoplarLeaves => 1,
+		Ty::OrangePoplarLeaves => 1,
+		Ty::YellowPoplarLeaves => 1,
+		Ty::TintedLeaves(_) => 5,
+		Ty::SculkSoul => 1,
+		Ty::SculkCharge(_) => 5,
+		Ty::NoxiousGas => 1,
+		Ty::SculkChargePop => 1,
+		Ty::SoulFireFlame => 1,
+		Ty::Soul => 1,
+		Ty::Flash(_) => 5,
+		Ty::HappyVillager => 1,
+		Ty::Composter => 1,
+		Ty::Heart => 1,
+		Ty::InstantEffect(_) => 9,
+		Ty::Item(v) => 1 + super::item_stack_template::estimate_bytes(v),
+		Ty::Vibration(v) => 1 + super::particle_vibration::estimate_bytes(v),
+		Ty::NoxiousGasCloud => 1,
 		Ty::Trail(_) => 30,
+		Ty::PauseMobGrowth => 1,
+		Ty::ResetMobGrowth => 1,
+		Ty::ItemSlime => 1,
+		Ty::ItemCobweb => 1,
+		Ty::LargeSmoke => 1,
+		Ty::Lava => 1,
+		Ty::Mycelium => 1,
+		Ty::Note => 1,
+		Ty::Poof => 1,
+		Ty::Geyser(_) => 5,
+		Ty::Portal => 1,
+		Ty::Rain => 1,
+		Ty::Smoke => 1,
+		Ty::WhiteSmoke => 1,
+		Ty::Sneeze => 1,
+		Ty::Spit => 1,
+		Ty::SquidInk => 1,
+		Ty::SweepAttack => 1,
+		Ty::TotemOfUndying => 1,
+		Ty::Underwater => 1,
+		Ty::GeyserBase(_) => 9,
+		Ty::Splash => 1,
+		Ty::Witch => 1,
+		Ty::BubblePop => 1,
+		Ty::CurrentDown(_) => 5,
+		Ty::BubbleColumnUp(_) => 5,
+		Ty::Nautilus => 1,
+		Ty::Dolphin => 1,
+		Ty::CampfireCosySmoke => 1,
+		Ty::CampfireSignalSmoke => 1,
+		Ty::DrippingHoney => 1,
+		Ty::GeyserPoof(_) => 9,
+		Ty::FallingHoney => 1,
+		Ty::LandingHoney => 1,
+		Ty::FallingNectar => 1,
+		Ty::FallingSporeBlossom => 1,
+		Ty::Ash => 1,
+		Ty::CrimsonSpore => 1,
+		Ty::WarpedSpore => 1,
+		Ty::SporeBlossomAir => 1,
+		Ty::DrippingObsidianTear => 1,
+		Ty::FallingObsidianTear => 1,
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::AngryVillager => 0,
-			Ty::Block(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
-			Ty::GeyserPlume(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
-			Ty::LandingObsidianTear => 0,
-			Ty::ReversePortal => 0,
-			Ty::WhiteAsh => 0,
-			Ty::SmallFlame => 0,
-			Ty::Snowflake => 0,
-			Ty::DrippingDripstoneLava => 0,
-			Ty::FallingDripstoneLava => 0,
-			Ty::DrippingDripstoneWater => 0,
-			Ty::FallingDripstoneWater => 0,
-			Ty::GlowSquidInk => 0,
-			Ty::Cloud => 0,
-			Ty::Glow => 0,
-			Ty::WaxOn => 0,
-			Ty::WaxOff => 0,
-			Ty::ElectricSpark => 0,
-			Ty::Scrape => 0,
-			Ty::Shriek(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::EggCrack => 0,
-			Ty::DustPlume => 0,
-			Ty::TrialSpawnerDetection => 0,
-			Ty::TrialSpawnerDetectionOminous => 0,
-			Ty::CopperFireFlame => 0,
-			Ty::VaultConnection => 0,
-			Ty::DustPillar(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
-			Ty::OminousSpawning => 0,
-			Ty::RaidOmen => 0,
-			Ty::TrialOmen => 0,
-			Ty::BlockCrumble(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
-			Ty::Firefly => 0,
-			Ty::SulfurCubeGoo => 0,
-			Ty::Crit => 0,
-			Ty::DamageIndicator => 0,
-			Ty::DragonBreath(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
-			Ty::DrippingLava => 0,
-			Ty::FallingLava => 0,
-			Ty::LandingLava => 0,
-			Ty::DrippingWater => 0,
-			Ty::BlockMarker(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
-			Ty::FallingWater => 0,
-			Ty::Dust(__v) => super::particle_dust::size_of_bytes(__v),
-			Ty::DustColorTransition(__v) => {
-				super::particle_dust_color_transition::size_of_bytes(__v)
-			}
-			Ty::Effect(__v) => super::particle_effect::size_of_bytes(__v),
-			Ty::ElderGuardian => 0,
-			Ty::EnchantedHit => 0,
-			Ty::Enchant => 0,
-			Ty::EndRod => 0,
-			Ty::EntityEffect(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
-			Ty::ExplosionEmitter => 0,
-			Ty::Bubble => 0,
-			Ty::Explosion => 0,
-			Ty::Freezing => 0,
-			Ty::Gust => 0,
-			Ty::SmallGust => 0,
-			Ty::GustEmitterLarge => 0,
-			Ty::GustEmitterSmall => 0,
-			Ty::SonicBoom => 0,
-			Ty::FallingDust(__v) => ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(__v),
-			Ty::Firework => 0,
-			Ty::Fishing => 0,
-			Ty::SulfurBubbles => 0,
-			Ty::Flame => 0,
-			Ty::Infested => 0,
-			Ty::CherryLeaves => 0,
-			Ty::PaleOakLeaves => 0,
-			Ty::RedPoplarLeaves => 0,
-			Ty::OrangePoplarLeaves => 0,
-			Ty::YellowPoplarLeaves => 0,
-			Ty::TintedLeaves(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
-			Ty::SculkSoul => 0,
-			Ty::SculkCharge(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
-			Ty::NoxiousGas => 0,
-			Ty::SculkChargePop => 0,
-			Ty::SoulFireFlame => 0,
-			Ty::Soul => 0,
-			Ty::Flash(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
-			Ty::HappyVillager => 0,
-			Ty::Composter => 0,
-			Ty::Heart => 0,
-			Ty::InstantEffect(__v) => super::particle_instant_effect::size_of_bytes(__v),
-			Ty::Item(__v) => super::item_stack_template::size_of_bytes(__v),
-			Ty::Vibration(__v) => super::particle_vibration::size_of_bytes(__v),
-			Ty::NoxiousGasCloud => 0,
-			Ty::Trail(__v) => super::particle_trail::size_of_bytes(__v),
-			Ty::PauseMobGrowth => 0,
-			Ty::ResetMobGrowth => 0,
-			Ty::ItemSlime => 0,
-			Ty::ItemCobweb => 0,
-			Ty::LargeSmoke => 0,
-			Ty::Lava => 0,
-			Ty::Mycelium => 0,
-			Ty::Note => 0,
-			Ty::Poof => 0,
-			Ty::Geyser(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
-			Ty::Portal => 0,
-			Ty::Rain => 0,
-			Ty::Smoke => 0,
-			Ty::WhiteSmoke => 0,
-			Ty::Sneeze => 0,
-			Ty::Spit => 0,
-			Ty::SquidInk => 0,
-			Ty::SweepAttack => 0,
-			Ty::TotemOfUndying => 0,
-			Ty::Underwater => 0,
-			Ty::GeyserBase(__v) => super::particle_geyser_base::size_of_bytes(__v),
-			Ty::Splash => 0,
-			Ty::Witch => 0,
-			Ty::BubblePop => 0,
-			Ty::CurrentDown(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
-			Ty::BubbleColumnUp(__v) => ::bungeeoxide_minecraft_root::f32be::size_of_bytes(__v),
-			Ty::Nautilus => 0,
-			Ty::Dolphin => 0,
-			Ty::CampfireCosySmoke => 0,
-			Ty::CampfireSignalSmoke => 0,
-			Ty::DrippingHoney => 0,
-			Ty::GeyserPoof(__v) => super::particle_geyser_poof::size_of_bytes(__v),
-			Ty::FallingHoney => 0,
-			Ty::LandingHoney => 0,
-			Ty::FallingNectar => 0,
-			Ty::FallingSporeBlossom => 0,
-			Ty::Ash => 0,
-			Ty::CrimsonSpore => 0,
-			Ty::WarpedSpore => 0,
-			Ty::SporeBlossomAir => 0,
-			Ty::DrippingObsidianTear => 0,
-			Ty::FallingObsidianTear => 0,
-			Ty::Default(_) => 0,
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::AngryVillager => 1,
+		Ty::Block(v) => 1 + ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(v),
+		Ty::GeyserPlume(_) => 5,
+		Ty::LandingObsidianTear => 1,
+		Ty::ReversePortal => 1,
+		Ty::WhiteAsh => 1,
+		Ty::SmallFlame => 1,
+		Ty::Snowflake => 1,
+		Ty::DrippingDripstoneLava => 1,
+		Ty::FallingDripstoneLava => 1,
+		Ty::DrippingDripstoneWater => 1,
+		Ty::FallingDripstoneWater => 1,
+		Ty::GlowSquidInk => 1,
+		Ty::Cloud => 1,
+		Ty::Glow => 1,
+		Ty::WaxOn => 1,
+		Ty::WaxOff => 1,
+		Ty::ElectricSpark => 1,
+		Ty::Scrape => 1,
+		Ty::Shriek(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::EggCrack => 1,
+		Ty::DustPlume => 1,
+		Ty::TrialSpawnerDetection => 1,
+		Ty::TrialSpawnerDetectionOminous => 1,
+		Ty::CopperFireFlame => 1,
+		Ty::VaultConnection => 1,
+		Ty::DustPillar(v) => 1 + ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(v),
+		Ty::OminousSpawning => 1,
+		Ty::RaidOmen => 1,
+		Ty::TrialOmen => 1,
+		Ty::BlockCrumble(v) => 1 + ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(v),
+		Ty::Firefly => 1,
+		Ty::SulfurCubeGoo => 1,
+		Ty::Crit => 1,
+		Ty::DamageIndicator => 1,
+		Ty::DragonBreath(_) => 5,
+		Ty::DrippingLava => 1,
+		Ty::FallingLava => 1,
+		Ty::LandingLava => 1,
+		Ty::DrippingWater => 1,
+		Ty::BlockMarker(v) => 1 + ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(v),
+		Ty::FallingWater => 1,
+		Ty::Dust(_) => 9,
+		Ty::DustColorTransition(_) => 13,
+		Ty::Effect(_) => 9,
+		Ty::ElderGuardian => 1,
+		Ty::EnchantedHit => 1,
+		Ty::Enchant => 1,
+		Ty::EndRod => 1,
+		Ty::EntityEffect(_) => 5,
+		Ty::ExplosionEmitter => 1,
+		Ty::Bubble => 1,
+		Ty::Explosion => 1,
+		Ty::Freezing => 1,
+		Ty::Gust => 1,
+		Ty::SmallGust => 1,
+		Ty::GustEmitterLarge => 1,
+		Ty::GustEmitterSmall => 1,
+		Ty::SonicBoom => 1,
+		Ty::FallingDust(v) => 1 + ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(v),
+		Ty::Firework => 1,
+		Ty::Fishing => 1,
+		Ty::SulfurBubbles => 1,
+		Ty::Flame => 1,
+		Ty::Infested => 1,
+		Ty::CherryLeaves => 1,
+		Ty::PaleOakLeaves => 1,
+		Ty::RedPoplarLeaves => 1,
+		Ty::OrangePoplarLeaves => 1,
+		Ty::YellowPoplarLeaves => 1,
+		Ty::TintedLeaves(_) => 5,
+		Ty::SculkSoul => 1,
+		Ty::SculkCharge(_) => 5,
+		Ty::NoxiousGas => 1,
+		Ty::SculkChargePop => 1,
+		Ty::SoulFireFlame => 1,
+		Ty::Soul => 1,
+		Ty::Flash(_) => 5,
+		Ty::HappyVillager => 1,
+		Ty::Composter => 1,
+		Ty::Heart => 1,
+		Ty::InstantEffect(_) => 9,
+		Ty::Item(v) => 1 + super::item_stack_template::size_of_bytes(v),
+		Ty::Vibration(v) => 1 + super::particle_vibration::size_of_bytes(v),
+		Ty::NoxiousGasCloud => 1,
+		Ty::Trail(v) => 1 + super::particle_trail::size_of_bytes(v),
+		Ty::PauseMobGrowth => 1,
+		Ty::ResetMobGrowth => 1,
+		Ty::ItemSlime => 1,
+		Ty::ItemCobweb => 1,
+		Ty::LargeSmoke => 1,
+		Ty::Lava => 1,
+		Ty::Mycelium => 1,
+		Ty::Note => 1,
+		Ty::Poof => 1,
+		Ty::Geyser(_) => 5,
+		Ty::Portal => 1,
+		Ty::Rain => 1,
+		Ty::Smoke => 1,
+		Ty::WhiteSmoke => 1,
+		Ty::Sneeze => 1,
+		Ty::Spit => 1,
+		Ty::SquidInk => 1,
+		Ty::SweepAttack => 1,
+		Ty::TotemOfUndying => 1,
+		Ty::Underwater => 1,
+		Ty::GeyserBase(_) => 9,
+		Ty::Splash => 1,
+		Ty::Witch => 1,
+		Ty::BubblePop => 1,
+		Ty::CurrentDown(_) => 5,
+		Ty::BubbleColumnUp(_) => 5,
+		Ty::Nautilus => 1,
+		Ty::Dolphin => 1,
+		Ty::CampfireCosySmoke => 1,
+		Ty::CampfireSignalSmoke => 1,
+		Ty::DrippingHoney => 1,
+		Ty::GeyserPoof(_) => 9,
+		Ty::FallingHoney => 1,
+		Ty::LandingHoney => 1,
+		Ty::FallingNectar => 1,
+		Ty::FallingSporeBlossom => 1,
+		Ty::Ash => 1,
+		Ty::CrimsonSpore => 1,
+		Ty::WarpedSpore => 1,
+		Ty::SporeBlossomAir => 1,
+		Ty::DrippingObsidianTear => 1,
+		Ty::FallingObsidianTear => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+	}
 }
 
 pub use self::{

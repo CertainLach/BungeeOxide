@@ -12,16 +12,16 @@ pub enum PacketOpenWindowEntityId {
 	Default(String),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::EntityHorse(_) => "EntityHorse",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
+pub fn debug_assert_tag(value: &Ty, __tag: &String) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::EntityHorse(_) => *__tag == "EntityHorse",
 			Ty::Default(_) => true,
 		},
@@ -29,33 +29,34 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::EntityHorse(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::EntityHorse(v) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
+		}
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.inventory_type;
-	match __tag.as_str() {
-		"EntityHorse" => {
-			Ok(Ty::EntityHorse(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?))
-		}
-		_ => Ok(Ty::Default(__tag.clone())),
-	}
+	Ok(match args.inventory_type.as_str() {
+		"EntityHorse" => Ty::EntityHorse(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		_ => Ty::Default(args.inventory_type.clone()),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Default(_) => 0,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::EntityHorse(_) => 4,
+		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::EntityHorse(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::EntityHorse(_) => 4,
 		Ty::Default(_) => 0,
 	}
 }

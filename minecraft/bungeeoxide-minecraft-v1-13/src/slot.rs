@@ -8,62 +8,62 @@ pub enum Slot {
 	Default(Box<super::SlotDefault>),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::_1 => "_1",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I16be {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::I16be {
+	match value {
 		Ty::_1 => -1_i16,
-		Ty::Default(_0) => _0.item_id.0 as ::bungeeoxide_minecraft_root::I16be,
+		Ty::Default(value) => value.item_id.0 as ::bungeeoxide_minecraft_root::I16be,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	let __tag = &virtual_tag(_0);
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(__tag, output)?;
-	match _0 {
-		Ty::_1 => Ok(()),
-		Ty::Default(__v) => {
-			if *__tag == -1_i16 {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::_1 => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::i16be::serialize_bytes(&-1, output)?;
+		}
+		Ty::Default(v) => {
+			output.reserve(4);
+			let tag = v.item_id.0 as i16;
+			::bungeeoxide_minecraft_root::i16be::serialize_bytes(&tag, output)?;
+			if tag == -1_i16 {
 				return Err(Error::from(TagMismatch {}).into());
 			}
-			super::slot_default::serialize_bytes(__v, output)
+			super::slot_default::serialize_bytes(v, output)?;
 		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let __tagv = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let __tag = &__tagv;
-	let b_tag = __tag;
-	match *__tag {
-		-1_i16 => Ok(Ty::_1),
-		_ => Ok(Ty::Default(Box::new(super::slot_default::deserialize_bytes(
-			input,
-			super::slot_default::Args { tag_0: b_tag },
-		)?))),
-	}
+	let tag = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	Ok(match tag {
+		-1 => Ty::_1,
+		_ => Ty::Default(
+			Box::new(super::slot_default::deserialize_bytes(input, super::slot_default::Args { tag_0: &tag })?),
+		),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::_1 => 2,
 		Ty::Default(_) => 4,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::_1 => 0,
-			Ty::Default(__v) => super::slot_default::size_of_bytes(__v),
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::_1 => 2,
+		Ty::Default(v) => 2 + super::slot_default::size_of_bytes(v),
+	}
 }
 
 pub use self::{

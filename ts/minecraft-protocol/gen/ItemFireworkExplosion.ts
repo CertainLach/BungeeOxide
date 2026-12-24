@@ -14,34 +14,27 @@ export type Ty = {
 	hasTwinkle: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$ItemFireworkExplosion_shape.serialize_bytes(_0.shape, output);
-	pds$i32be_array_inline_varint.serialize_bytes(_0.colors, output);
-	pds$i32be_array_inline_varint.serialize_bytes(_0.fadeColors, output);
-	pds$bool.serialize_bytes(_0.hasTrail, output);
-	pds$bool.serialize_bytes(_0.hasTwinkle, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$ItemFireworkExplosion_shape.serialize_bytes(value.shape, output);
+	pds$i32be_array_inline_varint.serialize_bytes(value.colors, output);
+	pds$i32be_array_inline_varint.serialize_bytes(value.fadeColors, output);
+	pds$bool.serialize_bytes(value.hasTrail, output);
+	pds$bool.serialize_bytes(value.hasTwinkle, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_shape = pds$ItemFireworkExplosion_shape.deserialize_bytes(input);
-	const f_colors = pds$i32be_array_inline_varint.deserialize_bytes(input);
-	const f_fadeColors = pds$i32be_array_inline_varint.deserialize_bytes(input);
-	const f_hasTrail = pds$bool.deserialize_bytes(input);
-	const f_hasTwinkle = pds$bool.deserialize_bytes(input);
-	return {
-		shape: f_shape,
-		colors: f_colors,
-		fadeColors: f_fadeColors,
-		hasTrail: f_hasTrail,
-		hasTwinkle: f_hasTwinkle,
-	};
+	const shape = pds$ItemFireworkExplosion_shape.deserialize_bytes(input);
+	const colors = pds$i32be_array_inline_varint.deserialize_bytes(input);
+	const fadeColors = pds$i32be_array_inline_varint.deserialize_bytes(input);
+	const hasTrail = pds$bool.deserialize_bytes(input);
+	const hasTwinkle = pds$bool.deserialize_bytes(input);
+	return { shape, colors, fadeColors, hasTrail, hasTwinkle };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$ItemFireworkExplosion_shape.size_of_bytes(_0.shape) +
-		pds$i32be_array_inline_varint.size_of_bytes(_0.colors) +
-		pds$i32be_array_inline_varint.size_of_bytes(_0.fadeColors) +
-		pds$bool.size_of_bytes(_0.hasTrail) + pds$bool.size_of_bytes(_0.hasTwinkle);
+export function size_of_bytes(value: Ty): number {
+	return 2 + pds$ItemFireworkExplosion_shape.size_of_bytes(value.shape) +
+		pds$i32be_array_inline_varint.size_of_bytes(value.colors) +
+		pds$i32be_array_inline_varint.size_of_bytes(value.fadeColors);
 }
 
 export {

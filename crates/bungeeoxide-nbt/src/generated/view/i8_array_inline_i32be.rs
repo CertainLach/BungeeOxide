@@ -4,29 +4,28 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub type Ty<'i> = &'i [i8];
 
-pub fn view<'i>(_0: &'i super::super::I8ArrayInlineI32be) -> Ty<'i> {
-	_0.as_slice()
+pub fn view<'i>(value: &'i super::super::I8ArrayInlineI32be) -> Ty<'i> {
+	value.as_slice()
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
-	output.reserve(4 + _0.len());
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve(4 + value.len());
 	super::super::i32be::serialize_bytes(
-		&_0.len().try_into().map_err(|_| super::super::LengthOverflow {})?,
+		&super::super::I32be::try_from(value.len()).map_err(|_| super::super::LengthOverflow {})?,
 		output,
 	)?;
-	output.write_be_slice(*_0);
+	output.write_be_slice(*value);
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult<Ty<'i>> {
-	let count: usize = super::super::i32be::deserialize_bytes(input)?
-		.try_into()
+	let count = usize::try_from(super::super::i32be::deserialize_bytes(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
 	Ok(input.i8_slice(count)?)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::super::i32be::size_of_bytes(&_0.len().try_into().unwrap_or_default()) + _0.len()
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	4 + value.len()
 }
 
 pub use self::{

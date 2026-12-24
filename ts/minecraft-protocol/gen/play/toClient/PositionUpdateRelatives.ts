@@ -17,59 +17,55 @@ export type Ty = {
 	yawDelta: pds$bool.Ty;
 };
 
-function pack(_0: Ty): bigint {
-	let acc = 0n;
-	if (_0.x) {
-		acc |= 0x1n;
+export function serialize_bytes(value: Ty, output: Output): void {
+	let acc = 0;
+	if (value.x) {
+		acc = (acc | 1) >>> 0;
 	}
-	if (_0.y) {
-		acc |= 0x2n;
+	if (value.y) {
+		acc = (acc | 2) >>> 0;
 	}
-	if (_0.z) {
-		acc |= 0x4n;
+	if (value.z) {
+		acc = (acc | 4) >>> 0;
 	}
-	if (_0.yaw) {
-		acc |= 0x8n;
+	if (value.yaw) {
+		acc = (acc | 8) >>> 0;
 	}
-	if (_0.pitch) {
-		acc |= 0x10n;
+	if (value.pitch) {
+		acc = (acc | 0x10) >>> 0;
 	}
-	if (_0.dx) {
-		acc |= 0x20n;
+	if (value.dx) {
+		acc = (acc | 0x20) >>> 0;
 	}
-	if (_0.dy) {
-		acc |= 0x40n;
+	if (value.dy) {
+		acc = (acc | 0x40) >>> 0;
 	}
-	if (_0.dz) {
-		acc |= 0x80n;
+	if (value.dz) {
+		acc = (acc | 0x80) >>> 0;
 	}
-	if (_0.yawDelta) {
-		acc |= 0x100n;
+	if (value.yawDelta) {
+		acc = (acc | 0x100) >>> 0;
 	}
-	return acc;
-}
-
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$u32be.serialize_bytes(Number(pack(_0)), output);
+	pds$u32be.serialize_bytes(acc, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const acc = BigInt(pds$u32be.deserialize_bytes(input));
+	const raw = pds$u32be.deserialize_bytes(input);
 	return {
-		x: (acc & 0x1n) !== 0n,
-		y: (acc & 0x2n) !== 0n,
-		z: (acc & 0x4n) !== 0n,
-		yaw: (acc & 0x8n) !== 0n,
-		pitch: (acc & 0x10n) !== 0n,
-		dx: (acc & 0x20n) !== 0n,
-		dy: (acc & 0x40n) !== 0n,
-		dz: (acc & 0x80n) !== 0n,
-		yawDelta: (acc & 0x100n) !== 0n,
+		x: (raw & 0x1) !== 0,
+		y: (raw & 0x2) !== 0,
+		z: (raw & 0x4) !== 0,
+		yaw: (raw & 0x8) !== 0,
+		pitch: (raw & 0x10) !== 0,
+		dx: (raw & 0x20) !== 0,
+		dy: (raw & 0x40) !== 0,
+		dz: (raw & 0x80) !== 0,
+		yawDelta: (raw & 0x100) !== 0,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$u32be.size_of_bytes(Number(pack(_0)));
+export function size_of_bytes(value: Ty): number {
+	return 4;
 }
 
 export {

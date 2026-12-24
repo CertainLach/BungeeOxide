@@ -9,30 +9,30 @@ pub struct PacketCollect {
 	pub pickup_item_count: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(3);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.collected_entity_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.collector_entity_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.pickup_item_count, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.collected_entity_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.collector_entity_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.pickup_item_count, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_collectedEntityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_collectorEntityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_pickupItemCount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let collected_entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let collector_entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let pickup_item_count = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		collected_entity_id: f_collectedEntityId,
-		collector_entity_id: f_collectorEntityId,
-		pickup_item_count: f_pickupItemCount,
+		collected_entity_id,
+		collector_entity_id,
+		pickup_item_count,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.collected_entity_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.collector_entity_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.pickup_item_count)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.collected_entity_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.collector_entity_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.pickup_item_count)
 }
 
 pub use self::{

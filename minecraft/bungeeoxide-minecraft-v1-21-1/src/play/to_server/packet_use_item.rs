@@ -9,30 +9,37 @@ pub struct PacketUseItem {
 	pub rotation: super::super::super::Vec2f,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(10);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.sequence, output)?;
-	super::super::super::vec2f::serialize_bytes(&_0.rotation, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.hand, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.sequence, output)?;
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.rotation.x);
+		fixed.be(value.rotation.y);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_sequence = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_rotation = super::super::super::vec2f::deserialize_bytes(input)?;
+	let hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let sequence = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let rotation = super::super::super::Vec2f {
+		x: fixed.be(),
+		y: fixed.be(),
+	};
 	Ok(Ty {
-		hand: f_hand,
-		sequence: f_sequence,
-		rotation: f_rotation,
+		hand,
+		sequence,
+		rotation,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.hand)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.sequence)
-		+ super::super::super::vec2f::size_of_bytes(&_0.rotation)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.hand)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.sequence)
 }
 
 pub use self::{

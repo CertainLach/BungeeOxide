@@ -11,43 +11,43 @@ pub struct PacketEntityEquipment {
 	pub item: super::super::super::LegacyItem,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(10);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.slot, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.item.id, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.item.damage, output)?;
+	output.fixed::<6>(|fixed| {
+		fixed.be(value.entity_id);
+		fixed.be(value.slot);
+	});
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&value.item.id, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&value.item.damage, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_slot = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_itemId = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_itemDamage = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_item = super::super::super::LegacyItem {
-		id: f_itemId,
-		damage: f_itemDamage,
+	let mut fixed = input.fixed::<10>()?;
+	let entity_id = fixed.be::<i32>();
+	let slot = fixed.be::<i16>();
+	let item_id = fixed.be::<i16>();
+	let item_damage = fixed.be::<i16>();
+	let item = super::super::super::LegacyItem {
+		id: item_id,
+		damage: item_damage,
 	};
-	if f_itemId != f_item.id {
+	if item_id != item.id {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
-	if f_itemDamage != f_item.damage {
+	if item_damage != item.damage {
 		return Err(Error::from(VirtualFieldMismatch {}).into());
 	}
 	Ok(Ty {
-		entity_id: f_entityId,
-		slot: f_slot,
-		item: f_item,
+		entity_id,
+		slot,
+		item,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.slot)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.item.id)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.item.damage)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	10
 }
 
 pub use self::{

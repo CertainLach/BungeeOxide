@@ -11,26 +11,26 @@ export type Ty = {
 	color: pds$play$toClient$packet_tracked_waypoint_waypoint_icon_color_Value.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.style, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.style, output);
 	pds$play$toClient$packet_tracked_waypoint_waypoint_icon_color_Value_option.serialize_bytes(
-		_0.color,
+		value.color,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_style = pds$pstring_varint.deserialize_bytes(input);
-	const f_color = pds$play$toClient$packet_tracked_waypoint_waypoint_icon_color_Value_option.deserialize_bytes(
+	const style = pds$pstring_varint.deserialize_bytes(input);
+	const color = pds$play$toClient$packet_tracked_waypoint_waypoint_icon_color_Value_option.deserialize_bytes(
 		input,
 	);
-	return { style: f_style, color: f_color };
+	return { style, color };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.style) +
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.style) +
 		pds$play$toClient$packet_tracked_waypoint_waypoint_icon_color_Value_option.size_of_bytes(
-			_0.color,
+			value.color,
 		);
 }
 

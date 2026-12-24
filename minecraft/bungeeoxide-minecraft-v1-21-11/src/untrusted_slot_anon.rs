@@ -12,16 +12,16 @@ pub enum UntrustedSlotAnon {
 	Default(::bungeeoxide_minecraft_root::Varint, super::UntrustedSlotAnonDefault),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::V0 => "v0",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::Varint) {
+pub fn debug_assert_tag(value: &Ty, __tag: &::bungeeoxide_minecraft_root::Varint) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::V0 => *__tag == 0_i32,
 			Ty::Default(..) => true,
 		},
@@ -29,35 +29,38 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::Varint) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::V0 => Ok(()),
-		Ty::Default(_, __v) => super::untrusted_slot_anon_default::serialize_bytes(__v, output),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V0 => {}
+		Ty::Default(_, v) => {
+			output.reserve(3);
+			super::untrusted_slot_anon_default::serialize_bytes(v, output)?;
+		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.item_count;
-	match *__tag {
-		0_i32 => Ok(Ty::V0),
-		_ => Ok(Ty::Default(
-			*__tag,
+	Ok(match *args.item_count {
+		0 => Ty::V0,
+		_ => Ty::Default(
+			*args.item_count,
 			super::untrusted_slot_anon_default::deserialize_bytes(input)?,
-		)),
+		),
+	})
+}
+
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::V0 => 0,
+		Ty::Default(_, v) => super::untrusted_slot_anon_default::estimate_bytes(v),
 	}
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Default(_, __v) => super::untrusted_slot_anon_default::estimate_bytes(__v),
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::V0 => 0,
-	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::V0 => 0,
-		Ty::Default(_, __v) => super::untrusted_slot_anon_default::size_of_bytes(__v),
+		Ty::Default(_, v) => super::untrusted_slot_anon_default::size_of_bytes(v),
 	}
 }
 

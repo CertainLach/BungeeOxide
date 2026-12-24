@@ -5,12 +5,10 @@ use crate::pds_native::pds_i16be;
 
 pub use pds_i16be::*;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
-	Ok(serialize(_0, output)?)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	Ok(serialize(value, output)?)
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
 	Ok(deserialize(input)?)
 }
-
-pub use self::size_of as size_of_bytes;

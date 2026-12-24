@@ -11,20 +11,19 @@ export type Ty = {
 	tracked: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$GlobalPos_option.serialize_bytes(_0.globalPosition, output);
-	pds$bool.serialize_bytes(_0.tracked, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$GlobalPos_option.serialize_bytes(value.globalPosition, output);
+	pds$bool.serialize_bytes(value.tracked, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_globalPosition = pds$GlobalPos_option.deserialize_bytes(input);
-	const f_tracked = pds$bool.deserialize_bytes(input);
-	return { globalPosition: f_globalPosition, tracked: f_tracked };
+	const globalPosition = pds$GlobalPos_option.deserialize_bytes(input);
+	const tracked = pds$bool.deserialize_bytes(input);
+	return { globalPosition, tracked };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$GlobalPos_option.size_of_bytes(_0.globalPosition) +
-		pds$bool.size_of_bytes(_0.tracked);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$GlobalPos_option.size_of_bytes(value.globalPosition);
 }
 
 export {

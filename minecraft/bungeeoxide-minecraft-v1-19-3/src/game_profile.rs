@@ -8,11 +8,11 @@ pub struct GameProfile {
 	pub properties: Vec<super::GameProfilePropertiesValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.name, output)?;
 	super::game_profile_properties_value_array_inline_varint::serialize_bytes(
-		&_0.properties,
+		&value.properties,
 		output,
 	)?;
 	Ok(())
@@ -20,22 +20,19 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_properties =
+	let name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let properties =
 		super::game_profile_properties_value_array_inline_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		name: f_name,
-		properties: f_properties,
-	})
+	Ok(Ty { name, properties })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.name.len() + _0.properties.len() * 3
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.name.len() + value.properties.len() * 3
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.name)
-		+ super::game_profile_properties_value_array_inline_varint::size_of_bytes(&_0.properties)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.name)
+		+ super::game_profile_properties_value_array_inline_varint::size_of_bytes(&value.properties)
 }
 
 pub use self::{

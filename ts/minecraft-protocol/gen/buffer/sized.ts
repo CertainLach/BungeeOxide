@@ -7,30 +7,29 @@ import { errors, type Input, type Output } from "../../pds.ts";
 
 export type Ty = Uint8Array;
 
-export function check_count(_0: Ty, count: number | bigint): void {
-	if (Number(count) !== _0.length) {
+export function check_count(value: Ty, count: number | bigint): void {
+	if (Number(count) !== value.length) {
 		throw new pds$LengthMismatch.Error();
 	}
 }
 
-export function virtual_size(_0: Ty): pds$varint.Ty {
-	return _0.length;
+export function virtual_size(value: Ty): pds$varint.Ty {
+	return value.length;
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	output.write(_0);
+export function serialize_bytes(value: Ty, output: Output): void {
+	output.write(value);
 }
 
 export function deserialize_bytes(input: Input, a_count: number): Ty {
-	const count = Number(a_count);
-	if (!Number.isSafeInteger(count) || count < 0) {
+	if (a_count < 0) {
 		throw new errors.InvalidLength.Error();
 	}
-	return input.read_bytes(count);
+	return input.copy_bytes(a_count);
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return _0.length;
+export function size_of_bytes(value: Ty): number {
+	return value.length;
 }
 
 export {

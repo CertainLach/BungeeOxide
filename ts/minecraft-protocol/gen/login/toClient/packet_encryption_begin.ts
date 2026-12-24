@@ -13,31 +13,25 @@ export type Ty = {
 	shouldAuthenticate: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.serverId, output);
-	pds$buffer_inline_varint.serialize_bytes(_0.publicKey, output);
-	pds$buffer_inline_varint.serialize_bytes(_0.verifyToken, output);
-	pds$bool.serialize_bytes(_0.shouldAuthenticate, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.serverId, output);
+	pds$buffer_inline_varint.serialize_bytes(value.publicKey, output);
+	pds$buffer_inline_varint.serialize_bytes(value.verifyToken, output);
+	pds$bool.serialize_bytes(value.shouldAuthenticate, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_serverId = pds$pstring_varint.deserialize_bytes(input);
-	const f_publicKey = pds$buffer_inline_varint.deserialize_bytes(input);
-	const f_verifyToken = pds$buffer_inline_varint.deserialize_bytes(input);
-	const f_shouldAuthenticate = pds$bool.deserialize_bytes(input);
-	return {
-		serverId: f_serverId,
-		publicKey: f_publicKey,
-		verifyToken: f_verifyToken,
-		shouldAuthenticate: f_shouldAuthenticate,
-	};
+	const serverId = pds$pstring_varint.deserialize_bytes(input);
+	const publicKey = pds$buffer_inline_varint.deserialize_bytes(input);
+	const verifyToken = pds$buffer_inline_varint.deserialize_bytes(input);
+	const shouldAuthenticate = pds$bool.deserialize_bytes(input);
+	return { serverId, publicKey, verifyToken, shouldAuthenticate };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.serverId) +
-		pds$buffer_inline_varint.size_of_bytes(_0.publicKey) +
-		pds$buffer_inline_varint.size_of_bytes(_0.verifyToken) +
-		pds$bool.size_of_bytes(_0.shouldAuthenticate);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$pstring_varint.size_of_bytes(value.serverId) +
+		pds$buffer_inline_varint.size_of_bytes(value.publicKey) +
+		pds$buffer_inline_varint.size_of_bytes(value.verifyToken);
 }
 
 export {

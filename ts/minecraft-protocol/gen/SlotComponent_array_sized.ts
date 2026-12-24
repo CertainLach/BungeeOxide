@@ -8,40 +8,39 @@ import { errors, type Input, type Output } from "../pds.ts";
 
 export type Ty = Array<pds$SlotComponent.Ty>;
 
-export function check_count(_0: Ty, count: number | bigint): void {
-	if (Number(count) !== _0.length) {
+export function check_count(value: Ty, count: number | bigint): void {
+	if (Number(count) !== value.length) {
 		throw new pds$LengthMismatch.Error();
 	}
 }
 
-export function virtual_size(_0: Ty): pds$varint.Ty {
-	return _0.length;
+export function virtual_size(value: Ty): pds$varint.Ty {
+	return value.length;
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	for (const e of _0) {
-		pds$SlotComponent.serialize_bytes(e, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	for (const item of value) {
+		pds$SlotComponent.serialize_bytes(item, output);
 	}
 }
 
 export function deserialize_bytes(input: Input, a_count: pds$varint.Ty): Ty {
-	const count = Number(a_count);
-	if (!Number.isSafeInteger(count) || count < 0) {
+	if (a_count < 0) {
 		throw new errors.InvalidLength.Error();
 	}
-	const out: Ty = [];
-	for (let i = 0; i < count; i++) {
-		out.push(pds$SlotComponent.deserialize_bytes(input));
+	const items: Ty = [];
+	for (let i = 0; i < a_count; i++) {
+		items.push(pds$SlotComponent.deserialize_bytes(input));
 	}
-	return out;
+	return items;
 }
 
-export function size_of_bytes(_0: Ty): number {
-	let n = 0;
-	for (const e of _0) {
-		n += pds$SlotComponent.size_of_bytes(e);
+export function size_of_bytes(value: Ty): number {
+	let size = 0;
+	for (const item of value) {
+		size += pds$SlotComponent.size_of_bytes(item);
 	}
-	return n;
+	return size;
 }
 
 export {

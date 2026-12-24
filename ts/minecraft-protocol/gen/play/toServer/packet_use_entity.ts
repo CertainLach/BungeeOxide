@@ -12,23 +12,25 @@ export type Ty = {
 	sneaking: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.target, output);
-	pds$play$toServer$packet_use_entity_mouse.serialize_bytes(_0.mouse, output);
-	pds$bool.serialize_bytes(_0.sneaking, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.target, output);
+	pds$play$toServer$packet_use_entity_mouse.serialize_bytes(
+		value.mouse,
+		output,
+	);
+	pds$bool.serialize_bytes(value.sneaking, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_target = pds$varint.deserialize_bytes(input);
-	const f_mouse = pds$play$toServer$packet_use_entity_mouse.deserialize_bytes(input);
-	const f_sneaking = pds$bool.deserialize_bytes(input);
-	return { target: f_target, mouse: f_mouse, sneaking: f_sneaking };
+	const target = pds$varint.deserialize_bytes(input);
+	const mouse = pds$play$toServer$packet_use_entity_mouse.deserialize_bytes(input);
+	const sneaking = pds$bool.deserialize_bytes(input);
+	return { target, mouse, sneaking };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.target) +
-		pds$play$toServer$packet_use_entity_mouse.size_of_bytes(_0.mouse) +
-		pds$bool.size_of_bytes(_0.sneaking);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$varint.size_of_bytes(value.target) +
+		pds$play$toServer$packet_use_entity_mouse.size_of_bytes(value.mouse);
 }
 
 export {

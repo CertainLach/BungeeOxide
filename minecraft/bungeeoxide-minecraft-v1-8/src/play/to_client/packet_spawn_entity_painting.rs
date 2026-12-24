@@ -10,38 +10,41 @@ pub struct PacketSpawnEntityPainting {
 	pub direction: ::bungeeoxide_minecraft_root::U8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(11, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.title, output)?;
-	super::super::super::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.direction, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(11, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.title, output)?;
+	output.try_fixed::<9, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		super::super::super::position::serialize_fixed_bytes(&value.location, fixed)?;
+		fixed.be(value.direction);
+		Ok(())
+	})?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(11)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_title = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_location = super::super::super::position::deserialize_bytes(input)?;
-	let f_direction = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let title = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<9>()?;
+	let location = super::super::super::position::deserialize_fixed_bytes(&mut fixed)?;
+	let direction = fixed.be::<u8>();
 	Ok(Ty {
-		entity_id: f_entityId,
-		title: f_title,
-		location: f_location,
-		direction: f_direction,
+		entity_id,
+		title,
+		location,
+		direction,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	11 + _0.title.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	11 + value.title.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.title)
-		+ super::super::super::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.direction)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	9
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.title)
 }
 
 pub use self::{

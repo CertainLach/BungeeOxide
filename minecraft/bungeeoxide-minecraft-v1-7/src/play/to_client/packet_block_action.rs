@@ -10,34 +10,40 @@ pub struct PacketBlockAction {
 	pub block_id: super::super::super::LegacyBlockId,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(13);
-	::bungeeoxide_minecraft_v1_0_1::position_isi::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.byte1, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.byte2, output)?;
-	super::super::super::legacy_block_id::serialize_bytes(&_0.block_id, output)?;
+	output.fixed::<12>(|fixed| {
+		fixed.be(value.location.x);
+		fixed.be(value.location.y);
+		fixed.be(value.location.z);
+		fixed.be(value.byte1);
+		fixed.be(value.byte2);
+	});
+	super::super::super::legacy_block_id::serialize_bytes(&value.block_id, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(13)?;
-	let f_location = ::bungeeoxide_minecraft_v1_0_1::position_isi::deserialize_bytes(input)?;
-	let f_byte1 = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_byte2 = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_blockId = super::super::super::legacy_block_id::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<12>()?;
+	let location = ::bungeeoxide_minecraft_v1_0_1::PositionIsi {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
+	let byte1 = fixed.be::<u8>();
+	let byte2 = fixed.be::<u8>();
+	let block_id = super::super::super::legacy_block_id::deserialize_bytes(input)?;
 	Ok(Ty {
-		location: f_location,
-		byte1: f_byte1,
-		byte2: f_byte2,
-		block_id: f_blockId,
+		location,
+		byte1,
+		byte2,
+		block_id,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_0_1::position_isi::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.byte1)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.byte2)
-		+ super::super::super::legacy_block_id::size_of_bytes(&_0.block_id)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	12 + super::super::super::legacy_block_id::size_of_bytes(&value.block_id)
 }
 
 pub use self::{

@@ -8,37 +8,34 @@ pub struct PacketCommonCustomClickAction<'i> {
 	pub nbt: ::bungeeoxide_minecraft_root::view::BufferInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::PacketCommonCustomClickAction) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::PacketCommonCustomClickAction) -> Ty<'i> {
 	Ty {
-		id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.id),
-		nbt: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&_0.nbt),
+		id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.id),
+		nbt: ::bungeeoxide_minecraft_root::view::buffer_inline_varint::view(&value.nbt),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.id, output)?;
-	::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes(&_0.nbt, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.id, output)?;
+	::bungeeoxide_minecraft_root::view::buffer_inline_varint::serialize_bytes(&value.nbt, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_id = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_nbt = ::bungeeoxide_minecraft_root::view::buffer_inline_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		id: f_id,
-		nbt: f_nbt,
-	})
+	let id = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let nbt = ::bungeeoxide_minecraft_root::view::buffer_inline_varint::deserialize_bytes(input)?;
+	Ok(Ty { id, nbt })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.id.len() + _0.nbt.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.id.len() + value.nbt.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.id)
-		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&_0.nbt)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.id)
+		+ ::bungeeoxide_minecraft_root::view::buffer_inline_varint::size_of_bytes(&value.nbt)
 }
 
 pub use self::{

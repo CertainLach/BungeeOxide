@@ -11,62 +11,62 @@ pub struct RecipeDisplayCraftingShaped<'i> {
 	pub crafting_station: super::SlotDisplay<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::RecipeDisplayCraftingShaped) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::RecipeDisplayCraftingShaped) -> Ty<'i> {
 	Ty {
-		width: ::core::clone::Clone::clone(&_0.width),
-		height: ::core::clone::Clone::clone(&_0.height),
-		ingredients: super::slot_display_array_inline_varint::view(&_0.ingredients),
-		result: super::slot_display::view(&_0.result),
-		crafting_station: super::slot_display::view(&_0.crafting_station),
+		width: ::core::clone::Clone::clone(&value.width),
+		height: ::core::clone::Clone::clone(&value.height),
+		ingredients: super::slot_display_array_inline_varint::view(&value.ingredients),
+		result: super::slot_display::view(&value.result),
+		crafting_station: super::slot_display::view(&value.crafting_station),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::RecipeDisplayCraftingShaped) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::RecipeDisplayCraftingShaped) -> Ty<'i> {
 	Ty {
-		width: ::core::clone::Clone::clone(&mut _0.width),
-		height: ::core::clone::Clone::clone(&mut _0.height),
-		ingredients: super::slot_display_array_inline_varint::into_view(&mut _0.ingredients),
-		result: super::slot_display::into_view(&mut _0.result),
-		crafting_station: super::slot_display::into_view(&mut _0.crafting_station),
+		width: ::core::clone::Clone::clone(&mut value.width),
+		height: ::core::clone::Clone::clone(&mut value.height),
+		ingredients: super::slot_display_array_inline_varint::into_view(&mut value.ingredients),
+		result: super::slot_display::into_view(&mut value.result),
+		crafting_station: super::slot_display::into_view(&mut value.crafting_station),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.width, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.height, output)?;
-	super::slot_display_array_inline_varint::serialize_bytes(&_0.ingredients, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.result, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.crafting_station, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.width, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.height, output)?;
+	super::slot_display_array_inline_varint::serialize_bytes(&value.ingredients, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.result, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.crafting_station, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(5)?;
-	let f_width = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_height = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_ingredients = super::slot_display_array_inline_varint::deserialize_bytes(input)?;
-	let f_result = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_craftingStation = super::slot_display::deserialize_guarded_bytes(input)?;
+	let width = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let height = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let ingredients = super::slot_display_array_inline_varint::deserialize_bytes(input)?;
+	let result = super::slot_display::deserialize_guarded_bytes(input)?;
+	let crafting_station = super::slot_display::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
-		width: f_width,
-		height: f_height,
-		ingredients: f_ingredients,
-		result: f_result,
-		crafting_station: f_craftingStation,
+		width,
+		height,
+		ingredients,
+		result,
+		crafting_station,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	5 + _0.ingredients.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	5 + value.ingredients.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.width)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.height)
-		+ super::slot_display_array_inline_varint::size_of_bytes(&_0.ingredients)
-		+ super::slot_display::size_of_bytes(&_0.result)
-		+ super::slot_display::size_of_bytes(&_0.crafting_station)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.width)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.height)
+		+ super::slot_display_array_inline_varint::size_of_bytes(&value.ingredients)
+		+ super::slot_display::size_of_bytes(&value.result)
+		+ super::slot_display::size_of_bytes(&value.crafting_station)
 }
 
 pub use self::{

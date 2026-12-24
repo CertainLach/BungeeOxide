@@ -10,23 +10,22 @@ export type Ty = {
 	gameMode: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$play$toClient$packet_game_state_change_reason.serialize_bytes(
-		_0.reason,
+		value.reason,
 		output,
 	);
-	pds$f32be.serialize_bytes(_0.gameMode, output);
+	pds$f32be.serialize_bytes(value.gameMode, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_reason = pds$play$toClient$packet_game_state_change_reason.deserialize_bytes(input);
-	const f_gameMode = pds$f32be.deserialize_bytes(input);
-	return { reason: f_reason, gameMode: f_gameMode };
+	const reason = pds$play$toClient$packet_game_state_change_reason.deserialize_bytes(input);
+	const gameMode = pds$f32be.deserialize_bytes(input);
+	return { reason, gameMode };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$packet_game_state_change_reason.size_of_bytes(_0.reason) +
-		pds$f32be.size_of_bytes(_0.gameMode);
+export function size_of_bytes(value: Ty): number {
+	return 5;
 }
 
 export {

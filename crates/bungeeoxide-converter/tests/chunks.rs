@@ -613,7 +613,7 @@ fn tall_worlds_with_block_entities() {
 }
 
 macro_rules! switches {
-	($m:ident, $version:expr_2021, $section:ty) => {{
+	($m:ident, $version:expr_2021) => {{
 		use bungeeoxide_converter::generated::convert::$m as m;
 		let ser = |p: m::play_to_client_packet::Ty| {
 			let mut o = bungeeoxide_converter::pds::Output::new();
@@ -651,7 +651,7 @@ macro_rules! switches {
 						m::play_to_client_packet_multi_block_change_chunk_coordinates::Ty {
 							x: cx,
 							z: cz,
-							y: sy as $section,
+							y: sy,
 						},
 					not_trust_edges: false,
 					records,
@@ -688,8 +688,8 @@ macro_rules! switches {
 
 fn switch_packets(version: Version) -> Vec<Vec<u8>> {
 	match version {
-		Version::V1_18 => switches!(v1_18, version, i32),
-		_ => switches!(v1_17_1, version, u32),
+		Version::V1_18 => switches!(v1_18, version),
+		_ => switches!(v1_17_1, version),
 	}
 }
 

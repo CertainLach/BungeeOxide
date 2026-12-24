@@ -8,26 +8,25 @@ pub struct ChunkSection {
 	pub states: super::ChunkSectionStates,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.block_count, output)?;
-	super::chunk_section_states::serialize_bytes(&_0.states, output)?;
+	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&value.block_count, output)?;
+	super::chunk_section_states::serialize_bytes(&value.states, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_blockCount = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_states = super::chunk_section_states::deserialize_bytes(input)?;
+	let block_count = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let states = super::chunk_section_states::deserialize_bytes(input)?;
 	Ok(Ty {
-		block_count: f_blockCount,
-		states: f_states,
+		block_count,
+		states,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.block_count)
-		+ super::chunk_section_states::size_of_bytes(&_0.states)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2 + super::chunk_section_states::size_of_bytes(&value.states)
 }
 
 pub use self::{

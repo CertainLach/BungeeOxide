@@ -10,20 +10,19 @@ export type Ty = {
 	includeData: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$position.serialize_bytes(_0.position, output);
-	pds$bool.serialize_bytes(_0.includeData, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$position.serialize_bytes(value.position, output);
+	pds$bool.serialize_bytes(value.includeData, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_position = pds$position.deserialize_bytes(input);
-	const f_includeData = pds$bool.deserialize_bytes(input);
-	return { position: f_position, includeData: f_includeData };
+	const position = pds$position.deserialize_bytes(input);
+	const includeData = pds$bool.deserialize_bytes(input);
+	return { position, includeData };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$position.size_of_bytes(_0.position) +
-		pds$bool.size_of_bytes(_0.includeData);
+export function size_of_bytes(value: Ty): number {
+	return 9;
 }
 
 export {

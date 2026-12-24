@@ -9,34 +9,35 @@ pub struct PacketMap {
 	pub data: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(6, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.item_type, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.item_damage, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_i16be::serialize_bytes(&_0.data, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(value));
+	output.fixed::<4>(|fixed| {
+		fixed.be(value.item_type);
+		fixed.be(value.item_damage);
+	});
+	::bungeeoxide_minecraft_root::buffer_inline_i16be::serialize_bytes(&value.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
-	let f_itemType = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_itemDamage = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_data = ::bungeeoxide_minecraft_root::buffer_inline_i16be::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<4>()?;
+	let item_type = fixed.be::<i16>();
+	let item_damage = fixed.be::<i16>();
+	let data = ::bungeeoxide_minecraft_root::buffer_inline_i16be::deserialize_bytes(input)?;
 	Ok(Ty {
-		item_type: f_itemType,
-		item_damage: f_itemDamage,
-		data: f_data,
+		item_type,
+		item_damage,
+		data,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	6 + _0.data.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	6 + value.data.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.item_type)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.item_damage)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_i16be::size_of_bytes(&_0.data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4 + ::bungeeoxide_minecraft_root::buffer_inline_i16be::size_of_bytes(&value.data)
 }
 
 pub use self::{

@@ -4,34 +4,34 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub type Ty = Vec<super::PacketUpdateAttributesPropertiesValue>;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(4 + _0.len() * 11);
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(4 + value.len() * 11);
 	::bungeeoxide_minecraft_root::i32be::serialize_bytes(
-		&_0.len().try_into().map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
+		&::bungeeoxide_minecraft_root::I32be::try_from(value.len()).map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
 		output,
 	)?;
-	for e in _0.iter() {
-		super::packet_update_attributes_properties_value::serialize_bytes(e, output)?;
+	for item in value.iter() {
+		super::packet_update_attributes_properties_value::serialize_bytes(item, output)?;
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let count: usize = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?
-		.try_into()
+	let count = usize::try_from(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
-	input.list(count, 11, |input| super::packet_update_attributes_properties_value::deserialize_bytes(
-		input,
-	))
+	input.list(
+		count,
+		11,
+		super::packet_update_attributes_properties_value::deserialize_bytes,
+	)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	let mut n =
-		::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.len().try_into().unwrap_or_default());
-	for e in _0.iter() {
-		n += super::packet_update_attributes_properties_value::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4
+		+ value
+			.iter()
+			.map(|item| super::packet_update_attributes_properties_value::size_of_bytes(item))
+			.sum::<usize>()
 }
 
 pub use self::{

@@ -12,23 +12,22 @@ export type Ty = {
 	decal: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.assetId, output);
-	pds$anonymousNbt.serialize_bytes(_0.description, output);
-	pds$bool.serialize_bytes(_0.decal, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.assetId, output);
+	pds$anonymousNbt.serialize_bytes(value.description, output);
+	pds$bool.serialize_bytes(value.decal, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_assetId = pds$pstring_varint.deserialize_bytes(input);
-	const f_description = pds$anonymousNbt.deserialize_bytes(input);
-	const f_decal = pds$bool.deserialize_bytes(input);
-	return { assetId: f_assetId, description: f_description, decal: f_decal };
+	const assetId = pds$pstring_varint.deserialize_bytes(input);
+	const description = pds$anonymousNbt.deserialize_bytes(input);
+	const decal = pds$bool.deserialize_bytes(input);
+	return { assetId, description, decal };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.assetId) +
-		pds$anonymousNbt.size_of_bytes(_0.description) +
-		pds$bool.size_of_bytes(_0.decal);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$pstring_varint.size_of_bytes(value.assetId) +
+		pds$anonymousNbt.size_of_bytes(value.description);
 }
 
 export {

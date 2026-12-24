@@ -8,14 +8,14 @@ pub struct PacketMessageAcknowledgement {
 	pub last_rejected_message: Option<super::PacketMessageAcknowledgementLastRejectedMessageValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
 	super::super::super::previous_messages_value_array_inline_varint::serialize_bytes(
-		&_0.previous_messages,
+		&value.previous_messages,
 		output,
 	)?;
 	super::packet_message_acknowledgement_last_rejected_message_value_option::serialize_bytes(
-		&_0.last_rejected_message,
+		&value.last_rejected_message,
 		output,
 	)?;
 	Ok(())
@@ -23,27 +23,28 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_previousMessages =
+	let previous_messages =
 		super::super::super::previous_messages_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_lastRejectedMessage = super::packet_message_acknowledgement_last_rejected_message_value_option::deserialize_bytes(
-		input,
-	)?;
+	let last_rejected_message =
+		super::packet_message_acknowledgement_last_rejected_message_value_option::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		previous_messages: f_previousMessages,
-		last_rejected_message: f_lastRejectedMessage,
+		previous_messages,
+		last_rejected_message,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.previous_messages.len() * 17 + _0.last_rejected_message.iter().map(|v| super::packet_message_acknowledgement_last_rejected_message_value::estimate_bytes(v)).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.previous_messages.len() * 17 + value.last_rejected_message.iter().map(|v| super::packet_message_acknowledgement_last_rejected_message_value::estimate_bytes(v)).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
+pub fn size_of_bytes(value: &Ty) -> usize {
 	super::super::super::previous_messages_value_array_inline_varint::size_of_bytes(
-		&_0.previous_messages,
+		&value.previous_messages,
 	)
 		+ super::packet_message_acknowledgement_last_rejected_message_value_option::size_of_bytes(
-			&_0.last_rejected_message,
+			&value.last_rejected_message,
 		)
 }
 

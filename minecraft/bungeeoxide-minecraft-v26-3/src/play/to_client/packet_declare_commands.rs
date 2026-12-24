@@ -8,30 +8,27 @@ pub struct PacketDeclareCommands {
 	pub root_index: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::super::super::command_node_array_inline_varint::serialize_bytes(&_0.nodes, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.root_index, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::super::super::command_node_array_inline_varint::serialize_bytes(&value.nodes, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.root_index, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_nodes = super::super::super::command_node_array_inline_varint::deserialize_bytes(input)?;
-	let f_rootIndex = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		nodes: f_nodes,
-		root_index: f_rootIndex,
-	})
+	let nodes = super::super::super::command_node_array_inline_varint::deserialize_bytes(input)?;
+	let root_index = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(Ty { nodes, root_index })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.nodes.len() * 2
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.nodes.len() * 2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::command_node_array_inline_varint::size_of_bytes(&_0.nodes)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.root_index)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::super::super::command_node_array_inline_varint::size_of_bytes(&value.nodes)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.root_index)
 }
 
 pub use self::{

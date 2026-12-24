@@ -10,8 +10,8 @@ pub enum PacketWorldParticlesRandomizationType {
 	default_(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::default => "default",
 		Ty::Alternative => "alternative",
 		Ty::AlternativeWithSpeed => "alternative_with_speed",
@@ -19,8 +19,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::default => 0_i32,
 		Ty::Alternative => 1_i32,
 		Ty::AlternativeWithSpeed => 2_i32,
@@ -28,41 +28,43 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::default => Ok(()),
-		Ty::Alternative => Ok(()),
-		Ty::AlternativeWithSpeed => Ok(()),
-		Ty::default_(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::default => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::Alternative => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::AlternativeWithSpeed => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::default_(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::default),
-		1_i32 => Ok(Ty::Alternative),
-		2_i32 => Ok(Ty::AlternativeWithSpeed),
-		__tagv => Ok(Ty::default_(__tagv)),
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::default,
+		1 => Ty::Alternative,
+		2 => Ty::AlternativeWithSpeed,
+		_ => Ty::default_(tag),
+	})
+}
+
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::default => 1,
+		Ty::Alternative => 1,
+		Ty::AlternativeWithSpeed => 1,
+		Ty::default_(_) => 1,
 	}
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::default | Ty::Alternative | Ty::AlternativeWithSpeed | Ty::default_(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::default => 1,
+		Ty::Alternative => 1,
+		Ty::AlternativeWithSpeed => 1,
+		Ty::default_(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::default => 0,
-			Ty::Alternative => 0,
-			Ty::AlternativeWithSpeed => 0,
-			Ty::default_(_) => 0,
-		}
 }
 
 pub use self::{

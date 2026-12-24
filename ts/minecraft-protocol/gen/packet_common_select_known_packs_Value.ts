@@ -10,23 +10,23 @@ export type Ty = {
 	version: string;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.namespace, output);
-	pds$pstring_varint.serialize_bytes(_0.id, output);
-	pds$pstring_varint.serialize_bytes(_0.version, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.namespace, output);
+	pds$pstring_varint.serialize_bytes(value.id, output);
+	pds$pstring_varint.serialize_bytes(value.version, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_namespace = pds$pstring_varint.deserialize_bytes(input);
-	const f_id = pds$pstring_varint.deserialize_bytes(input);
-	const f_version = pds$pstring_varint.deserialize_bytes(input);
-	return { namespace: f_namespace, id: f_id, version: f_version };
+	const namespace = pds$pstring_varint.deserialize_bytes(input);
+	const id = pds$pstring_varint.deserialize_bytes(input);
+	const version = pds$pstring_varint.deserialize_bytes(input);
+	return { namespace, id, version };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.namespace) +
-		pds$pstring_varint.size_of_bytes(_0.id) +
-		pds$pstring_varint.size_of_bytes(_0.version);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.namespace) +
+		pds$pstring_varint.size_of_bytes(value.id) +
+		pds$pstring_varint.size_of_bytes(value.version);
 }
 
 export {

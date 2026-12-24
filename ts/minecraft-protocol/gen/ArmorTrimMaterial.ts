@@ -13,34 +13,30 @@ export type Ty = {
 	description: pds$anonymousNbt.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.assetBase, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.assetBase, output);
 	pds$ArmorTrimMaterial_overrideArmorAssets_Value_array_inline_varint.serialize_bytes(
-		_0.overrideArmorAssets,
+		value.overrideArmorAssets,
 		output,
 	);
-	pds$anonymousNbt.serialize_bytes(_0.description, output);
+	pds$anonymousNbt.serialize_bytes(value.description, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_assetBase = pds$pstring_varint.deserialize_bytes(input);
-	const f_overrideArmorAssets = pds$ArmorTrimMaterial_overrideArmorAssets_Value_array_inline_varint.deserialize_bytes(
+	const assetBase = pds$pstring_varint.deserialize_bytes(input);
+	const overrideArmorAssets = pds$ArmorTrimMaterial_overrideArmorAssets_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	const f_description = pds$anonymousNbt.deserialize_bytes(input);
-	return {
-		assetBase: f_assetBase,
-		overrideArmorAssets: f_overrideArmorAssets,
-		description: f_description,
-	};
+	const description = pds$anonymousNbt.deserialize_bytes(input);
+	return { assetBase, overrideArmorAssets, description };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.assetBase) +
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.assetBase) +
 		pds$ArmorTrimMaterial_overrideArmorAssets_Value_array_inline_varint.size_of_bytes(
-			_0.overrideArmorAssets,
+			value.overrideArmorAssets,
 		) +
-		pds$anonymousNbt.size_of_bytes(_0.description);
+		pds$anonymousNbt.size_of_bytes(value.description);
 }
 
 export {

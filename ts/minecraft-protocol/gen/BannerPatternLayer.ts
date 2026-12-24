@@ -10,20 +10,20 @@ export type Ty = {
 	colorId: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$BannerPatternLayer_pattern.serialize_bytes(_0.pattern, output);
-	pds$varint.serialize_bytes(_0.colorId, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$BannerPatternLayer_pattern.serialize_bytes(value.pattern, output);
+	pds$varint.serialize_bytes(value.colorId, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_pattern = pds$BannerPatternLayer_pattern.deserialize_bytes(input);
-	const f_colorId = pds$varint.deserialize_bytes(input);
-	return { pattern: f_pattern, colorId: f_colorId };
+	const pattern = pds$BannerPatternLayer_pattern.deserialize_bytes(input);
+	const colorId = pds$varint.deserialize_bytes(input);
+	return { pattern, colorId };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$BannerPatternLayer_pattern.size_of_bytes(_0.pattern) +
-		pds$varint.size_of_bytes(_0.colorId);
+export function size_of_bytes(value: Ty): number {
+	return pds$BannerPatternLayer_pattern.size_of_bytes(value.pattern) +
+		pds$varint.size_of_bytes(value.colorId);
 }
 
 export {

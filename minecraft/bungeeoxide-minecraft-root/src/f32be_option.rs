@@ -4,10 +4,13 @@ use crate::pds::{Input, Output};
 
 pub type Ty = Option<super::F32be>;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
-	super::bool::serialize_bytes(&_0.is_some(), output)?;
-	if let Some(v) = _0 {
-		super::f32be::serialize_bytes(v, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	match value {
+		Some(v) => {
+			super::bool::serialize_bytes(&true, output)?;
+			super::f32be::serialize_bytes(v, output)?;
+		}
+		_ => super::bool::serialize_bytes(&false, output)?,
 	}
 	Ok(())
 }
@@ -20,12 +23,11 @@ pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	let mut n = super::bool::size_of_bytes(&_0.is_some());
-	if let Some(v) = _0 {
-		n += super::f32be::size_of_bytes(v);
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Some(_) => 5,
+		_ => 1,
 	}
-	n
 }
 
 pub use self::{

@@ -7,38 +7,43 @@ import { errors, type Input, type Output } from "../pds.ts";
 
 export type Ty = Array<pds$entityMetadataEntry.Ty>;
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	if (_0.length > 255) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	if (value.length > 255) {
 		throw new errors.InvalidLength.Error();
 	}
-	for (const e of _0) {
-		pds$entityMetadataEntry.serialize_bytes(e, output);
+	for (const item of value) {
+		const start = output.length;
+		pds$entityMetadataEntry.serialize_bytes(item, output);
+		if (output.as_bytes()[start] === 255) {
+			throw new errors.InvalidLength.Error();
+		}
 	}
-	pds$u8.serialize_bytes(255, output);
+	output.write_byte(255);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const out: Array<pds$entityMetadataEntry.Ty> = [];
+	const items: Array<pds$entityMetadataEntry.Ty> = [];
 	for (;;) {
 		const at = input.offset;
 		if (pds$u8.deserialize_bytes(input) === 255) {
 			break;
 		}
 		input.rewind(at);
-		if (out.length === 255) {
+		if (items.length >= 255) {
 			throw new errors.InvalidLength.Error();
 		}
-		out.push(pds$entityMetadataEntry.deserialize_bytes(input));
+		items.push(pds$entityMetadataEntry.deserialize_bytes(input));
 	}
-	return out;
+	return items;
 }
 
-export function size_of_bytes(_0: Ty): number {
-	let n = pds$u8.size_of_bytes(255);
-	for (const e of _0) {
-		n += pds$entityMetadataEntry.size_of_bytes(e);
+export function size_of_bytes(value: Ty): number {
+	let size = 0;
+	for (const item of value) {
+		size += pds$entityMetadataEntry.size_of_bytes(item);
 	}
-	return n;
+	size += 1;
+	return size;
 }
 
 export {

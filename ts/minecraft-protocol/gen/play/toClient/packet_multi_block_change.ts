@@ -10,27 +10,24 @@ export type Ty = {
 	records: Int32Array;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$play$toClient$packet_multi_block_change_chunkCoordinates.serialize_bytes(
-		_0.chunkCoordinates,
+		value.chunkCoordinates,
 		output,
 	);
-	pds$varint_array_inline_varint.serialize_bytes(_0.records, output);
+	pds$varint_array_inline_varint.serialize_bytes(value.records, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_chunkCoordinates = pds$play$toClient$packet_multi_block_change_chunkCoordinates.deserialize_bytes(
+	const chunkCoordinates = pds$play$toClient$packet_multi_block_change_chunkCoordinates.deserialize_bytes(
 		input,
 	);
-	const f_records = pds$varint_array_inline_varint.deserialize_bytes(input);
-	return { chunkCoordinates: f_chunkCoordinates, records: f_records };
+	const records = pds$varint_array_inline_varint.deserialize_bytes(input);
+	return { chunkCoordinates, records };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$packet_multi_block_change_chunkCoordinates.size_of_bytes(
-		_0.chunkCoordinates,
-	) +
-		pds$varint_array_inline_varint.size_of_bytes(_0.records);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$varint_array_inline_varint.size_of_bytes(value.records);
 }
 
 export {

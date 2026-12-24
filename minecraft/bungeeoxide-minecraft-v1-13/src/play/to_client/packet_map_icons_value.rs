@@ -11,42 +11,43 @@ pub struct PacketMapIconsValue {
 	pub display_name: Option<String>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.direction, output)?;
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.display_name, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.r#type, output)?;
+	output.fixed::<3>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.z);
+		fixed.be(value.direction);
+	});
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.display_name, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_direction = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_displayName = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	let r#type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<3>()?;
+	let x = fixed.be::<i8>();
+	let z = fixed.be::<i8>();
+	let direction = fixed.be::<u8>();
+	let display_name = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		r#type: f_type,
-		x: f_x,
-		z: f_z,
-		direction: f_direction,
-		display_name: f_displayName,
+		r#type,
+		x,
+		z,
+		direction,
+		display_name,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.display_name.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.display_name.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.direction)
-		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.display_name)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	3
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.r#type)
+		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.display_name)
 }
 
 pub use self::{

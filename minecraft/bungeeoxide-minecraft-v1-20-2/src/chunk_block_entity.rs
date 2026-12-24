@@ -10,34 +10,37 @@ pub struct ChunkBlockEntity {
 	pub nbt_data: ::bungeeoxide_minecraft_root::AnonOptionalNbt,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(5);
-	super::chunk_block_entity_anon::serialize_bytes(&_0.anon, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_v1_18::block_entity_type::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::anon_optional_nbt::serialize_bytes(&_0.nbt_data, output)?;
+	output.try_fixed::<3, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		super::chunk_block_entity_anon::serialize_fixed_bytes(&value.anon, fixed)?;
+		fixed.be(value.y);
+		Ok(())
+	})?;
+	::bungeeoxide_minecraft_v1_18::block_entity_type::serialize_bytes(&value.r#type, output)?;
+	::bungeeoxide_minecraft_root::anon_optional_nbt::serialize_bytes(&value.nbt_data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_ANON = super::chunk_block_entity_anon::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_v1_18::block_entity_type::deserialize_bytes(input)?;
-	let f_nbtData = ::bungeeoxide_minecraft_root::anon_optional_nbt::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<3>()?;
+	let anon = super::chunk_block_entity_anon::deserialize_fixed_bytes(&mut fixed)?;
+	let y = fixed.be::<i16>();
+	let r#type = ::bungeeoxide_minecraft_v1_18::block_entity_type::deserialize_bytes(input)?;
+	let nbt_data = ::bungeeoxide_minecraft_root::anon_optional_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		anon: f_ANON,
-		y: f_y,
-		r#type: f_type,
-		nbt_data: f_nbtData,
+		anon,
+		y,
+		r#type,
+		nbt_data,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::chunk_block_entity_anon::size_of_bytes(&_0.anon)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_v1_18::block_entity_type::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::anon_optional_nbt::size_of_bytes(&_0.nbt_data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	3
+		+ ::bungeeoxide_minecraft_v1_18::block_entity_type::size_of_bytes(&value.r#type)
+		+ ::bungeeoxide_minecraft_root::anon_optional_nbt::size_of_bytes(&value.nbt_data)
 }
 
 pub use self::{

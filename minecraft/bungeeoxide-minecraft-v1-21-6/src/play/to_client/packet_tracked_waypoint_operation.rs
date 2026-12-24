@@ -10,8 +10,8 @@ pub enum PacketTrackedWaypointOperation {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Track => "track",
 		Ty::Untrack => "untrack",
 		Ty::Update => "update",
@@ -19,8 +19,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::Track => 0_i32,
 		Ty::Untrack => 1_i32,
 		Ty::Update => 2_i32,
@@ -28,41 +28,43 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::Track => Ok(()),
-		Ty::Untrack => Ok(()),
-		Ty::Update => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Track => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::Untrack => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::Update => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::Track),
-		1_i32 => Ok(Ty::Untrack),
-		2_i32 => Ok(Ty::Update),
-		__tagv => Ok(Ty::Default(__tagv)),
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::Track,
+		1 => Ty::Untrack,
+		2 => Ty::Update,
+		_ => Ty::Default(tag),
+	})
+}
+
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Track => 1,
+		Ty::Untrack => 1,
+		Ty::Update => 1,
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Track | Ty::Untrack | Ty::Update | Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Track => 1,
+		Ty::Untrack => 1,
+		Ty::Update => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::Track => 0,
-			Ty::Untrack => 0,
-			Ty::Update => 0,
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

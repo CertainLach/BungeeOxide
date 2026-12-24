@@ -9,60 +9,55 @@ pub enum Packet {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::SetProtocol(_) => "set_protocol",
 		Ty::LegacyServerListPing(_) => "legacy_server_list_ping",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::SetProtocol(_) => 0_i32,
 		Ty::LegacyServerListPing(_) => 254_i32,
 		Ty::Default(__t) => *__t,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::SetProtocol(__v) => super::packet_set_protocol::serialize_bytes(__v, output),
-		Ty::LegacyServerListPing(__v) => {
-			::bungeeoxide_minecraft_root::u8::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::SetProtocol(v) => {
+			output.reserve(6);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			super::packet_set_protocol::serialize_bytes(v, output)?;
 		}
-		Ty::Default(_) => Ok(()),
+		Ty::LegacyServerListPing(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&254, output)?;
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::SetProtocol(super::packet_set_protocol::deserialize_bytes(input)?)),
-		254_i32 => Ok(Ty::LegacyServerListPing(
-			::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?,
-		)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::SetProtocol(super::packet_set_protocol::deserialize_bytes(input)?),
+		254 => Ty::LegacyServerListPing(::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::SetProtocol(__v) => 1 + super::packet_set_protocol::estimate_bytes(__v),
-		Ty::Default(_) => 1,
-		Ty::LegacyServerListPing(_) => 2,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::SetProtocol(v) => 1 + super::packet_set_protocol::size_of_bytes(v),
+		Ty::LegacyServerListPing(_) => 3,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::SetProtocol(__v) => super::packet_set_protocol::size_of_bytes(__v),
-			Ty::LegacyServerListPing(__v) => ::bungeeoxide_minecraft_root::u8::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

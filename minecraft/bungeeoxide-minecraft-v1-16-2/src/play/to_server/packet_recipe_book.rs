@@ -9,30 +9,31 @@ pub struct PacketRecipeBook {
 	pub filter_active: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(3);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.book_id, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.book_open, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.filter_active, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.book_id, output)?;
+	output.fixed::<2>(|fixed| {
+		fixed.bool(value.book_open);
+		fixed.bool(value.filter_active);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_bookId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_bookOpen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_filterActive = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let book_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let book_open = fixed.bool();
+	let filter_active = fixed.bool();
 	Ok(Ty {
-		book_id: f_bookId,
-		book_open: f_bookOpen,
-		filter_active: f_filterActive,
+		book_id,
+		book_open,
+		filter_active,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.book_id)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.book_open)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.filter_active)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.book_id)
 }
 
 pub use self::{

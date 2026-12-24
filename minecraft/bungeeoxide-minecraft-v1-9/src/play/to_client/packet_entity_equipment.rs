@@ -9,34 +9,34 @@ pub struct PacketEntityEquipment {
 	pub item: ::bungeeoxide_minecraft_v1_8::Slot,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.slot, output)?;
-	::bungeeoxide_minecraft_v1_8::slot::serialize_bytes(&_0.item, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.slot, output)?;
+	::bungeeoxide_minecraft_v1_8::slot::serialize_bytes(&value.item, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_slot = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_item = ::bungeeoxide_minecraft_v1_8::slot::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let slot = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let item = ::bungeeoxide_minecraft_v1_8::slot::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		slot: f_slot,
-		item: f_item,
+		entity_id,
+		slot,
+		item,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + ::bungeeoxide_minecraft_v1_8::slot::estimate_bytes(&_0.item)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + ::bungeeoxide_minecraft_v1_8::slot::estimate_bytes(&value.item)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.slot)
-		+ ::bungeeoxide_minecraft_v1_8::slot::size_of_bytes(&_0.item)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.slot)
+		+ ::bungeeoxide_minecraft_v1_8::slot::size_of_bytes(&value.item)
 }
 
 pub use self::{

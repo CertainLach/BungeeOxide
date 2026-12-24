@@ -10,20 +10,20 @@ export type Ty = {
 	mode: pds$play$toClient$packet_teams_mode.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.team, output);
-	pds$play$toClient$packet_teams_mode.serialize_bytes(_0.mode, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.team, output);
+	pds$play$toClient$packet_teams_mode.serialize_bytes(value.mode, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_team = pds$pstring_varint.deserialize_bytes(input);
-	const f_mode = pds$play$toClient$packet_teams_mode.deserialize_bytes(input);
-	return { team: f_team, mode: f_mode };
+	const team = pds$pstring_varint.deserialize_bytes(input);
+	const mode = pds$play$toClient$packet_teams_mode.deserialize_bytes(input);
+	return { team, mode };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.team) +
-		pds$play$toClient$packet_teams_mode.size_of_bytes(_0.mode);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.team) +
+		pds$play$toClient$packet_teams_mode.size_of_bytes(value.mode);
 }
 
 export {

@@ -8,37 +8,38 @@ pub struct ItemConsumeEffectApplyEffects {
 	pub probability: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
 	::bungeeoxide_minecraft_v1_20_5::item_potion_effect_array_inline_varint::serialize_bytes(
-		&_0.effects,
+		&value.effects,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.probability, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.probability, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_effects = ::bungeeoxide_minecraft_v1_20_5::item_potion_effect_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_probability = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let effects =
+		::bungeeoxide_minecraft_v1_20_5::item_potion_effect_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let probability = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
-		effects: f_effects,
-		probability: f_probability,
+		effects,
+		probability,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.effects.len() * 7
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.effects.len() * 7
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_20_5::item_potion_effect_array_inline_varint::size_of_bytes(
-		&_0.effects,
-	)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.probability)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4
+		+ ::bungeeoxide_minecraft_v1_20_5::item_potion_effect_array_inline_varint::size_of_bytes(
+			&value.effects,
+		)
 }
 
 pub use self::{

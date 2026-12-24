@@ -8,26 +8,27 @@ pub struct PacketPickItemFromBlock {
 	pub include_data: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(9);
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.position, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.include_data, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.try_fixed::<9, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		::bungeeoxide_minecraft_v1_14::position::serialize_fixed_bytes(&value.position, fixed)?;
+		fixed.bool(value.include_data);
+		Ok(())
+	})?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(9)?;
-	let f_position = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_includeData = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<9>()?;
+	let position = ::bungeeoxide_minecraft_v1_14::position::deserialize_fixed_bytes(&mut fixed)?;
+	let include_data = fixed.bool();
 	Ok(Ty {
-		position: f_position,
-		include_data: f_includeData,
+		position,
+		include_data,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.position)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.include_data)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	9
 }
 
 pub use self::{

@@ -10,45 +10,46 @@ pub struct ItemBlockPredicate {
 	pub components: super::DataComponentMatchers,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_20_5::block_set_option::serialize_bytes(&_0.block_set, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_20_5::block_set_option::serialize_bytes(&value.block_set, output)?;
 	::bungeeoxide_minecraft_v1_20_5::item_block_property_array_inline_varint_option::serialize_bytes(
-		&_0.properties,
+		&value.properties,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(&_0.nbt, output)?;
-	super::data_component_matchers::serialize_bytes(&_0.components, output)?;
+	::bungeeoxide_minecraft_root::anonymous_nbt_option::serialize_bytes(&value.nbt, output)?;
+	super::data_component_matchers::serialize_bytes(&value.components, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_blockSet = ::bungeeoxide_minecraft_v1_20_5::block_set_option::deserialize_bytes(input)?;
-	let f_properties = ::bungeeoxide_minecraft_v1_20_5::item_block_property_array_inline_varint_option::deserialize_bytes(
-		input,
-	)?;
-	let f_nbt = ::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
-	let f_components = super::data_component_matchers::deserialize_bytes(input)?;
+	let block_set = ::bungeeoxide_minecraft_v1_20_5::block_set_option::deserialize_bytes(input)?;
+	let properties =
+		::bungeeoxide_minecraft_v1_20_5::item_block_property_array_inline_varint_option::deserialize_bytes(
+			input,
+		)?;
+	let nbt = ::bungeeoxide_minecraft_root::anonymous_nbt_option::deserialize_bytes(input)?;
+	let components = super::data_component_matchers::deserialize_bytes(input)?;
 	Ok(Ty {
-		block_set: f_blockSet,
-		properties: f_properties,
-		nbt: f_nbt,
-		components: f_components,
+		block_set,
+		properties,
+		nbt,
+		components,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.block_set.iter().map(|v| 1).sum::<usize>() + _0.properties.iter().map(|v| 1 + v.len() * 2).sum::<usize>() + _0.nbt.iter().map(|v| 1).sum::<usize>() + super::data_component_matchers::estimate_bytes(&_0.components)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.block_set.iter().map(|v| 1).sum::<usize>() + value.properties.iter().map(|v| 1 + v.len() * 2).sum::<usize>() + value.nbt.iter().map(|v| 1).sum::<usize>() + super::data_component_matchers::estimate_bytes(&value.components)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_20_5::block_set_option::size_of_bytes(&_0.block_set)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_v1_20_5::block_set_option::size_of_bytes(&value.block_set)
 		+ ::bungeeoxide_minecraft_v1_20_5::item_block_property_array_inline_varint_option::size_of_bytes(
-			&_0.properties,
+			&value.properties,
 		)
-		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&_0.nbt)
-		+ super::data_component_matchers::size_of_bytes(&_0.components)
+		+ ::bungeeoxide_minecraft_root::anonymous_nbt_option::size_of_bytes(&value.nbt)
+		+ super::data_component_matchers::size_of_bytes(&value.components)
 }
 
 pub use self::{

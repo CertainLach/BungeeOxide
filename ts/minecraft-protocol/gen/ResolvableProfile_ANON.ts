@@ -11,58 +11,56 @@ export type Ty =
 	| { kind: "complete"; value: pds$GameProfile.Ty }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "partial":
 			return 0;
 		case "complete":
 			return 1;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "partial":
-			pds$PartialResolvableProfile.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(0, output);
+			pds$PartialResolvableProfile.serialize_bytes(value.value, output);
+			break;
 		case "complete":
-			pds$GameProfile.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(1, output);
+			pds$GameProfile.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return {
-			kind: "partial",
-			value: pds$PartialResolvableProfile.deserialize_bytes(input),
-		};
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return {
+				kind: "partial",
+				value: pds$PartialResolvableProfile.deserialize_bytes(input),
+			};
+		case 1:
+			return { kind: "complete", value: pds$GameProfile.deserialize_bytes(input) };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return {
-			kind: "complete",
-			value: pds$GameProfile.deserialize_bytes(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "partial":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$PartialResolvableProfile.size_of_bytes(_0.value);
+			return 1 + pds$PartialResolvableProfile.size_of_bytes(value.value);
 		case "complete":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$GameProfile.size_of_bytes(_0.value);
+			return 1 + pds$GameProfile.size_of_bytes(value.value);
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

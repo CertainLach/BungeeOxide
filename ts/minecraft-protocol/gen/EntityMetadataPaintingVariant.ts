@@ -15,35 +15,27 @@ export type Ty = {
 	author: pds$anonymousNbt.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$i32be.serialize_bytes(_0.width, output);
-	pds$i32be.serialize_bytes(_0.height, output);
-	pds$pstring_varint.serialize_bytes(_0.assetId, output);
-	pds$anonymousNbt_option.serialize_bytes(_0.title, output);
-	pds$anonymousNbt_option.serialize_bytes(_0.author, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$i32be.serialize_bytes(value.width, output);
+	pds$i32be.serialize_bytes(value.height, output);
+	pds$pstring_varint.serialize_bytes(value.assetId, output);
+	pds$anonymousNbt_option.serialize_bytes(value.title, output);
+	pds$anonymousNbt_option.serialize_bytes(value.author, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_width = pds$i32be.deserialize_bytes(input);
-	const f_height = pds$i32be.deserialize_bytes(input);
-	const f_assetId = pds$pstring_varint.deserialize_bytes(input);
-	const f_title = pds$anonymousNbt_option.deserialize_bytes(input);
-	const f_author = pds$anonymousNbt_option.deserialize_bytes(input);
-	return {
-		width: f_width,
-		height: f_height,
-		assetId: f_assetId,
-		title: f_title,
-		author: f_author,
-	};
+	const width = pds$i32be.deserialize_bytes(input);
+	const height = pds$i32be.deserialize_bytes(input);
+	const assetId = pds$pstring_varint.deserialize_bytes(input);
+	const title = pds$anonymousNbt_option.deserialize_bytes(input);
+	const author = pds$anonymousNbt_option.deserialize_bytes(input);
+	return { width, height, assetId, title, author };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$i32be.size_of_bytes(_0.width) +
-		pds$i32be.size_of_bytes(_0.height) +
-		pds$pstring_varint.size_of_bytes(_0.assetId) +
-		pds$anonymousNbt_option.size_of_bytes(_0.title) +
-		pds$anonymousNbt_option.size_of_bytes(_0.author);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$pstring_varint.size_of_bytes(value.assetId) +
+		pds$anonymousNbt_option.size_of_bytes(value.title) +
+		pds$anonymousNbt_option.size_of_bytes(value.author);
 }
 
 export {

@@ -23,68 +23,63 @@ export type Ty = {
 	demand: pds$i32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$play$toClient$packet_trade_list_trades_Value_inputItem1.serialize_bytes(
-		_0.inputItem1,
+		value.inputItem1,
 		output,
 	);
-	pds$Slot.serialize_bytes(_0.outputItem, output);
+	pds$Slot.serialize_bytes(value.outputItem, output);
 	pds$play$toClient$packet_trade_list_trades_Value_inputItem2_Value_option.serialize_bytes(
-		_0.inputItem2,
+		value.inputItem2,
 		output,
 	);
-	pds$bool.serialize_bytes(_0.tradeDisabled, output);
-	pds$i32be.serialize_bytes(_0.nbTradeUses, output);
-	pds$i32be.serialize_bytes(_0.maximumNbTradeUses, output);
-	pds$i32be.serialize_bytes(_0.xp, output);
-	pds$i32be.serialize_bytes(_0.specialPrice, output);
-	pds$f32be.serialize_bytes(_0.priceMultiplier, output);
-	pds$i32be.serialize_bytes(_0.demand, output);
+	pds$bool.serialize_bytes(value.tradeDisabled, output);
+	pds$i32be.serialize_bytes(value.nbTradeUses, output);
+	pds$i32be.serialize_bytes(value.maximumNbTradeUses, output);
+	pds$i32be.serialize_bytes(value.xp, output);
+	pds$i32be.serialize_bytes(value.specialPrice, output);
+	pds$f32be.serialize_bytes(value.priceMultiplier, output);
+	pds$i32be.serialize_bytes(value.demand, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_inputItem1 = pds$play$toClient$packet_trade_list_trades_Value_inputItem1.deserialize_bytes(
+	const inputItem1 = pds$play$toClient$packet_trade_list_trades_Value_inputItem1.deserialize_bytes(
 		input,
 	);
-	const f_outputItem = pds$Slot.deserialize_bytes(input);
-	const f_inputItem2 = pds$play$toClient$packet_trade_list_trades_Value_inputItem2_Value_option.deserialize_bytes(
+	const outputItem = pds$Slot.deserialize_bytes(input);
+	const inputItem2 = pds$play$toClient$packet_trade_list_trades_Value_inputItem2_Value_option.deserialize_bytes(
 		input,
 	);
-	const f_tradeDisabled = pds$bool.deserialize_bytes(input);
-	const f_nbTradeUses = pds$i32be.deserialize_bytes(input);
-	const f_maximumNbTradeUses = pds$i32be.deserialize_bytes(input);
-	const f_xp = pds$i32be.deserialize_bytes(input);
-	const f_specialPrice = pds$i32be.deserialize_bytes(input);
-	const f_priceMultiplier = pds$f32be.deserialize_bytes(input);
-	const f_demand = pds$i32be.deserialize_bytes(input);
+	const tradeDisabled = pds$bool.deserialize_bytes(input);
+	const nbTradeUses = pds$i32be.deserialize_bytes(input);
+	const maximumNbTradeUses = pds$i32be.deserialize_bytes(input);
+	const xp = pds$i32be.deserialize_bytes(input);
+	const specialPrice = pds$i32be.deserialize_bytes(input);
+	const priceMultiplier = pds$f32be.deserialize_bytes(input);
+	const demand = pds$i32be.deserialize_bytes(input);
 	return {
-		inputItem1: f_inputItem1,
-		outputItem: f_outputItem,
-		inputItem2: f_inputItem2,
-		tradeDisabled: f_tradeDisabled,
-		nbTradeUses: f_nbTradeUses,
-		maximumNbTradeUses: f_maximumNbTradeUses,
-		xp: f_xp,
-		specialPrice: f_specialPrice,
-		priceMultiplier: f_priceMultiplier,
-		demand: f_demand,
+		inputItem1,
+		outputItem,
+		inputItem2,
+		tradeDisabled,
+		nbTradeUses,
+		maximumNbTradeUses,
+		xp,
+		specialPrice,
+		priceMultiplier,
+		demand,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$packet_trade_list_trades_Value_inputItem1.size_of_bytes(
-		_0.inputItem1,
-	) +
-		pds$Slot.size_of_bytes(_0.outputItem) +
-		pds$play$toClient$packet_trade_list_trades_Value_inputItem2_Value_option.size_of_bytes(
-			_0.inputItem2,
+export function size_of_bytes(value: Ty): number {
+	return 25 +
+		pds$play$toClient$packet_trade_list_trades_Value_inputItem1.size_of_bytes(
+			value.inputItem1,
 		) +
-		pds$bool.size_of_bytes(_0.tradeDisabled) +
-		pds$i32be.size_of_bytes(_0.nbTradeUses) +
-		pds$i32be.size_of_bytes(_0.maximumNbTradeUses) +
-		pds$i32be.size_of_bytes(_0.xp) + pds$i32be.size_of_bytes(_0.specialPrice) +
-		pds$f32be.size_of_bytes(_0.priceMultiplier) +
-		pds$i32be.size_of_bytes(_0.demand);
+		pds$Slot.size_of_bytes(value.outputItem) +
+		pds$play$toClient$packet_trade_list_trades_Value_inputItem2_Value_option.size_of_bytes(
+			value.inputItem2,
+		);
 }
 
 export {

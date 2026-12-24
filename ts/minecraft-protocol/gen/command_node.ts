@@ -14,45 +14,40 @@ export type Ty = {
 	extraNodeData: pds$command_node_extraNodeData.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$command_node_flags.serialize_bytes(_0.flags, output);
-	pds$varint_array_inline_varint.serialize_bytes(_0.children, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$command_node_flags.serialize_bytes(value.flags, output);
+	pds$varint_array_inline_varint.serialize_bytes(value.children, output);
 	pds$command_node_redirectNode.assert_tag(
-		_0.redirectNode,
-		_0.flags.has_redirect_node,
+		value.redirectNode,
+		value.flags.has_redirect_node,
 	);
-	pds$command_node_redirectNode.serialize_bytes(_0.redirectNode, output);
+	pds$command_node_redirectNode.serialize_bytes(value.redirectNode, output);
 	pds$command_node_extraNodeData.assert_tag(
-		_0.extraNodeData,
-		_0.flags.command_node_type,
+		value.extraNodeData,
+		value.flags.command_node_type,
 	);
-	pds$command_node_extraNodeData.serialize_bytes(_0.extraNodeData, output);
+	pds$command_node_extraNodeData.serialize_bytes(value.extraNodeData, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_flags = pds$command_node_flags.deserialize_bytes(input);
-	const f_children = pds$varint_array_inline_varint.deserialize_bytes(input);
-	const f_redirectNode = pds$command_node_redirectNode.deserialize_bytes(
+	const flags = pds$command_node_flags.deserialize_bytes(input);
+	const children = pds$varint_array_inline_varint.deserialize_bytes(input);
+	const redirectNode = pds$command_node_redirectNode.deserialize_bytes(
 		input,
-		f_flags.has_redirect_node,
+		flags.has_redirect_node,
 	);
-	const f_extraNodeData = pds$command_node_extraNodeData.deserialize_bytes(
+	const extraNodeData = pds$command_node_extraNodeData.deserialize_bytes(
 		input,
-		f_flags.has_custom_suggestions, f_flags.command_node_type,
+		flags.has_custom_suggestions,
+		flags.command_node_type,
 	);
-	return {
-		flags: f_flags,
-		children: f_children,
-		redirectNode: f_redirectNode,
-		extraNodeData: f_extraNodeData,
-	};
+	return { flags, children, redirectNode, extraNodeData };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$command_node_flags.size_of_bytes(_0.flags) +
-		pds$varint_array_inline_varint.size_of_bytes(_0.children) +
-		pds$command_node_redirectNode.size_of_bytes(_0.redirectNode) +
-		pds$command_node_extraNodeData.size_of_bytes(_0.extraNodeData);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$varint_array_inline_varint.size_of_bytes(value.children) +
+		pds$command_node_redirectNode.size_of_bytes(value.redirectNode) +
+		pds$command_node_extraNodeData.size_of_bytes(value.extraNodeData);
 }
 
 export {

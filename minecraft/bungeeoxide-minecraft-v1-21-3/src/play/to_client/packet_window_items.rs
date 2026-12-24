@@ -10,38 +10,38 @@ pub struct PacketWindowItems {
 	pub carried_item: super::super::super::Slot,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.state_id, output)?;
-	super::super::super::slot_array_inline_varint::serialize_bytes(&_0.items, output)?;
-	super::super::super::slot::serialize_guarded_bytes(&_0.carried_item, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.window_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.state_id, output)?;
+	super::super::super::slot_array_inline_varint::serialize_bytes(&value.items, output)?;
+	super::super::super::slot::serialize_guarded_bytes(&value.carried_item, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_stateId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_items = super::super::super::slot_array_inline_varint::deserialize_bytes(input)?;
-	let f_carriedItem = super::super::super::slot::deserialize_guarded_bytes(input)?;
+	let window_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let state_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let items = super::super::super::slot_array_inline_varint::deserialize_bytes(input)?;
+	let carried_item = super::super::super::slot::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
-		window_id: f_windowId,
-		state_id: f_stateId,
-		items: f_items,
-		carried_item: f_carriedItem,
+		window_id,
+		state_id,
+		items,
+		carried_item,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.items.len() + super::super::super::slot::estimate_bytes(&_0.carried_item)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.items.len() + super::super::super::slot::estimate_bytes(&value.carried_item)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.state_id)
-		+ super::super::super::slot_array_inline_varint::size_of_bytes(&_0.items)
-		+ super::super::super::slot::size_of_bytes(&_0.carried_item)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.window_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.state_id)
+		+ super::super::super::slot_array_inline_varint::size_of_bytes(&value.items)
+		+ super::super::super::slot::size_of_bytes(&value.carried_item)
 }
 
 pub use self::{

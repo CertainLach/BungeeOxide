@@ -8,26 +8,23 @@ pub struct PacketBossBarActionV4 {
 	pub dividers: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.color, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.dividers, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.color, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.dividers, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_color = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_dividers = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		color: f_color,
-		dividers: f_dividers,
-	})
+	let color = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let dividers = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(Ty { color, dividers })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.color)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.dividers)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.color)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.dividers)
 }
 
 pub use self::{

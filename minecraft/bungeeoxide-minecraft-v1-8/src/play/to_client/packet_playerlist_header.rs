@@ -8,30 +8,27 @@ pub struct PacketPlayerlistHeader {
 	pub footer: String,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.header, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.footer, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.header, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.footer, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_header = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_footer = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		header: f_header,
-		footer: f_footer,
-	})
+	let header = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let footer = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	Ok(Ty { header, footer })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.header.len() + _0.footer.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.header.len() + value.footer.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.header)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.footer)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.header)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.footer)
 }
 
 pub use self::{

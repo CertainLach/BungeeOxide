@@ -8,26 +8,22 @@ pub struct PacketBlockChange {
 	pub r#type: ::bungeeoxide_minecraft_v1_13::BlockState,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(9);
-	super::super::super::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(&_0.r#type, output)?;
+	super::super::super::position::serialize_bytes(&value.location, output)?;
+	::bungeeoxide_minecraft_v1_13::block_state::serialize_bytes(&value.r#type, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(9)?;
-	let f_location = super::super::super::position::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?;
-	Ok(Ty {
-		location: f_location,
-		r#type: f_type,
-	})
+	let location = super::super::super::position::deserialize_bytes(input)?;
+	let r#type = ::bungeeoxide_minecraft_v1_13::block_state::deserialize_bytes(input)?;
+	Ok(Ty { location, r#type })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(&_0.r#type)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8 + ::bungeeoxide_minecraft_v1_13::block_state::size_of_bytes(&value.r#type)
 }
 
 pub use self::{

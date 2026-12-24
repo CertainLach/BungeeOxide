@@ -4,8 +4,8 @@ use crate::pds::{Input, Output};
 
 pub use crate::pds_native::view::pds_lpVec3::*;
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
-	Ok(serialize(_0, output)?)
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	Ok(serialize(value, output)?)
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult<Ty<'i>> {

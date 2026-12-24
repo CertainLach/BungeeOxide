@@ -8,30 +8,27 @@ pub struct ItemBlockProperty {
 	pub value: super::ItemBlockPropertyValue,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
-	super::item_block_property_value::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.name, output)?;
+	super::item_block_property_value::serialize_bytes(&value.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_value = super::item_block_property_value::deserialize_bytes(input)?;
-	Ok(Ty {
-		name: f_name,
-		value: f_value,
-	})
+	let name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let value = super::item_block_property_value::deserialize_bytes(input)?;
+	Ok(Ty { name, value })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + _0.name.len() + super::item_block_property_value::estimate_bytes(&_0.value)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + value.name.len() + super::item_block_property_value::estimate_bytes(&value.value)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.name)
-		+ super::item_block_property_value::size_of_bytes(&_0.value)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.name)
+		+ super::item_block_property_value::size_of_bytes(&value.value)
 }
 
 pub use self::{

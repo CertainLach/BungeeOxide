@@ -25,114 +25,114 @@ export type Ty = {
 	showHat: pds$play$toClient$packet_player_info_data_Value_showHat.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$UUID.serialize_bytes(_0.uuid, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$UUID.serialize_bytes(value.uuid, output);
 	pds$play$toClient$packet_player_info_data_Value_player.serialize_bytes(
-		_0.player,
+		value.player,
 		output,
 	);
 	pds$play$toClient$packet_player_info_data_Value_chatSession.serialize_bytes(
-		_0.chatSession,
+		value.chatSession,
 		output,
 	);
 	pds$play$toClient$packet_player_info_data_Value_gamemode.serialize_bytes(
-		_0.gamemode,
+		value.gamemode,
 		output,
 	);
 	pds$play$toClient$packet_player_info_data_Value_listed.serialize_bytes(
-		_0.listed,
+		value.listed,
 		output,
 	);
 	pds$play$toClient$packet_player_info_data_Value_latency.serialize_bytes(
-		_0.latency,
+		value.latency,
 		output,
 	);
 	pds$play$toClient$packet_player_info_data_Value_displayName.serialize_bytes(
-		_0.displayName,
+		value.displayName,
 		output,
 	);
 	pds$play$toClient$packet_player_info_data_Value_listPriority.serialize_bytes(
-		_0.listPriority,
+		value.listPriority,
 		output,
 	);
 	pds$play$toClient$packet_player_info_data_Value_showHat.serialize_bytes(
-		_0.showHat,
+		value.showHat,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input, a_action_add_player: pds$bool.Ty, a_action_initialize_chat: pds$bool.Ty, a_action_update_game_mode: pds$bool.Ty, a_action_update_listed: pds$bool.Ty, a_action_update_latency: pds$bool.Ty, a_action_update_display_name: pds$bool.Ty, a_action_update_list_order: pds$bool.Ty, a_action_update_hat: pds$bool.Ty): Ty {
-	const f_uuid = pds$UUID.deserialize_bytes(input);
-	const f_player = pds$play$toClient$packet_player_info_data_Value_player.deserialize_bytes(
+	const uuid = pds$UUID.deserialize_bytes(input);
+	const player = pds$play$toClient$packet_player_info_data_Value_player.deserialize_bytes(
 		input,
 		a_action_add_player,
 	);
-	const f_chatSession = pds$play$toClient$packet_player_info_data_Value_chatSession.deserialize_bytes(
+	const chatSession = pds$play$toClient$packet_player_info_data_Value_chatSession.deserialize_bytes(
 		input,
 		a_action_initialize_chat,
 	);
-	const f_gamemode = pds$play$toClient$packet_player_info_data_Value_gamemode.deserialize_bytes(
+	const gamemode = pds$play$toClient$packet_player_info_data_Value_gamemode.deserialize_bytes(
 		input,
 		a_action_update_game_mode,
 	);
-	const f_listed = pds$play$toClient$packet_player_info_data_Value_listed.deserialize_bytes(
+	const listed = pds$play$toClient$packet_player_info_data_Value_listed.deserialize_bytes(
 		input,
 		a_action_update_listed,
 	);
-	const f_latency = pds$play$toClient$packet_player_info_data_Value_latency.deserialize_bytes(
+	const latency = pds$play$toClient$packet_player_info_data_Value_latency.deserialize_bytes(
 		input,
 		a_action_update_latency,
 	);
-	const f_displayName = pds$play$toClient$packet_player_info_data_Value_displayName.deserialize_bytes(
+	const displayName = pds$play$toClient$packet_player_info_data_Value_displayName.deserialize_bytes(
 		input,
 		a_action_update_display_name,
 	);
-	const f_listPriority = pds$play$toClient$packet_player_info_data_Value_listPriority.deserialize_bytes(
+	const listPriority = pds$play$toClient$packet_player_info_data_Value_listPriority.deserialize_bytes(
 		input,
 		a_action_update_list_order,
 	);
-	const f_showHat = pds$play$toClient$packet_player_info_data_Value_showHat.deserialize_bytes(
+	const showHat = pds$play$toClient$packet_player_info_data_Value_showHat.deserialize_bytes(
 		input,
 		a_action_update_hat,
 	);
 	return {
-		uuid: f_uuid,
-		player: f_player,
-		chatSession: f_chatSession,
-		gamemode: f_gamemode,
-		listed: f_listed,
-		latency: f_latency,
-		displayName: f_displayName,
-		listPriority: f_listPriority,
-		showHat: f_showHat,
+		uuid,
+		player,
+		chatSession,
+		gamemode,
+		listed,
+		latency,
+		displayName,
+		listPriority,
+		showHat,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$UUID.size_of_bytes(_0.uuid) +
+export function size_of_bytes(value: Ty): number {
+	return pds$UUID.size_of_bytes(value.uuid) +
 		pds$play$toClient$packet_player_info_data_Value_player.size_of_bytes(
-			_0.player,
+			value.player,
 		) +
 		pds$play$toClient$packet_player_info_data_Value_chatSession.size_of_bytes(
-			_0.chatSession,
+			value.chatSession,
 		) +
 		pds$play$toClient$packet_player_info_data_Value_gamemode.size_of_bytes(
-			_0.gamemode,
+			value.gamemode,
 		) +
 		pds$play$toClient$packet_player_info_data_Value_listed.size_of_bytes(
-			_0.listed,
+			value.listed,
 		) +
 		pds$play$toClient$packet_player_info_data_Value_latency.size_of_bytes(
-			_0.latency,
+			value.latency,
 		) +
 		pds$play$toClient$packet_player_info_data_Value_displayName.size_of_bytes(
-			_0.displayName,
+			value.displayName,
 		) +
 		pds$play$toClient$packet_player_info_data_Value_listPriority.size_of_bytes(
-			_0.listPriority,
+			value.listPriority,
 		) +
 		pds$play$toClient$packet_player_info_data_Value_showHat.size_of_bytes(
-			_0.showHat,
+			value.showHat,
 		);
 }
 

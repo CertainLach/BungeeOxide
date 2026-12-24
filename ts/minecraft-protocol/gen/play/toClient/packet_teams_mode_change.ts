@@ -18,60 +18,59 @@ export type Ty = {
 	suffix: pds$anonymousNbt.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$anonymousNbt.serialize_bytes(_0.name, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$anonymousNbt.serialize_bytes(value.name, output);
 	pds$play$toClient$packet_teams_mode_change_flags.serialize_bytes(
-		_0.flags,
+		value.flags,
 		output,
 	);
 	pds$play$toClient$packet_teams_mode_change_nameTagVisibility.serialize_bytes(
-		_0.nameTagVisibility,
+		value.nameTagVisibility,
 		output,
 	);
 	pds$play$toClient$packet_teams_mode_change_collisionRule.serialize_bytes(
-		_0.collisionRule,
+		value.collisionRule,
 		output,
 	);
-	pds$varint.serialize_bytes(_0.formatting, output);
-	pds$anonymousNbt.serialize_bytes(_0.prefix, output);
-	pds$anonymousNbt.serialize_bytes(_0.suffix, output);
+	pds$varint.serialize_bytes(value.formatting, output);
+	pds$anonymousNbt.serialize_bytes(value.prefix, output);
+	pds$anonymousNbt.serialize_bytes(value.suffix, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_name = pds$anonymousNbt.deserialize_bytes(input);
-	const f_flags = pds$play$toClient$packet_teams_mode_change_flags.deserialize_bytes(input);
-	const f_nameTagVisibility = pds$play$toClient$packet_teams_mode_change_nameTagVisibility.deserialize_bytes(
+	const name = pds$anonymousNbt.deserialize_bytes(input);
+	const flags = pds$play$toClient$packet_teams_mode_change_flags.deserialize_bytes(input);
+	const nameTagVisibility = pds$play$toClient$packet_teams_mode_change_nameTagVisibility.deserialize_bytes(
 		input,
 	);
-	const f_collisionRule = pds$play$toClient$packet_teams_mode_change_collisionRule.deserialize_bytes(
+	const collisionRule = pds$play$toClient$packet_teams_mode_change_collisionRule.deserialize_bytes(
 		input,
 	);
-	const f_formatting = pds$varint.deserialize_bytes(input);
-	const f_prefix = pds$anonymousNbt.deserialize_bytes(input);
-	const f_suffix = pds$anonymousNbt.deserialize_bytes(input);
+	const formatting = pds$varint.deserialize_bytes(input);
+	const prefix = pds$anonymousNbt.deserialize_bytes(input);
+	const suffix = pds$anonymousNbt.deserialize_bytes(input);
 	return {
-		name: f_name,
-		flags: f_flags,
-		nameTagVisibility: f_nameTagVisibility,
-		collisionRule: f_collisionRule,
-		formatting: f_formatting,
-		prefix: f_prefix,
-		suffix: f_suffix,
+		name,
+		flags,
+		nameTagVisibility,
+		collisionRule,
+		formatting,
+		prefix,
+		suffix,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$anonymousNbt.size_of_bytes(_0.name) +
-		pds$play$toClient$packet_teams_mode_change_flags.size_of_bytes(_0.flags) +
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$anonymousNbt.size_of_bytes(value.name) +
 		pds$play$toClient$packet_teams_mode_change_nameTagVisibility.size_of_bytes(
-			_0.nameTagVisibility,
+			value.nameTagVisibility,
 		) +
 		pds$play$toClient$packet_teams_mode_change_collisionRule.size_of_bytes(
-			_0.collisionRule,
+			value.collisionRule,
 		) +
-		pds$varint.size_of_bytes(_0.formatting) +
-		pds$anonymousNbt.size_of_bytes(_0.prefix) +
-		pds$anonymousNbt.size_of_bytes(_0.suffix);
+		pds$varint.size_of_bytes(value.formatting) +
+		pds$anonymousNbt.size_of_bytes(value.prefix) +
+		pds$anonymousNbt.size_of_bytes(value.suffix);
 }
 
 export {

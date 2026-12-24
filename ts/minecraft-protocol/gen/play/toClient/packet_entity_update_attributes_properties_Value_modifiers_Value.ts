@@ -12,22 +12,21 @@ export type Ty = {
 	operation: pds$i8.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.uuid, output);
-	pds$f64be.serialize_bytes(_0.amount, output);
-	pds$i8.serialize_bytes(_0.operation, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.uuid, output);
+	pds$f64be.serialize_bytes(value.amount, output);
+	pds$i8.serialize_bytes(value.operation, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_uuid = pds$pstring_varint.deserialize_bytes(input);
-	const f_amount = pds$f64be.deserialize_bytes(input);
-	const f_operation = pds$i8.deserialize_bytes(input);
-	return { uuid: f_uuid, amount: f_amount, operation: f_operation };
+	const uuid = pds$pstring_varint.deserialize_bytes(input);
+	const amount = pds$f64be.deserialize_bytes(input);
+	const operation = pds$i8.deserialize_bytes(input);
+	return { uuid, amount, operation };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.uuid) +
-		pds$f64be.size_of_bytes(_0.amount) + pds$i8.size_of_bytes(_0.operation);
+export function size_of_bytes(value: Ty): number {
+	return 9 + pds$pstring_varint.size_of_bytes(value.uuid);
 }
 
 export {

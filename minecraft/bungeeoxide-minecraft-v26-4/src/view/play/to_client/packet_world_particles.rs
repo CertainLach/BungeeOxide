@@ -20,61 +20,63 @@ pub struct PacketWorldParticles<'i> {
 	pub randomization_type: super::super::super::super::play::to_client::PacketWorldParticlesRandomizationType,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketWorldParticles) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketWorldParticles) -> Ty<'i> {
 	Ty {
-		particle: super::super::super::particle::view(&_0.particle),
-		long_distance: ::core::clone::Clone::clone(&_0.long_distance),
-		always_show: ::core::clone::Clone::clone(&_0.always_show),
-		x: ::core::clone::Clone::clone(&_0.x),
-		y: ::core::clone::Clone::clone(&_0.y),
-		z: ::core::clone::Clone::clone(&_0.z),
-		offset_x: ::core::clone::Clone::clone(&_0.offset_x),
-		offset_y: ::core::clone::Clone::clone(&_0.offset_y),
-		offset_z: ::core::clone::Clone::clone(&_0.offset_z),
-		x_max_speed: ::core::clone::Clone::clone(&_0.x_max_speed),
-		y_max_speed: ::core::clone::Clone::clone(&_0.y_max_speed),
-		z_max_speed: ::core::clone::Clone::clone(&_0.z_max_speed),
-		amount: ::core::clone::Clone::clone(&_0.amount),
-		randomization_type: ::core::clone::Clone::clone(&_0.randomization_type),
+		particle: super::super::super::particle::view(&value.particle),
+		long_distance: ::core::clone::Clone::clone(&value.long_distance),
+		always_show: ::core::clone::Clone::clone(&value.always_show),
+		x: ::core::clone::Clone::clone(&value.x),
+		y: ::core::clone::Clone::clone(&value.y),
+		z: ::core::clone::Clone::clone(&value.z),
+		offset_x: ::core::clone::Clone::clone(&value.offset_x),
+		offset_y: ::core::clone::Clone::clone(&value.offset_y),
+		offset_z: ::core::clone::Clone::clone(&value.offset_z),
+		x_max_speed: ::core::clone::Clone::clone(&value.x_max_speed),
+		y_max_speed: ::core::clone::Clone::clone(&value.y_max_speed),
+		z_max_speed: ::core::clone::Clone::clone(&value.z_max_speed),
+		amount: ::core::clone::Clone::clone(&value.amount),
+		randomization_type: ::core::clone::Clone::clone(&value.randomization_type),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketWorldParticles) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketWorldParticles) -> Ty<'i> {
 	Ty {
-		particle: super::super::super::particle::into_view(&mut _0.particle),
-		long_distance: ::core::clone::Clone::clone(&mut _0.long_distance),
-		always_show: ::core::clone::Clone::clone(&mut _0.always_show),
-		x: ::core::clone::Clone::clone(&mut _0.x),
-		y: ::core::clone::Clone::clone(&mut _0.y),
-		z: ::core::clone::Clone::clone(&mut _0.z),
-		offset_x: ::core::clone::Clone::clone(&mut _0.offset_x),
-		offset_y: ::core::clone::Clone::clone(&mut _0.offset_y),
-		offset_z: ::core::clone::Clone::clone(&mut _0.offset_z),
-		x_max_speed: ::core::clone::Clone::clone(&mut _0.x_max_speed),
-		y_max_speed: ::core::clone::Clone::clone(&mut _0.y_max_speed),
-		z_max_speed: ::core::clone::Clone::clone(&mut _0.z_max_speed),
-		amount: ::core::clone::Clone::clone(&mut _0.amount),
-		randomization_type: ::core::clone::Clone::clone(&mut _0.randomization_type),
+		particle: super::super::super::particle::into_view(&mut value.particle),
+		long_distance: ::core::clone::Clone::clone(&mut value.long_distance),
+		always_show: ::core::clone::Clone::clone(&mut value.always_show),
+		x: ::core::clone::Clone::clone(&mut value.x),
+		y: ::core::clone::Clone::clone(&mut value.y),
+		z: ::core::clone::Clone::clone(&mut value.z),
+		offset_x: ::core::clone::Clone::clone(&mut value.offset_x),
+		offset_y: ::core::clone::Clone::clone(&mut value.offset_y),
+		offset_z: ::core::clone::Clone::clone(&mut value.offset_z),
+		x_max_speed: ::core::clone::Clone::clone(&mut value.x_max_speed),
+		y_max_speed: ::core::clone::Clone::clone(&mut value.y_max_speed),
+		z_max_speed: ::core::clone::Clone::clone(&mut value.z_max_speed),
+		amount: ::core::clone::Clone::clone(&mut value.amount),
+		randomization_type: ::core::clone::Clone::clone(&mut value.randomization_type),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(53, || estimate_bytes(_0));
-	super::super::super::particle::serialize_bytes(&_0.particle, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.long_distance, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.always_show, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_x, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_y, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.offset_z, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.x_max_speed, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.y_max_speed, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.z_max_speed, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.amount, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(53, || estimate_bytes(value));
+	super::super::super::particle::serialize_bytes(&value.particle, output)?;
+	output.fixed::<50>(|fixed| {
+		fixed.bool(value.long_distance);
+		fixed.bool(value.always_show);
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+		fixed.be(value.offset_x);
+		fixed.be(value.offset_y);
+		fixed.be(value.offset_z);
+		fixed.be(value.x_max_speed);
+		fixed.be(value.y_max_speed);
+		fixed.be(value.z_max_speed);
+	});
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.amount, output)?;
 	super::super::super::super::play::to_client::packet_world_particles_randomization_type::serialize_bytes(
-		&_0.randomization_type,
+		&value.randomization_type,
 		output,
 	)?;
 	Ok(())
@@ -82,60 +84,52 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(53)?;
-	let f_particle = super::super::super::particle::deserialize_bytes(input)?;
-	let f_longDistance = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_alwaysShow = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_offsetX = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_offsetY = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_offsetZ = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_xMaxSpeed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_yMaxSpeed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_zMaxSpeed = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_amount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_randomizationType = super::super::super::super::play::to_client::packet_world_particles_randomization_type::deserialize_bytes(
-		input,
-	)?;
+	let particle = super::super::super::particle::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<50>()?;
+	let long_distance = fixed.bool();
+	let always_show = fixed.bool();
+	let x = fixed.be::<f64>();
+	let y = fixed.be::<f64>();
+	let z = fixed.be::<f64>();
+	let offset_x = fixed.be::<f32>();
+	let offset_y = fixed.be::<f32>();
+	let offset_z = fixed.be::<f32>();
+	let x_max_speed = fixed.be::<f32>();
+	let y_max_speed = fixed.be::<f32>();
+	let z_max_speed = fixed.be::<f32>();
+	let amount = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let randomization_type =
+		super::super::super::super::play::to_client::packet_world_particles_randomization_type::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		particle: f_particle,
-		long_distance: f_longDistance,
-		always_show: f_alwaysShow,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		offset_x: f_offsetX,
-		offset_y: f_offsetY,
-		offset_z: f_offsetZ,
-		x_max_speed: f_xMaxSpeed,
-		y_max_speed: f_yMaxSpeed,
-		z_max_speed: f_zMaxSpeed,
-		amount: f_amount,
-		randomization_type: f_randomizationType,
+		particle,
+		long_distance,
+		always_show,
+		x,
+		y,
+		z,
+		offset_x,
+		offset_y,
+		offset_z,
+		x_max_speed,
+		y_max_speed,
+		z_max_speed,
+		amount,
+		randomization_type,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	51 + super::super::super::particle::estimate_bytes(&_0.particle) + super::super::super::super::play::to_client::packet_world_particles_randomization_type::estimate_bytes(&_0.randomization_type)
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	51 + super::super::super::particle::estimate_bytes(&value.particle) + super::super::super::super::play::to_client::packet_world_particles_randomization_type::estimate_bytes(&value.randomization_type)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::super::super::particle::size_of_bytes(&_0.particle)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.long_distance)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.always_show)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_x)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_y)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.offset_z)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.x_max_speed)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.y_max_speed)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.z_max_speed)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.amount)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	50
+		+ super::super::super::particle::size_of_bytes(&value.particle)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.amount)
 		+ super::super::super::super::play::to_client::packet_world_particles_randomization_type::size_of_bytes(
-			&_0.randomization_type,
+			&value.randomization_type,
 		)
 }
 

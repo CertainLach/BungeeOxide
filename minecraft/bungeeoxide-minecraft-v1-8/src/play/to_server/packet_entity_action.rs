@@ -9,34 +9,34 @@ pub struct PacketEntityAction {
 	pub jump_boost: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	super::packet_entity_action_action_id::serialize_bytes(&_0.action_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.jump_boost, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	super::packet_entity_action_action_id::serialize_bytes(&value.action_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.jump_boost, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_actionId = super::packet_entity_action_action_id::deserialize_bytes(input)?;
-	let f_jumpBoost = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let action_id = super::packet_entity_action_action_id::deserialize_bytes(input)?;
+	let jump_boost = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		action_id: f_actionId,
-		jump_boost: f_jumpBoost,
+		entity_id,
+		action_id,
+		jump_boost,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + super::packet_entity_action_action_id::estimate_bytes(&_0.action_id)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + super::packet_entity_action_action_id::estimate_bytes(&value.action_id)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ super::packet_entity_action_action_id::size_of_bytes(&_0.action_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.jump_boost)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ super::packet_entity_action_action_id::size_of_bytes(&value.action_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.jump_boost)
 }
 
 pub use self::{

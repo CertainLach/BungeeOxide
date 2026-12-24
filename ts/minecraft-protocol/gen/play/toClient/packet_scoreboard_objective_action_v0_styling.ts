@@ -10,9 +10,9 @@ export type Ty =
 	| { kind: "v2"; value: pds$anonymousNbt.Ty }
 	| { kind: "default"; tag: pds$varint.Ty | null };
 
-export function assert_tag(_0: Ty, __tag: pds$varint.Ty | null): void {
+export function assert_tag(value: Ty, __tag: pds$varint.Ty | null): void {
 	let ok = true;
-	switch (_0.kind) {
+	switch (value.kind) {
 		case "v1":
 			ok = equal(__tag, 1);
 			break;
@@ -25,47 +25,45 @@ export function assert_tag(_0: Ty, __tag: pds$varint.Ty | null): void {
 	}
 }
 
-export function virtual_tag(_0: Ty): pds$varint.Ty | null {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty | null {
+	switch (value.kind) {
 		case "v1":
 			return 1;
 		case "v2":
 			return 2;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "v1":
-			pds$anonymousNbt.serialize_bytes(_0.value, output);
-			return;
+			pds$anonymousNbt.serialize_bytes(value.value, output);
+			break;
 		case "v2":
-			pds$anonymousNbt.serialize_bytes(_0.value, output);
-			return;
+			pds$anonymousNbt.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input, a_number_format: pds$varint.Ty | null): Ty {
-	const __tag = a_number_format;
-	if (equal(__tag, 1)) {
+	if (equal(a_number_format, 1)) {
 		return { kind: "v1", value: pds$anonymousNbt.deserialize_bytes(input) };
 	}
-	if (equal(__tag, 2)) {
-		return { kind: "v2", value: pds$anonymousNbt.deserialize_bytes(input) };
-	}
-	return { kind: "default", tag: __tag };
+	return equal(a_number_format, 2)
+		? { kind: "v2", value: pds$anonymousNbt.deserialize_bytes(input) }
+		: { kind: "default", tag: a_number_format };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "v1":
-			return pds$anonymousNbt.size_of_bytes(_0.value);
+			return pds$anonymousNbt.size_of_bytes(value.value);
 		case "v2":
-			return pds$anonymousNbt.size_of_bytes(_0.value);
+			return pds$anonymousNbt.size_of_bytes(value.value);
 		case "default":
 			return 0;
 	}

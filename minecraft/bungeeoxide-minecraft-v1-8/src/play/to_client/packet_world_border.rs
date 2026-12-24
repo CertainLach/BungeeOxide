@@ -13,8 +13,8 @@ pub enum PacketWorldBorder {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::V0(_) => "v0",
 		Ty::V1(_) => "v1",
 		Ty::V2(_) => "v2",
@@ -25,8 +25,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::V0(_) => 0_i32,
 		Ty::V1(_) => 1_i32,
 		Ty::V2(_) => 2_i32,
@@ -37,55 +37,74 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::V0(__v) => ::bungeeoxide_minecraft_root::f64be::serialize_bytes(__v, output),
-		Ty::V1(__v) => super::packet_world_border_v1::serialize_bytes(__v, output),
-		Ty::V2(__v) => super::packet_world_border_v2::serialize_bytes(__v, output),
-		Ty::V3(__v) => super::packet_world_border_v3::serialize_bytes(__v, output),
-		Ty::V4(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::V5(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V0(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			::bungeeoxide_minecraft_root::f64be::serialize_bytes(v, output)?;
+		}
+		Ty::V1(v) => {
+			output.reserve(18);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			super::packet_world_border_v1::serialize_bytes(v, output)?;
+		}
+		Ty::V2(v) => {
+			output.reserve(17);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			super::packet_world_border_v2::serialize_bytes(v, output)?;
+		}
+		Ty::V3(v) => {
+			output.reserve(37);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?;
+			super::packet_world_border_v3::serialize_bytes(v, output)?;
+		}
+		Ty::V4(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::V5(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::V0(::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?)),
-		1_i32 => Ok(Ty::V1(super::packet_world_border_v1::deserialize_bytes(input)?)),
-		2_i32 => Ok(Ty::V2(super::packet_world_border_v2::deserialize_bytes(input)?)),
-		3_i32 => Ok(Ty::V3(super::packet_world_border_v3::deserialize_bytes(input)?)),
-		4_i32 => Ok(Ty::V4(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
-		5_i32 => Ok(Ty::V5(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
-}
-
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Default(_) => 1,
-		Ty::V4(_) | Ty::V5(_) => 2,
-		Ty::V0(_) => 9,
-		Ty::V2(_) => 17,
-		Ty::V1(_) => 18,
-		Ty::V3(_) => 37,
-	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::V0(__v) => ::bungeeoxide_minecraft_root::f64be::size_of_bytes(__v),
-			Ty::V1(__v) => super::packet_world_border_v1::size_of_bytes(__v),
-			Ty::V2(__v) => super::packet_world_border_v2::size_of_bytes(__v),
-			Ty::V3(__v) => super::packet_world_border_v3::size_of_bytes(__v),
-			Ty::V4(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::V5(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::Default(_) => 0,
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::V0(::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?),
+		1 => Ty::V1(super::packet_world_border_v1::deserialize_bytes(input)?),
+		2 => {
+			let mut fixed = input.fixed::<16>()?;
+			let v2 = super::PacketWorldBorderV2 {
+				x: fixed.be(),
+				z: fixed.be(),
+			};
+			Ty::V2(v2)
 		}
+		3 => Ty::V3(super::packet_world_border_v3::deserialize_bytes(input)?),
+		4 => Ty::V4(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		5 => Ty::V5(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
+}
+
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::V0(_) => 9,
+		Ty::V1(v) => 1 + super::packet_world_border_v1::size_of_bytes(v),
+		Ty::V2(_) => 17,
+		Ty::V3(v) => 1 + super::packet_world_border_v3::size_of_bytes(v),
+		Ty::V4(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::V5(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+	}
 }
 
 pub use self::{

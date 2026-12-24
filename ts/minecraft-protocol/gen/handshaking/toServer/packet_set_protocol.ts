@@ -13,31 +13,25 @@ export type Ty = {
 	nextState: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.protocolVersion, output);
-	pds$pstring_varint.serialize_bytes(_0.serverHost, output);
-	pds$u16be.serialize_bytes(_0.serverPort, output);
-	pds$varint.serialize_bytes(_0.nextState, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.protocolVersion, output);
+	pds$pstring_varint.serialize_bytes(value.serverHost, output);
+	pds$u16be.serialize_bytes(value.serverPort, output);
+	pds$varint.serialize_bytes(value.nextState, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_protocolVersion = pds$varint.deserialize_bytes(input);
-	const f_serverHost = pds$pstring_varint.deserialize_bytes(input);
-	const f_serverPort = pds$u16be.deserialize_bytes(input);
-	const f_nextState = pds$varint.deserialize_bytes(input);
-	return {
-		protocolVersion: f_protocolVersion,
-		serverHost: f_serverHost,
-		serverPort: f_serverPort,
-		nextState: f_nextState,
-	};
+	const protocolVersion = pds$varint.deserialize_bytes(input);
+	const serverHost = pds$pstring_varint.deserialize_bytes(input);
+	const serverPort = pds$u16be.deserialize_bytes(input);
+	const nextState = pds$varint.deserialize_bytes(input);
+	return { protocolVersion, serverHost, serverPort, nextState };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.protocolVersion) +
-		pds$pstring_varint.size_of_bytes(_0.serverHost) +
-		pds$u16be.size_of_bytes(_0.serverPort) +
-		pds$varint.size_of_bytes(_0.nextState);
+export function size_of_bytes(value: Ty): number {
+	return 2 + pds$varint.size_of_bytes(value.protocolVersion) +
+		pds$pstring_varint.size_of_bytes(value.serverHost) +
+		pds$varint.size_of_bytes(value.nextState);
 }
 
 export {

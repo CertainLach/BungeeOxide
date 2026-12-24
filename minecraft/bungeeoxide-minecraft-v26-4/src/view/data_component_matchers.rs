@@ -8,25 +8,25 @@ pub struct DataComponentMatchers<'i> {
 	pub partial_matchers: super::DataComponentMatchersPartialMatchersValueArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::DataComponentMatchers) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::DataComponentMatchers) -> Ty<'i> {
 	Ty {
-		exact_matchers: super::slot_component_array_inline_varint::view(&_0.exact_matchers),
-		partial_matchers: super::data_component_matchers_partial_matchers_value_array_inline_varint::view(&_0.partial_matchers),
+		exact_matchers: super::slot_component_array_inline_varint::view(&value.exact_matchers),
+		partial_matchers: super::data_component_matchers_partial_matchers_value_array_inline_varint::view(&value.partial_matchers),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::DataComponentMatchers) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::DataComponentMatchers) -> Ty<'i> {
 	Ty {
-		exact_matchers: super::slot_component_array_inline_varint::into_view(&mut _0.exact_matchers),
-		partial_matchers: super::data_component_matchers_partial_matchers_value_array_inline_varint::into_view(&mut _0.partial_matchers),
+		exact_matchers: super::slot_component_array_inline_varint::into_view(&mut value.exact_matchers),
+		partial_matchers: super::data_component_matchers_partial_matchers_value_array_inline_varint::into_view(&mut value.partial_matchers),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::slot_component_array_inline_varint::serialize_bytes(&_0.exact_matchers, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::slot_component_array_inline_varint::serialize_bytes(&value.exact_matchers, output)?;
 	super::data_component_matchers_partial_matchers_value_array_inline_varint::serialize_bytes(
-		&_0.partial_matchers,
+		&value.partial_matchers,
 		output,
 	)?;
 	Ok(())
@@ -34,24 +34,25 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_exactMatchers = super::slot_component_array_inline_varint::deserialize_bytes(input)?;
-	let f_partialMatchers = super::data_component_matchers_partial_matchers_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
+	let exact_matchers = super::slot_component_array_inline_varint::deserialize_bytes(input)?;
+	let partial_matchers =
+		super::data_component_matchers_partial_matchers_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
 	Ok(Ty {
-		exact_matchers: f_exactMatchers,
-		partial_matchers: f_partialMatchers,
+		exact_matchers,
+		partial_matchers,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.exact_matchers.len() + _0.partial_matchers.len() * 2
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.exact_matchers.len() + value.partial_matchers.len() * 2
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::slot_component_array_inline_varint::size_of_bytes(&_0.exact_matchers)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::slot_component_array_inline_varint::size_of_bytes(&value.exact_matchers)
 		+ super::data_component_matchers_partial_matchers_value_array_inline_varint::size_of_bytes(
-			&_0.partial_matchers,
+			&value.partial_matchers,
 		)
 }
 

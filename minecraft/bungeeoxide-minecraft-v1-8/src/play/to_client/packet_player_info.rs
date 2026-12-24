@@ -8,33 +8,30 @@ pub struct PacketPlayerInfo {
 	pub data: Vec<super::PacketPlayerInfoDataValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::packet_player_info_action::serialize_bytes(&_0.action, output)?;
-	super::packet_player_info_data_value_array_inline_varint::serialize_bytes(&_0.data, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::packet_player_info_action::serialize_bytes(&value.action, output)?;
+	super::packet_player_info_data_value_array_inline_varint::serialize_bytes(&value.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_action = super::packet_player_info_action::deserialize_bytes(input)?;
-	let f_data = super::packet_player_info_data_value_array_inline_varint::deserialize_bytes(
+	let action = super::packet_player_info_action::deserialize_bytes(input)?;
+	let data = super::packet_player_info_data_value_array_inline_varint::deserialize_bytes(
 		input,
-		super::packet_player_info_data_value_array_inline_varint::Args { action: &f_action },
+		super::packet_player_info_data_value_array_inline_varint::Args { action: &action },
 	)?;
-	Ok(Ty {
-		action: f_action,
-		data: f_data,
-	})
+	Ok(Ty { action, data })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::packet_player_info_action::estimate_bytes(&_0.action) + _0.data.len() * 16
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::packet_player_info_action::estimate_bytes(&value.action) + value.data.len() * 16
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::packet_player_info_action::size_of_bytes(&_0.action)
-		+ super::packet_player_info_data_value_array_inline_varint::size_of_bytes(&_0.data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::packet_player_info_action::size_of_bytes(&value.action)
+		+ super::packet_player_info_data_value_array_inline_varint::size_of_bytes(&value.data)
 }
 
 pub use self::{

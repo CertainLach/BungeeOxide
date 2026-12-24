@@ -37,8 +37,8 @@ pub enum Packet {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::TeleportConfirm(_) => "teleport_confirm",
 		Ty::TabComplete(_) => "tab_complete",
 		Ty::Chat(_) => "chat",
@@ -73,8 +73,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::TeleportConfirm(_) => 0_i32,
 		Ty::TabComplete(_) => 1_i32,
 		Ty::Chat(_) => 2_i32,
@@ -109,245 +109,320 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::TeleportConfirm(__v) => {
-			::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::TeleportConfirm(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::TabComplete(__v) => super::packet_tab_complete::serialize_bytes(__v, output),
-		Ty::Chat(__v) => ::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output),
-		Ty::ClientCommand(__v) => {
-			::bungeeoxide_minecraft_v1_8::play::to_server::packet_client_command::serialize_bytes(__v, output)
+		Ty::TabComplete(v) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			super::packet_tab_complete::serialize_bytes(v, output)?;
 		}
-		Ty::Settings(__v) => super::packet_settings::serialize_bytes(__v, output),
-		Ty::Transaction(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_transaction::serialize_bytes(__v, output)
+		Ty::Chat(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)?;
 		}
-		Ty::EnchantItem(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_enchant_item::serialize_bytes(__v, output)
+		Ty::ClientCommand(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?;
+			::bungeeoxide_minecraft_v1_8::play::to_server::packet_client_command::serialize_bytes(v, output)?;
 		}
-		Ty::WindowClick(__v) => {
-			::bungeeoxide_minecraft_v1_8::play::to_server::packet_window_click::serialize_bytes(__v, output)
+		Ty::Settings(v) => {
+			output.reserve(7);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?;
+			super::packet_settings::serialize_bytes(v, output)?;
 		}
-		Ty::CloseWindow(__v) => ::bungeeoxide_minecraft_root::u8::serialize_bytes(__v, output),
-		Ty::CustomPayload(__v) => {
-			::bungeeoxide_minecraft_v1_8::play::to_server::packet_custom_payload::serialize_bytes(__v, output)
+		Ty::Transaction(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_transaction::serialize_bytes(v, output)?;
 		}
-		Ty::UseEntity(__v) => super::packet_use_entity::serialize_bytes(__v, output),
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::Position(__v) => {
-			::bungeeoxide_minecraft_v1_8::play::to_server::packet_position::serialize_bytes(__v, output)
+		Ty::EnchantItem(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_enchant_item::serialize_bytes(v, output)?;
 		}
-		Ty::PositionLook(__v) => {
-			::bungeeoxide_minecraft_v1_8::play::to_server::packet_position_look::serialize_bytes(__v, output)
+		Ty::WindowClick(v) => {
+			output.reserve(10);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?;
+			::bungeeoxide_minecraft_v1_8::play::to_server::packet_window_click::serialize_bytes(v, output)?;
 		}
-		Ty::Look(__v) => {
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_look::serialize_bytes(__v, output)
+		Ty::CloseWindow(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?;
+			::bungeeoxide_minecraft_root::u8::serialize_bytes(v, output)?;
 		}
-		Ty::Flying(__v) => ::bungeeoxide_minecraft_root::bool::serialize_bytes(__v, output),
-		Ty::VehicleMove(__v) => super::packet_vehicle_move::serialize_bytes(__v, output),
-		Ty::SteerBoat(__v) => super::packet_steer_boat::serialize_bytes(__v, output),
-		Ty::Abilities(__v) => {
-			::bungeeoxide_minecraft_v1_6_1::play::to_server::packet_abilities::serialize_bytes(__v, output)
+		Ty::CustomPayload(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?;
+			::bungeeoxide_minecraft_v1_8::play::to_server::packet_custom_payload::serialize_bytes(v, output)?;
 		}
-		Ty::BlockDig(__v) => {
-			::bungeeoxide_minecraft_v1_8::play::to_server::packet_block_dig::serialize_bytes(__v, output)
+		Ty::UseEntity(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&10, output)?;
+			super::packet_use_entity::serialize_bytes(v, output)?;
 		}
-		Ty::EntityAction(__v) => super::packet_entity_action::serialize_bytes(__v, output),
-		Ty::SteerVehicle(__v) => {
-			::bungeeoxide_minecraft_v1_8::play::to_server::packet_steer_vehicle::serialize_bytes(__v, output)
+		Ty::KeepAlive(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&11, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
 		}
-		Ty::ResourcePackReceive(__v) => {
-			::bungeeoxide_minecraft_v1_8::play::to_server::packet_resource_pack_receive::serialize_bytes(__v, output)
+		Ty::Position(v) => {
+			output.reserve(26);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&12, output)?;
+			::bungeeoxide_minecraft_v1_8::play::to_server::packet_position::serialize_bytes(v, output)?;
 		}
-		Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::serialize_bytes(__v, output),
-		Ty::SetCreativeSlot(__v) => {
-			::bungeeoxide_minecraft_v1_8::play::to_server::packet_set_creative_slot::serialize_bytes(__v, output)
+		Ty::PositionLook(v) => {
+			output.reserve(34);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&13, output)?;
+			::bungeeoxide_minecraft_v1_8::play::to_server::packet_position_look::serialize_bytes(v, output)?;
 		}
-		Ty::UpdateSign(__v) => {
-			::bungeeoxide_minecraft_v1_8::play::to_server::packet_update_sign::serialize_bytes(__v, output)
+		Ty::Look(v) => {
+			output.reserve(10);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&14, output)?;
+			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_look::serialize_bytes(v, output)?;
 		}
-		Ty::ArmAnimation(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::Spectate(__v) => ::bungeeoxide_minecraft_root::uuid::serialize_bytes(__v, output),
-		Ty::BlockPlace(__v) => super::packet_block_place::serialize_bytes(__v, output),
-		Ty::UseItem(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+		Ty::Flying(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&15, output)?;
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(v, output)?;
+		}
+		Ty::VehicleMove(v) => {
+			output.reserve(33);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&16, output)?;
+			super::packet_vehicle_move::serialize_bytes(v, output)?;
+		}
+		Ty::SteerBoat(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&17, output)?;
+			super::packet_steer_boat::serialize_bytes(v, output)?;
+		}
+		Ty::Abilities(v) => {
+			output.reserve(10);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&18, output)?;
+			::bungeeoxide_minecraft_v1_6_1::play::to_server::packet_abilities::serialize_bytes(v, output)?;
+		}
+		Ty::BlockDig(v) => {
+			output.reserve(11);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&19, output)?;
+			::bungeeoxide_minecraft_v1_8::play::to_server::packet_block_dig::serialize_bytes(v, output)?;
+		}
+		Ty::EntityAction(v) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&20, output)?;
+			super::packet_entity_action::serialize_bytes(v, output)?;
+		}
+		Ty::SteerVehicle(v) => {
+			output.reserve(10);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&21, output)?;
+			::bungeeoxide_minecraft_v1_8::play::to_server::packet_steer_vehicle::serialize_bytes(v, output)?;
+		}
+		Ty::ResourcePackReceive(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&22, output)?;
+			::bungeeoxide_minecraft_v1_8::play::to_server::packet_resource_pack_receive::serialize_bytes(
+				v,
+				output,
+			)?;
+		}
+		Ty::HeldItemSlot(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&23, output)?;
+			::bungeeoxide_minecraft_root::i16be::serialize_bytes(v, output)?;
+		}
+		Ty::SetCreativeSlot(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&24, output)?;
+			::bungeeoxide_minecraft_v1_8::play::to_server::packet_set_creative_slot::serialize_bytes(
+				v,
+				output,
+			)?;
+		}
+		Ty::UpdateSign(v) => {
+			output.reserve(13);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&25, output)?;
+			::bungeeoxide_minecraft_v1_8::play::to_server::packet_update_sign::serialize_bytes(v, output)?;
+		}
+		Ty::ArmAnimation(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&26, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::Spectate(v) => {
+			output.reserve(17);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&27, output)?;
+			::bungeeoxide_minecraft_root::uuid::serialize_bytes(v, output)?;
+		}
+		Ty::BlockPlace(v) => {
+			output.reserve(14);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&28, output)?;
+			super::packet_block_place::serialize_bytes(v, output)?;
+		}
+		Ty::UseItem(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&29, output)?;
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::TeleportConfirm(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		1_i32 => Ok(Ty::TabComplete(super::packet_tab_complete::deserialize_bytes(input)?)),
-		2_i32 => {
-			Ok(Ty::Chat(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?))
-		}
-		3_i32 => Ok(Ty::ClientCommand(
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::TeleportConfirm(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		1 => Ty::TabComplete(super::packet_tab_complete::deserialize_bytes(input)?),
+		2 => Ty::Chat(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?),
+		3 => Ty::ClientCommand(
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_client_command::deserialize_bytes(input)?,
-		)),
-		4_i32 => Ok(Ty::Settings(super::packet_settings::deserialize_bytes(input)?)),
-		5_i32 => Ok(Ty::Transaction(
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_transaction::deserialize_bytes(input)?,
-		)),
-		6_i32 => Ok(Ty::EnchantItem(
-			::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_enchant_item::deserialize_bytes(input)?,
-		)),
-		7_i32 => Ok(Ty::WindowClick(
+		),
+		4 => Ty::Settings(super::packet_settings::deserialize_bytes(input)?),
+		5 => {
+			let mut fixed = input.fixed::<4>()?;
+			let transaction = ::bungeeoxide_minecraft_v1_0_1::play::to_server::PacketTransaction {
+				window_id: fixed.be(),
+				action: fixed.be(),
+				accepted: fixed.bool(),
+			};
+			Ty::Transaction(transaction)
+		}
+		6 => {
+			let mut fixed = input.fixed::<2>()?;
+			let enchant_item = ::bungeeoxide_minecraft_v1_0_1::play::to_server::PacketEnchantItem {
+				window_id: fixed.be(),
+				enchantment: fixed.be(),
+			};
+			Ty::EnchantItem(enchant_item)
+		}
+		7 => Ty::WindowClick(
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_window_click::deserialize_bytes(input)?,
-		)),
-		8_i32 => Ok(Ty::CloseWindow(::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?)),
-		9_i32 => Ok(Ty::CustomPayload(
+		),
+		8 => Ty::CloseWindow(::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?),
+		9 => Ty::CustomPayload(
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_custom_payload::deserialize_bytes(input)?,
-		)),
-		10_i32 => Ok(Ty::UseEntity(super::packet_use_entity::deserialize_bytes(input)?)),
-		11_i32 => {
-			Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
+		),
+		10 => Ty::UseEntity(super::packet_use_entity::deserialize_bytes(input)?),
+		11 => Ty::KeepAlive(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		12 => {
+			let mut fixed = input.fixed::<25>()?;
+			let position = ::bungeeoxide_minecraft_v1_8::play::to_server::PacketPosition {
+				x: fixed.be(),
+				y: fixed.be(),
+				z: fixed.be(),
+				on_ground: fixed.bool(),
+			};
+			Ty::Position(position)
 		}
-		12_i32 => Ok(Ty::Position(
-			::bungeeoxide_minecraft_v1_8::play::to_server::packet_position::deserialize_bytes(input)?,
-		)),
-		13_i32 => Ok(Ty::PositionLook(
+		13 => Ty::PositionLook(
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_position_look::deserialize_bytes(input)?,
-		)),
-		14_i32 => {
-			Ok(Ty::Look(::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_look::deserialize_bytes(
-				input,
-			)?))
+		),
+		14 => {
+			let mut fixed = input.fixed::<9>()?;
+			let look = ::bungeeoxide_minecraft_v1_0_1::play::to_server::PacketLook {
+				yaw: fixed.be(),
+				pitch: fixed.be(),
+				on_ground: fixed.bool(),
+			};
+			Ty::Look(look)
 		}
-		15_i32 => Ok(Ty::Flying(::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?)),
-		16_i32 => Ok(Ty::VehicleMove(super::packet_vehicle_move::deserialize_bytes(input)?)),
-		17_i32 => Ok(Ty::SteerBoat(super::packet_steer_boat::deserialize_bytes(input)?)),
-		18_i32 => Ok(Ty::Abilities(
-			::bungeeoxide_minecraft_v1_6_1::play::to_server::packet_abilities::deserialize_bytes(input)?,
-		)),
-		19_i32 => Ok(Ty::BlockDig(
+		15 => Ty::Flying(::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?),
+		16 => Ty::VehicleMove(super::packet_vehicle_move::deserialize_bytes(input)?),
+		17 => {
+			let mut fixed = input.fixed::<2>()?;
+			let steer_boat = super::PacketSteerBoat {
+				left_paddle: fixed.bool(),
+				right_paddle: fixed.bool(),
+			};
+			Ty::SteerBoat(steer_boat)
+		}
+		18 => {
+			let mut fixed = input.fixed::<9>()?;
+			let abilities = ::bungeeoxide_minecraft_v1_6_1::play::to_server::PacketAbilities {
+				flags: fixed.be(),
+				flying_speed: fixed.be(),
+				walking_speed: fixed.be(),
+			};
+			Ty::Abilities(abilities)
+		}
+		19 => Ty::BlockDig(
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_block_dig::deserialize_bytes(input)?,
-		)),
-		20_i32 => Ok(Ty::EntityAction(super::packet_entity_action::deserialize_bytes(input)?)),
-		21_i32 => Ok(Ty::SteerVehicle(
-			::bungeeoxide_minecraft_v1_8::play::to_server::packet_steer_vehicle::deserialize_bytes(input)?,
-		)),
-		22_i32 => Ok(Ty::ResourcePackReceive(
+		),
+		20 => Ty::EntityAction(super::packet_entity_action::deserialize_bytes(input)?),
+		21 => {
+			let mut fixed = input.fixed::<9>()?;
+			let steer_vehicle = ::bungeeoxide_minecraft_v1_8::play::to_server::PacketSteerVehicle {
+				sideways: fixed.be(),
+				forward: fixed.be(),
+				jump: fixed.be(),
+			};
+			Ty::SteerVehicle(steer_vehicle)
+		}
+		22 => Ty::ResourcePackReceive(
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_resource_pack_receive::deserialize_bytes(
 				input,
 			)?,
-		)),
-		23_i32 => {
-			Ok(Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?))
-		}
-		24_i32 => Ok(Ty::SetCreativeSlot(
+		),
+		23 => Ty::HeldItemSlot(::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?),
+		24 => Ty::SetCreativeSlot(
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_set_creative_slot::deserialize_bytes(
 				input,
 			)?,
-		)),
-		25_i32 => Ok(Ty::UpdateSign(
+		),
+		25 => Ty::UpdateSign(
 			::bungeeoxide_minecraft_v1_8::play::to_server::packet_update_sign::deserialize_bytes(input)?,
-		)),
-		26_i32 => Ok(Ty::ArmAnimation(
-			::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?,
-		)),
-		27_i32 => Ok(Ty::Spectate(::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?)),
-		28_i32 => Ok(Ty::BlockPlace(super::packet_block_place::deserialize_bytes(input)?)),
-		29_i32 => Ok(Ty::UseItem(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+		),
+		26 => Ty::ArmAnimation(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		27 => Ty::Spectate(::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?),
+		28 => Ty::BlockPlace(super::packet_block_place::deserialize_bytes(input)?),
+		29 => Ty::UseItem(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::TabComplete(__v) => 1 + super::packet_tab_complete::estimate_bytes(__v),
-		Ty::Chat(__v) => 2 + __v.len(),
-		Ty::ClientCommand(__v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_server::packet_client_command::estimate_bytes(__v),
-		Ty::Settings(__v) => 1 + super::packet_settings::estimate_bytes(__v),
-		Ty::WindowClick(__v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_server::packet_window_click::estimate_bytes(__v),
-		Ty::CustomPayload(__v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_server::packet_custom_payload::estimate_bytes(__v),
-		Ty::UseEntity(__v) => 1 + super::packet_use_entity::estimate_bytes(__v),
-		Ty::EntityAction(__v) => 1 + super::packet_entity_action::estimate_bytes(__v),
-		Ty::ResourcePackReceive(__v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_server::packet_resource_pack_receive::estimate_bytes(__v),
-		Ty::SetCreativeSlot(__v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_server::packet_set_creative_slot::estimate_bytes(__v),
-		Ty::UpdateSign(__v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_server::packet_update_sign::estimate_bytes(__v),
-		Ty::Default(_) => 1,
-		Ty::TeleportConfirm(_) | Ty::CloseWindow(_) | Ty::KeepAlive(_) | Ty::Flying(_) | Ty::ArmAnimation(_) | Ty::UseItem(_) => 2,
-		Ty::EnchantItem(_) | Ty::SteerBoat(_) | Ty::HeldItemSlot(_) => 3,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::TeleportConfirm(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::TabComplete(v) => 1 + super::packet_tab_complete::size_of_bytes(v),
+		Ty::Chat(v) => 1 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v),
+		Ty::ClientCommand(v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_server::packet_client_command::size_of_bytes(v),
+		Ty::Settings(v) => 1 + super::packet_settings::size_of_bytes(v),
 		Ty::Transaction(_) => 5,
-		Ty::Look(_) | Ty::Abilities(_) | Ty::SteerVehicle(_) => 10,
-		Ty::BlockDig(_) => 11,
-		Ty::BlockPlace(_) => 14,
-		Ty::Spectate(_) => 17,
+		Ty::EnchantItem(_) => 3,
+		Ty::WindowClick(v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_server::packet_window_click::size_of_bytes(v),
+		Ty::CloseWindow(_) => 2,
+		Ty::CustomPayload(v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_server::packet_custom_payload::size_of_bytes(v),
+		Ty::UseEntity(v) => 1 + super::packet_use_entity::size_of_bytes(v),
+		Ty::KeepAlive(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 		Ty::Position(_) => 26,
-		Ty::VehicleMove(_) => 33,
 		Ty::PositionLook(_) => 34,
+		Ty::Look(_) => 10,
+		Ty::Flying(_) => 2,
+		Ty::VehicleMove(_) => 33,
+		Ty::SteerBoat(_) => 3,
+		Ty::Abilities(_) => 10,
+		Ty::BlockDig(v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_server::packet_block_dig::size_of_bytes(v),
+		Ty::EntityAction(v) => 1 + super::packet_entity_action::size_of_bytes(v),
+		Ty::SteerVehicle(_) => 10,
+		Ty::ResourcePackReceive(v) => 1
+			+ ::bungeeoxide_minecraft_v1_8::play::to_server::packet_resource_pack_receive::size_of_bytes(v)
+		,
+		Ty::HeldItemSlot(_) => 3,
+		Ty::SetCreativeSlot(v) => 1
+			+ ::bungeeoxide_minecraft_v1_8::play::to_server::packet_set_creative_slot::size_of_bytes(v)
+		,
+		Ty::UpdateSign(v) => 1 + ::bungeeoxide_minecraft_v1_8::play::to_server::packet_update_sign::size_of_bytes(v),
+		Ty::ArmAnimation(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::Spectate(v) => 1 + ::bungeeoxide_minecraft_root::uuid::size_of_bytes(v),
+		Ty::BlockPlace(v) => 1 + super::packet_block_place::size_of_bytes(v),
+		Ty::UseItem(v) => 1 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::TeleportConfirm(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::TabComplete(__v) => super::packet_tab_complete::size_of_bytes(__v),
-			Ty::Chat(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
-			Ty::ClientCommand(__v) => {
-				::bungeeoxide_minecraft_v1_8::play::to_server::packet_client_command::size_of_bytes(__v)
-			}
-			Ty::Settings(__v) => super::packet_settings::size_of_bytes(__v),
-			Ty::Transaction(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_transaction::size_of_bytes(__v)
-			}
-			Ty::EnchantItem(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_enchant_item::size_of_bytes(__v)
-			}
-			Ty::WindowClick(__v) => {
-				::bungeeoxide_minecraft_v1_8::play::to_server::packet_window_click::size_of_bytes(__v)
-			}
-			Ty::CloseWindow(__v) => ::bungeeoxide_minecraft_root::u8::size_of_bytes(__v),
-			Ty::CustomPayload(__v) => {
-				::bungeeoxide_minecraft_v1_8::play::to_server::packet_custom_payload::size_of_bytes(__v)
-			}
-			Ty::UseEntity(__v) => super::packet_use_entity::size_of_bytes(__v),
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::Position(__v) => {
-				::bungeeoxide_minecraft_v1_8::play::to_server::packet_position::size_of_bytes(__v)
-			}
-			Ty::PositionLook(__v) => {
-				::bungeeoxide_minecraft_v1_8::play::to_server::packet_position_look::size_of_bytes(__v)
-			}
-			Ty::Look(__v) => {
-				::bungeeoxide_minecraft_v1_0_1::play::to_server::packet_look::size_of_bytes(__v)
-			}
-			Ty::Flying(__v) => ::bungeeoxide_minecraft_root::bool::size_of_bytes(__v),
-			Ty::VehicleMove(__v) => super::packet_vehicle_move::size_of_bytes(__v),
-			Ty::SteerBoat(__v) => super::packet_steer_boat::size_of_bytes(__v),
-			Ty::Abilities(__v) => {
-				::bungeeoxide_minecraft_v1_6_1::play::to_server::packet_abilities::size_of_bytes(__v)
-			}
-			Ty::BlockDig(__v) => {
-				::bungeeoxide_minecraft_v1_8::play::to_server::packet_block_dig::size_of_bytes(__v)
-			}
-			Ty::EntityAction(__v) => super::packet_entity_action::size_of_bytes(__v),
-			Ty::SteerVehicle(__v) => {
-				::bungeeoxide_minecraft_v1_8::play::to_server::packet_steer_vehicle::size_of_bytes(__v)
-			}
-			Ty::ResourcePackReceive(__v) => {
-				::bungeeoxide_minecraft_v1_8::play::to_server::packet_resource_pack_receive::size_of_bytes(__v)
-			}
-			Ty::HeldItemSlot(__v) => ::bungeeoxide_minecraft_root::i16be::size_of_bytes(__v),
-			Ty::SetCreativeSlot(__v) => {
-				::bungeeoxide_minecraft_v1_8::play::to_server::packet_set_creative_slot::size_of_bytes(__v)
-			}
-			Ty::UpdateSign(__v) => {
-				::bungeeoxide_minecraft_v1_8::play::to_server::packet_update_sign::size_of_bytes(__v)
-			}
-			Ty::ArmAnimation(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::Spectate(__v) => ::bungeeoxide_minecraft_root::uuid::size_of_bytes(__v),
-			Ty::BlockPlace(__v) => super::packet_block_place::size_of_bytes(__v),
-			Ty::UseItem(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

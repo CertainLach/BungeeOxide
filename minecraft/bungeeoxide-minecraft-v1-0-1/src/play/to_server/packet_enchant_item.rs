@@ -8,26 +8,26 @@ pub struct PacketEnchantItem {
 	pub enchantment: ::bungeeoxide_minecraft_root::I8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(2);
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.enchantment, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<2>(|fixed| {
+		fixed.be(value.window_id);
+		fixed.be(value.enchantment);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(2)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_enchantment = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let window_id = fixed.be::<i8>();
+	let enchantment = fixed.be::<i8>();
 	Ok(Ty {
-		window_id: f_windowId,
-		enchantment: f_enchantment,
+		window_id,
+		enchantment,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.enchantment)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	2
 }
 
 pub use self::{

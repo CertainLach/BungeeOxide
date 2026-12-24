@@ -9,42 +9,42 @@ pub struct PacketLoginPluginRequest<'i> {
 	pub data: ::bungeeoxide_minecraft_root::view::RestBuffer<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::login::to_client::PacketLoginPluginRequest) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::login::to_client::PacketLoginPluginRequest) -> Ty<'i> {
 	Ty {
-		message_id: ::core::clone::Clone::clone(&_0.message_id),
-		channel: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.channel),
-		data: ::bungeeoxide_minecraft_root::view::rest_buffer::view(&_0.data),
+		message_id: ::core::clone::Clone::clone(&value.message_id),
+		channel: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.channel),
+		data: ::bungeeoxide_minecraft_root::view::rest_buffer::view(&value.data),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.message_id, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.channel, output)?;
-	::bungeeoxide_minecraft_root::view::rest_buffer::serialize_bytes(&_0.data, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.message_id, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.channel, output)?;
+	::bungeeoxide_minecraft_root::view::rest_buffer::serialize_bytes(&value.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_messageId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_channel = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_data = ::bungeeoxide_minecraft_root::view::rest_buffer::deserialize_bytes(input)?;
+	let message_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let channel = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let data = ::bungeeoxide_minecraft_root::view::rest_buffer::deserialize_bytes(input)?;
 	Ok(Ty {
-		message_id: f_messageId,
-		channel: f_channel,
-		data: f_data,
+		message_id,
+		channel,
+		data,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.channel.len() + _0.data.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.channel.len() + value.data.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.message_id)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.channel)
-		+ ::bungeeoxide_minecraft_root::view::rest_buffer::size_of_bytes(&_0.data)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.message_id)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.channel)
+		+ ::bungeeoxide_minecraft_root::view::rest_buffer::size_of_bytes(&value.data)
 }
 
 pub use self::{

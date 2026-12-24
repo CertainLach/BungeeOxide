@@ -9,30 +9,31 @@ pub struct PacketMultiBlockChangeRecordsValue {
 	pub block_id: super::super::super::BlockState,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(3);
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.horizontal_pos, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.y, output)?;
-	super::super::super::block_state::serialize_bytes(&_0.block_id, output)?;
+	output.fixed::<2>(|fixed| {
+		fixed.be(value.horizontal_pos);
+		fixed.be(value.y);
+	});
+	super::super::super::block_state::serialize_bytes(&value.block_id, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_horizontalPos = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_blockId = super::super::super::block_state::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let horizontal_pos = fixed.be::<u8>();
+	let y = fixed.be::<u8>();
+	let block_id = super::super::super::block_state::deserialize_bytes(input)?;
 	Ok(Ty {
-		horizontal_pos: f_horizontalPos,
-		y: f_y,
-		block_id: f_blockId,
+		horizontal_pos,
+		y,
+		block_id,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.horizontal_pos)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.y)
-		+ super::super::super::block_state::size_of_bytes(&_0.block_id)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2 + super::super::super::block_state::size_of_bytes(&value.block_id)
 }
 
 pub use self::{

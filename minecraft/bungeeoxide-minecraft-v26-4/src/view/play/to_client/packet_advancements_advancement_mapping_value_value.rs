@@ -10,70 +10,72 @@ pub struct PacketAdvancementsAdvancementMappingValueValue<'i> {
 	pub sends_telemtry_data: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketAdvancementsAdvancementMappingValueValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketAdvancementsAdvancementMappingValueValue) -> Ty<'i> {
 	Ty {
-		parent_id: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&_0.parent_id),
-		display_data: super::packet_advancements_advancement_mapping_value_value_display_data_value_option::view(&_0.display_data),
-		requirements: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint_array_inline_varint::view(&_0.requirements),
-		sends_telemtry_data: ::core::clone::Clone::clone(&_0.sends_telemtry_data),
+		parent_id: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&value.parent_id),
+		display_data: super::packet_advancements_advancement_mapping_value_value_display_data_value_option::view(&value.display_data),
+		requirements: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint_array_inline_varint::view(&value.requirements),
+		sends_telemtry_data: ::core::clone::Clone::clone(&value.sends_telemtry_data),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketAdvancementsAdvancementMappingValueValue) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketAdvancementsAdvancementMappingValueValue) -> Ty<'i> {
 	Ty {
-		parent_id: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&mut _0.parent_id),
-		display_data: super::packet_advancements_advancement_mapping_value_value_display_data_value_option::into_view(&mut _0.display_data),
-		requirements: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint_array_inline_varint::view(&mut _0.requirements),
-		sends_telemtry_data: ::core::clone::Clone::clone(&mut _0.sends_telemtry_data),
+		parent_id: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&mut value.parent_id),
+		display_data: super::packet_advancements_advancement_mapping_value_value_display_data_value_option::into_view(&mut value.display_data),
+		requirements: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint_array_inline_varint::view(&mut value.requirements),
+		sends_telemtry_data: ::core::clone::Clone::clone(&mut value.sends_telemtry_data),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.parent_id, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&value.parent_id, output)?;
 	super::packet_advancements_advancement_mapping_value_value_display_data_value_option::serialize_bytes(
-		&_0.display_data,
+		&value.display_data,
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint_array_inline_varint::serialize_bytes(
-		&_0.requirements,
+		&value.requirements,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.sends_telemtry_data, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.sends_telemtry_data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(4)?;
-	let f_parentId = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
-	let f_displayData = super::packet_advancements_advancement_mapping_value_value_display_data_value_option::deserialize_bytes(
-		input,
-	)?;
-	let f_requirements = ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_sendsTelemtryData = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let parent_id = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
+	let display_data =
+		super::packet_advancements_advancement_mapping_value_value_display_data_value_option::deserialize_bytes(
+			input,
+		)?;
+	let requirements =
+		::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let sends_telemtry_data = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		parent_id: f_parentId,
-		display_data: f_displayData,
-		requirements: f_requirements,
-		sends_telemtry_data: f_sendsTelemtryData,
+		parent_id,
+		display_data,
+		requirements,
+		sends_telemtry_data,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	4 + _0.parent_id.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.display_data.iter().map(|v| super::packet_advancements_advancement_mapping_value_value_display_data_value::estimate_bytes(v)).sum::<usize>() + _0.requirements.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	4 + value.parent_id.iter().map(|v| 1 + v.len()).sum::<usize>() + value.display_data.iter().map(|v| super::packet_advancements_advancement_mapping_value_value_display_data_value::estimate_bytes(v)).sum::<usize>() + value.requirements.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&_0.parent_id)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&value.parent_id)
 		+ super::packet_advancements_advancement_mapping_value_value_display_data_value_option::size_of_bytes(
-			&_0.display_data,
+			&value.display_data,
 		)
 		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint_array_inline_varint::size_of_bytes(
-			&_0.requirements,
+			&value.requirements,
 		)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.sends_telemtry_data)
 }
 
 pub use self::{

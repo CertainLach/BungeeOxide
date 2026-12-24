@@ -11,38 +11,37 @@ pub struct PacketEntityEffect {
 	pub hide_particles: ::bungeeoxide_minecraft_root::I8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(5);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	super::super::super::effect_id::serialize_bytes(&_0.effect_id, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.amplifier, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.duration, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.hide_particles, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	super::super::super::effect_id::serialize_bytes(&value.effect_id, output)?;
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.amplifier, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.duration, output)?;
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.hide_particles, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_effectId = super::super::super::effect_id::deserialize_bytes(input)?;
-	let f_amplifier = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_hideParticles = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let effect_id = super::super::super::effect_id::deserialize_bytes(input)?;
+	let amplifier = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let hide_particles = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		effect_id: f_effectId,
-		amplifier: f_amplifier,
-		duration: f_duration,
-		hide_particles: f_hideParticles,
+		entity_id,
+		effect_id,
+		amplifier,
+		duration,
+		hide_particles,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ super::super::super::effect_id::size_of_bytes(&_0.effect_id)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.amplifier)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.duration)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.hide_particles)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ super::super::super::effect_id::size_of_bytes(&value.effect_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.duration)
 }
 
 pub use self::{

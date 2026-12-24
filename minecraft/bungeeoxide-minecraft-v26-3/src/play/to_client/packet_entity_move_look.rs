@@ -10,34 +10,36 @@ pub struct PacketEntityMoveLook {
 	pub pitch: ::bungeeoxide_minecraft_root::I8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(4);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::entity_delta::serialize_bytes(&_0.r#move, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.pitch, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_root::entity_delta::serialize_bytes(&value.r#move, output)?;
+	output.fixed::<2>(|fixed| {
+		fixed.be(value.yaw);
+		fixed.be(value.pitch);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_move = ::bungeeoxide_minecraft_root::entity_delta::deserialize_bytes(input)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let r#move = ::bungeeoxide_minecraft_root::entity_delta::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let yaw = fixed.be::<i8>();
+	let pitch = fixed.be::<i8>();
 	Ok(Ty {
-		entity_id: f_entityId,
-		r#move: f_move,
-		yaw: f_yaw,
-		pitch: f_pitch,
+		entity_id,
+		r#move,
+		yaw,
+		pitch,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::entity_delta::size_of_bytes(&_0.r#move)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.pitch)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ ::bungeeoxide_minecraft_root::entity_delta::size_of_bytes(&value.r#move)
 }
 
 pub use self::{

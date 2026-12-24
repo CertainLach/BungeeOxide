@@ -4,28 +4,36 @@ use crate::pds::{Input, Output};
 
 pub type Ty = Option<super::PacketTrackedWaypointWaypointIconColorValue>;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_some(), output)?;
-	if let Some(v) = _0 {
-		super::packet_tracked_waypoint_waypoint_icon_color_value::serialize_bytes(v, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Some(v) => {
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(&true, output)?;
+			super::packet_tracked_waypoint_waypoint_icon_color_value::serialize_bytes(v, output)?;
+		}
+		_ => ::bungeeoxide_minecraft_root::bool::serialize_bytes(&false, output)?,
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	Ok(if ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
-		Some(super::packet_tracked_waypoint_waypoint_icon_color_value::deserialize_bytes(input)?)
+		let mut fixed = input.fixed::<3>()?;
+		let inner = super::PacketTrackedWaypointWaypointIconColorValue {
+			red: fixed.be(),
+			green: fixed.be(),
+			blue: fixed.be(),
+		};
+		Some(inner)
 	} else {
 		None
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	let mut n = ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_some());
-	if let Some(v) = _0 {
-		n += super::packet_tracked_waypoint_waypoint_icon_color_value::size_of_bytes(v);
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Some(_) => 4,
+		_ => 1,
 	}
-	n
 }
 
 pub use self::{

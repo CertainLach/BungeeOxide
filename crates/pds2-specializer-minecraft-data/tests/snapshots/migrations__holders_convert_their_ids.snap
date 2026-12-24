@@ -78,17 +78,17 @@ pub fn up_v1_2_v1_play_toClient_packet_block(
 	v: ::mc::v1::play::to_client::PacketBlock,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketBlock> {
-	let _0 = &v;
-	let __f_state = match &_0.state {
-		0_i32 => match up_v1_2_ItemId_dropping(::mc::v1::item_id::ItemId(_0.state), cx) {
+	let value = &v;
+	let __f_state = match &value.state {
+		0_i32 => match up_v1_2_ItemId_dropping(::mc::v1::item_id::ItemId(value.state), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		1_i32 => match up_v1_2_ItemId_dropping(::mc::v1::item_id::ItemId(_0.state), cx) {
+		1_i32 => match up_v1_2_ItemId_dropping(::mc::v1::item_id::ItemId(value.state), cx) {
 			Err(crate::pds::convert::Error::Dropped) => ::mc::v1::item_id::ItemId(2_i32),
 			r => r?,
 		}.0,
-		_ => up_v1_2_v1_ItemId(::mc::v1::item_id::ItemId(_0.state.wrapping_div(16_i32)), cx)?.0.wrapping_mul(16_i32).wrapping_add(_0.state.wrapping_rem(16_i32)),
+		_ => up_v1_2_v1_ItemId(::mc::v1::item_id::ItemId(value.state.wrapping_div(16_i32)), cx)?.0.wrapping_mul(16_i32).wrapping_add(value.state.wrapping_rem(16_i32)),
 	};
 	Ok(::mc::v1::play::to_client::PacketBlock { state: __f_state })
 }
@@ -131,8 +131,8 @@ pub fn up_v1_2_v2_play_toClient_packet_tag(
 	v: ::mc::v1::play::to_client::PacketTag,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketTag> {
-	let _0 = &v;
-	let __f_tag = ::mc::v1::Tag::Named((&_0.tag).strip_prefix("#").unwrap_or(&_0.tag).to_owned());
+	let value = &v;
+	let __f_tag = ::mc::v1::Tag::Named((&value.tag).strip_prefix("#").unwrap_or(&value.tag).to_owned());
 	Ok(::mc::v2::play::to_client::PacketTag { tag: __f_tag })
 }
 
@@ -232,17 +232,17 @@ pub fn down_v1_2_v1_play_toClient_packet_block(
 	v: ::mc::v1::play::to_client::PacketBlock,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketBlock> {
-	let _0 = &v;
-	let __f_state = match &_0.state {
-		0_i32 => match down_v1_2_ItemId_dropping(::mc::v1::item_id::ItemId(_0.state), cx) {
+	let value = &v;
+	let __f_state = match &value.state {
+		0_i32 => match down_v1_2_ItemId_dropping(::mc::v1::item_id::ItemId(value.state), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		1_i32 => match down_v1_2_ItemId_dropping(::mc::v1::item_id::ItemId(_0.state), cx) {
+		1_i32 => match down_v1_2_ItemId_dropping(::mc::v1::item_id::ItemId(value.state), cx) {
 			Err(crate::pds::convert::Error::Dropped) => ::mc::v1::item_id::ItemId(2_i32),
 			r => r?,
 		}.0,
-		_ => down_v1_2_v1_ItemId(::mc::v1::item_id::ItemId(_0.state.wrapping_div(16_i32)), cx)?.0.wrapping_mul(16_i32).wrapping_add(_0.state.wrapping_rem(16_i32)),
+		_ => down_v1_2_v1_ItemId(::mc::v1::item_id::ItemId(value.state.wrapping_div(16_i32)), cx)?.0.wrapping_mul(16_i32).wrapping_add(value.state.wrapping_rem(16_i32)),
 	};
 	Ok(::mc::v1::play::to_client::PacketBlock { state: __f_state })
 }
@@ -251,8 +251,8 @@ pub fn down_v1_2_v1_play_toClient_packet_tag(
 	v: ::mc::v2::play::to_client::PacketTag,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketTag> {
-	let _0 = &v;
-	let __f_tag = match &_0.tag {
+	let value = &v;
+	let __f_tag = match &value.tag {
 		::mc::v1::Tag::Named(b_name) => b_name.clone(),
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};

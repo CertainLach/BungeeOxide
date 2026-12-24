@@ -6,12 +6,12 @@ pub fn up_v1_2_v2_entity(
 	v: ::mc::v1::Entity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::Entity> {
-	let _0 = &v;
-	let __f_id = match &(_0.id >= 7_i32) {
-		true => _0.id.wrapping_add(1_i32),
-		_ => _0.id,
+	let value = &v;
+	let __f_id = match &(value.id >= 7_i32) {
+		true => value.id.wrapping_add(1_i32),
+		_ => value.id,
 	};
-	let __f_x = _0.x as ::mc::F64;
+	let __f_x = value.x as ::mc::F64;
 	Ok(::mc::v2::Entity {
 		id: __f_id,
 		x: __f_x,
@@ -22,13 +22,13 @@ pub fn down_v1_2_v1_entity(
 	v: ::mc::v2::Entity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::Entity> {
-	let _0 = &v;
-	let __f_id = match &_0.id {
+	let value = &v;
+	let __f_id = match &value.id {
 		7_i32 => 6_i32,
 		8_i32 => 7_i32,
 		b_v => *b_v,
 	};
-	let __f_x = _0.x as ::mc::I32;
+	let __f_x = value.x as ::mc::I32;
 	Ok(::mc::v1::Entity {
 		id: __f_id,
 		x: __f_x,

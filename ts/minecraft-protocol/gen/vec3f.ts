@@ -10,22 +10,21 @@ export type Ty = {
 	z: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.x, output);
-	pds$f32be.serialize_bytes(_0.y, output);
-	pds$f32be.serialize_bytes(_0.z, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.x, output);
+	pds$f32be.serialize_bytes(value.y, output);
+	pds$f32be.serialize_bytes(value.z, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_x = pds$f32be.deserialize_bytes(input);
-	const f_y = pds$f32be.deserialize_bytes(input);
-	const f_z = pds$f32be.deserialize_bytes(input);
-	return { x: f_x, y: f_y, z: f_z };
+	const x = pds$f32be.deserialize_bytes(input);
+	const y = pds$f32be.deserialize_bytes(input);
+	const z = pds$f32be.deserialize_bytes(input);
+	return { x, y, z };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.x) + pds$f32be.size_of_bytes(_0.y) +
-		pds$f32be.size_of_bytes(_0.z);
+export function size_of_bytes(value: Ty): number {
+	return 12;
 }
 
 export {

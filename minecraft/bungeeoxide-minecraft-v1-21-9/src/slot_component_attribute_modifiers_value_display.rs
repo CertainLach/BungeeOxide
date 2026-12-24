@@ -10,8 +10,8 @@ pub enum SlotComponentAttributeModifiersValueDisplay {
 	default_(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::default => "default",
 		Ty::Hidden => "hidden",
 		Ty::Override(_) => "override",
@@ -19,8 +19,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::default => 0_i32,
 		Ty::Hidden => 1_i32,
 		Ty::Override(_) => 2_i32,
@@ -28,46 +28,47 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::default => Ok(()),
-		Ty::Hidden => Ok(()),
-		Ty::Override(__v) => {
-			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::default => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::Hidden => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::Override(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::default_(_) => Ok(()),
+		Ty::default_(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::default),
-		1_i32 => Ok(Ty::Hidden),
-		2_i32 => Ok(Ty::Override(
-			::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		__tagv => Ok(Ty::default_(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::default,
+		1 => Ty::Hidden,
+		2 => Ty::Override(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?),
+		_ => Ty::default_(tag),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::default | Ty::Hidden | Ty::default_(_) => 1,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::default => 1,
+		Ty::Hidden => 1,
 		Ty::Override(_) => 2,
+		Ty::default_(_) => 1,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::default => 0,
-			Ty::Hidden => 0,
-			Ty::Override(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),
-			Ty::default_(_) => 0,
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::default => 1,
+		Ty::Hidden => 1,
+		Ty::Override(v) => 1 + ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::default_(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
+	}
 }
 
 pub use self::{

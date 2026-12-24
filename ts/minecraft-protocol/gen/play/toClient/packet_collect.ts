@@ -10,27 +10,23 @@ export type Ty = {
 	pickupItemCount: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.collectedEntityId, output);
-	pds$varint.serialize_bytes(_0.collectorEntityId, output);
-	pds$varint.serialize_bytes(_0.pickupItemCount, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.collectedEntityId, output);
+	pds$varint.serialize_bytes(value.collectorEntityId, output);
+	pds$varint.serialize_bytes(value.pickupItemCount, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_collectedEntityId = pds$varint.deserialize_bytes(input);
-	const f_collectorEntityId = pds$varint.deserialize_bytes(input);
-	const f_pickupItemCount = pds$varint.deserialize_bytes(input);
-	return {
-		collectedEntityId: f_collectedEntityId,
-		collectorEntityId: f_collectorEntityId,
-		pickupItemCount: f_pickupItemCount,
-	};
+	const collectedEntityId = pds$varint.deserialize_bytes(input);
+	const collectorEntityId = pds$varint.deserialize_bytes(input);
+	const pickupItemCount = pds$varint.deserialize_bytes(input);
+	return { collectedEntityId, collectorEntityId, pickupItemCount };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.collectedEntityId) +
-		pds$varint.size_of_bytes(_0.collectorEntityId) +
-		pds$varint.size_of_bytes(_0.pickupItemCount);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.collectedEntityId) +
+		pds$varint.size_of_bytes(value.collectorEntityId) +
+		pds$varint.size_of_bytes(value.pickupItemCount);
 }
 
 export {

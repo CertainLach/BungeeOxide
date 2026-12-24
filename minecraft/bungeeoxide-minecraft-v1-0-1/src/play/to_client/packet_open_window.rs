@@ -10,38 +10,38 @@ pub struct PacketOpenWindow {
 	pub slot_count: ::bungeeoxide_minecraft_root::U8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.inventory_type, output)?;
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.window_title, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.slot_count, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	output.fixed::<2>(|fixed| {
+		fixed.be(value.window_id);
+		fixed.be(value.inventory_type);
+	});
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.window_title, output)?;
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&value.slot_count, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_inventoryType = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_windowTitle = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_slotCount = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let window_id = fixed.be::<u8>();
+	let inventory_type = fixed.be::<u8>();
+	let window_title = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let slot_count = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	Ok(Ty {
-		window_id: f_windowId,
-		inventory_type: f_inventoryType,
-		window_title: f_windowTitle,
-		slot_count: f_slotCount,
+		window_id,
+		inventory_type,
+		window_title,
+		slot_count,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.window_title.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.window_title.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.inventory_type)
-		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.window_title)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.slot_count)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	3 + ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.window_title)
 }
 
 pub use self::{

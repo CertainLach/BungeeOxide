@@ -10,20 +10,19 @@ export type Ty = {
 	cooldownGroup: string | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.seconds, output);
-	pds$string_option.serialize_bytes(_0.cooldownGroup, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.seconds, output);
+	pds$string_option.serialize_bytes(value.cooldownGroup, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_seconds = pds$f32be.deserialize_bytes(input);
-	const f_cooldownGroup = pds$string_option.deserialize_bytes(input);
-	return { seconds: f_seconds, cooldownGroup: f_cooldownGroup };
+	const seconds = pds$f32be.deserialize_bytes(input);
+	const cooldownGroup = pds$string_option.deserialize_bytes(input);
+	return { seconds, cooldownGroup };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.seconds) +
-		pds$string_option.size_of_bytes(_0.cooldownGroup);
+export function size_of_bytes(value: Ty): number {
+	return 4 + pds$string_option.size_of_bytes(value.cooldownGroup);
 }
 
 export {

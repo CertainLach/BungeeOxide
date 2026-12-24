@@ -17,62 +17,56 @@ pub struct PacketEntityTeleport {
 	pub on_ground: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(62);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.dx, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.dy, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.dz, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.pitch, output)?;
-	super::position_update_relatives::serialize_bytes(&_0.flags, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.on_ground, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	output.try_fixed::<61, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+		fixed.be(value.dx);
+		fixed.be(value.dy);
+		fixed.be(value.dz);
+		fixed.be(value.yaw);
+		fixed.be(value.pitch);
+		super::position_update_relatives::serialize_fixed_bytes(&value.flags, fixed)?;
+		fixed.bool(value.on_ground);
+		Ok(())
+	})?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(62)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_dx = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_dy = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_dz = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_flags = super::position_update_relatives::deserialize_bytes(input)?;
-	let f_onGround = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<61>()?;
+	let x = fixed.be::<f64>();
+	let y = fixed.be::<f64>();
+	let z = fixed.be::<f64>();
+	let dx = fixed.be::<f64>();
+	let dy = fixed.be::<f64>();
+	let dz = fixed.be::<f64>();
+	let yaw = fixed.be::<f32>();
+	let pitch = fixed.be::<f32>();
+	let flags = super::position_update_relatives::deserialize_fixed_bytes(&mut fixed)?;
+	let on_ground = fixed.bool();
 	Ok(Ty {
-		entity_id: f_entityId,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		dx: f_dx,
-		dy: f_dy,
-		dz: f_dz,
-		yaw: f_yaw,
-		pitch: f_pitch,
-		flags: f_flags,
-		on_ground: f_onGround,
+		entity_id,
+		x,
+		y,
+		z,
+		dx,
+		dy,
+		dz,
+		yaw,
+		pitch,
+		flags,
+		on_ground,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.dx)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.dy)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.dz)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.pitch)
-		+ super::position_update_relatives::size_of_bytes(&_0.flags)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.on_ground)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	61 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
 }
 
 pub use self::{

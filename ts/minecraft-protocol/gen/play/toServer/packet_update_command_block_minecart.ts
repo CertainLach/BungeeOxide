@@ -12,23 +12,22 @@ export type Ty = {
 	track_output: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
-	pds$pstring_varint.serialize_bytes(_0.command, output);
-	pds$bool.serialize_bytes(_0.track_output, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
+	pds$pstring_varint.serialize_bytes(value.command, output);
+	pds$bool.serialize_bytes(value.track_output, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_command = pds$pstring_varint.deserialize_bytes(input);
-	const f_track_output = pds$bool.deserialize_bytes(input);
-	return { entityId: f_entityId, command: f_command, track_output: f_track_output };
+	const entityId = pds$varint.deserialize_bytes(input);
+	const command = pds$pstring_varint.deserialize_bytes(input);
+	const track_output = pds$bool.deserialize_bytes(input);
+	return { entityId, command, track_output };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
-		pds$pstring_varint.size_of_bytes(_0.command) +
-		pds$bool.size_of_bytes(_0.track_output);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$varint.size_of_bytes(value.entityId) +
+		pds$pstring_varint.size_of_bytes(value.command);
 }
 
 export {

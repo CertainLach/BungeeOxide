@@ -10,20 +10,20 @@ export type Ty = {
 	nbt: pds$anonOptionalNbt.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.transactionId, output);
-	pds$anonOptionalNbt.serialize_bytes(_0.nbt, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.transactionId, output);
+	pds$anonOptionalNbt.serialize_bytes(value.nbt, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_transactionId = pds$varint.deserialize_bytes(input);
-	const f_nbt = pds$anonOptionalNbt.deserialize_bytes(input);
-	return { transactionId: f_transactionId, nbt: f_nbt };
+	const transactionId = pds$varint.deserialize_bytes(input);
+	const nbt = pds$anonOptionalNbt.deserialize_bytes(input);
+	return { transactionId, nbt };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.transactionId) +
-		pds$anonOptionalNbt.size_of_bytes(_0.nbt);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.transactionId) +
+		pds$anonOptionalNbt.size_of_bytes(value.nbt);
 }
 
 export {

@@ -10,41 +10,39 @@ pub struct PacketTags {
 	pub entity_tags: Vec<super::super::super::TagsValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	super::super::super::tags_value_array_inline_varint::serialize_bytes(&_0.block_tags, output)?;
-	super::super::super::tags_value_array_inline_varint::serialize_bytes(&_0.item_tags, output)?;
-	super::super::super::tags_value_array_inline_varint::serialize_bytes(&_0.fluid_tags, output)?;
-	super::super::super::tags_value_array_inline_varint::serialize_bytes(&_0.entity_tags, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	super::super::super::tags_value_array_inline_varint::serialize_bytes(&value.block_tags, output)?;
+	super::super::super::tags_value_array_inline_varint::serialize_bytes(&value.item_tags, output)?;
+	super::super::super::tags_value_array_inline_varint::serialize_bytes(&value.fluid_tags, output)?;
+	super::super::super::tags_value_array_inline_varint::serialize_bytes(&value.entity_tags, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_blockTags =
-		super::super::super::tags_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_itemTags = super::super::super::tags_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_fluidTags =
-		super::super::super::tags_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_entityTags =
+	let block_tags = super::super::super::tags_value_array_inline_varint::deserialize_bytes(input)?;
+	let item_tags = super::super::super::tags_value_array_inline_varint::deserialize_bytes(input)?;
+	let fluid_tags = super::super::super::tags_value_array_inline_varint::deserialize_bytes(input)?;
+	let entity_tags =
 		super::super::super::tags_value_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		block_tags: f_blockTags,
-		item_tags: f_itemTags,
-		fluid_tags: f_fluidTags,
-		entity_tags: f_entityTags,
+		block_tags,
+		item_tags,
+		fluid_tags,
+		entity_tags,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	4 + _0.block_tags.len() * 2 + _0.item_tags.len() * 2 + _0.fluid_tags.len() * 2 + _0.entity_tags.len() * 2
+pub fn estimate_bytes(value: &Ty) -> usize {
+	4 + value.block_tags.len() * 2 + value.item_tags.len() * 2 + value.fluid_tags.len() * 2 + value.entity_tags.len() * 2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::tags_value_array_inline_varint::size_of_bytes(&_0.block_tags)
-		+ super::super::super::tags_value_array_inline_varint::size_of_bytes(&_0.item_tags)
-		+ super::super::super::tags_value_array_inline_varint::size_of_bytes(&_0.fluid_tags)
-		+ super::super::super::tags_value_array_inline_varint::size_of_bytes(&_0.entity_tags)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::super::super::tags_value_array_inline_varint::size_of_bytes(&value.block_tags)
+		+ super::super::super::tags_value_array_inline_varint::size_of_bytes(&value.item_tags)
+		+ super::super::super::tags_value_array_inline_varint::size_of_bytes(&value.fluid_tags)
+		+ super::super::super::tags_value_array_inline_varint::size_of_bytes(&value.entity_tags)
 }
 
 pub use self::{

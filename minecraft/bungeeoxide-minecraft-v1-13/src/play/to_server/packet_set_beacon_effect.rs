@@ -8,26 +8,26 @@ pub struct PacketSetBeaconEffect {
 	pub secondary_effect: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.primary_effect, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.secondary_effect, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.primary_effect, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.secondary_effect, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_primary_effect = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_secondary_effect = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let primary_effect = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let secondary_effect = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		primary_effect: f_primary_effect,
-		secondary_effect: f_secondary_effect,
+		primary_effect,
+		secondary_effect,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.primary_effect)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.secondary_effect)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.primary_effect)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.secondary_effect)
 }
 
 pub use self::{

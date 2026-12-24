@@ -8,44 +8,41 @@ pub struct PacketTestInstanceBlockStatus<'i> {
 	pub size: super::super::super::super::Vec3iOption,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTestInstanceBlockStatus) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketTestInstanceBlockStatus) -> Ty<'i> {
 	Ty {
-		status: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.status),
-		size: ::core::clone::Clone::clone(&_0.size),
+		status: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.status),
+		size: ::core::clone::Clone::clone(&value.size),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketTestInstanceBlockStatus) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketTestInstanceBlockStatus) -> Ty<'i> {
 	Ty {
-		status: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.status),
-		size: ::core::clone::Clone::clone(&mut _0.size),
+		status: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.status),
+		size: ::core::clone::Clone::clone(&mut value.size),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.status, output)?;
-	super::super::super::super::vec3i_option::serialize_bytes(&_0.size, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.status, output)?;
+	super::super::super::super::vec3i_option::serialize_bytes(&value.size, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_status = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	let f_size = super::super::super::super::vec3i_option::deserialize_bytes(input)?;
-	Ok(Ty {
-		status: f_status,
-		size: f_size,
-	})
+	let status = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let size = super::super::super::super::vec3i_option::deserialize_bytes(input)?;
+	Ok(Ty { status, size })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.size.iter().map(|v| 3).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.size.iter().map(|v| 3).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.status)
-		+ super::super::super::super::vec3i_option::size_of_bytes(&_0.size)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.status)
+		+ super::super::super::super::vec3i_option::size_of_bytes(&value.size)
 }
 
 pub use self::{

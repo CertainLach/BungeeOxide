@@ -9,20 +9,20 @@ export type Ty = {
 	narration: pds$play$toClient$ChatType.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$play$toClient$ChatType.serialize_bytes(_0.chat, output);
-	pds$play$toClient$ChatType.serialize_bytes(_0.narration, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$play$toClient$ChatType.serialize_bytes(value.chat, output);
+	pds$play$toClient$ChatType.serialize_bytes(value.narration, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_chat = pds$play$toClient$ChatType.deserialize_bytes(input);
-	const f_narration = pds$play$toClient$ChatType.deserialize_bytes(input);
-	return { chat: f_chat, narration: f_narration };
+	const chat = pds$play$toClient$ChatType.deserialize_bytes(input);
+	const narration = pds$play$toClient$ChatType.deserialize_bytes(input);
+	return { chat, narration };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$ChatType.size_of_bytes(_0.chat) +
-		pds$play$toClient$ChatType.size_of_bytes(_0.narration);
+export function size_of_bytes(value: Ty): number {
+	return pds$play$toClient$ChatType.size_of_bytes(value.chat) +
+		pds$play$toClient$ChatType.size_of_bytes(value.narration);
 }
 
 export {

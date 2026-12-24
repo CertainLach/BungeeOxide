@@ -10,20 +10,20 @@ export type Ty = {
 	slotDisplay: pds$play$toClient$SlotDisplay.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$IDSet.serialize_bytes(_0.input, output);
-	pds$play$toClient$SlotDisplay.serialize_bytes(_0.slotDisplay, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$IDSet.serialize_bytes(value.input, output);
+	pds$play$toClient$SlotDisplay.serialize_bytes(value.slotDisplay, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_input = pds$IDSet.deserialize_bytes(input);
-	const f_slotDisplay = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
-	return { input: f_input, slotDisplay: f_slotDisplay };
+	const input_2 = pds$IDSet.deserialize_bytes(input);
+	const slotDisplay = pds$play$toClient$SlotDisplay.deserialize_bytes(input);
+	return { input: input_2, slotDisplay };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$IDSet.size_of_bytes(_0.input) +
-		pds$play$toClient$SlotDisplay.size_of_bytes(_0.slotDisplay);
+export function size_of_bytes(value: Ty): number {
+	return pds$IDSet.size_of_bytes(value.input) +
+		pds$play$toClient$SlotDisplay.size_of_bytes(value.slotDisplay);
 }
 
 export {

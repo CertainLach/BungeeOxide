@@ -10,34 +10,36 @@ pub struct ChunkSection {
 	pub biomes: super::ChunkBiomes,
 }
 
-pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
+pub fn serialize_bytes<S>(value: &Ty, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
 	output.reserve(4);
-	plain_output(::bungeeoxide_minecraft_root::i16be::serialize_bytes)(&_0.block_count, output)?;
-	plain_output(::bungeeoxide_minecraft_root::i16be::serialize_bytes)(&_0.fluid_count, output)?;
-	plain_output(super::chunk_section_states::serialize_bytes)(&_0.states, output)?;
-	super::chunk_biomes::serialize_bytes(&_0.biomes, output)?;
+	output.fixed::<4>(|fixed| {
+		fixed.be(value.block_count);
+		fixed.be(value.fluid_count);
+	});
+	plain_output(super::chunk_section_states::serialize_bytes)(&value.states, output)?;
+	super::chunk_biomes::serialize_bytes(&value.biomes, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_blockCount = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_fluidCount = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_states = super::chunk_section_states::deserialize_bytes(input)?;
-	let f_biomes = super::chunk_biomes::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<4>()?;
+	let block_count = fixed.be::<i16>();
+	let fluid_count = fixed.be::<i16>();
+	let states = super::chunk_section_states::deserialize_bytes(input)?;
+	let biomes = super::chunk_biomes::deserialize_bytes(input)?;
 	Ok(Ty {
-		block_count: f_blockCount,
-		fluid_count: f_fluidCount,
-		states: f_states,
-		biomes: f_biomes,
+		block_count,
+		fluid_count,
+		states,
+		biomes,
 	})
 }
 
-pub fn size_of_bytes<S>(_0: &Ty, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {
-	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.block_count)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.fluid_count)
-		+ super::chunk_section_states::size_of_bytes(&_0.states)
-		+ super::chunk_biomes::size_of_bytes(&_0.biomes, context)
+pub fn size_of_bytes<S>(value: &Ty, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {
+	4
+		+ super::chunk_section_states::size_of_bytes(&value.states)
+		+ super::chunk_biomes::size_of_bytes(&value.biomes, context)
 }
 
 pub use self::{

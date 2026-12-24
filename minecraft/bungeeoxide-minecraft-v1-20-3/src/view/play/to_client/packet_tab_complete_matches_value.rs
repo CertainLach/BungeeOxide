@@ -8,45 +8,45 @@ pub struct PacketTabCompleteMatchesValue<'i> {
 	pub tooltip: ::bungeeoxide_minecraft_root::view::AnonymousNbtOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTabCompleteMatchesValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketTabCompleteMatchesValue) -> Ty<'i> {
 	Ty {
-		r#match: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.r#match),
-		tooltip: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&_0.tooltip),
+		r#match: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.r#match),
+		tooltip: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::view(&value.tooltip),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketTabCompleteMatchesValue) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketTabCompleteMatchesValue) -> Ty<'i> {
 	Ty {
-		r#match: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.r#match),
-		tooltip: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut _0.tooltip),
+		r#match: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.r#match),
+		tooltip: ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::into_view(&mut value.tooltip),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.r#match, output)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(&_0.tooltip, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.r#match, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt_option::serialize_bytes(
+		&value.tooltip,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_match = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_tooltip =
+	let r#match = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let tooltip =
 		::bungeeoxide_minecraft_root::view::anonymous_nbt_option::deserialize_bytes(input)?;
-	Ok(Ty {
-		r#match: f_match,
-		tooltip: f_tooltip,
-	})
+	Ok(Ty { r#match, tooltip })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.r#match.len() + _0.tooltip.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + (&value.r#match).len() + value.tooltip.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.r#match)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&_0.tooltip)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.r#match)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt_option::size_of_bytes(&value.tooltip)
 }
 
 pub use self::{

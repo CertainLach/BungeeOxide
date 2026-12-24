@@ -8,40 +8,39 @@ pub struct PacketSystemChat<'i> {
 	pub is_action_bar: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketSystemChat) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketSystemChat) -> Ty<'i> {
 	Ty {
-		content: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.content),
-		is_action_bar: ::core::clone::Clone::clone(&_0.is_action_bar),
+		content: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.content),
+		is_action_bar: ::core::clone::Clone::clone(&value.is_action_bar),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketSystemChat) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketSystemChat) -> Ty<'i> {
 	Ty {
-		content: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.content),
-		is_action_bar: ::core::clone::Clone::clone(&mut _0.is_action_bar),
+		content: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.content),
+		is_action_bar: ::core::clone::Clone::clone(&mut value.is_action_bar),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.content, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.is_action_bar, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.content, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.is_action_bar, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_content = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	let f_isActionBar = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let content = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let is_action_bar = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		content: f_content,
-		is_action_bar: f_isActionBar,
+		content,
+		is_action_bar,
 	})
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.content)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.is_action_bar)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1 + ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.content)
 }
 
 pub use self::{

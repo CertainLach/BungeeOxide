@@ -12,16 +12,16 @@ pub enum CommandNodeExtraNodeDataV2SuggestionType<'i> {
 	Default(::bungeeoxide_minecraft_root::U8),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::V1(_) => "v1",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag<'i>(_0: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::U8) {
+pub fn debug_assert_tag<'i>(value: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::U8) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::V1(_) => *__tag == 1_u8,
 			Ty::Default(_) => true,
 		},
@@ -29,8 +29,8 @@ pub fn debug_assert_tag<'i>(_0: &Ty<'i>, __tag: &::bungeeoxide_minecraft_root::U
 	);
 }
 
-pub fn view<'i>(_0: &'i super::super::CommandNodeExtraNodeDataV2SuggestionType) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::CommandNodeExtraNodeDataV2SuggestionType) -> Ty<'i> {
+	match value {
 		super::super::CommandNodeExtraNodeDataV2SuggestionType::V1(__v) => {
 			Ty::V1(super::command_node_extra_node_data_v2_suggestion_type_v1::view(__v))
 		}
@@ -40,39 +40,31 @@ pub fn view<'i>(_0: &'i super::super::CommandNodeExtraNodeDataV2SuggestionType) 
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::V1(__v) => {
-			super::command_node_extra_node_data_v2_suggestion_type_v1::serialize_bytes(__v, output)
-		}
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V1(v) => super::command_node_extra_node_data_v2_suggestion_type_v1::serialize_bytes(v, output)?,
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	let __tag = args.flags_has_custom_suggestions;
-	match *__tag {
-		1_u8 => {
-			Ok(Ty::V1(super::command_node_extra_node_data_v2_suggestion_type_v1::deserialize_bytes(
-				input,
-			)?))
-		}
-		_ => Ok(Ty::Default(*__tag)),
-	}
+	Ok(match *args.flags_has_custom_suggestions {
+		1 => Ty::V1(super::command_node_extra_node_data_v2_suggestion_type_v1::deserialize_bytes(input)?),
+		_ => Ty::Default(*args.flags_has_custom_suggestions),
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::V1(__v) => super::command_node_extra_node_data_v2_suggestion_type_v1::estimate_bytes(__v),
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::V1(v) => super::command_node_extra_node_data_v2_suggestion_type_v1::estimate_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::V1(__v) => {
-			super::command_node_extra_node_data_v2_suggestion_type_v1::size_of_bytes(__v)
-		}
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::V1(v) => super::command_node_extra_node_data_v2_suggestion_type_v1::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

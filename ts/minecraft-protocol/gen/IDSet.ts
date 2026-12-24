@@ -9,48 +9,44 @@ export type Ty =
 	| { kind: "named"; value: string }
 	| { kind: "ids"; value: Int32Array };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	switch (_0.kind) {
-		case "named":
-			pds$varint.serialize_bytes(0, output);
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "ids":
-			pds$varint.serialize_bytes(_0.value.length + 1, output);
-			for (const id of _0.value) {
+			pds$varint.serialize_bytes(value.value.length + 1, output);
+			for (const id of value.value) {
 				pds$varint.serialize_bytes(id, output);
 			}
-			return;
+			break;
+		case "named":
+			pds$varint.serialize_bytes(0, output);
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const n = pds$varint.deserialize_bytes(input);
-	if (n === 0) {
-		return { kind: "named", value: pds$pstring_varint.deserialize_bytes(input) };
-	}
-	const count = n - 1;
-	if (count < 0 || count > input.remaining()) {
+	const n_raw = pds$varint.deserialize_bytes(input);
+	if (n_raw < 0) {
 		throw new errors.InvalidLength.Error();
 	}
-	const ids = new Int32Array(count);
-	for (let i = 0; i < count; i++) {
-		ids[i] = pds$varint.deserialize_bytes(input);
+	if (n_raw === 0) {
+		return { kind: "named", value: pds$pstring_varint.deserialize_bytes(input) };
 	}
-	return { kind: "ids", value: ids };
+	const ids: Array<pds$varint.Ty> = [];
+	for (let i = 0; i < n_raw - 1; i++) {
+		ids.push(pds$varint.deserialize_bytes(input));
+	}
+	return { kind: "ids", value: new Int32Array(ids) };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
+		case "ids":
+			return pds$varint.size_of_bytes(value.value.length + 1) +
+				value.value.reduce((sum: number, id) => sum + pds$varint.size_of_bytes(id), 0);
 		case "named":
-			return 1 + pds$pstring_varint.size_of_bytes(_0.value);
-		case "ids": {
-			let n = pds$varint.size_of_bytes(_0.value.length + 1);
-			for (const id of _0.value) {
-				n += pds$varint.size_of_bytes(id);
-			}
-			return n;
-		}
+			return pds$varint.size_of_bytes(0) +
+				pds$pstring_varint.size_of_bytes(value.value);
 	}
 }
 

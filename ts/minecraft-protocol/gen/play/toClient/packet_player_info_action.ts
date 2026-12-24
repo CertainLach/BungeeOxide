@@ -16,55 +16,51 @@ export type Ty = {
 	update_list_order: pds$bool.Ty;
 };
 
-function pack(_0: Ty): bigint {
-	let acc = 0n;
-	if (_0.add_player) {
-		acc |= 0x1n;
+export function serialize_bytes(value: Ty, output: Output): void {
+	let acc = 0;
+	if (value.add_player) {
+		acc |= 1;
 	}
-	if (_0.initialize_chat) {
-		acc |= 0x2n;
+	if (value.initialize_chat) {
+		acc |= 2;
 	}
-	if (_0.update_game_mode) {
-		acc |= 0x4n;
+	if (value.update_game_mode) {
+		acc |= 4;
 	}
-	if (_0.update_listed) {
-		acc |= 0x8n;
+	if (value.update_listed) {
+		acc |= 8;
 	}
-	if (_0.update_latency) {
-		acc |= 0x10n;
+	if (value.update_latency) {
+		acc |= 0x10;
 	}
-	if (_0.update_display_name) {
-		acc |= 0x20n;
+	if (value.update_display_name) {
+		acc |= 0x20;
 	}
-	if (_0.update_hat) {
-		acc |= 0x40n;
+	if (value.update_hat) {
+		acc |= 0x40;
 	}
-	if (_0.update_list_order) {
-		acc |= 0x80n;
+	if (value.update_list_order) {
+		acc |= 0x80;
 	}
-	return acc;
-}
-
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$u8.serialize_bytes(Number(pack(_0)), output);
+	pds$u8.serialize_bytes(acc, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const acc = BigInt(pds$u8.deserialize_bytes(input));
+	const raw = pds$u8.deserialize_bytes(input);
 	return {
-		add_player: (acc & 0x1n) !== 0n,
-		initialize_chat: (acc & 0x2n) !== 0n,
-		update_game_mode: (acc & 0x4n) !== 0n,
-		update_listed: (acc & 0x8n) !== 0n,
-		update_latency: (acc & 0x10n) !== 0n,
-		update_display_name: (acc & 0x20n) !== 0n,
-		update_hat: (acc & 0x40n) !== 0n,
-		update_list_order: (acc & 0x80n) !== 0n,
+		add_player: (raw & 0x1) !== 0,
+		initialize_chat: (raw & 0x2) !== 0,
+		update_game_mode: (raw & 0x4) !== 0,
+		update_listed: (raw & 0x8) !== 0,
+		update_latency: (raw & 0x10) !== 0,
+		update_display_name: (raw & 0x20) !== 0,
+		update_hat: (raw & 0x40) !== 0,
+		update_list_order: (raw & 0x80) !== 0,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$u8.size_of_bytes(Number(pack(_0)));
+export function size_of_bytes(value: Ty): number {
+	return 1;
 }
 
 export {

@@ -20,48 +20,40 @@ export type Ty = {
 	cursorItem: pds$HashedSlot.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.windowId, output);
-	pds$varint.serialize_bytes(_0.stateId, output);
-	pds$i16be.serialize_bytes(_0.slot, output);
-	pds$i8.serialize_bytes(_0.mouseButton, output);
-	pds$varint.serialize_bytes(_0.mode, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.windowId, output);
+	pds$varint.serialize_bytes(value.stateId, output);
+	pds$i16be.serialize_bytes(value.slot, output);
+	pds$i8.serialize_bytes(value.mouseButton, output);
+	pds$varint.serialize_bytes(value.mode, output);
 	pds$play$toServer$packet_window_click_changedSlots_Value_array_inline_varint.serialize_bytes(
-		_0.changedSlots,
+		value.changedSlots,
 		output,
 	);
-	pds$HashedSlot_option.serialize_bytes(_0.cursorItem, output);
+	pds$HashedSlot_option.serialize_bytes(value.cursorItem, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_windowId = pds$varint.deserialize_bytes(input);
-	const f_stateId = pds$varint.deserialize_bytes(input);
-	const f_slot = pds$i16be.deserialize_bytes(input);
-	const f_mouseButton = pds$i8.deserialize_bytes(input);
-	const f_mode = pds$varint.deserialize_bytes(input);
-	const f_changedSlots = pds$play$toServer$packet_window_click_changedSlots_Value_array_inline_varint.deserialize_bytes(
+	const windowId = pds$varint.deserialize_bytes(input);
+	const stateId = pds$varint.deserialize_bytes(input);
+	const slot = pds$i16be.deserialize_bytes(input);
+	const mouseButton = pds$i8.deserialize_bytes(input);
+	const mode = pds$varint.deserialize_bytes(input);
+	const changedSlots = pds$play$toServer$packet_window_click_changedSlots_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	const f_cursorItem = pds$HashedSlot_option.deserialize_bytes(input);
-	return {
-		windowId: f_windowId,
-		stateId: f_stateId,
-		slot: f_slot,
-		mouseButton: f_mouseButton,
-		mode: f_mode,
-		changedSlots: f_changedSlots,
-		cursorItem: f_cursorItem,
-	};
+	const cursorItem = pds$HashedSlot_option.deserialize_bytes(input);
+	return { windowId, stateId, slot, mouseButton, mode, changedSlots, cursorItem };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.windowId) +
-		pds$varint.size_of_bytes(_0.stateId) + pds$i16be.size_of_bytes(_0.slot) +
-		pds$i8.size_of_bytes(_0.mouseButton) + pds$varint.size_of_bytes(_0.mode) +
+export function size_of_bytes(value: Ty): number {
+	return 3 + pds$varint.size_of_bytes(value.windowId) +
+		pds$varint.size_of_bytes(value.stateId) +
+		pds$varint.size_of_bytes(value.mode) +
 		pds$play$toServer$packet_window_click_changedSlots_Value_array_inline_varint.size_of_bytes(
-			_0.changedSlots,
+			value.changedSlots,
 		) +
-		pds$HashedSlot_option.size_of_bytes(_0.cursorItem);
+		pds$HashedSlot_option.size_of_bytes(value.cursorItem);
 }
 
 export {

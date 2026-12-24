@@ -1,0 +1,16 @@
+[
+	{
+		"op": "test",
+		"path": "/play/toClient/types/packet_multi_block_change/1/0/type/1/2",
+		"value": {
+			"name": "y",
+			"size": 20,
+			"signed": false
+		}
+	},
+	{
+		"op": "replace",
+		"path": "/play/toClient/types/packet_multi_block_change/1/0/type/1/2/signed",
+		"value": true
+	}
+]

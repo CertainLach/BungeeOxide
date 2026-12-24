@@ -13,62 +13,61 @@ pub struct PacketUnlockRecipes {
 	pub recipes2: super::PacketUnlockRecipesRecipes2,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(6, || estimate_bytes(_0));
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(6, || estimate_bytes(value));
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(
-		&super::packet_unlock_recipes_recipes2::virtual_tag(&_0.recipes2),
+		&super::packet_unlock_recipes_recipes2::virtual_tag(&value.recipes2),
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.crafting_book_open, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.filtering_craftable, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.smelting_book_open, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.filtering_smeltable, output)?;
-	::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(&_0.recipes1, output)?;
-	super::packet_unlock_recipes_recipes2::serialize_bytes(&_0.recipes2, output)?;
+	output.fixed::<4>(|fixed| {
+		fixed.bool(value.crafting_book_open);
+		fixed.bool(value.filtering_craftable);
+		fixed.bool(value.smelting_book_open);
+		fixed.bool(value.filtering_smeltable);
+	});
+	::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(
+		&value.recipes1,
+		output,
+	)?;
+	super::packet_unlock_recipes_recipes2::serialize_bytes(&value.recipes2, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
-	let f_action = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_craftingBookOpen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_filteringCraftable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_smeltingBookOpen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_filteringSmeltable = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_recipes1 =
+	let action = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<4>()?;
+	let crafting_book_open = fixed.bool();
+	let filtering_craftable = fixed.bool();
+	let smelting_book_open = fixed.bool();
+	let filtering_smeltable = fixed.bool();
+	let recipes1 =
 		::bungeeoxide_minecraft_v1_7::string_array_inline_varint::deserialize_bytes(input)?;
-	let f_recipes2 = super::packet_unlock_recipes_recipes2::deserialize_bytes(
+	let recipes2 = super::packet_unlock_recipes_recipes2::deserialize_bytes(
 		input,
-		super::packet_unlock_recipes_recipes2::Args { action: &f_action },
+		super::packet_unlock_recipes_recipes2::Args { action: &action },
 	)?;
-	debug_assert!(
-		f_action == super::packet_unlock_recipes_recipes2::virtual_tag(&f_recipes2),
-		"virtual field action does not match its value source",
-	);
 	Ok(Ty {
-		crafting_book_open: f_craftingBookOpen,
-		filtering_craftable: f_filteringCraftable,
-		smelting_book_open: f_smeltingBookOpen,
-		filtering_smeltable: f_filteringSmeltable,
-		recipes1: f_recipes1,
-		recipes2: f_recipes2,
+		crafting_book_open,
+		filtering_craftable,
+		smelting_book_open,
+		filtering_smeltable,
+		recipes1,
+		recipes2,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	6 + _0.recipes1.len() + super::packet_unlock_recipes_recipes2::estimate_bytes(&_0.recipes2)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	6 + value.recipes1.len() + super::packet_unlock_recipes_recipes2::estimate_bytes(&value.recipes2)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(
-		&super::packet_unlock_recipes_recipes2::virtual_tag(&_0.recipes2),
-	)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.crafting_book_open)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.filtering_craftable)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.smelting_book_open)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.filtering_smeltable)
-		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&_0.recipes1)
-		+ super::packet_unlock_recipes_recipes2::size_of_bytes(&_0.recipes2)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(
+			&super::packet_unlock_recipes_recipes2::virtual_tag(&value.recipes2),
+		)
+		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&value.recipes1)
+		+ super::packet_unlock_recipes_recipes2::size_of_bytes(&value.recipes2)
 }
 
 pub use self::{

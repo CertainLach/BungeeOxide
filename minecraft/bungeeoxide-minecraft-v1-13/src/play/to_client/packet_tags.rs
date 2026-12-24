@@ -9,34 +9,34 @@ pub struct PacketTags {
 	pub fluid_tags: Vec<super::TagsValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	super::tags_value_array_inline_varint::serialize_bytes(&_0.block_tags, output)?;
-	super::tags_value_array_inline_varint::serialize_bytes(&_0.item_tags, output)?;
-	super::tags_value_array_inline_varint::serialize_bytes(&_0.fluid_tags, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	super::tags_value_array_inline_varint::serialize_bytes(&value.block_tags, output)?;
+	super::tags_value_array_inline_varint::serialize_bytes(&value.item_tags, output)?;
+	super::tags_value_array_inline_varint::serialize_bytes(&value.fluid_tags, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_blockTags = super::tags_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_itemTags = super::tags_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_fluidTags = super::tags_value_array_inline_varint::deserialize_bytes(input)?;
+	let block_tags = super::tags_value_array_inline_varint::deserialize_bytes(input)?;
+	let item_tags = super::tags_value_array_inline_varint::deserialize_bytes(input)?;
+	let fluid_tags = super::tags_value_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		block_tags: f_blockTags,
-		item_tags: f_itemTags,
-		fluid_tags: f_fluidTags,
+		block_tags,
+		item_tags,
+		fluid_tags,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.block_tags.len() * 2 + _0.item_tags.len() * 2 + _0.fluid_tags.len() * 2
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.block_tags.len() * 2 + value.item_tags.len() * 2 + value.fluid_tags.len() * 2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::tags_value_array_inline_varint::size_of_bytes(&_0.block_tags)
-		+ super::tags_value_array_inline_varint::size_of_bytes(&_0.item_tags)
-		+ super::tags_value_array_inline_varint::size_of_bytes(&_0.fluid_tags)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::tags_value_array_inline_varint::size_of_bytes(&value.block_tags)
+		+ super::tags_value_array_inline_varint::size_of_bytes(&value.item_tags)
+		+ super::tags_value_array_inline_varint::size_of_bytes(&value.fluid_tags)
 }
 
 pub use self::{

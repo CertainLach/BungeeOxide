@@ -9,51 +9,54 @@ pub struct SlotComponentToolRulesValue<'i> {
 	pub correct_drop_for_blocks: ::bungeeoxide_minecraft_root::BoolOption,
 }
 
-pub fn view<'i>(_0: &'i super::super::SlotComponentToolRulesValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::SlotComponentToolRulesValue) -> Ty<'i> {
 	Ty {
-		blocks: ::bungeeoxide_minecraft_v1_20_5::view::block_set::view(&_0.blocks),
-		speed: ::core::clone::Clone::clone(&_0.speed),
-		correct_drop_for_blocks: ::core::clone::Clone::clone(&_0.correct_drop_for_blocks),
+		blocks: ::bungeeoxide_minecraft_v1_20_5::view::block_set::view(&value.blocks),
+		speed: ::core::clone::Clone::clone(&value.speed),
+		correct_drop_for_blocks: ::core::clone::Clone::clone(&value.correct_drop_for_blocks),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::SlotComponentToolRulesValue) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::SlotComponentToolRulesValue) -> Ty<'i> {
 	Ty {
-		blocks: ::bungeeoxide_minecraft_v1_20_5::view::block_set::into_view(&mut _0.blocks),
-		speed: ::core::clone::Clone::clone(&mut _0.speed),
-		correct_drop_for_blocks: ::core::clone::Clone::clone(&mut _0.correct_drop_for_blocks),
+		blocks: ::bungeeoxide_minecraft_v1_20_5::view::block_set::into_view(&mut value.blocks),
+		speed: ::core::clone::Clone::clone(&mut value.speed),
+		correct_drop_for_blocks: ::core::clone::Clone::clone(&mut value.correct_drop_for_blocks),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_20_5::view::block_set::serialize_bytes(&_0.blocks, output)?;
-	::bungeeoxide_minecraft_root::f32be_option::serialize_bytes(&_0.speed, output)?;
-	::bungeeoxide_minecraft_root::bool_option::serialize_bytes(&_0.correct_drop_for_blocks, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_20_5::view::block_set::serialize_bytes(&value.blocks, output)?;
+	::bungeeoxide_minecraft_root::f32be_option::serialize_bytes(&value.speed, output)?;
+	::bungeeoxide_minecraft_root::bool_option::serialize_bytes(
+		&value.correct_drop_for_blocks,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
-	let f_blocks = ::bungeeoxide_minecraft_v1_20_5::view::block_set::deserialize_bytes(input)?;
-	let f_speed = ::bungeeoxide_minecraft_root::f32be_option::deserialize_bytes(input)?;
-	let f_correctDropForBlocks =
+	let blocks = ::bungeeoxide_minecraft_v1_20_5::view::block_set::deserialize_bytes(input)?;
+	let speed = ::bungeeoxide_minecraft_root::f32be_option::deserialize_bytes(input)?;
+	let correct_drop_for_blocks =
 		::bungeeoxide_minecraft_root::bool_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		blocks: f_blocks,
-		speed: f_speed,
-		correct_drop_for_blocks: f_correctDropForBlocks,
+		blocks,
+		speed,
+		correct_drop_for_blocks,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	3 + _0.speed.iter().map(|v| 4).sum::<usize>() + _0.correct_drop_for_blocks.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	3 + value.speed.iter().map(|v| 4).sum::<usize>() + value.correct_drop_for_blocks.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_v1_20_5::view::block_set::size_of_bytes(&_0.blocks)
-		+ ::bungeeoxide_minecraft_root::f32be_option::size_of_bytes(&_0.speed)
-		+ ::bungeeoxide_minecraft_root::bool_option::size_of_bytes(&_0.correct_drop_for_blocks)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_v1_20_5::view::block_set::size_of_bytes(&value.blocks)
+		+ ::bungeeoxide_minecraft_root::f32be_option::size_of_bytes(&value.speed)
+		+ ::bungeeoxide_minecraft_root::bool_option::size_of_bytes(&value.correct_drop_for_blocks)
 }
 
 pub use self::{

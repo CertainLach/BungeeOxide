@@ -8,31 +8,34 @@ pub struct SlotComponentLodestoneTracker {
 	pub tracked: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_21_9::global_pos_option::serialize_bytes(&_0.global_position, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.tracked, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_21_9::global_pos_option::serialize_bytes(
+		&value.global_position,
+		output,
+	)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.tracked, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_globalPosition =
+	let global_position =
 		::bungeeoxide_minecraft_v1_21_9::global_pos_option::deserialize_bytes(input)?;
-	let f_tracked = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let tracked = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		global_position: f_globalPosition,
-		tracked: f_tracked,
+		global_position,
+		tracked,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.global_position.iter().map(|v| ::bungeeoxide_minecraft_v1_21_9::global_pos::estimate_bytes(v)).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.global_position.iter().map(|v| ::bungeeoxide_minecraft_v1_21_9::global_pos::estimate_bytes(v)).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_21_9::global_pos_option::size_of_bytes(&_0.global_position)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.tracked)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_v1_21_9::global_pos_option::size_of_bytes(&value.global_position)
 }
 
 pub use self::{

@@ -8,30 +8,24 @@ pub struct PacketGameStateChange {
 	pub game_mode: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	super::packet_game_state_change_reason::serialize_bytes(&_0.reason, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.game_mode, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.try_fixed::<5, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		super::packet_game_state_change_reason::serialize_fixed_bytes(&value.reason, fixed)?;
+		fixed.be(value.game_mode);
+		Ok(())
+	})?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(5)?;
-	let f_reason = super::packet_game_state_change_reason::deserialize_bytes(input)?;
-	let f_gameMode = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	Ok(Ty {
-		reason: f_reason,
-		game_mode: f_gameMode,
-	})
+	let mut fixed = input.fixed::<5>()?;
+	let reason = super::packet_game_state_change_reason::deserialize_fixed_bytes(&mut fixed)?;
+	let game_mode = fixed.be::<f32>();
+	Ok(Ty { reason, game_mode })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	4 + super::packet_game_state_change_reason::estimate_bytes(&_0.reason)
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::packet_game_state_change_reason::size_of_bytes(&_0.reason)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.game_mode)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	5
 }
 
 pub use self::{

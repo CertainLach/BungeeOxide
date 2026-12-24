@@ -11,63 +11,66 @@ pub struct PacketAdvancementsAdvancementMappingValueValue {
 	pub sends_telemtry_data: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.parent_id, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.parent_id, output)?;
 	super::packet_advancements_advancement_mapping_value_value_display_data_value_option::serialize_bytes(
-		&_0.display_data,
+		&value.display_data,
 		output,
 	)?;
 	super::packet_advancements_advancement_mapping_value_value_criteria_value_array_inline_varint::serialize_bytes(
-		&_0.criteria,
+		&value.criteria,
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_7::string_array_inline_varint_array_inline_varint::serialize_bytes(
-		&_0.requirements,
+		&value.requirements,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.sends_telemtry_data, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.sends_telemtry_data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_parentId = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
-	let f_displayData = super::packet_advancements_advancement_mapping_value_value_display_data_value_option::deserialize_bytes(
-		input,
-	)?;
-	let f_criteria = super::packet_advancements_advancement_mapping_value_value_criteria_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_requirements = ::bungeeoxide_minecraft_v1_7::string_array_inline_varint_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_sendsTelemtryData = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let parent_id = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	let display_data =
+		super::packet_advancements_advancement_mapping_value_value_display_data_value_option::deserialize_bytes(
+			input,
+		)?;
+	let criteria =
+		super::packet_advancements_advancement_mapping_value_value_criteria_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let requirements =
+		::bungeeoxide_minecraft_v1_7::string_array_inline_varint_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let sends_telemtry_data = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		parent_id: f_parentId,
-		display_data: f_displayData,
-		criteria: f_criteria,
-		requirements: f_requirements,
-		sends_telemtry_data: f_sendsTelemtryData,
+		parent_id,
+		display_data,
+		criteria,
+		requirements,
+		sends_telemtry_data,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.parent_id.iter().map(|v| 1 + v.len()).sum::<usize>() + _0.display_data.iter().map(|v| super::packet_advancements_advancement_mapping_value_value_display_data_value::estimate_bytes(v)).sum::<usize>() + _0.criteria.len() + _0.requirements.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.parent_id.iter().map(|v| 1 + v.len()).sum::<usize>() + value.display_data.iter().map(|v| super::packet_advancements_advancement_mapping_value_value_display_data_value::estimate_bytes(v)).sum::<usize>() + value.criteria.len() + value.requirements.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.parent_id)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.parent_id)
 		+ super::packet_advancements_advancement_mapping_value_value_display_data_value_option::size_of_bytes(
-			&_0.display_data,
+			&value.display_data,
 		)
 		+ super::packet_advancements_advancement_mapping_value_value_criteria_value_array_inline_varint::size_of_bytes(
-			&_0.criteria,
+			&value.criteria,
 		)
 		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint_array_inline_varint::size_of_bytes(
-			&_0.requirements,
+			&value.requirements,
 		)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.sends_telemtry_data)
 }
 
 pub use self::{

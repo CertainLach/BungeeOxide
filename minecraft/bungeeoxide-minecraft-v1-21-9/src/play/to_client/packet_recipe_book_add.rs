@@ -8,34 +8,31 @@ pub struct PacketRecipeBookAdd {
 	pub replace: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
 	super::packet_recipe_book_add_entries_value_array_inline_varint::serialize_bytes(
-		&_0.entries,
+		&value.entries,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.replace, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.replace, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_entries =
+	let entries =
 		super::packet_recipe_book_add_entries_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_replace = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	Ok(Ty {
-		entries: f_entries,
-		replace: f_replace,
-	})
+	let replace = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	Ok(Ty { entries, replace })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.entries.len() * 6
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.entries.len() * 6
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::packet_recipe_book_add_entries_value_array_inline_varint::size_of_bytes(&_0.entries)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.replace)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ super::packet_recipe_book_add_entries_value_array_inline_varint::size_of_bytes(&value.entries)
 }
 
 pub use self::{

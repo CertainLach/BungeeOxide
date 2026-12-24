@@ -9,58 +9,62 @@ pub struct ChatType<'i> {
 	pub style: ::bungeeoxide_minecraft_root::view::AnonymousNbt<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::ChatType) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::ChatType) -> Ty<'i> {
 	Ty {
-		translation_key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.translation_key),
-		parameters: ::core::clone::Clone::clone(&_0.parameters),
-		style: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.style),
+		translation_key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.translation_key),
+		parameters: ::core::clone::Clone::clone(&value.parameters),
+		style: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.style),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::ChatType) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::ChatType) -> Ty<'i> {
 	Ty {
-		translation_key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut _0.translation_key),
-		parameters: ::core::mem::take(&mut _0.parameters),
-		style: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.style),
+		translation_key: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&mut value.translation_key),
+		parameters: ::core::mem::take(&mut value.parameters),
+		style: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.style),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.translation_key, output)?;
-	super::super::super::super::play::to_client::chat_type_parameter_type_array_inline_varint::serialize_bytes(
-		&_0.parameters,
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(
+		&value.translation_key,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.style, output)?;
+	super::super::super::super::play::to_client::chat_type_parameter_type_array_inline_varint::serialize_bytes(
+		&value.parameters,
+		output,
+	)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.style, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
-	let f_translationKey =
+	let translation_key =
 		::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_parameters = super::super::super::super::play::to_client::chat_type_parameter_type_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_style = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let parameters =
+		super::super::super::super::play::to_client::chat_type_parameter_type_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let style = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
 	Ok(Ty {
-		translation_key: f_translationKey,
-		parameters: f_parameters,
-		style: f_style,
+		translation_key,
+		parameters,
+		style,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	3 + _0.translation_key.len() + _0.parameters.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	3 + value.translation_key.len() + value.parameters.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.translation_key)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.translation_key)
 		+ super::super::super::super::play::to_client::chat_type_parameter_type_array_inline_varint::size_of_bytes(
-			&_0.parameters,
+			&value.parameters,
 		)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.style)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.style)
 }
 
 pub use self::{

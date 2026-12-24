@@ -8,31 +8,31 @@ pub struct PacketMoveMinecart {
 	pub steps: Vec<super::PacketMoveMinecartStepsValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	super::packet_move_minecart_steps_value_array_inline_varint::serialize_bytes(&_0.steps, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	super::packet_move_minecart_steps_value_array_inline_varint::serialize_bytes(
+		&value.steps,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_steps =
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let steps =
 		super::packet_move_minecart_steps_value_array_inline_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		entity_id: f_entityId,
-		steps: f_steps,
-	})
+	Ok(Ty { entity_id, steps })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.steps.len() * 54
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.steps.len() * 54
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ super::packet_move_minecart_steps_value_array_inline_varint::size_of_bytes(&_0.steps)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ super::packet_move_minecart_steps_value_array_inline_varint::size_of_bytes(&value.steps)
 }
 
 pub use self::{

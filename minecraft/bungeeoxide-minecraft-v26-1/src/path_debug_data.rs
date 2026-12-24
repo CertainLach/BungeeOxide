@@ -9,34 +9,34 @@ pub struct PathDebugData {
 	pub target_nodes: Vec<super::Node>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	super::node_array_inline_varint::serialize_bytes(&_0.open_set, output)?;
-	super::node_array_inline_varint::serialize_bytes(&_0.closed_set, output)?;
-	super::node_array_inline_varint::serialize_bytes(&_0.target_nodes, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	super::node_array_inline_varint::serialize_bytes(&value.open_set, output)?;
+	super::node_array_inline_varint::serialize_bytes(&value.closed_set, output)?;
+	super::node_array_inline_varint::serialize_bytes(&value.target_nodes, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_openSet = super::node_array_inline_varint::deserialize_bytes(input)?;
-	let f_closedSet = super::node_array_inline_varint::deserialize_bytes(input)?;
-	let f_targetNodes = super::node_array_inline_varint::deserialize_bytes(input)?;
+	let open_set = super::node_array_inline_varint::deserialize_bytes(input)?;
+	let closed_set = super::node_array_inline_varint::deserialize_bytes(input)?;
+	let target_nodes = super::node_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		open_set: f_openSet,
-		closed_set: f_closedSet,
-		target_nodes: f_targetNodes,
+		open_set,
+		closed_set,
+		target_nodes,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.open_set.len() * 26 + _0.closed_set.len() * 26 + _0.target_nodes.len() * 26
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.open_set.len() * 26 + value.closed_set.len() * 26 + value.target_nodes.len() * 26
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::node_array_inline_varint::size_of_bytes(&_0.open_set)
-		+ super::node_array_inline_varint::size_of_bytes(&_0.closed_set)
-		+ super::node_array_inline_varint::size_of_bytes(&_0.target_nodes)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::node_array_inline_varint::size_of_bytes(&value.open_set)
+		+ super::node_array_inline_varint::size_of_bytes(&value.closed_set)
+		+ super::node_array_inline_varint::size_of_bytes(&value.target_nodes)
 }
 
 pub use self::{

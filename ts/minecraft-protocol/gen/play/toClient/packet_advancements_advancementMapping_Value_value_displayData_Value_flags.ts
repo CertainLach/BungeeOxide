@@ -2,8 +2,8 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import type * as pds$u32be from "../../u32be.ts";
-import * as pds$u8 from "../../u8.ts";
-import type { Input, Output } from "../../../pds.ts";
+import type * as pds$u8 from "../../u8.ts";
+import { errors, type Input, type Output } from "../../../pds.ts";
 
 export type Ty = {
 	unused: pds$u32be.Ty;
@@ -12,31 +12,42 @@ export type Ty = {
 	has_background_texture: pds$u8.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	let acc = 0;
-	acc |= (_0.unused & 0x1fffffff) << 3;
-	acc |= (_0.hidden & 0x1) << 2;
-	acc |= (_0.show_toast & 0x1) << 1;
-	acc |= _0.has_background_texture & 0x1;
-	for (let i = 4 - 1; i >= 0; i--) {
-		pds$u8.serialize_bytes((acc >>> (i * 8)) & 0xff, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	if (value.unused < 0 || value.unused > 536870911) {
+		throw new errors.IntegerOverflow.Error();
 	}
+	if (value.hidden < 0 || value.hidden > 1) {
+		throw new errors.IntegerOverflow.Error();
+	}
+	if (value.show_toast < 0 || value.show_toast > 1) {
+		throw new errors.IntegerOverflow.Error();
+	}
+	if (value.has_background_texture < 0 || value.has_background_texture > 1) {
+		throw new errors.IntegerOverflow.Error();
+	}
+	const packed = (value.unused << 3) | (value.hidden << 2) |
+		(value.show_toast << 1) | value.has_background_texture;
+	output.write_byte(packed >>> 24);
+	output.write_byte(packed >>> 16);
+	output.write_byte(packed >>> 8);
+	output.write_byte(packed);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	let acc = 0;
+	input.expect(4);
+	let packed = 0;
 	for (let i = 0; i < 4; i++) {
-		acc = (acc << 8) | pds$u8.deserialize_bytes(input);
+		packed = ((packed << 8) | input.read()) >>> 0;
 	}
 	return {
-		unused: (acc >>> 3) & 0x1fffffff,
-		hidden: (acc >>> 2) & 0x1,
-		show_toast: (acc >>> 1) & 0x1,
-		has_background_texture: acc & 0x1,
+		unused: packed >>> 3,
+		hidden: (packed >>> 2) & 0x1,
+		show_toast: (packed >>> 1) & 0x1,
+		has_background_texture: packed & 0x1,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
+export function size_of_bytes(value: Ty): number {
 	return 4;
 }
 

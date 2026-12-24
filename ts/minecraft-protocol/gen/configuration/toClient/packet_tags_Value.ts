@@ -11,20 +11,20 @@ export type Ty = {
 	tags: Array<pds$tags_Value.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.tagType, output);
-	pds$tags_Value_array_inline_varint.serialize_bytes(_0.tags, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.tagType, output);
+	pds$tags_Value_array_inline_varint.serialize_bytes(value.tags, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_tagType = pds$pstring_varint.deserialize_bytes(input);
-	const f_tags = pds$tags_Value_array_inline_varint.deserialize_bytes(input);
-	return { tagType: f_tagType, tags: f_tags };
+	const tagType = pds$pstring_varint.deserialize_bytes(input);
+	const tags = pds$tags_Value_array_inline_varint.deserialize_bytes(input);
+	return { tagType, tags };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.tagType) +
-		pds$tags_Value_array_inline_varint.size_of_bytes(_0.tags);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.tagType) +
+		pds$tags_Value_array_inline_varint.size_of_bytes(value.tags);
 }
 
 export {

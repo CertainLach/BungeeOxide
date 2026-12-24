@@ -18,77 +18,78 @@ pub struct PacketExplosion {
 	pub sound: ::bungeeoxide_minecraft_v1_19_3::ItemSoundHolder,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(45, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.radius, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(45, || estimate_bytes(value));
+	output.fixed::<28>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+		fixed.be(value.radius);
+	});
 	super::packet_explosion_affected_block_offsets_value_array_inline_varint::serialize_bytes(
-		&_0.affected_block_offsets,
+		&value.affected_block_offsets,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.player_motion_x, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.player_motion_y, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.player_motion_z, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.block_interaction_type, output)?;
-	super::super::super::particle::serialize_bytes(&_0.small_explosion_particle, output)?;
-	super::super::super::particle::serialize_bytes(&_0.large_explosion_particle, output)?;
-	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(&_0.sound, output)?;
+	output.fixed::<12>(|fixed| {
+		fixed.be(value.player_motion_x);
+		fixed.be(value.player_motion_y);
+		fixed.be(value.player_motion_z);
+	});
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.block_interaction_type, output)?;
+	super::super::super::particle::serialize_bytes(&value.small_explosion_particle, output)?;
+	super::super::super::particle::serialize_bytes(&value.large_explosion_particle, output)?;
+	::bungeeoxide_minecraft_v1_19_3::item_sound_holder::serialize_bytes(&value.sound, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(45)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_radius = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_affectedBlockOffsets = super::packet_explosion_affected_block_offsets_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_playerMotionX = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_playerMotionY = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_playerMotionZ = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_block_interaction_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_small_explosion_particle = super::super::super::particle::deserialize_bytes(input)?;
-	let f_large_explosion_particle = super::super::super::particle::deserialize_bytes(input)?;
-	let f_sound = ::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<28>()?;
+	let x = fixed.be::<f64>();
+	let y = fixed.be::<f64>();
+	let z = fixed.be::<f64>();
+	let radius = fixed.be::<f32>();
+	let affected_block_offsets =
+		super::packet_explosion_affected_block_offsets_value_array_inline_varint::deserialize_bytes(
+			input,
+		)?;
+	let mut fixed = input.fixed::<12>()?;
+	let player_motion_x = fixed.be::<f32>();
+	let player_motion_y = fixed.be::<f32>();
+	let player_motion_z = fixed.be::<f32>();
+	let block_interaction_type = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let small_explosion_particle = super::super::super::particle::deserialize_bytes(input)?;
+	let large_explosion_particle = super::super::super::particle::deserialize_bytes(input)?;
+	let sound = ::bungeeoxide_minecraft_v1_19_3::item_sound_holder::deserialize_bytes(input)?;
 	Ok(Ty {
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		radius: f_radius,
-		affected_block_offsets: f_affectedBlockOffsets,
-		player_motion_x: f_playerMotionX,
-		player_motion_y: f_playerMotionY,
-		player_motion_z: f_playerMotionZ,
-		block_interaction_type: f_block_interaction_type,
-		small_explosion_particle: f_small_explosion_particle,
-		large_explosion_particle: f_large_explosion_particle,
-		sound: f_sound,
+		x,
+		y,
+		z,
+		radius,
+		affected_block_offsets,
+		player_motion_x,
+		player_motion_y,
+		player_motion_z,
+		block_interaction_type,
+		small_explosion_particle,
+		large_explosion_particle,
+		sound,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	43 + _0.affected_block_offsets.len() * 3 + super::super::super::particle::estimate_bytes(&_0.small_explosion_particle) + super::super::super::particle::estimate_bytes(&_0.large_explosion_particle)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	43 + value.affected_block_offsets.len() * 3 + super::super::super::particle::estimate_bytes(&value.small_explosion_particle) + super::super::super::particle::estimate_bytes(&value.large_explosion_particle)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.radius)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	40
 		+ super::packet_explosion_affected_block_offsets_value_array_inline_varint::size_of_bytes(
-			&_0.affected_block_offsets,
+			&value.affected_block_offsets,
 		)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.player_motion_x)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.player_motion_y)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.player_motion_z)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.block_interaction_type)
-		+ super::super::super::particle::size_of_bytes(&_0.small_explosion_particle)
-		+ super::super::super::particle::size_of_bytes(&_0.large_explosion_particle)
-		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder::size_of_bytes(&_0.sound)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.block_interaction_type)
+		+ super::super::super::particle::size_of_bytes(&value.small_explosion_particle)
+		+ super::super::super::particle::size_of_bytes(&value.large_explosion_particle)
+		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder::size_of_bytes(&value.sound)
 }
 
 pub use self::{

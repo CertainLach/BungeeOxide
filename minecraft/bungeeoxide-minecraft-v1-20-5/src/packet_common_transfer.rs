@@ -8,30 +8,27 @@ pub struct PacketCommonTransfer {
 	pub port: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.host, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.port, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.host, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.port, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_host = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_port = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		host: f_host,
-		port: f_port,
-	})
+	let host = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let port = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(Ty { host, port })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.host.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.host.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.host)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.port)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.host)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.port)
 }
 
 pub use self::{

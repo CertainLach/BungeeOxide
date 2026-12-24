@@ -10,22 +10,21 @@ export type Ty = {
 	factor: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.threshold, output);
-	pds$f32be.serialize_bytes(_0.base, output);
-	pds$f32be.serialize_bytes(_0.factor, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.threshold, output);
+	pds$f32be.serialize_bytes(value.base, output);
+	pds$f32be.serialize_bytes(value.factor, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_threshold = pds$f32be.deserialize_bytes(input);
-	const f_base = pds$f32be.deserialize_bytes(input);
-	const f_factor = pds$f32be.deserialize_bytes(input);
-	return { threshold: f_threshold, base: f_base, factor: f_factor };
+	const threshold = pds$f32be.deserialize_bytes(input);
+	const base = pds$f32be.deserialize_bytes(input);
+	const factor = pds$f32be.deserialize_bytes(input);
+	return { threshold, base, factor };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.threshold) +
-		pds$f32be.size_of_bytes(_0.base) + pds$f32be.size_of_bytes(_0.factor);
+export function size_of_bytes(value: Ty): number {
+	return 12;
 }
 
 export {

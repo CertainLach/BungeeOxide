@@ -8,30 +8,30 @@ pub struct PacketDeclareRecipesStoneCutterRecipesValue {
 	pub slot_display: super::SlotDisplay,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::super::super::item_set::serialize_bytes(&_0.input, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.slot_display, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::super::super::item_set::serialize_bytes(&value.input, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.slot_display, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_input = super::super::super::item_set::deserialize_bytes(input)?;
-	let f_slotDisplay = super::slot_display::deserialize_guarded_bytes(input)?;
+	let input_2 = super::super::super::item_set::deserialize_bytes(input)?;
+	let slot_display = super::slot_display::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
-		input: f_input,
-		slot_display: f_slotDisplay,
+		input: input_2,
+		slot_display,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
+pub fn estimate_bytes(_value: &Ty) -> usize {
 	2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::super::super::item_set::size_of_bytes(&_0.input)
-		+ super::slot_display::size_of_bytes(&_0.slot_display)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::super::super::item_set::size_of_bytes(&value.input)
+		+ super::slot_display::size_of_bytes(&value.slot_display)
 }
 
 pub use self::{

@@ -15,56 +15,62 @@ pub struct Args<'a> {
 
 pub type Ty<'i> = Vec<super::PacketPlayerInfoDataValue<'i>>;
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketPlayerInfoDataValueArrayInlineVarint) -> Ty<'i> {
-	_0.iter()
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketPlayerInfoDataValueArrayInlineVarint) -> Ty<'i> {
+	value
+		.iter()
 		.map(|e| super::packet_player_info_data_value::view(e))
 		.collect()
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketPlayerInfoDataValueArrayInlineVarint) -> Ty<'i> {
-	_0.iter_mut()
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketPlayerInfoDataValueArrayInlineVarint) -> Ty<'i> {
+	value
+		.iter_mut()
 		.map(|e| super::packet_player_info_data_value::into_view(e))
 		.collect()
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(1 + _0.len() * 16);
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(1 + value.len() * 16);
 	::bungeeoxide_minecraft_root::varint::serialize_bytes(
-		&_0.len().try_into().map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
+		&::bungeeoxide_minecraft_root::Varint::try_from(value.len()).map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
 		output,
 	)?;
-	for e in _0.iter() {
-		super::packet_player_info_data_value::serialize_bytes(e, output)?;
+	for item in value.iter() {
+		super::packet_player_info_data_value::serialize_bytes(item, output)?;
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	let count: usize = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?
-		.try_into()
+	let count = usize::try_from(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
-	input.list(count, 16, |input| super::packet_player_info_data_value::deserialize_bytes(
-		input,
-		super::packet_player_info_data_value::Args {
-			action_add_player: args.action_add_player,
-			action_initialize_chat: args.action_initialize_chat,
-			action_update_game_mode: args.action_update_game_mode,
-			action_update_listed: args.action_update_listed,
-			action_update_latency: args.action_update_latency,
-			action_update_display_name: args.action_update_display_name,
-			action_update_list_order: args.action_update_list_order,
-			action_update_hat: args.action_update_hat,
-		},
-	))
+	input.list(
+		count,
+		16,
+		|input| super::packet_player_info_data_value::deserialize_bytes(
+			input,
+			super::packet_player_info_data_value::Args {
+				action_add_player: args.action_add_player,
+				action_initialize_chat: args.action_initialize_chat,
+				action_update_game_mode: args.action_update_game_mode,
+				action_update_listed: args.action_update_listed,
+				action_update_latency: args.action_update_latency,
+				action_update_display_name: args.action_update_display_name,
+				action_update_list_order: args.action_update_list_order,
+				action_update_hat: args.action_update_hat,
+			},
+		),
+	)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	let mut n =
-		::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.len().try_into().unwrap_or_default());
-	for e in _0.iter() {
-		n += super::packet_player_info_data_value::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(
+		&::bungeeoxide_minecraft_root::Varint::try_from(value.len()).unwrap_or_default(),
+	)
+		+ value
+			.iter()
+			.map(|item| super::packet_player_info_data_value::size_of_bytes(item))
+			.sum::<usize>()
 }
 
 pub use self::{

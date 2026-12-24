@@ -8,59 +8,56 @@ pub enum PacketScoreboardScoreAction {
 	Default(::bungeeoxide_minecraft_root::I8, super::PacketScoreboardScoreActionDefault),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::V1 => "v1",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::I8 {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::I8 {
+	match value {
 		Ty::V1 => 1_i8,
 		Ty::Default(__t, _) => *__t,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::V1 => Ok(()),
-		Ty::Default(_, __v) => {
-			super::packet_scoreboard_score_action_default::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V1 => ::bungeeoxide_minecraft_root::i8::serialize_bytes(&1, output)?,
+		Ty::Default(v, v_2) => {
+			output.reserve(6);
+			::bungeeoxide_minecraft_root::i8::serialize_bytes(v, output)?;
+			super::packet_scoreboard_score_action_default::serialize_bytes(v_2, output)?;
 		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)? {
-		1_i8 => Ok(Ty::V1),
-		__tagv => Ok(Ty::Default(
-			__tagv,
-			super::packet_scoreboard_score_action_default::deserialize_bytes(
-				input,
-			)?,
-		)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	Ok(match tag {
+		1 => Ty::V1,
+		_ => Ty::Default(
+			tag,
+			super::packet_scoreboard_score_action_default::deserialize_bytes(input)?,
+		),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Default(_, __v) => 1 + super::packet_scoreboard_score_action_default::estimate_bytes(__v),
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::V1 => 1,
+		Ty::Default(v, v_2) => 1 + super::packet_scoreboard_score_action_default::estimate_bytes(v_2),
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::V1 => 0,
-			Ty::Default(_, __v) => {
-				super::packet_scoreboard_score_action_default::size_of_bytes(__v)
-			}
-		}
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::V1 => 1,
+		Ty::Default(_, v_2) => 1 + super::packet_scoreboard_score_action_default::size_of_bytes(v_2),
+	}
 }
 
 pub use self::{

@@ -12,53 +12,51 @@ export type Ty = {
 	max: pds$command_node_extraNodeData_v2_properties_brigadier_float_max.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$command_node_extraNodeData_v2_properties_brigadier_float_flags.serialize_bytes(
-		_0.flags,
+		value.flags,
 		output,
 	);
 	pds$command_node_extraNodeData_v2_properties_brigadier_float_min.assert_tag(
-		_0.min,
-		_0.flags.min_present,
+		value.min,
+		value.flags.min_present,
 	);
 	pds$command_node_extraNodeData_v2_properties_brigadier_float_min.serialize_bytes(
-		_0.min,
+		value.min,
 		output,
 	);
 	pds$command_node_extraNodeData_v2_properties_brigadier_float_max.assert_tag(
-		_0.max,
-		_0.flags.max_present,
+		value.max,
+		value.flags.max_present,
 	);
 	pds$command_node_extraNodeData_v2_properties_brigadier_float_max.serialize_bytes(
-		_0.max,
+		value.max,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_flags = pds$command_node_extraNodeData_v2_properties_brigadier_float_flags.deserialize_bytes(
+	const flags = pds$command_node_extraNodeData_v2_properties_brigadier_float_flags.deserialize_bytes(
 		input,
 	);
-	const f_min = pds$command_node_extraNodeData_v2_properties_brigadier_float_min.deserialize_bytes(
+	const min = pds$command_node_extraNodeData_v2_properties_brigadier_float_min.deserialize_bytes(
 		input,
-		f_flags.min_present,
+		flags.min_present,
 	);
-	const f_max = pds$command_node_extraNodeData_v2_properties_brigadier_float_max.deserialize_bytes(
+	const max = pds$command_node_extraNodeData_v2_properties_brigadier_float_max.deserialize_bytes(
 		input,
-		f_flags.max_present,
+		flags.max_present,
 	);
-	return { flags: f_flags, min: f_min, max: f_max };
+	return { flags, min, max };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$command_node_extraNodeData_v2_properties_brigadier_float_flags.size_of_bytes(
-		_0.flags,
-	) +
+export function size_of_bytes(value: Ty): number {
+	return 1 +
 		pds$command_node_extraNodeData_v2_properties_brigadier_float_min.size_of_bytes(
-			_0.min,
+			value.min,
 		) +
 		pds$command_node_extraNodeData_v2_properties_brigadier_float_max.size_of_bytes(
-			_0.max,
+			value.max,
 		);
 }
 

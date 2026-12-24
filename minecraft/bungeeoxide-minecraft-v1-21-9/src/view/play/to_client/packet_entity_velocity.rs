@@ -8,33 +8,33 @@ pub struct PacketEntityVelocity<'i> {
 	pub velocity: ::bungeeoxide_minecraft_root::view::LpVec3<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketEntityVelocity) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketEntityVelocity) -> Ty<'i> {
 	Ty {
-		entity_id: ::core::clone::Clone::clone(&_0.entity_id),
-		velocity: ::bungeeoxide_minecraft_root::view::lp_vec3::view(&_0.velocity),
+		entity_id: ::core::clone::Clone::clone(&value.entity_id),
+		velocity: ::bungeeoxide_minecraft_root::view::lp_vec3::view(&value.velocity),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(2);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::view::lp_vec3::serialize_bytes(&_0.velocity, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_root::view::lp_vec3::serialize_bytes(&value.velocity, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_velocity = ::bungeeoxide_minecraft_root::view::lp_vec3::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let velocity = ::bungeeoxide_minecraft_root::view::lp_vec3::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		velocity: f_velocity,
+		entity_id,
+		velocity,
 	})
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::view::lp_vec3::size_of_bytes(&_0.velocity)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ ::bungeeoxide_minecraft_root::view::lp_vec3::size_of_bytes(&value.velocity)
 }
 
 pub use self::{

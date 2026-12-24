@@ -10,20 +10,19 @@ export type Ty = {
 	maxNodeDistance: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$Path.serialize_bytes(_0.path, output);
-	pds$f32be.serialize_bytes(_0.maxNodeDistance, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$Path.serialize_bytes(value.path, output);
+	pds$f32be.serialize_bytes(value.maxNodeDistance, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_path = pds$Path.deserialize_bytes(input);
-	const f_maxNodeDistance = pds$f32be.deserialize_bytes(input);
-	return { path: f_path, maxNodeDistance: f_maxNodeDistance };
+	const path = pds$Path.deserialize_bytes(input);
+	const maxNodeDistance = pds$f32be.deserialize_bytes(input);
+	return { path, maxNodeDistance };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$Path.size_of_bytes(_0.path) +
-		pds$f32be.size_of_bytes(_0.maxNodeDistance);
+export function size_of_bytes(value: Ty): number {
+	return 4 + pds$Path.size_of_bytes(value.path);
 }
 
 export {

@@ -17,41 +17,34 @@ export type Ty = {
 	columns: pds$play$toClient$packet_map_columns.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.itemDamage, output);
-	pds$i8.serialize_bytes(_0.scale, output);
-	pds$bool.serialize_bytes(_0.locked, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.itemDamage, output);
+	pds$i8.serialize_bytes(value.scale, output);
+	pds$bool.serialize_bytes(value.locked, output);
 	pds$play$toClient$packet_map_icons_Value_Value_array_inline_varint_option.serialize_bytes(
-		_0.icons,
+		value.icons,
 		output,
 	);
-	pds$play$toClient$packet_map_columns.serialize_bytes(_0.columns, output);
+	pds$play$toClient$packet_map_columns.serialize_bytes(value.columns, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_itemDamage = pds$varint.deserialize_bytes(input);
-	const f_scale = pds$i8.deserialize_bytes(input);
-	const f_locked = pds$bool.deserialize_bytes(input);
-	const f_icons = pds$play$toClient$packet_map_icons_Value_Value_array_inline_varint_option.deserialize_bytes(
+	const itemDamage = pds$varint.deserialize_bytes(input);
+	const scale = pds$i8.deserialize_bytes(input);
+	const locked = pds$bool.deserialize_bytes(input);
+	const icons = pds$play$toClient$packet_map_icons_Value_Value_array_inline_varint_option.deserialize_bytes(
 		input,
 	);
-	const f_columns = pds$play$toClient$packet_map_columns.deserialize_bytes(input);
-	return {
-		itemDamage: f_itemDamage,
-		scale: f_scale,
-		locked: f_locked,
-		icons: f_icons,
-		columns: f_columns,
-	};
+	const columns = pds$play$toClient$packet_map_columns.deserialize_bytes(input);
+	return { itemDamage, scale, locked, icons, columns };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.itemDamage) +
-		pds$i8.size_of_bytes(_0.scale) + pds$bool.size_of_bytes(_0.locked) +
+export function size_of_bytes(value: Ty): number {
+	return 2 + pds$varint.size_of_bytes(value.itemDamage) +
 		pds$play$toClient$packet_map_icons_Value_Value_array_inline_varint_option.size_of_bytes(
-			_0.icons,
+			value.icons,
 		) +
-		pds$play$toClient$packet_map_columns.size_of_bytes(_0.columns);
+		pds$play$toClient$packet_map_columns.size_of_bytes(value.columns);
 }
 
 export {

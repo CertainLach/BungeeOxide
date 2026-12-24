@@ -13,17 +13,17 @@ pub enum PacketScoreboardObjectiveActionV2Styling {
 	Default(Option<::bungeeoxide_minecraft_root::Varint>),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::V1(_) => "v1",
 		Ty::V2(_) => "v2",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &Option<::bungeeoxide_minecraft_root::Varint>) {
+pub fn debug_assert_tag(value: &Ty, __tag: &Option<::bungeeoxide_minecraft_root::Varint>) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::V1(_) => *__tag == Some(1_i32),
 			Ty::V2(_) => *__tag == Some(2_i32),
 			Ty::Default(_) => true,
@@ -32,44 +32,45 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &Option<::bungeeoxide_minecraft_root::Va
 	);
 }
 
-pub fn virtual_tag(_0: &Ty) -> Option<::bungeeoxide_minecraft_root::Varint> {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> Option<::bungeeoxide_minecraft_root::Varint> {
+	match value {
 		Ty::V1(_) => Some(1_i32),
 		Ty::V2(_) => Some(2_i32),
 		Ty::Default(__t) => __t.clone(),
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output),
-		Ty::V2(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V1(v) => ::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?,
+		Ty::V2(v) => ::bungeeoxide_minecraft_root::anonymous_nbt::serialize_bytes(v, output)?,
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.number_format;
-	if *__tag == Some(1_i32) {
-		return Ok(Ty::V1(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?));
-	}
-	if *__tag == Some(2_i32) {
-		return Ok(Ty::V2(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?));
-	}
-	Ok(Ty::Default(__tag.clone()))
+	Ok(if args.number_format == &Some(1_i32) {
+		Ty::V1(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?)
+	} else if args.number_format == &Some(2_i32) {
+		Ty::V2(::bungeeoxide_minecraft_root::anonymous_nbt::deserialize_bytes(input)?)
+	} else {
+		Ty::Default(args.number_format.clone())
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::V1(_) => 1,
+		Ty::V2(_) => 1,
 		Ty::Default(_) => 0,
-		Ty::V1(_) | Ty::V2(_) => 1,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),
-		Ty::V2(__v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(__v),
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::V1(v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
+		Ty::V2(v) => ::bungeeoxide_minecraft_root::anonymous_nbt::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

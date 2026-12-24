@@ -29,8 +29,8 @@ pub enum Packet<'i> {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::CookieRequest(_) => "cookie_request",
 		Ty::CustomPayload(_) => "custom_payload",
 		Ty::Disconnect(_) => "disconnect",
@@ -57,8 +57,8 @@ pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
 	}
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::CookieRequest(_) => 0_i32,
 		Ty::CustomPayload(_) => 1_i32,
 		Ty::Disconnect(_) => 2_i32,
@@ -85,8 +85,8 @@ pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::configuration::to_client::Packet) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::super::super::configuration::to_client::Packet) -> Ty<'i> {
+	match value {
 		super::super::super::super::configuration::to_client::Packet::CookieRequest(__v) => {
 			Ty::CookieRequest(::bungeeoxide_minecraft_root::view::pstring_varint::view(__v))
 		}
@@ -159,8 +159,8 @@ pub fn view<'i>(_0: &'i super::super::super::super::configuration::to_client::Pa
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::configuration::to_client::Packet) -> Ty<'i> {
-	match _0 {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::configuration::to_client::Packet) -> Ty<'i> {
+	match value {
 		super::super::super::super::configuration::to_client::Packet::CookieRequest(__v) => {
 			Ty::CookieRequest(::bungeeoxide_minecraft_root::view::pstring_varint::view(__v))
 		}
@@ -233,246 +233,269 @@ pub fn into_view<'i>(_0: &'i mut super::super::super::super::configuration::to_c
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::CookieRequest(__v) => {
-			::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(__v, output)
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::CookieRequest(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(v, output)?;
 		}
-		Ty::CustomPayload(__v) => {
-			::bungeeoxide_minecraft_v1_20_2::view::configuration::to_client::packet_custom_payload::serialize_bytes(__v, output)
+		Ty::CustomPayload(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?;
+			::bungeeoxide_minecraft_v1_20_2::view::configuration::to_client::packet_custom_payload::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::Disconnect(__v) => {
-			::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::Disconnect(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?;
+			::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(v, output)?;
 		}
-		Ty::FinishConfiguration(__v) => {
-			::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_finish_configuration::serialize_bytes(__v, output)
+		Ty::FinishConfiguration(v) => {
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?;
+			::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_finish_configuration::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::serialize_bytes(__v, output),
-		Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32be::serialize_bytes(__v, output),
-		Ty::ResetChat(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::configuration::to_client::packet_reset_chat::serialize_bytes(__v, output)
+		Ty::KeepAlive(v) => {
+			output.reserve(9);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?;
+			::bungeeoxide_minecraft_root::i64be::serialize_bytes(v, output)?;
 		}
-		Ty::RegistryData(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::view::configuration::to_client::packet_registry_data::serialize_bytes(__v, output)
+		Ty::Ping(v) => {
+			output.reserve(5);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?;
+			::bungeeoxide_minecraft_root::i32be::serialize_bytes(v, output)?;
 		}
-		Ty::RemoveResourcePack(__v) => {
-			::bungeeoxide_minecraft_root::uuid_option::serialize_bytes(__v, output)
+		Ty::ResetChat(v) => {
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?;
+			::bungeeoxide_minecraft_v1_20_5::configuration::to_client::packet_reset_chat::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::AddResourcePack(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::view::packet_common_add_resource_pack::serialize_bytes(__v, output)
+		Ty::RegistryData(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?;
+			::bungeeoxide_minecraft_v1_20_5::view::configuration::to_client::packet_registry_data::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::PostEffects(__v) => {
-			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(__v, output)
+		Ty::RemoveResourcePack(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?;
+			::bungeeoxide_minecraft_root::uuid_option::serialize_bytes(v, output)?;
 		}
-		Ty::StoreCookie(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::view::packet_common_store_cookie::serialize_bytes(__v, output)
+		Ty::AddResourcePack(v) => {
+			output.reserve(21);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?;
+			::bungeeoxide_minecraft_v1_20_5::view::packet_common_add_resource_pack::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::Transfer(__v) => {
-			super::super::super::packet_common_transfer::serialize_bytes(__v, output)
+		Ty::PostEffects(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&10, output)?;
+			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(v, output)?;
 		}
-		Ty::FeatureFlags(__v) => {
-			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(__v, output)
+		Ty::StoreCookie(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&11, output)?;
+			::bungeeoxide_minecraft_v1_20_5::view::packet_common_store_cookie::serialize_bytes(v, output)?;
 		}
-		Ty::Tags(__v) => {
-			::bungeeoxide_minecraft_v1_20_2::view::configuration::to_client::packet_tags_value_array_inline_varint::serialize_bytes(__v, output)
+		Ty::Transfer(v) => {
+			output.reserve(4);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&12, output)?;
+			super::super::super::packet_common_transfer::serialize_bytes(v, output)?;
 		}
-		Ty::SelectKnownPacks(__v) => {
-			::bungeeoxide_minecraft_v1_20_5::view::packet_common_select_known_packs_value_array_inline_varint::serialize_bytes(__v, output)
+		Ty::FeatureFlags(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&13, output)?;
+			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(v, output)?;
 		}
-		Ty::CustomReportDetails(__v) => {
-			::bungeeoxide_minecraft_v1_21_1::view::packet_common_custom_report_details_value_array_inline_varint::serialize_bytes(__v, output)
+		Ty::Tags(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&14, output)?;
+			::bungeeoxide_minecraft_v1_20_2::view::configuration::to_client::packet_tags_value_array_inline_varint::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::ServerLinks(__v) => {
-			::bungeeoxide_minecraft_v1_21_1::view::packet_common_server_links_value_array_inline_varint::serialize_bytes(__v, output)
+		Ty::SelectKnownPacks(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&15, output)?;
+			::bungeeoxide_minecraft_v1_20_5::view::packet_common_select_known_packs_value_array_inline_varint::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::ClearDialog(__v) => {
-			::bungeeoxide_minecraft_v1_21_6::packet_common_clear_dialog::serialize_bytes(__v, output)
+		Ty::CustomReportDetails(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&16, output)?;
+			::bungeeoxide_minecraft_v1_21_1::view::packet_common_custom_report_details_value_array_inline_varint::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::ShowDialog(__v) => {
-			::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(__v, output)
+		Ty::ServerLinks(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&17, output)?;
+			::bungeeoxide_minecraft_v1_21_1::view::packet_common_server_links_value_array_inline_varint::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::CodeOfConduct(__v) => {
-			::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(__v, output)
+		Ty::ClearDialog(v) => {
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&18, output)?;
+			::bungeeoxide_minecraft_v1_21_6::packet_common_clear_dialog::serialize_bytes(v, output)?;
 		}
-		Ty::DeclareCommands(__v) => super::packet_declare_commands::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+		Ty::ShowDialog(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&19, output)?;
+			::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(v, output)?;
+		}
+		Ty::CodeOfConduct(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&20, output)?;
+			::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(v, output)?;
+		}
+		Ty::DeclareCommands(v) => {
+			output.reserve(3);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&21, output)?;
+			super::packet_declare_commands::serialize_bytes(v, output)?;
+		}
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::CookieRequest(
-			::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?,
-		)),
-		1_i32 => Ok(Ty::CustomPayload(
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::CookieRequest(::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?),
+		1 => Ty::CustomPayload(
 			::bungeeoxide_minecraft_v1_20_2::view::configuration::to_client::packet_custom_payload::deserialize_bytes(
 				input,
 			)?,
-		)),
-		2_i32 => Ok(Ty::Disconnect(
-			::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		3_i32 => Ok(Ty::FinishConfiguration(
+		),
+		2 => Ty::Disconnect(::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?),
+		3 => Ty::FinishConfiguration(
 			::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_finish_configuration::deserialize_bytes(
 				input,
 			)?,
-		)),
-		4_i32 => Ok(Ty::KeepAlive(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?)),
-		5_i32 => Ok(Ty::Ping(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?)),
-		6_i32 => Ok(Ty::ResetChat(
+		),
+		4 => Ty::KeepAlive(::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?),
+		5 => Ty::Ping(::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?),
+		6 => Ty::ResetChat(
 			::bungeeoxide_minecraft_v1_20_5::configuration::to_client::packet_reset_chat::deserialize_bytes(
 				input,
 			)?,
-		)),
-		7_i32 => Ok(Ty::RegistryData(
+		),
+		7 => Ty::RegistryData(
 			::bungeeoxide_minecraft_v1_20_5::view::configuration::to_client::packet_registry_data::deserialize_bytes(
 				input,
 			)?,
-		)),
-		8_i32 => Ok(Ty::RemoveResourcePack(
-			::bungeeoxide_minecraft_root::uuid_option::deserialize_bytes(input)?,
-		)),
-		9_i32 => Ok(Ty::AddResourcePack(
+		),
+		8 => Ty::RemoveResourcePack(::bungeeoxide_minecraft_root::uuid_option::deserialize_bytes(input)?),
+		9 => Ty::AddResourcePack(
 			::bungeeoxide_minecraft_v1_20_5::view::packet_common_add_resource_pack::deserialize_bytes(input)?,
-		)),
-		10_i32 => Ok(Ty::PostEffects(
+		),
+		10 => Ty::PostEffects(
 			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		11_i32 => Ok(Ty::StoreCookie(
+		),
+		11 => Ty::StoreCookie(
 			::bungeeoxide_minecraft_v1_20_5::view::packet_common_store_cookie::deserialize_bytes(input)?,
-		)),
-		12_i32 => Ok(Ty::Transfer(
-			super::super::super::packet_common_transfer::deserialize_bytes(input)?,
-		)),
-		13_i32 => Ok(Ty::FeatureFlags(
+		),
+		12 => Ty::Transfer(super::super::super::packet_common_transfer::deserialize_bytes(input)?),
+		13 => Ty::FeatureFlags(
 			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		14_i32 => {
-			Ok(Ty::Tags(::bungeeoxide_minecraft_v1_20_2::view::configuration::to_client::packet_tags_value_array_inline_varint::deserialize_bytes(
+		),
+		14 => Ty::Tags(
+			::bungeeoxide_minecraft_v1_20_2::view::configuration::to_client::packet_tags_value_array_inline_varint::deserialize_bytes(
 				input,
-			)?))
-		}
-		15_i32 => Ok(Ty::SelectKnownPacks(
+			)?,
+		),
+		15 => Ty::SelectKnownPacks(
 			::bungeeoxide_minecraft_v1_20_5::view::packet_common_select_known_packs_value_array_inline_varint::deserialize_bytes(
 				input,
 			)?,
-		)),
-		16_i32 => Ok(Ty::CustomReportDetails(
+		),
+		16 => Ty::CustomReportDetails(
 			::bungeeoxide_minecraft_v1_21_1::view::packet_common_custom_report_details_value_array_inline_varint::deserialize_bytes(
 				input,
 			)?,
-		)),
-		17_i32 => Ok(Ty::ServerLinks(
+		),
+		17 => Ty::ServerLinks(
 			::bungeeoxide_minecraft_v1_21_1::view::packet_common_server_links_value_array_inline_varint::deserialize_bytes(
 				input,
 			)?,
-		)),
-		18_i32 => Ok(Ty::ClearDialog(
+		),
+		18 => Ty::ClearDialog(
 			::bungeeoxide_minecraft_v1_21_6::packet_common_clear_dialog::deserialize_bytes(input)?,
-		)),
-		19_i32 => Ok(Ty::ShowDialog(
-			::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?,
-		)),
-		20_i32 => Ok(Ty::CodeOfConduct(
-			::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?,
-		)),
-		21_i32 => {
-			Ok(Ty::DeclareCommands(super::packet_declare_commands::deserialize_bytes(input)?))
-		}
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+		),
+		19 => Ty::ShowDialog(::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?),
+		20 => Ty::CodeOfConduct(::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?),
+		21 => Ty::DeclareCommands(super::packet_declare_commands::deserialize_bytes(input)?),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::CookieRequest(__v) => 2 + __v.len(),
-		Ty::CustomPayload(__v) => 1 + ::bungeeoxide_minecraft_v1_20_2::view::configuration::to_client::packet_custom_payload::estimate_bytes(__v),
-		Ty::RegistryData(__v) => 1 + ::bungeeoxide_minecraft_v1_20_5::view::configuration::to_client::packet_registry_data::estimate_bytes(__v),
-		Ty::RemoveResourcePack(__v) => 2 + __v.iter().map(|v| 16).sum::<usize>(),
-		Ty::AddResourcePack(__v) => 1 + ::bungeeoxide_minecraft_v1_20_5::view::packet_common_add_resource_pack::estimate_bytes(__v),
-		Ty::PostEffects(__v) => 2 + __v.len(),
-		Ty::StoreCookie(__v) => 1 + ::bungeeoxide_minecraft_v1_20_5::view::packet_common_store_cookie::estimate_bytes(__v),
-		Ty::Transfer(__v) => 1 + super::super::super::packet_common_transfer::estimate_bytes(__v),
-		Ty::FeatureFlags(__v) => 2 + __v.len(),
-		Ty::Tags(__v) => 2 + __v.len() * 2,
-		Ty::SelectKnownPacks(__v) => 2 + __v.len() * 3,
-		Ty::CustomReportDetails(__v) => 2 + __v.len() * 2,
-		Ty::ServerLinks(__v) => 2 + __v.len() * 2,
-		Ty::CodeOfConduct(__v) => 2 + __v.len(),
-		Ty::DeclareCommands(__v) => 1 + super::packet_declare_commands::estimate_bytes(__v),
-		Ty::FinishConfiguration(_) | Ty::ResetChat(_) | Ty::ClearDialog(_) | Ty::Default(_) => 1,
-		Ty::Disconnect(_) | Ty::ShowDialog(_) => 2,
-		Ty::Ping(_) => 5,
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::CookieRequest(v) => 1 + ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(v),
+		Ty::CustomPayload(v) => 1
+			+ ::bungeeoxide_minecraft_v1_20_2::view::configuration::to_client::packet_custom_payload::size_of_bytes(
+				v,
+			)
+		,
+		Ty::Disconnect(v) => 1 + ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(v),
+		Ty::FinishConfiguration(_) => 1,
 		Ty::KeepAlive(_) => 9,
+		Ty::Ping(_) => 5,
+		Ty::ResetChat(_) => 1,
+		Ty::RegistryData(v) => 1
+			+ ::bungeeoxide_minecraft_v1_20_5::view::configuration::to_client::packet_registry_data::size_of_bytes(
+				v,
+			)
+		,
+		Ty::RemoveResourcePack(v) => 1 + ::bungeeoxide_minecraft_root::uuid_option::size_of_bytes(v),
+		Ty::AddResourcePack(v) => 1 + ::bungeeoxide_minecraft_v1_20_5::view::packet_common_add_resource_pack::size_of_bytes(v),
+		Ty::PostEffects(v) => 1 + ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(v),
+		Ty::StoreCookie(v) => 1 + ::bungeeoxide_minecraft_v1_20_5::view::packet_common_store_cookie::size_of_bytes(v),
+		Ty::Transfer(v) => 1 + super::super::super::packet_common_transfer::size_of_bytes(v),
+		Ty::FeatureFlags(v) => 1 + ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(v),
+		Ty::Tags(v) => 1
+			+ ::bungeeoxide_minecraft_v1_20_2::view::configuration::to_client::packet_tags_value_array_inline_varint::size_of_bytes(
+				v,
+			)
+		,
+		Ty::SelectKnownPacks(v) => 1
+			+ ::bungeeoxide_minecraft_v1_20_5::view::packet_common_select_known_packs_value_array_inline_varint::size_of_bytes(
+				v,
+			)
+		,
+		Ty::CustomReportDetails(v) => 1
+			+ ::bungeeoxide_minecraft_v1_21_1::view::packet_common_custom_report_details_value_array_inline_varint::size_of_bytes(
+				v,
+			)
+		,
+		Ty::ServerLinks(v) => 1
+			+ ::bungeeoxide_minecraft_v1_21_1::view::packet_common_server_links_value_array_inline_varint::size_of_bytes(
+				v,
+			)
+		,
+		Ty::ClearDialog(_) => 1,
+		Ty::ShowDialog(v) => 1 + ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(v),
+		Ty::CodeOfConduct(v) => 1 + ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(v),
+		Ty::DeclareCommands(v) => 1 + super::packet_declare_commands::size_of_bytes(v),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::CookieRequest(__v) => {
-				::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(__v)
-			}
-			Ty::CustomPayload(__v) => {
-				::bungeeoxide_minecraft_v1_20_2::view::configuration::to_client::packet_custom_payload::size_of_bytes(__v)
-			}
-			Ty::Disconnect(__v) => {
-				::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(__v)
-			}
-			Ty::FinishConfiguration(__v) => {
-				::bungeeoxide_minecraft_v1_20_2::configuration::to_client::packet_finish_configuration::size_of_bytes(__v)
-			}
-			Ty::KeepAlive(__v) => ::bungeeoxide_minecraft_root::i64be::size_of_bytes(__v),
-			Ty::Ping(__v) => ::bungeeoxide_minecraft_root::i32be::size_of_bytes(__v),
-			Ty::ResetChat(__v) => {
-				::bungeeoxide_minecraft_v1_20_5::configuration::to_client::packet_reset_chat::size_of_bytes(__v)
-			}
-			Ty::RegistryData(__v) => {
-				::bungeeoxide_minecraft_v1_20_5::view::configuration::to_client::packet_registry_data::size_of_bytes(__v)
-			}
-			Ty::RemoveResourcePack(__v) => {
-				::bungeeoxide_minecraft_root::uuid_option::size_of_bytes(__v)
-			}
-			Ty::AddResourcePack(__v) => {
-				::bungeeoxide_minecraft_v1_20_5::view::packet_common_add_resource_pack::size_of_bytes(__v)
-			}
-			Ty::PostEffects(__v) => {
-				::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::StoreCookie(__v) => {
-				::bungeeoxide_minecraft_v1_20_5::view::packet_common_store_cookie::size_of_bytes(__v)
-			}
-			Ty::Transfer(__v) => super::super::super::packet_common_transfer::size_of_bytes(__v),
-			Ty::FeatureFlags(__v) => {
-				::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::Tags(__v) => {
-				::bungeeoxide_minecraft_v1_20_2::view::configuration::to_client::packet_tags_value_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::SelectKnownPacks(__v) => {
-				::bungeeoxide_minecraft_v1_20_5::view::packet_common_select_known_packs_value_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::CustomReportDetails(__v) => {
-				::bungeeoxide_minecraft_v1_21_1::view::packet_common_custom_report_details_value_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::ServerLinks(__v) => {
-				::bungeeoxide_minecraft_v1_21_1::view::packet_common_server_links_value_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::ClearDialog(__v) => {
-				::bungeeoxide_minecraft_v1_21_6::packet_common_clear_dialog::size_of_bytes(__v)
-			}
-			Ty::ShowDialog(__v) => {
-				::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(__v)
-			}
-			Ty::CodeOfConduct(__v) => {
-				::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(__v)
-			}
-			Ty::DeclareCommands(__v) => super::packet_declare_commands::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

@@ -10,47 +10,46 @@ pub struct PacketUpdateCommandBlock<'i> {
 	pub flags: ::bungeeoxide_minecraft_root::U8,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_server::PacketUpdateCommandBlock) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_server::PacketUpdateCommandBlock) -> Ty<'i> {
 	Ty {
-		location: ::core::clone::Clone::clone(&_0.location),
-		command: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.command),
-		mode: ::core::clone::Clone::clone(&_0.mode),
-		flags: ::core::clone::Clone::clone(&_0.flags),
+		location: ::core::clone::Clone::clone(&value.location),
+		command: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.command),
+		mode: ::core::clone::Clone::clone(&value.mode),
+		flags: ::core::clone::Clone::clone(&value.flags),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(11, || estimate_bytes(_0));
-	super::super::super::super::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.command, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.mode, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.flags, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(11, || estimate_bytes(value));
+	super::super::super::super::position::serialize_bytes(&value.location, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.command, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.mode, output)?;
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&value.flags, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(11)?;
-	let f_location = super::super::super::super::position::deserialize_bytes(input)?;
-	let f_command = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_mode = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_flags = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	let location = super::super::super::super::position::deserialize_bytes(input)?;
+	let command = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let mode = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let flags = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
 	Ok(Ty {
-		location: f_location,
-		command: f_command,
-		mode: f_mode,
-		flags: f_flags,
+		location,
+		command,
+		mode,
+		flags,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	11 + _0.command.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	11 + value.command.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::super::super::super::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.command)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.mode)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.flags)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	9
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.command)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.mode)
 }
 
 pub use self::{

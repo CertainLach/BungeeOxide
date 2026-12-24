@@ -9,30 +9,29 @@ pub struct PacketSpawnEntityObjectDataDefault {
 	pub velocity_z: ::bungeeoxide_minecraft_root::I16be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(6);
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.velocity_x, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.velocity_y, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.velocity_z, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<6>(|fixed| {
+		fixed.be(value.velocity_x);
+		fixed.be(value.velocity_y);
+		fixed.be(value.velocity_z);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(6)?;
-	let f_velocityX = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_velocityY = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_velocityZ = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<6>()?;
+	let velocity_x = fixed.be::<i16>();
+	let velocity_y = fixed.be::<i16>();
+	let velocity_z = fixed.be::<i16>();
 	Ok(Ty {
-		velocity_x: f_velocityX,
-		velocity_y: f_velocityY,
-		velocity_z: f_velocityZ,
+		velocity_x,
+		velocity_y,
+		velocity_z,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.velocity_x)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.velocity_y)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.velocity_z)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	6
 }
 
 pub use self::{

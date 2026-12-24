@@ -13,57 +13,58 @@ pub struct PacketWindowClick {
 	pub cursor_item: Option<super::super::super::HashedSlot>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(8, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.state_id, output)?;
-	::bungeeoxide_minecraft_root::i16be::serialize_bytes(&_0.slot, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.mouse_button, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.mode, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.window_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.state_id, output)?;
+	output.fixed::<3>(|fixed| {
+		fixed.be(value.slot);
+		fixed.be(value.mouse_button);
+	});
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.mode, output)?;
 	super::packet_window_click_changed_slots_value_array_inline_varint::serialize_bytes(
-		&_0.changed_slots,
+		&value.changed_slots,
 		output,
 	)?;
-	super::super::super::hashed_slot_option::serialize_bytes(&_0.cursor_item, output)?;
+	super::super::super::hashed_slot_option::serialize_bytes(&value.cursor_item, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(8)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_stateId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_slot = ::bungeeoxide_minecraft_root::i16be::deserialize_bytes(input)?;
-	let f_mouseButton = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_mode = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_changedSlots = super::packet_window_click_changed_slots_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
-	let f_cursorItem = super::super::super::hashed_slot_option::deserialize_bytes(input)?;
+	let window_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let state_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<3>()?;
+	let slot = fixed.be::<i16>();
+	let mouse_button = fixed.be::<i8>();
+	let mode = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let changed_slots =
+		super::packet_window_click_changed_slots_value_array_inline_varint::deserialize_bytes(input)?;
+	let cursor_item = super::super::super::hashed_slot_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		window_id: f_windowId,
-		state_id: f_stateId,
-		slot: f_slot,
-		mouse_button: f_mouseButton,
-		mode: f_mode,
-		changed_slots: f_changedSlots,
-		cursor_item: f_cursorItem,
+		window_id,
+		state_id,
+		slot,
+		mouse_button,
+		mode,
+		changed_slots,
+		cursor_item,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	8 + _0.changed_slots.len() * 3 + _0.cursor_item.iter().map(|v| super::super::super::hashed_slot::estimate_bytes(v)).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	8 + value.changed_slots.len() * 3 + value.cursor_item.iter().map(|v| super::super::super::hashed_slot::estimate_bytes(v)).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.state_id)
-		+ ::bungeeoxide_minecraft_root::i16be::size_of_bytes(&_0.slot)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.mouse_button)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.mode)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	3
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.window_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.state_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.mode)
 		+ super::packet_window_click_changed_slots_value_array_inline_varint::size_of_bytes(
-			&_0.changed_slots,
+			&value.changed_slots,
 		)
-		+ super::super::super::hashed_slot_option::size_of_bytes(&_0.cursor_item)
+		+ super::super::super::hashed_slot_option::size_of_bytes(&value.cursor_item)
 }
 
 pub use self::{

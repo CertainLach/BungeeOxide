@@ -1014,7 +1014,7 @@ impl Side<'_> {
 		let mut states = Vec::new();
 		let mut used_states = BTreeSet::new();
 		let mut used_values = BTreeSet::new();
-		let mut find = |name: &str, to: &EntryState, report: &mut dyn FnMut(String)| {
+		let find = |name: &str, to: &EntryState, report: &mut dyn FnMut(String)| {
 			let id = known.get(to.name.as_str()).copied();
 			if id.is_none() {
 				report(format!(

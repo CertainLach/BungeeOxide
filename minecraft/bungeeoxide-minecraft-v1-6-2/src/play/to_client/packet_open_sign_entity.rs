@@ -8,26 +8,32 @@ pub struct PacketOpenSignEntity {
 	pub location: ::bungeeoxide_minecraft_v1_0_1::PositionIii,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(13);
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.tile_entity_id, output)?;
-	::bungeeoxide_minecraft_v1_0_1::position_iii::serialize_bytes(&_0.location, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<13>(|fixed| {
+		fixed.be(value.tile_entity_id);
+		fixed.be(value.location.x);
+		fixed.be(value.location.y);
+		fixed.be(value.location.z);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(13)?;
-	let f_tileEntityId = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_location = ::bungeeoxide_minecraft_v1_0_1::position_iii::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<13>()?;
+	let tile_entity_id = fixed.be::<i8>();
+	let location = ::bungeeoxide_minecraft_v1_0_1::PositionIii {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
 	Ok(Ty {
-		tile_entity_id: f_tileEntityId,
-		location: f_location,
+		tile_entity_id,
+		location,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.tile_entity_id)
-		+ ::bungeeoxide_minecraft_v1_0_1::position_iii::size_of_bytes(&_0.location)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	13
 }
 
 pub use self::{

@@ -9,42 +9,42 @@ pub struct PacketCommonSelectKnownPacksValue<'i> {
 	pub version: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::PacketCommonSelectKnownPacksValue) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::PacketCommonSelectKnownPacksValue) -> Ty<'i> {
 	Ty {
-		namespace: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.namespace),
-		id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.id),
-		version: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.version),
+		namespace: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.namespace),
+		id: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.id),
+		version: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.version),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.namespace, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.id, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.version, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.namespace, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.id, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.version, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
-	let f_namespace = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_id = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	let f_version = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let namespace = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let id = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	let version = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		namespace: f_namespace,
-		id: f_id,
-		version: f_version,
+		namespace,
+		id,
+		version,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	3 + _0.namespace.len() + _0.id.len() + _0.version.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	3 + value.namespace.len() + value.id.len() + value.version.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.namespace)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.id)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.version)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.namespace)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.id)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.version)
 }
 
 pub use self::{

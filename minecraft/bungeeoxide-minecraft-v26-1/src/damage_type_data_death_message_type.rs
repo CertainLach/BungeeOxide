@@ -8,8 +8,8 @@ pub enum DamageTypeDataDeathMessageType {
 	default_(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::default => "default",
 		Ty::FallVariants => "fall_variants",
 		Ty::IntentionalGameDesign => "intentional_game_design",
@@ -17,8 +17,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::default => 0_i32,
 		Ty::FallVariants => 1_i32,
 		Ty::IntentionalGameDesign => 2_i32,

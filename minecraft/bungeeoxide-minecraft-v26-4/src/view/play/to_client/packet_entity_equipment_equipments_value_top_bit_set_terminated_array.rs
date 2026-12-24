@@ -4,58 +4,63 @@ use crate::pds::{Input, Output};
 
 pub type Ty<'i> = Vec<super::PacketEntityEquipmentEquipmentsValue<'i>>;
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketEntityEquipmentEquipmentsValueTopBitSetTerminatedArray) -> Ty<'i> {
-	_0.iter()
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketEntityEquipmentEquipmentsValueTopBitSetTerminatedArray) -> Ty<'i> {
+	value
+		.iter()
 		.map(|e| super::packet_entity_equipment_equipments_value::view(e))
 		.collect()
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketEntityEquipmentEquipmentsValueTopBitSetTerminatedArray) -> Ty<'i> {
-	_0.iter_mut()
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketEntityEquipmentEquipmentsValueTopBitSetTerminatedArray) -> Ty<'i> {
+	value
+		.iter_mut()
 		.map(|e| super::packet_entity_equipment_equipments_value::into_view(e))
 		.collect()
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	if _0.is_empty() {
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve(value.len() * 2);
+	if value.is_empty() {
 		return Err(::bungeeoxide_minecraft_root::EmptyArray {}.into());
 	}
-	for (i, e) in _0.iter().enumerate() {
-		let mut item = Output::new();
-		super::packet_entity_equipment_equipments_value::serialize_bytes(e, &mut item)?;
-		let mut item = item.into_inner();
-		let Some(first) = item.first_mut() else {
-			return Err(::bungeeoxide_minecraft_root::ElementTopBitSet {}.into());
-		};
-		if *first & 0x80 != 0 {
+	for (i, item) in value.iter().enumerate() {
+		let mut buf = Output::new();
+		super::packet_entity_equipment_equipments_value::serialize_bytes(item, &mut buf)?;
+		let mut buf = buf.into_inner();
+		if buf.is_empty() {
 			return Err(::bungeeoxide_minecraft_root::ElementTopBitSet {}.into());
 		}
-		if i + 1 < _0.len() {
-			*first |= 0x80;
+		let first = buf[0];
+		if first & 0x80 != 0 {
+			return Err(::bungeeoxide_minecraft_root::ElementTopBitSet {}.into());
 		}
-		output.write(&item);
+		if i + 1 < value.len() {
+			buf[0] |= 0x80;
+		}
+		output.write(&buf);
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
-	let mut out = Vec::new();
+	let mut items = Vec::new();
 	loop {
 		let more = input.peek()? & 0x80 != 0;
 		input.mask_next(0x7f);
-		out.push(super::packet_entity_equipment_equipments_value::deserialize_bytes(input)?);
+		let item = super::packet_entity_equipment_equipments_value::deserialize_bytes(input)?;
+		items.push(item);
 		if !more {
-			return Ok(out);
+			break;
 		}
 	}
+	Ok(items)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	let mut n = 0;
-	for e in _0.iter() {
-		n += super::packet_entity_equipment_equipments_value::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	value
+		.iter()
+		.map(|item| super::packet_entity_equipment_equipments_value::size_of_bytes(item))
+		.sum::<usize>()
 }
 
 pub use self::{

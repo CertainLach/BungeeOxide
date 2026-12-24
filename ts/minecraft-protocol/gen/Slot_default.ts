@@ -6,7 +6,7 @@ import type * as pds$SlotComponentType from "./SlotComponentType.ts";
 import * as pds$SlotComponentType_array_sized from "./SlotComponentType_array_sized.ts";
 import * as pds$SlotComponent_array_sized from "./SlotComponent_array_sized.ts";
 import * as pds$varint from "./varint.ts";
-import { equal, errors, type Input, type Output } from "../pds.ts";
+import type { Input, Output } from "../pds.ts";
 
 export type Ty = {
 	itemId: pds$varint.Ty;
@@ -14,58 +14,35 @@ export type Ty = {
 	removeComponents: Array<pds$SlotComponentType.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.itemId, output);
-	pds$varint.serialize_bytes(
-		pds$SlotComponent_array_sized.virtual_size(_0.components),
-		output,
-	);
-	pds$varint.serialize_bytes(
-		pds$SlotComponentType_array_sized.virtual_size(_0.removeComponents),
-		output,
-	);
-	pds$SlotComponent_array_sized.serialize_bytes(_0.components, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.itemId, output);
+	pds$varint.serialize_bytes(value.components.length, output);
+	pds$varint.serialize_bytes(value.removeComponents.length, output);
+	pds$SlotComponent_array_sized.serialize_bytes(value.components, output);
 	pds$SlotComponentType_array_sized.serialize_bytes(
-		_0.removeComponents,
+		value.removeComponents,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_itemId = pds$varint.deserialize_bytes(input);
-	const f_addedComponentCount = pds$varint.deserialize_bytes(input);
-	const f_removedComponentCount = pds$varint.deserialize_bytes(input);
-	const f_components = pds$SlotComponent_array_sized.deserialize_bytes(
+	const itemId = pds$varint.deserialize_bytes(input);
+	const addedComponentCount = pds$varint.deserialize_bytes(input);
+	const removedComponentCount = pds$varint.deserialize_bytes(input);
+	const components = pds$SlotComponent_array_sized.deserialize_bytes(input, addedComponentCount);
+	const removeComponents = pds$SlotComponentType_array_sized.deserialize_bytes(
 		input,
-		f_addedComponentCount,
+		removedComponentCount,
 	);
-	const f_removeComponents = pds$SlotComponentType_array_sized.deserialize_bytes(
-		input,
-		f_removedComponentCount,
-	);
-	if (!equal(f_addedComponentCount, pds$SlotComponent_array_sized.virtual_size(f_components))) {
-		throw new errors.VirtualFieldMismatch.Error();
-	}
-	if (!equal(f_removedComponentCount, pds$SlotComponentType_array_sized.virtual_size(f_removeComponents))) {
-		throw new errors.VirtualFieldMismatch.Error();
-	}
-	return {
-		itemId: f_itemId,
-		components: f_components,
-		removeComponents: f_removeComponents,
-	};
+	return { itemId, components, removeComponents };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.itemId) +
-		pds$varint.size_of_bytes(
-			pds$SlotComponent_array_sized.virtual_size(_0.components),
-		) +
-		pds$varint.size_of_bytes(
-			pds$SlotComponentType_array_sized.virtual_size(_0.removeComponents),
-		) +
-		pds$SlotComponent_array_sized.size_of_bytes(_0.components) +
-		pds$SlotComponentType_array_sized.size_of_bytes(_0.removeComponents);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.itemId) +
+		pds$varint.size_of_bytes(value.components.length) +
+		pds$varint.size_of_bytes(value.removeComponents.length) +
+		pds$SlotComponent_array_sized.size_of_bytes(value.components) +
+		pds$SlotComponentType_array_sized.size_of_bytes(value.removeComponents);
 }
 
 export {

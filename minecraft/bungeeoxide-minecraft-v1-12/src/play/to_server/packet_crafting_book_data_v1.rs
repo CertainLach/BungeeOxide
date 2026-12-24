@@ -8,26 +8,26 @@ pub struct PacketCraftingBookDataV1 {
 	pub crafting_filter: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(2);
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.crafting_book_open, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.crafting_filter, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<2>(|fixed| {
+		fixed.bool(value.crafting_book_open);
+		fixed.bool(value.crafting_filter);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(2)?;
-	let f_craftingBookOpen = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_craftingFilter = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let crafting_book_open = fixed.bool();
+	let crafting_filter = fixed.bool();
 	Ok(Ty {
-		crafting_book_open: f_craftingBookOpen,
-		crafting_filter: f_craftingFilter,
+		crafting_book_open,
+		crafting_filter,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.crafting_book_open)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.crafting_filter)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	2
 }
 
 pub use self::{

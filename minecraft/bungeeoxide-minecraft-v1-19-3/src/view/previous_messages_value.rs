@@ -8,22 +8,22 @@ pub enum PreviousMessagesValue<'i> {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::V0(_) => "v0",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::V0(_) => 0_i32,
 		Ty::Default(__t) => *__t,
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::PreviousMessagesValue) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::PreviousMessagesValue) -> Ty<'i> {
+	match value {
 		super::super::PreviousMessagesValue::V0(__v) => {
 			Ty::V0(::bungeeoxide_minecraft_root::view::buffer::sized::view(__v))
 		}
@@ -33,45 +33,37 @@ pub fn view<'i>(_0: &'i super::super::PreviousMessagesValue) -> Ty<'i> {
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::V0(__v) => {
-			::bungeeoxide_minecraft_root::view::buffer::sized::check_count(
-				__v,
-				&256.try_into().expect("constant fits"),
-			)?;
-			::bungeeoxide_minecraft_root::view::buffer::sized::serialize_bytes(__v, output)
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V0(v) => {
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?;
+			::bungeeoxide_minecraft_root::view::buffer::sized::check_count(v, &256)?;
+			::bungeeoxide_minecraft_root::view::buffer::sized::serialize_bytes(v, output)?;
 		}
-		Ty::Default(_) => Ok(()),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::V0(::bungeeoxide_minecraft_root::view::buffer::sized::deserialize_bytes(
-			input,
-			::bungeeoxide_minecraft_root::view::buffer::sized::Args { count: &256_i32 },
-		)?)),
-		__tagv => Ok(Ty::Default(__tagv)),
-	}
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::V0(
+			::bungeeoxide_minecraft_root::view::buffer::sized::deserialize_bytes(
+				input,
+				::bungeeoxide_minecraft_root::view::buffer::sized::Args { count: &256 },
+			)?,
+		),
+		_ => Ty::Default(tag),
+	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::V0(__v) => 1 + __v.len(),
-		Ty::Default(_) => 1,
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::V0(v) => 1 + ::bungeeoxide_minecraft_root::view::buffer::sized::size_of_bytes(v),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::V0(__v) => ::bungeeoxide_minecraft_root::view::buffer::sized::size_of_bytes(__v),
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

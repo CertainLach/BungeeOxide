@@ -15,8 +15,8 @@ pub enum CommandNodeExtraNodeData {
 	Default(::bungeeoxide_minecraft_root::U8),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::V0 => "v0",
 		Ty::V1(_) => "v1",
 		Ty::V2(_) => "v2",
@@ -24,9 +24,9 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
+pub fn debug_assert_tag(value: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::V0 => *__tag == 0_u8,
 			Ty::V1(_) => *__tag == 1_u8,
 			Ty::V2(_) => *__tag == 2_u8,
@@ -36,43 +36,49 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &::bungeeoxide_minecraft_root::U8) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::V0 => Ok(()),
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(__v, output),
-		Ty::V2(__v) => super::command_node_extra_node_data_v2::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::V0 => {}
+		Ty::V1(v) => ::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(v, output)?,
+		Ty::V2(v) => {
+			output.reserve(2);
+			super::command_node_extra_node_data_v2::serialize_bytes(v, output)?;
+		}
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.flags_command_node_type;
-	match *__tag {
-		0_u8 => Ok(Ty::V0),
-		1_u8 => Ok(Ty::V1(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?)),
-		2_u8 => Ok(Ty::V2(Box::new(super::command_node_extra_node_data_v2::deserialize_bytes(
-			input,
-			super::command_node_extra_node_data_v2::Args {
-				flags_has_custom_suggestions: args.flags_has_custom_suggestions,
-			},
-		)?))),
-		_ => Ok(Ty::Default(*__tag)),
-	}
+	Ok(match *args.flags_command_node_type {
+		0 => Ty::V0,
+		1 => Ty::V1(::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?),
+		2 => Ty::V2(
+			Box::new(super::command_node_extra_node_data_v2::deserialize_bytes(
+				input,
+				super::command_node_extra_node_data_v2::Args {
+					flags_has_custom_suggestions: args.flags_has_custom_suggestions,
+				},
+			)?),
+		),
+		_ => Ty::Default(*args.flags_command_node_type),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::V1(__v) => 1 + __v.len(),
-		Ty::V2(__v) => super::command_node_extra_node_data_v2::estimate_bytes(__v),
-		Ty::V0 | Ty::Default(_) => 0,
-	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::V0 => 0,
-		Ty::V1(__v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(__v),
-		Ty::V2(__v) => super::command_node_extra_node_data_v2::size_of_bytes(__v),
+		Ty::V1(v) => 1 + v.len(),
+		Ty::V2(v) => super::command_node_extra_node_data_v2::estimate_bytes(v),
+		Ty::Default(_) => 0,
+	}
+}
+
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::V0 => 0,
+		Ty::V1(v) => ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(v),
+		Ty::V2(v) => super::command_node_extra_node_data_v2::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

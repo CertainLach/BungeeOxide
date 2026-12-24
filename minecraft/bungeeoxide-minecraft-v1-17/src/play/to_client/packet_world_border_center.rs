@@ -8,23 +8,23 @@ pub struct PacketWorldBorderCenter {
 	pub z: ::bungeeoxide_minecraft_root::F64be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(16);
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<16>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.z);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(16)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	Ok(Ty { x: f_x, z: f_z })
+	let mut fixed = input.fixed::<16>()?;
+	let x = fixed.be::<f64>();
+	let z = fixed.be::<f64>();
+	Ok(Ty { x, z })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	16
 }
 
 pub use self::{

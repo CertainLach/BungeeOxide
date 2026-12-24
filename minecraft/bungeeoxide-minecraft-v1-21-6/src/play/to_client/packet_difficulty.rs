@@ -8,30 +8,29 @@ pub struct PacketDifficulty {
 	pub difficulty_locked: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::packet_difficulty_difficulty::serialize_bytes(&_0.difficulty, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.difficulty_locked, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::packet_difficulty_difficulty::serialize_bytes(&value.difficulty, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.difficulty_locked, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_difficulty = super::packet_difficulty_difficulty::deserialize_bytes(input)?;
-	let f_difficultyLocked = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let difficulty = super::packet_difficulty_difficulty::deserialize_bytes(input)?;
+	let difficulty_locked = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		difficulty: f_difficulty,
-		difficulty_locked: f_difficultyLocked,
+		difficulty,
+		difficulty_locked,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::packet_difficulty_difficulty::estimate_bytes(&_0.difficulty)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::packet_difficulty_difficulty::estimate_bytes(&value.difficulty)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::packet_difficulty_difficulty::size_of_bytes(&_0.difficulty)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.difficulty_locked)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1 + super::packet_difficulty_difficulty::size_of_bytes(&value.difficulty)
 }
 
 pub use self::{

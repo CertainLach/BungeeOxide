@@ -8,30 +8,26 @@ pub struct PacketScoreboardDisplayObjective {
 	pub name: ::bungeeoxide_minecraft_root::String16,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.position, output)?;
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.name, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.position, output)?;
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.name, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_position = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_name = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	Ok(Ty {
-		position: f_position,
-		name: f_name,
-	})
+	let position = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	Ok(Ty { position, name })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.name.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.name.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.position)
-		+ ::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.name)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1 + ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.name)
 }
 
 pub use self::{

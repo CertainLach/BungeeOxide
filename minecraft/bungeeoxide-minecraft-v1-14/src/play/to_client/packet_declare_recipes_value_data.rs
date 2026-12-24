@@ -32,8 +32,8 @@ pub enum PacketDeclareRecipesValueData {
 	Default(String),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::MinecraftBlasting(_) => "minecraft_blasting",
 		Ty::MinecraftCampfireCooking(_) => "minecraft_campfire_cooking",
 		Ty::MinecraftCraftingShaped(_) => "minecraft_crafting_shaped",
@@ -67,9 +67,9 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
+pub fn debug_assert_tag(value: &Ty, __tag: &String) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::MinecraftBlasting(_) => *__tag == "minecraft:blasting",
 			Ty::MinecraftCampfireCooking(_) => *__tag == "minecraft:campfire_cooking",
 			Ty::MinecraftCraftingShaped(_) => *__tag == "minecraft:crafting_shaped",
@@ -123,134 +123,105 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::MinecraftBlasting(__v) => {
-			super::super::super::minecraft_smelting_format::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::MinecraftBlasting(v) => {
+			output.reserve(8);
+			super::super::super::minecraft_smelting_format::serialize_bytes(v, output)?;
 		}
-		Ty::MinecraftCampfireCooking(__v) => {
-			super::super::super::minecraft_smelting_format::serialize_bytes(__v, output)
+		Ty::MinecraftCampfireCooking(v) => {
+			output.reserve(8);
+			super::super::super::minecraft_smelting_format::serialize_bytes(v, output)?;
 		}
-		Ty::MinecraftCraftingShaped(__v) => {
-			super::packet_declare_recipes_value_data_minecraft_crafting_shaped::serialize_bytes(__v, output)
+		Ty::MinecraftCraftingShaped(v) => {
+			output.reserve(4);
+			super::packet_declare_recipes_value_data_minecraft_crafting_shaped::serialize_bytes(v, output)?;
 		}
-		Ty::MinecraftCraftingShapeless(__v) => {
-			super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::serialize_bytes(__v, output)
+		Ty::MinecraftCraftingShapeless(v) => {
+			output.reserve(3);
+			super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::serialize_bytes(
+				v,
+				output,
+			)?;
 		}
-		Ty::MinecraftCraftingSpecialArmordye => Ok(()),
-		Ty::MinecraftCraftingSpecialBanneraddpattern => Ok(()),
-		Ty::MinecraftCraftingSpecialBannerduplicate => Ok(()),
-		Ty::MinecraftCraftingSpecialBookcloning => Ok(()),
-		Ty::MinecraftCraftingSpecialFireworkRocket => Ok(()),
-		Ty::MinecraftCraftingSpecialFireworkStar => Ok(()),
-		Ty::MinecraftCraftingSpecialFireworkStarFade => Ok(()),
-		Ty::MinecraftCraftingSpecialMapcloning => Ok(()),
-		Ty::MinecraftCraftingSpecialMapextending => Ok(()),
-		Ty::MinecraftCraftingSpecialRepairitem => Ok(()),
-		Ty::MinecraftCraftingSpecialShielddecoration => Ok(()),
-		Ty::MinecraftCraftingSpecialShulkerboxcoloring => Ok(()),
-		Ty::MinecraftCraftingSpecialSuspiciousstew => Ok(()),
-		Ty::MinecraftCraftingSpecialTippedarrow => Ok(()),
-		Ty::MinecraftSmelting(__v) => {
-			super::super::super::minecraft_smelting_format::serialize_bytes(__v, output)
+		Ty::MinecraftCraftingSpecialArmordye => {}
+		Ty::MinecraftCraftingSpecialBanneraddpattern => {}
+		Ty::MinecraftCraftingSpecialBannerduplicate => {}
+		Ty::MinecraftCraftingSpecialBookcloning => {}
+		Ty::MinecraftCraftingSpecialFireworkRocket => {}
+		Ty::MinecraftCraftingSpecialFireworkStar => {}
+		Ty::MinecraftCraftingSpecialFireworkStarFade => {}
+		Ty::MinecraftCraftingSpecialMapcloning => {}
+		Ty::MinecraftCraftingSpecialMapextending => {}
+		Ty::MinecraftCraftingSpecialRepairitem => {}
+		Ty::MinecraftCraftingSpecialShielddecoration => {}
+		Ty::MinecraftCraftingSpecialShulkerboxcoloring => {}
+		Ty::MinecraftCraftingSpecialSuspiciousstew => {}
+		Ty::MinecraftCraftingSpecialTippedarrow => {}
+		Ty::MinecraftSmelting(v) => {
+			output.reserve(8);
+			super::super::super::minecraft_smelting_format::serialize_bytes(v, output)?;
 		}
-		Ty::MinecraftSmoking(__v) => {
-			super::super::super::minecraft_smelting_format::serialize_bytes(__v, output)
+		Ty::MinecraftSmoking(v) => {
+			output.reserve(8);
+			super::super::super::minecraft_smelting_format::serialize_bytes(v, output)?;
 		}
-		Ty::MinecraftStonecutting(__v) => {
-			super::packet_declare_recipes_value_data_minecraft_stonecutting::serialize_bytes(__v, output)
+		Ty::MinecraftStonecutting(v) => {
+			output.reserve(3);
+			super::packet_declare_recipes_value_data_minecraft_stonecutting::serialize_bytes(v, output)?;
 		}
-		Ty::Default(_) => Ok(()),
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.r#type;
-	match __tag.as_str() {
-		"minecraft:blasting" => Ok(Ty::MinecraftBlasting(
+	Ok(match args.r#type.as_str() {
+		"minecraft:blasting" => Ty::MinecraftBlasting(
 			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
-		)),
-		"minecraft:campfire_cooking" => Ok(Ty::MinecraftCampfireCooking(
+		),
+		"minecraft:campfire_cooking" => Ty::MinecraftCampfireCooking(
 			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
-		)),
-		"minecraft:crafting_shaped" => Ok(Ty::MinecraftCraftingShaped(
-			Box::new(super::packet_declare_recipes_value_data_minecraft_crafting_shaped::deserialize_bytes(
-				input,
-			)?),
-		)),
-		"minecraft:crafting_shapeless" => Ok(Ty::MinecraftCraftingShapeless(
-			Box::new(super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::deserialize_bytes(
-				input,
-			)?),
-		)),
-		"minecraft:crafting_special_armordye" => Ok(Ty::MinecraftCraftingSpecialArmordye),
-		"minecraft:crafting_special_banneraddpattern" => {
-			Ok(Ty::MinecraftCraftingSpecialBanneraddpattern)
-		}
-		"minecraft:crafting_special_bannerduplicate" => {
-			Ok(Ty::MinecraftCraftingSpecialBannerduplicate)
-		}
-		"minecraft:crafting_special_bookcloning" => Ok(Ty::MinecraftCraftingSpecialBookcloning),
-		"minecraft:crafting_special_firework_rocket" => {
-			Ok(Ty::MinecraftCraftingSpecialFireworkRocket)
-		}
-		"minecraft:crafting_special_firework_star" => Ok(Ty::MinecraftCraftingSpecialFireworkStar),
-		"minecraft:crafting_special_firework_star_fade" => {
-			Ok(Ty::MinecraftCraftingSpecialFireworkStarFade)
-		}
-		"minecraft:crafting_special_mapcloning" => Ok(Ty::MinecraftCraftingSpecialMapcloning),
-		"minecraft:crafting_special_mapextending" => Ok(Ty::MinecraftCraftingSpecialMapextending),
-		"minecraft:crafting_special_repairitem" => Ok(Ty::MinecraftCraftingSpecialRepairitem),
-		"minecraft:crafting_special_shielddecoration" => {
-			Ok(Ty::MinecraftCraftingSpecialShielddecoration)
-		}
-		"minecraft:crafting_special_shulkerboxcoloring" => {
-			Ok(Ty::MinecraftCraftingSpecialShulkerboxcoloring)
-		}
-		"minecraft:crafting_special_suspiciousstew" => {
-			Ok(Ty::MinecraftCraftingSpecialSuspiciousstew)
-		}
-		"minecraft:crafting_special_tippedarrow" => Ok(Ty::MinecraftCraftingSpecialTippedarrow),
-		"minecraft:smelting" => Ok(Ty::MinecraftSmelting(
+		),
+		"minecraft:crafting_shaped" => Ty::MinecraftCraftingShaped(
+			Box::new(super::packet_declare_recipes_value_data_minecraft_crafting_shaped::deserialize_bytes(input)?),
+		),
+		"minecraft:crafting_shapeless" => Ty::MinecraftCraftingShapeless(
+			Box::new(super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::deserialize_bytes(input)?),
+		),
+		"minecraft:crafting_special_armordye" => Ty::MinecraftCraftingSpecialArmordye,
+		"minecraft:crafting_special_banneraddpattern" => Ty::MinecraftCraftingSpecialBanneraddpattern,
+		"minecraft:crafting_special_bannerduplicate" => Ty::MinecraftCraftingSpecialBannerduplicate,
+		"minecraft:crafting_special_bookcloning" => Ty::MinecraftCraftingSpecialBookcloning,
+		"minecraft:crafting_special_firework_rocket" => Ty::MinecraftCraftingSpecialFireworkRocket,
+		"minecraft:crafting_special_firework_star" => Ty::MinecraftCraftingSpecialFireworkStar,
+		"minecraft:crafting_special_firework_star_fade" => Ty::MinecraftCraftingSpecialFireworkStarFade,
+		"minecraft:crafting_special_mapcloning" => Ty::MinecraftCraftingSpecialMapcloning,
+		"minecraft:crafting_special_mapextending" => Ty::MinecraftCraftingSpecialMapextending,
+		"minecraft:crafting_special_repairitem" => Ty::MinecraftCraftingSpecialRepairitem,
+		"minecraft:crafting_special_shielddecoration" => Ty::MinecraftCraftingSpecialShielddecoration,
+		"minecraft:crafting_special_shulkerboxcoloring" => Ty::MinecraftCraftingSpecialShulkerboxcoloring,
+		"minecraft:crafting_special_suspiciousstew" => Ty::MinecraftCraftingSpecialSuspiciousstew,
+		"minecraft:crafting_special_tippedarrow" => Ty::MinecraftCraftingSpecialTippedarrow,
+		"minecraft:smelting" => Ty::MinecraftSmelting(
 			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
-		)),
-		"minecraft:smoking" => Ok(Ty::MinecraftSmoking(
+		),
+		"minecraft:smoking" => Ty::MinecraftSmoking(
 			Box::new(super::super::super::minecraft_smelting_format::deserialize_bytes(input)?),
-		)),
-		"minecraft:stonecutting" => Ok(Ty::MinecraftStonecutting(
+		),
+		"minecraft:stonecutting" => Ty::MinecraftStonecutting(
 			Box::new(super::packet_declare_recipes_value_data_minecraft_stonecutting::deserialize_bytes(input)?),
-		)),
-		_ => Ok(Ty::Default(__tag.clone())),
-	}
+		),
+		_ => Ty::Default(args.r#type.clone()),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::MinecraftBlasting(__v) => super::super::super::minecraft_smelting_format::estimate_bytes(__v),
-		Ty::MinecraftCampfireCooking(__v) => super::super::super::minecraft_smelting_format::estimate_bytes(__v),
-		Ty::MinecraftCraftingShaped(__v) => super::packet_declare_recipes_value_data_minecraft_crafting_shaped::estimate_bytes(__v),
-		Ty::MinecraftCraftingShapeless(__v) => super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::estimate_bytes(__v),
-		Ty::MinecraftSmelting(__v) => super::super::super::minecraft_smelting_format::estimate_bytes(__v),
-		Ty::MinecraftSmoking(__v) => super::super::super::minecraft_smelting_format::estimate_bytes(__v),
-		Ty::MinecraftStonecutting(__v) => super::packet_declare_recipes_value_data_minecraft_stonecutting::estimate_bytes(__v),
-		Ty::MinecraftCraftingSpecialArmordye | Ty::MinecraftCraftingSpecialBanneraddpattern | Ty::MinecraftCraftingSpecialBannerduplicate | Ty::MinecraftCraftingSpecialBookcloning | Ty::MinecraftCraftingSpecialFireworkRocket | Ty::MinecraftCraftingSpecialFireworkStar | Ty::MinecraftCraftingSpecialFireworkStarFade | Ty::MinecraftCraftingSpecialMapcloning | Ty::MinecraftCraftingSpecialMapextending | Ty::MinecraftCraftingSpecialRepairitem | Ty::MinecraftCraftingSpecialShielddecoration | Ty::MinecraftCraftingSpecialShulkerboxcoloring | Ty::MinecraftCraftingSpecialSuspiciousstew | Ty::MinecraftCraftingSpecialTippedarrow | Ty::Default(_) => 0,
-	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::MinecraftBlasting(__v) => {
-			super::super::super::minecraft_smelting_format::size_of_bytes(__v)
-		}
-		Ty::MinecraftCampfireCooking(__v) => {
-			super::super::super::minecraft_smelting_format::size_of_bytes(__v)
-		}
-		Ty::MinecraftCraftingShaped(__v) => {
-			super::packet_declare_recipes_value_data_minecraft_crafting_shaped::size_of_bytes(__v)
-		}
-		Ty::MinecraftCraftingShapeless(__v) => {
-			super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::size_of_bytes(__v)
-		}
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::MinecraftBlasting(v) => super::super::super::minecraft_smelting_format::estimate_bytes(v),
+		Ty::MinecraftCampfireCooking(v) => super::super::super::minecraft_smelting_format::estimate_bytes(v),
+		Ty::MinecraftCraftingShaped(v) => super::packet_declare_recipes_value_data_minecraft_crafting_shaped::estimate_bytes(v),
+		Ty::MinecraftCraftingShapeless(v) => super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::estimate_bytes(v),
 		Ty::MinecraftCraftingSpecialArmordye => 0,
 		Ty::MinecraftCraftingSpecialBanneraddpattern => 0,
 		Ty::MinecraftCraftingSpecialBannerduplicate => 0,
@@ -265,15 +236,36 @@ pub fn size_of_bytes(_0: &Ty) -> usize {
 		Ty::MinecraftCraftingSpecialShulkerboxcoloring => 0,
 		Ty::MinecraftCraftingSpecialSuspiciousstew => 0,
 		Ty::MinecraftCraftingSpecialTippedarrow => 0,
-		Ty::MinecraftSmelting(__v) => {
-			super::super::super::minecraft_smelting_format::size_of_bytes(__v)
-		}
-		Ty::MinecraftSmoking(__v) => {
-			super::super::super::minecraft_smelting_format::size_of_bytes(__v)
-		}
-		Ty::MinecraftStonecutting(__v) => {
-			super::packet_declare_recipes_value_data_minecraft_stonecutting::size_of_bytes(__v)
-		}
+		Ty::MinecraftSmelting(v) => super::super::super::minecraft_smelting_format::estimate_bytes(v),
+		Ty::MinecraftSmoking(v) => super::super::super::minecraft_smelting_format::estimate_bytes(v),
+		Ty::MinecraftStonecutting(v) => super::packet_declare_recipes_value_data_minecraft_stonecutting::estimate_bytes(v),
+		Ty::Default(_) => 0,
+	}
+}
+
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::MinecraftBlasting(v) => super::super::super::minecraft_smelting_format::size_of_bytes(v),
+		Ty::MinecraftCampfireCooking(v) => super::super::super::minecraft_smelting_format::size_of_bytes(v),
+		Ty::MinecraftCraftingShaped(v) => super::packet_declare_recipes_value_data_minecraft_crafting_shaped::size_of_bytes(v),
+		Ty::MinecraftCraftingShapeless(v) => super::packet_declare_recipes_value_data_minecraft_crafting_shapeless::size_of_bytes(v),
+		Ty::MinecraftCraftingSpecialArmordye => 0,
+		Ty::MinecraftCraftingSpecialBanneraddpattern => 0,
+		Ty::MinecraftCraftingSpecialBannerduplicate => 0,
+		Ty::MinecraftCraftingSpecialBookcloning => 0,
+		Ty::MinecraftCraftingSpecialFireworkRocket => 0,
+		Ty::MinecraftCraftingSpecialFireworkStar => 0,
+		Ty::MinecraftCraftingSpecialFireworkStarFade => 0,
+		Ty::MinecraftCraftingSpecialMapcloning => 0,
+		Ty::MinecraftCraftingSpecialMapextending => 0,
+		Ty::MinecraftCraftingSpecialRepairitem => 0,
+		Ty::MinecraftCraftingSpecialShielddecoration => 0,
+		Ty::MinecraftCraftingSpecialShulkerboxcoloring => 0,
+		Ty::MinecraftCraftingSpecialSuspiciousstew => 0,
+		Ty::MinecraftCraftingSpecialTippedarrow => 0,
+		Ty::MinecraftSmelting(v) => super::super::super::minecraft_smelting_format::size_of_bytes(v),
+		Ty::MinecraftSmoking(v) => super::super::super::minecraft_smelting_format::size_of_bytes(v),
+		Ty::MinecraftStonecutting(v) => super::packet_declare_recipes_value_data_minecraft_stonecutting::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

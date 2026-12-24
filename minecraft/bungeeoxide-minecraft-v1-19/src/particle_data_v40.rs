@@ -9,40 +9,38 @@ pub struct ParticleDataV40 {
 	pub ticks: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.position_type, output)?;
-	super::particle_data_v40_destination::debug_assert_tag(&_0.destination, &_0.position_type);
-	super::particle_data_v40_destination::serialize_bytes(&_0.destination, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.ticks, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.position_type, output)?;
+	super::particle_data_v40_destination::debug_assert_tag(&value.destination, &value.position_type);
+	super::particle_data_v40_destination::serialize_bytes(&value.destination, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.ticks, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_positionType = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_destination = super::particle_data_v40_destination::deserialize_bytes(
+	let position_type = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let destination = super::particle_data_v40_destination::deserialize_bytes(
 		input,
-		super::particle_data_v40_destination::Args {
-			position_type: &f_positionType,
-		},
+		super::particle_data_v40_destination::Args { position_type: &position_type },
 	)?;
-	let f_ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		position_type: f_positionType,
-		destination: f_destination,
-		ticks: f_ticks,
+		position_type,
+		destination,
+		ticks,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.position_type.len() + super::particle_data_v40_destination::estimate_bytes(&_0.destination)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.position_type.len() + super::particle_data_v40_destination::estimate_bytes(&value.destination)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.position_type)
-		+ super::particle_data_v40_destination::size_of_bytes(&_0.destination)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.ticks)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.position_type)
+		+ super::particle_data_v40_destination::size_of_bytes(&value.destination)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.ticks)
 }
 
 pub use self::{

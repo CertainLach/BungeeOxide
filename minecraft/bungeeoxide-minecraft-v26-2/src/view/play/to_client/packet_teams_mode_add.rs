@@ -14,52 +14,52 @@ pub struct PacketTeamsModeAdd<'i> {
 	pub players: ::bungeeoxide_minecraft_v1_7::view::StringArrayInlineVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketTeamsModeAdd) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketTeamsModeAdd) -> Ty<'i> {
 	Ty {
-		name: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.name),
-		prefix: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.prefix),
-		suffix: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&_0.suffix),
-		name_tag_visibility: ::core::clone::Clone::clone(&_0.name_tag_visibility),
-		collision_rule: ::core::clone::Clone::clone(&_0.collision_rule),
-		formatting: ::core::clone::Clone::clone(&_0.formatting),
-		flags: ::core::clone::Clone::clone(&_0.flags),
-		players: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&_0.players),
+		name: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.name),
+		prefix: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.prefix),
+		suffix: ::bungeeoxide_minecraft_root::view::anonymous_nbt::view(&value.suffix),
+		name_tag_visibility: ::core::clone::Clone::clone(&value.name_tag_visibility),
+		collision_rule: ::core::clone::Clone::clone(&value.collision_rule),
+		formatting: ::core::clone::Clone::clone(&value.formatting),
+		flags: ::core::clone::Clone::clone(&value.flags),
+		players: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&value.players),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::PacketTeamsModeAdd) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::PacketTeamsModeAdd) -> Ty<'i> {
 	Ty {
-		name: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.name),
-		prefix: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.prefix),
-		suffix: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut _0.suffix),
-		name_tag_visibility: ::core::clone::Clone::clone(&mut _0.name_tag_visibility),
-		collision_rule: ::core::clone::Clone::clone(&mut _0.collision_rule),
-		formatting: ::core::clone::Clone::clone(&mut _0.formatting),
-		flags: ::core::clone::Clone::clone(&mut _0.flags),
-		players: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&mut _0.players),
+		name: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.name),
+		prefix: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.prefix),
+		suffix: ::bungeeoxide_minecraft_root::view::anonymous_nbt::into_view(&mut value.suffix),
+		name_tag_visibility: ::core::clone::Clone::clone(&mut value.name_tag_visibility),
+		collision_rule: ::core::clone::Clone::clone(&mut value.collision_rule),
+		formatting: ::core::clone::Clone::clone(&mut value.formatting),
+		flags: ::core::clone::Clone::clone(&mut value.flags),
+		players: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&mut value.players),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(8, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.prefix, output)?;
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&_0.suffix, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.name, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.prefix, output)?;
+	::bungeeoxide_minecraft_root::view::anonymous_nbt::serialize_bytes(&value.suffix, output)?;
 	super::super::super::super::play::to_client::packet_teams_mode_add_name_tag_visibility::serialize_bytes(
-		&_0.name_tag_visibility,
+		&value.name_tag_visibility,
 		output,
 	)?;
 	super::super::super::super::play::to_client::packet_teams_mode_add_collision_rule::serialize_bytes(
-		&_0.collision_rule,
+		&value.collision_rule,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::varint_option::serialize_bytes(&_0.formatting, output)?;
+	::bungeeoxide_minecraft_root::varint_option::serialize_bytes(&value.formatting, output)?;
 	super::super::super::super::play::to_client::packet_teams_mode_add_flags::serialize_bytes(
-		&_0.flags,
+		&value.flags,
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(
-		&_0.players,
+		&value.players,
 		output,
 	)?;
 	Ok(())
@@ -67,52 +67,53 @@ pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_mi
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(8)?;
-	let f_name = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	let f_prefix = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	let f_suffix = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
-	let f_nameTagVisibility = super::super::super::super::play::to_client::packet_teams_mode_add_name_tag_visibility::deserialize_bytes(
-		input,
-	)?;
-	let f_collisionRule = super::super::super::super::play::to_client::packet_teams_mode_add_collision_rule::deserialize_bytes(
-		input,
-	)?;
-	let f_formatting = ::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?;
-	let f_flags = super::super::super::super::play::to_client::packet_teams_mode_add_flags::deserialize_bytes(
-		input,
-	)?;
-	let f_players =
+	let name = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let prefix = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let suffix = ::bungeeoxide_minecraft_root::view::anonymous_nbt::deserialize_bytes(input)?;
+	let name_tag_visibility =
+		super::super::super::super::play::to_client::packet_teams_mode_add_name_tag_visibility::deserialize_bytes(
+			input,
+		)?;
+	let collision_rule =
+		super::super::super::super::play::to_client::packet_teams_mode_add_collision_rule::deserialize_bytes(
+			input,
+		)?;
+	let formatting = ::bungeeoxide_minecraft_root::varint_option::deserialize_bytes(input)?;
+	let flags =
+		super::super::super::super::play::to_client::packet_teams_mode_add_flags::deserialize_bytes(
+			input,
+		)?;
+	let players =
 		::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		name: f_name,
-		prefix: f_prefix,
-		suffix: f_suffix,
-		name_tag_visibility: f_nameTagVisibility,
-		collision_rule: f_collisionRule,
-		formatting: f_formatting,
-		flags: f_flags,
-		players: f_players,
+		name,
+		prefix,
+		suffix,
+		name_tag_visibility,
+		collision_rule,
+		formatting,
+		flags,
+		players,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	6 + super::super::super::super::play::to_client::packet_teams_mode_add_name_tag_visibility::estimate_bytes(&_0.name_tag_visibility) + super::super::super::super::play::to_client::packet_teams_mode_add_collision_rule::estimate_bytes(&_0.collision_rule) + _0.formatting.iter().map(|v| 1).sum::<usize>() + _0.players.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	6 + super::super::super::super::play::to_client::packet_teams_mode_add_name_tag_visibility::estimate_bytes(&value.name_tag_visibility) + super::super::super::super::play::to_client::packet_teams_mode_add_collision_rule::estimate_bytes(&value.collision_rule) + value.formatting.iter().map(|v| 1).sum::<usize>() + value.players.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.prefix)
-		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&_0.suffix)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.name)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.prefix)
+		+ ::bungeeoxide_minecraft_root::view::anonymous_nbt::size_of_bytes(&value.suffix)
 		+ super::super::super::super::play::to_client::packet_teams_mode_add_name_tag_visibility::size_of_bytes(
-			&_0.name_tag_visibility,
+			&value.name_tag_visibility,
 		)
 		+ super::super::super::super::play::to_client::packet_teams_mode_add_collision_rule::size_of_bytes(
-			&_0.collision_rule,
+			&value.collision_rule,
 		)
-		+ ::bungeeoxide_minecraft_root::varint_option::size_of_bytes(&_0.formatting)
-		+ super::super::super::super::play::to_client::packet_teams_mode_add_flags::size_of_bytes(
-			&_0.flags,
-		)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&_0.players)
+		+ ::bungeeoxide_minecraft_root::varint_option::size_of_bytes(&value.formatting)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&value.players)
 }
 
 pub use self::{

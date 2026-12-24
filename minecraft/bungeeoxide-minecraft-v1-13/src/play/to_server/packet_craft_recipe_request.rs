@@ -9,34 +9,32 @@ pub struct PacketCraftRecipeRequest {
 	pub make_all: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.recipe, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.make_all, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.window_id, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.recipe, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.make_all, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_recipe = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_makeAll = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let window_id = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let recipe = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let make_all = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		window_id: f_windowId,
-		recipe: f_recipe,
-		make_all: f_makeAll,
+		window_id,
+		recipe,
+		make_all,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.recipe.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.recipe.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.recipe)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.make_all)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.recipe)
 }
 
 pub use self::{

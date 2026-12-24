@@ -16,46 +16,44 @@ export type Ty = {
 	canRestock: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.windowId, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.windowId, output);
 	pds$play$toClient$packet_trade_list_trades_Value_array_inline_varint.serialize_bytes(
-		_0.trades,
+		value.trades,
 		output,
 	);
-	pds$varint.serialize_bytes(_0.villagerLevel, output);
-	pds$varint.serialize_bytes(_0.experience, output);
-	pds$bool.serialize_bytes(_0.isRegularVillager, output);
-	pds$bool.serialize_bytes(_0.canRestock, output);
+	pds$varint.serialize_bytes(value.villagerLevel, output);
+	pds$varint.serialize_bytes(value.experience, output);
+	pds$bool.serialize_bytes(value.isRegularVillager, output);
+	pds$bool.serialize_bytes(value.canRestock, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_windowId = pds$varint.deserialize_bytes(input);
-	const f_trades = pds$play$toClient$packet_trade_list_trades_Value_array_inline_varint.deserialize_bytes(
+	const windowId = pds$varint.deserialize_bytes(input);
+	const trades = pds$play$toClient$packet_trade_list_trades_Value_array_inline_varint.deserialize_bytes(
 		input,
 	);
-	const f_villagerLevel = pds$varint.deserialize_bytes(input);
-	const f_experience = pds$varint.deserialize_bytes(input);
-	const f_isRegularVillager = pds$bool.deserialize_bytes(input);
-	const f_canRestock = pds$bool.deserialize_bytes(input);
+	const villagerLevel = pds$varint.deserialize_bytes(input);
+	const experience = pds$varint.deserialize_bytes(input);
+	const isRegularVillager = pds$bool.deserialize_bytes(input);
+	const canRestock = pds$bool.deserialize_bytes(input);
 	return {
-		windowId: f_windowId,
-		trades: f_trades,
-		villagerLevel: f_villagerLevel,
-		experience: f_experience,
-		isRegularVillager: f_isRegularVillager,
-		canRestock: f_canRestock,
+		windowId,
+		trades,
+		villagerLevel,
+		experience,
+		isRegularVillager,
+		canRestock,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.windowId) +
+export function size_of_bytes(value: Ty): number {
+	return 2 + pds$varint.size_of_bytes(value.windowId) +
 		pds$play$toClient$packet_trade_list_trades_Value_array_inline_varint.size_of_bytes(
-			_0.trades,
+			value.trades,
 		) +
-		pds$varint.size_of_bytes(_0.villagerLevel) +
-		pds$varint.size_of_bytes(_0.experience) +
-		pds$bool.size_of_bytes(_0.isRegularVillager) +
-		pds$bool.size_of_bytes(_0.canRestock);
+		pds$varint.size_of_bytes(value.villagerLevel) +
+		pds$varint.size_of_bytes(value.experience);
 }
 
 export {

@@ -10,22 +10,21 @@ export type Ty = {
 	roll: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.pitch, output);
-	pds$f32be.serialize_bytes(_0.yaw, output);
-	pds$f32be.serialize_bytes(_0.roll, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.pitch, output);
+	pds$f32be.serialize_bytes(value.yaw, output);
+	pds$f32be.serialize_bytes(value.roll, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_pitch = pds$f32be.deserialize_bytes(input);
-	const f_yaw = pds$f32be.deserialize_bytes(input);
-	const f_roll = pds$f32be.deserialize_bytes(input);
-	return { pitch: f_pitch, yaw: f_yaw, roll: f_roll };
+	const pitch = pds$f32be.deserialize_bytes(input);
+	const yaw = pds$f32be.deserialize_bytes(input);
+	const roll = pds$f32be.deserialize_bytes(input);
+	return { pitch, yaw, roll };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.pitch) + pds$f32be.size_of_bytes(_0.yaw) +
-		pds$f32be.size_of_bytes(_0.roll);
+export function size_of_bytes(value: Ty): number {
+	return 12;
 }
 
 export {

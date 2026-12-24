@@ -10,38 +10,38 @@ pub struct PacketResourcePackSend {
 	pub prompt_message: Option<String>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(4, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.url, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.hash, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.forced, output)?;
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.prompt_message, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(4, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.url, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.hash, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.forced, output)?;
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.prompt_message, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(4)?;
-	let f_url = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_hash = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_forced = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_promptMessage = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	let url = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let hash = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let forced = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let prompt_message = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		url: f_url,
-		hash: f_hash,
-		forced: f_forced,
-		prompt_message: f_promptMessage,
+		url,
+		hash,
+		forced,
+		prompt_message,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	4 + _0.url.len() + _0.hash.len() + _0.prompt_message.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	4 + value.url.len() + value.hash.len() + value.prompt_message.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.url)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.hash)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.forced)
-		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.prompt_message)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.url)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.hash)
+		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.prompt_message)
 }
 
 pub use self::{

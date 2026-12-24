@@ -15,27 +15,29 @@ pub struct SlotComponentKineticWeapon {
 	pub hit_sound: Option<::bungeeoxide_minecraft_v1_19_3::ItemSoundHolder>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(15, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.contact_cooldown_ticks, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.delay_ticks, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(15, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.contact_cooldown_ticks, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.delay_ticks, output)?;
 	::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::serialize_bytes(
-		&_0.dismount_conditions,
+		&value.dismount_conditions,
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::serialize_bytes(
-		&_0.knockback_conditions,
+		&value.knockback_conditions,
 		output,
 	)?;
 	::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::serialize_bytes(
-		&_0.damage_conditions,
+		&value.damage_conditions,
 		output,
 	)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.forward_movement, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.damage_multiplier, output)?;
-	::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::serialize_bytes(&_0.sound, output)?;
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.forward_movement);
+		fixed.be(value.damage_multiplier);
+	});
+	::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::serialize_bytes(&value.sound, output)?;
 	::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::serialize_bytes(
-		&_0.hit_sound,
+		&value.hit_sound,
 		output,
 	)?;
 	Ok(())
@@ -43,56 +45,53 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(15)?;
-	let f_contactCooldownTicks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_delayTicks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_dismountConditions = ::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::deserialize_bytes(
-		input,
-	)?;
-	let f_knockbackConditions = ::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::deserialize_bytes(
-		input,
-	)?;
-	let f_damageConditions = ::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::deserialize_bytes(
-		input,
-	)?;
-	let f_forwardMovement = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_damageMultiplier = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_sound =
+	let contact_cooldown_ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let delay_ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let dismount_conditions =
+		::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::deserialize_bytes(input)?;
+	let knockback_conditions =
+		::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::deserialize_bytes(input)?;
+	let damage_conditions =
+		::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let forward_movement = fixed.be::<f32>();
+	let damage_multiplier = fixed.be::<f32>();
+	let sound =
 		::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::deserialize_bytes(input)?;
-	let f_hitSound =
+	let hit_sound =
 		::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		contact_cooldown_ticks: f_contactCooldownTicks,
-		delay_ticks: f_delayTicks,
-		dismount_conditions: f_dismountConditions,
-		knockback_conditions: f_knockbackConditions,
-		damage_conditions: f_damageConditions,
-		forward_movement: f_forwardMovement,
-		damage_multiplier: f_damageMultiplier,
-		sound: f_sound,
-		hit_sound: f_hitSound,
+		contact_cooldown_ticks,
+		delay_ticks,
+		dismount_conditions,
+		knockback_conditions,
+		damage_conditions,
+		forward_movement,
+		damage_multiplier,
+		sound,
+		hit_sound,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	15 + _0.dismount_conditions.iter().map(|v| 9).sum::<usize>() + _0.knockback_conditions.iter().map(|v| 9).sum::<usize>() + _0.damage_conditions.iter().map(|v| 9).sum::<usize>() + _0.sound.iter().map(|v| 1).sum::<usize>() + _0.hit_sound.iter().map(|v| 1).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	15 + value.dismount_conditions.iter().map(|v| 9).sum::<usize>() + value.knockback_conditions.iter().map(|v| 9).sum::<usize>() + value.damage_conditions.iter().map(|v| 9).sum::<usize>() + value.sound.iter().map(|v| 1).sum::<usize>() + value.hit_sound.iter().map(|v| 1).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.contact_cooldown_ticks)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.delay_ticks)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.contact_cooldown_ticks)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.delay_ticks)
 		+ ::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::size_of_bytes(
-			&_0.dismount_conditions,
+			&value.dismount_conditions,
 		)
 		+ ::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::size_of_bytes(
-			&_0.knockback_conditions,
+			&value.knockback_conditions,
 		)
 		+ ::bungeeoxide_minecraft_v1_21_11::kinetic_weapon_condition_option::size_of_bytes(
-			&_0.damage_conditions,
+			&value.damage_conditions,
 		)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.forward_movement)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.damage_multiplier)
-		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::size_of_bytes(&_0.sound)
-		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::size_of_bytes(&_0.hit_sound)
+		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::size_of_bytes(&value.sound)
+		+ ::bungeeoxide_minecraft_v1_19_3::item_sound_holder_option::size_of_bytes(&value.hit_sound)
 }
 
 pub use self::{

@@ -17,78 +17,79 @@ pub struct PacketSpawnEntity<'i> {
 	pub object_data: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketSpawnEntity) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketSpawnEntity) -> Ty<'i> {
 	Ty {
-		entity_id: ::core::clone::Clone::clone(&_0.entity_id),
-		object_uuid: ::core::clone::Clone::clone(&_0.object_uuid),
-		r#type: ::core::clone::Clone::clone(&_0.r#type),
-		x: ::core::clone::Clone::clone(&_0.x),
-		y: ::core::clone::Clone::clone(&_0.y),
-		z: ::core::clone::Clone::clone(&_0.z),
-		velocity: ::bungeeoxide_minecraft_root::view::lp_vec3::view(&_0.velocity),
-		pitch: ::core::clone::Clone::clone(&_0.pitch),
-		yaw: ::core::clone::Clone::clone(&_0.yaw),
-		head_pitch: ::core::clone::Clone::clone(&_0.head_pitch),
-		object_data: ::core::clone::Clone::clone(&_0.object_data),
+		entity_id: ::core::clone::Clone::clone(&value.entity_id),
+		object_uuid: ::core::clone::Clone::clone(&value.object_uuid),
+		r#type: ::core::clone::Clone::clone(&value.r#type),
+		x: ::core::clone::Clone::clone(&value.x),
+		y: ::core::clone::Clone::clone(&value.y),
+		z: ::core::clone::Clone::clone(&value.z),
+		velocity: ::bungeeoxide_minecraft_root::view::lp_vec3::view(&value.velocity),
+		pitch: ::core::clone::Clone::clone(&value.pitch),
+		yaw: ::core::clone::Clone::clone(&value.yaw),
+		head_pitch: ::core::clone::Clone::clone(&value.head_pitch),
+		object_data: ::core::clone::Clone::clone(&value.object_data),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(47);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.object_uuid, output)?;
-	::bungeeoxide_minecraft_v1_14::entity_type::serialize_bytes(&_0.r#type, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::view::lp_vec3::serialize_bytes(&_0.velocity, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.pitch, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.head_pitch, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.object_data, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.object_uuid, output)?;
+	::bungeeoxide_minecraft_v1_14::entity_type::serialize_bytes(&value.r#type, output)?;
+	output.fixed::<24>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+	});
+	::bungeeoxide_minecraft_root::view::lp_vec3::serialize_bytes(&value.velocity, output)?;
+	output.fixed::<3>(|fixed| {
+		fixed.be(value.pitch);
+		fixed.be(value.yaw);
+		fixed.be(value.head_pitch);
+	});
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.object_data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(47)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_objectUUID = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_type = ::bungeeoxide_minecraft_v1_14::entity_type::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_velocity = ::bungeeoxide_minecraft_root::view::lp_vec3::deserialize_bytes(input)?;
-	let f_pitch = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_yaw = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_headPitch = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_objectData = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let object_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let r#type = ::bungeeoxide_minecraft_v1_14::entity_type::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<24>()?;
+	let x = fixed.be::<f64>();
+	let y = fixed.be::<f64>();
+	let z = fixed.be::<f64>();
+	let velocity = ::bungeeoxide_minecraft_root::view::lp_vec3::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<3>()?;
+	let pitch = fixed.be::<i8>();
+	let yaw = fixed.be::<i8>();
+	let head_pitch = fixed.be::<i8>();
+	let object_data = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		object_uuid: f_objectUUID,
-		r#type: f_type,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		velocity: f_velocity,
-		pitch: f_pitch,
-		yaw: f_yaw,
-		head_pitch: f_headPitch,
-		object_data: f_objectData,
+		entity_id,
+		object_uuid,
+		r#type,
+		x,
+		y,
+		z,
+		velocity,
+		pitch,
+		yaw,
+		head_pitch,
+		object_data,
 	})
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.object_uuid)
-		+ ::bungeeoxide_minecraft_v1_14::entity_type::size_of_bytes(&_0.r#type)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::view::lp_vec3::size_of_bytes(&_0.velocity)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.pitch)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.head_pitch)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.object_data)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	27
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.object_uuid)
+		+ ::bungeeoxide_minecraft_v1_14::entity_type::size_of_bytes(&value.r#type)
+		+ ::bungeeoxide_minecraft_root::view::lp_vec3::size_of_bytes(&value.velocity)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.object_data)
 }
 
 pub use self::{

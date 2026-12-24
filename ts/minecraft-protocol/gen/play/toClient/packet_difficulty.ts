@@ -10,23 +10,25 @@ export type Ty = {
 	difficultyLocked: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$play$toClient$packet_difficulty_difficulty.serialize_bytes(
-		_0.difficulty,
+		value.difficulty,
 		output,
 	);
-	pds$bool.serialize_bytes(_0.difficultyLocked, output);
+	pds$bool.serialize_bytes(value.difficultyLocked, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_difficulty = pds$play$toClient$packet_difficulty_difficulty.deserialize_bytes(input);
-	const f_difficultyLocked = pds$bool.deserialize_bytes(input);
-	return { difficulty: f_difficulty, difficultyLocked: f_difficultyLocked };
+	const difficulty = pds$play$toClient$packet_difficulty_difficulty.deserialize_bytes(input);
+	const difficultyLocked = pds$bool.deserialize_bytes(input);
+	return { difficulty, difficultyLocked };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$play$toClient$packet_difficulty_difficulty.size_of_bytes(_0.difficulty) +
-		pds$bool.size_of_bytes(_0.difficultyLocked);
+export function size_of_bytes(value: Ty): number {
+	return 1 +
+		pds$play$toClient$packet_difficulty_difficulty.size_of_bytes(
+			value.difficulty,
+		);
 }
 
 export {

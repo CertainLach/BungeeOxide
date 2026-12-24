@@ -11,27 +11,23 @@ export type Ty = {
 	windowTitle: pds$anonymousNbt.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.windowId, output);
-	pds$varint.serialize_bytes(_0.inventoryType, output);
-	pds$anonymousNbt.serialize_bytes(_0.windowTitle, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.windowId, output);
+	pds$varint.serialize_bytes(value.inventoryType, output);
+	pds$anonymousNbt.serialize_bytes(value.windowTitle, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_windowId = pds$varint.deserialize_bytes(input);
-	const f_inventoryType = pds$varint.deserialize_bytes(input);
-	const f_windowTitle = pds$anonymousNbt.deserialize_bytes(input);
-	return {
-		windowId: f_windowId,
-		inventoryType: f_inventoryType,
-		windowTitle: f_windowTitle,
-	};
+	const windowId = pds$varint.deserialize_bytes(input);
+	const inventoryType = pds$varint.deserialize_bytes(input);
+	const windowTitle = pds$anonymousNbt.deserialize_bytes(input);
+	return { windowId, inventoryType, windowTitle };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.windowId) +
-		pds$varint.size_of_bytes(_0.inventoryType) +
-		pds$anonymousNbt.size_of_bytes(_0.windowTitle);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.windowId) +
+		pds$varint.size_of_bytes(value.inventoryType) +
+		pds$anonymousNbt.size_of_bytes(value.windowTitle);
 }
 
 export {

@@ -9,45 +9,42 @@ export type Ty =
 	| { kind: "v0" }
 	| { kind: "default"; tag: pds$varint.Ty; value: pds$Slot_default.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "v0":
 			return 0;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "v0":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "default":
-			pds$Slot_default.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			pds$Slot_default.serialize_bytes(value.value, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
+	const tag = pds$varint.deserialize_bytes(input);
+	if (tag === 0) {
 		return { kind: "v0" };
 	}
-	return {
-		kind: "default",
-		tag: __tag,
-		value: pds$Slot_default.deserialize_bytes(input),
-	};
+	return { kind: "default", tag, value: pds$Slot_default.deserialize_bytes(input) };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "v0":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$Slot_default.size_of_bytes(_0.value);
+			return pds$varint.size_of_bytes(value.tag) +
+				pds$Slot_default.size_of_bytes(value.value);
 	}
 }
 

@@ -16,8 +16,8 @@ export type Ty =
 	| { kind: "play_sound"; value: pds$ItemSoundHolder.Ty }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "apply_effects":
 			return 0;
 		case "remove_effects":
@@ -29,82 +29,72 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "play_sound":
 			return 4;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "apply_effects":
-			pds$ItemConsumeEffect_apply_effects.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(0, output);
+			pds$ItemConsumeEffect_apply_effects.serialize_bytes(value.value, output);
+			break;
 		case "remove_effects":
-			pds$IDSet.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(1, output);
+			pds$IDSet.serialize_bytes(value.value, output);
+			break;
 		case "clear_all_effects":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "teleport_randomly":
-			pds$f32be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(3, output);
+			pds$f32be.serialize_bytes(value.value, output);
+			break;
 		case "play_sound":
-			pds$ItemSoundHolder.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(4, output);
+			pds$ItemSoundHolder.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return {
-			kind: "apply_effects",
-			value: pds$ItemConsumeEffect_apply_effects.deserialize_bytes(input),
-		};
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return {
+				kind: "apply_effects",
+				value: pds$ItemConsumeEffect_apply_effects.deserialize_bytes(input),
+			};
+		case 1:
+			return { kind: "remove_effects", value: pds$IDSet.deserialize_bytes(input) };
+		case 2:
+			return { kind: "clear_all_effects" };
+		case 3:
+			return { kind: "teleport_randomly", value: pds$f32be.deserialize_bytes(input) };
+		case 4:
+			return { kind: "play_sound", value: pds$ItemSoundHolder.deserialize_bytes(input) };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return {
-			kind: "remove_effects",
-			value: pds$IDSet.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 2) {
-		return { kind: "clear_all_effects" };
-	}
-	if (__tag === 3) {
-		return {
-			kind: "teleport_randomly",
-			value: pds$f32be.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 4) {
-		return {
-			kind: "play_sound",
-			value: pds$ItemSoundHolder.deserialize_bytes(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "apply_effects":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$ItemConsumeEffect_apply_effects.size_of_bytes(_0.value);
+			return 1 + pds$ItemConsumeEffect_apply_effects.size_of_bytes(value.value);
 		case "remove_effects":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$IDSet.size_of_bytes(_0.value);
+			return 1 + pds$IDSet.size_of_bytes(value.value);
 		case "clear_all_effects":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "teleport_randomly":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f32be.size_of_bytes(_0.value);
+			return 5;
 		case "play_sound":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$ItemSoundHolder.size_of_bytes(_0.value);
+			return 1 + pds$ItemSoundHolder.size_of_bytes(value.value);
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

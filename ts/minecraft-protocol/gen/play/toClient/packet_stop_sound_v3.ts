@@ -10,20 +10,20 @@ export type Ty = {
 	sound: string;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.source, output);
-	pds$pstring_varint.serialize_bytes(_0.sound, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.source, output);
+	pds$pstring_varint.serialize_bytes(value.sound, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_source = pds$varint.deserialize_bytes(input);
-	const f_sound = pds$pstring_varint.deserialize_bytes(input);
-	return { source: f_source, sound: f_sound };
+	const source = pds$varint.deserialize_bytes(input);
+	const sound = pds$pstring_varint.deserialize_bytes(input);
+	return { source, sound };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.source) +
-		pds$pstring_varint.size_of_bytes(_0.sound);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.source) +
+		pds$pstring_varint.size_of_bytes(value.sound);
 }
 
 export {

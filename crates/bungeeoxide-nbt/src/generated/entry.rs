@@ -9,38 +9,28 @@ pub struct Entry {
 	pub value: super::Payload,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	super::u8::serialize_bytes(&super::payload::virtual_tag(&_0.value), output)?;
-	super::string::serialize_bytes(&_0.name, output)?;
-	super::payload::serialize_bytes(&_0.value, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	super::u8::serialize_bytes(&super::payload::virtual_tag(&value.value), output)?;
+	super::string::serialize_bytes(&value.name, output)?;
+	super::payload::serialize_bytes(&value.value, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> super::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_type = super::u8::deserialize_bytes(input)?;
-	let f_name = super::string::deserialize_bytes(input)?;
-	let f_value =
-		super::payload::deserialize_bytes(input, super::payload::Args { r#type: &f_type })?;
-	debug_assert!(
-		f_type == super::payload::virtual_tag(&f_value),
-		"virtual field type does not match its value source",
-	);
-	Ok(Ty {
-		name: f_name,
-		value: f_value,
-	})
+	let r#type = super::u8::deserialize_bytes(input)?;
+	let name = super::string::deserialize_bytes(input)?;
+	let value = super::payload::deserialize_bytes(input, super::payload::Args { r#type: &r#type })?;
+	Ok(Ty { name, value })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.name.len() + super::payload::estimate_bytes(&_0.value)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.name.len() + super::payload::estimate_bytes(&value.value)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::u8::size_of_bytes(&super::payload::virtual_tag(&_0.value))
-		+ super::string::size_of_bytes(&_0.name)
-		+ super::payload::size_of_bytes(&_0.value)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1 + super::string::size_of_bytes(&value.name) + super::payload::size_of_bytes(&value.value)
 }
 
 pub use self::{

@@ -11,27 +11,21 @@ export type Ty = {
 	speed_multiplier: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$bool.serialize_bytes(_0.can_sprint, output);
-	pds$bool.serialize_bytes(_0.interact_vibrations, output);
-	pds$f32be.serialize_bytes(_0.speed_multiplier, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$bool.serialize_bytes(value.can_sprint, output);
+	pds$bool.serialize_bytes(value.interact_vibrations, output);
+	pds$f32be.serialize_bytes(value.speed_multiplier, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_can_sprint = pds$bool.deserialize_bytes(input);
-	const f_interact_vibrations = pds$bool.deserialize_bytes(input);
-	const f_speed_multiplier = pds$f32be.deserialize_bytes(input);
-	return {
-		can_sprint: f_can_sprint,
-		interact_vibrations: f_interact_vibrations,
-		speed_multiplier: f_speed_multiplier,
-	};
+	const can_sprint = pds$bool.deserialize_bytes(input);
+	const interact_vibrations = pds$bool.deserialize_bytes(input);
+	const speed_multiplier = pds$f32be.deserialize_bytes(input);
+	return { can_sprint, interact_vibrations, speed_multiplier };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$bool.size_of_bytes(_0.can_sprint) +
-		pds$bool.size_of_bytes(_0.interact_vibrations) +
-		pds$f32be.size_of_bytes(_0.speed_multiplier);
+export function size_of_bytes(value: Ty): number {
+	return 6;
 }
 
 export {

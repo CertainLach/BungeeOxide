@@ -78,8 +78,8 @@ export type Ty =
 	| { kind: "rotations"; value: pds$entityMetadataEntry_value_rotations.Ty }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "byte":
 			return 0;
 		case "int":
@@ -159,441 +159,390 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "rotations":
 			return 9;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "byte":
-			pds$i8.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(0, output);
+			pds$i8.serialize_bytes(value.value, output);
+			break;
 		case "int":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(1, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "block_pos":
-			pds$position.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(10, output);
+			pds$position.serialize_bytes(value.value, output);
+			break;
 		case "optional_block_pos":
-			pds$position_option.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(11, output);
+			pds$position_option.serialize_bytes(value.value, output);
+			break;
 		case "direction":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(12, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "optional_uuid":
-			pds$UUID_option.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(13, output);
+			pds$UUID_option.serialize_bytes(value.value, output);
+			break;
 		case "block_state":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(14, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "optional_block_state":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(15, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "particle":
-			pds$Particle.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(16, output);
+			pds$Particle.serialize_bytes(value.value, output);
+			break;
 		case "particles":
-			pds$Particle_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(17, output);
+			pds$Particle_array_inline_varint.serialize_bytes(value.value, output);
+			break;
 		case "villager_data":
-			pds$entityMetadataEntry_value_villager_data.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(18, output);
+			pds$entityMetadataEntry_value_villager_data.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "optional_unsigned_int":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(19, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "long":
-			pds$varlong.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(2, output);
+			pds$varlong.serialize_bytes(value.value, output);
+			break;
 		case "pose":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(20, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "cat_variant":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(21, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "cow_variant":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(22, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "wolf_variant":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(23, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "wolf_sound_variant":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(24, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "frog_variant":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(25, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "pig_variant":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(26, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "chicken_variant":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(27, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "zombie_nautilus_variant":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(28, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "optional_global_pos":
-			pds$GlobalPos_option.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(29, output);
+			pds$GlobalPos_option.serialize_bytes(value.value, output);
+			break;
 		case "float":
-			pds$f32be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(3, output);
+			pds$f32be.serialize_bytes(value.value, output);
+			break;
 		case "painting_variant":
-			pds$entityMetadataEntry_value_painting_variant.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(30, output);
+			pds$entityMetadataEntry_value_painting_variant.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "sniffer_state":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(31, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "armadillo_state":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(32, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "copper_golem_state":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(33, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "weathering_copper_golem_state":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(34, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "vector3":
-			pds$vec3f.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(35, output);
+			pds$vec3f.serialize_bytes(value.value, output);
+			break;
 		case "quaternion":
-			pds$vec4f.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(36, output);
+			pds$vec4f.serialize_bytes(value.value, output);
+			break;
 		case "resolvable_profile":
-			pds$ResolvableProfile.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(37, output);
+			pds$ResolvableProfile.serialize_bytes(value.value, output);
+			break;
 		case "humanoid_arm":
-			pds$entityMetadataEntry_value_humanoid_arm.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(38, output);
+			pds$entityMetadataEntry_value_humanoid_arm.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "string":
-			pds$pstring_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(4, output);
+			pds$pstring_varint.serialize_bytes(value.value, output);
+			break;
 		case "component":
-			pds$anonymousNbt.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(5, output);
+			pds$anonymousNbt.serialize_bytes(value.value, output);
+			break;
 		case "optional_component":
-			pds$anonymousNbt_option.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(6, output);
+			pds$anonymousNbt_option.serialize_bytes(value.value, output);
+			break;
 		case "item_stack":
-			pds$Slot.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(7, output);
+			pds$Slot.serialize_bytes(value.value, output);
+			break;
 		case "boolean":
-			pds$bool.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(8, output);
+			pds$bool.serialize_bytes(value.value, output);
+			break;
 		case "rotations":
-			pds$entityMetadataEntry_value_rotations.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(9, output);
+			pds$entityMetadataEntry_value_rotations.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "byte", value: pds$i8.deserialize_bytes(input) };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "byte", value: pds$i8.deserialize_bytes(input) };
+		case 1:
+			return { kind: "int", value: pds$varint.deserialize_bytes(input) };
+		case 10:
+			return { kind: "block_pos", value: pds$position.deserialize_bytes(input) };
+		case 11:
+			return {
+				kind: "optional_block_pos",
+				value: pds$position_option.deserialize_bytes(input),
+			};
+		case 12:
+			return { kind: "direction", value: pds$varint.deserialize_bytes(input) };
+		case 13:
+			return { kind: "optional_uuid", value: pds$UUID_option.deserialize_bytes(input) };
+		case 14:
+			return { kind: "block_state", value: pds$varint.deserialize_bytes(input) };
+		case 15:
+			return { kind: "optional_block_state", value: pds$varint.deserialize_bytes(input) };
+		case 16:
+			return { kind: "particle", value: pds$Particle.deserialize_bytes(input) };
+		case 17:
+			return {
+				kind: "particles",
+				value: pds$Particle_array_inline_varint.deserialize_bytes(input),
+			};
+		case 18:
+			return {
+				kind: "villager_data",
+				value: pds$entityMetadataEntry_value_villager_data.deserialize_bytes(input),
+			};
+		case 19:
+			return {
+				kind: "optional_unsigned_int",
+				value: pds$varint.deserialize_bytes(input),
+			};
+		case 2:
+			return { kind: "long", value: pds$varlong.deserialize_bytes(input) };
+		case 20:
+			return { kind: "pose", value: pds$varint.deserialize_bytes(input) };
+		case 21:
+			return { kind: "cat_variant", value: pds$varint.deserialize_bytes(input) };
+		case 22:
+			return { kind: "cow_variant", value: pds$varint.deserialize_bytes(input) };
+		case 23:
+			return { kind: "wolf_variant", value: pds$varint.deserialize_bytes(input) };
+		case 24:
+			return { kind: "wolf_sound_variant", value: pds$varint.deserialize_bytes(input) };
+		case 25:
+			return { kind: "frog_variant", value: pds$varint.deserialize_bytes(input) };
+		case 26:
+			return { kind: "pig_variant", value: pds$varint.deserialize_bytes(input) };
+		case 27:
+			return { kind: "chicken_variant", value: pds$varint.deserialize_bytes(input) };
+		case 28:
+			return {
+				kind: "zombie_nautilus_variant",
+				value: pds$varint.deserialize_bytes(input),
+			};
+		case 29:
+			return {
+				kind: "optional_global_pos",
+				value: pds$GlobalPos_option.deserialize_bytes(input),
+			};
+		case 3:
+			return { kind: "float", value: pds$f32be.deserialize_bytes(input) };
+		case 30:
+			return {
+				kind: "painting_variant",
+				value: pds$entityMetadataEntry_value_painting_variant.deserialize_bytes(input),
+			};
+		case 31:
+			return { kind: "sniffer_state", value: pds$varint.deserialize_bytes(input) };
+		case 32:
+			return { kind: "armadillo_state", value: pds$varint.deserialize_bytes(input) };
+		case 33:
+			return { kind: "copper_golem_state", value: pds$varint.deserialize_bytes(input) };
+		case 34:
+			return {
+				kind: "weathering_copper_golem_state",
+				value: pds$varint.deserialize_bytes(input),
+			};
+		case 35:
+			return { kind: "vector3", value: pds$vec3f.deserialize_bytes(input) };
+		case 36:
+			return { kind: "quaternion", value: pds$vec4f.deserialize_bytes(input) };
+		case 37:
+			return {
+				kind: "resolvable_profile",
+				value: pds$ResolvableProfile.deserialize_bytes(input),
+			};
+		case 38:
+			return {
+				kind: "humanoid_arm",
+				value: pds$entityMetadataEntry_value_humanoid_arm.deserialize_bytes(input),
+			};
+		case 4:
+			return { kind: "string", value: pds$pstring_varint.deserialize_bytes(input) };
+		case 5:
+			return { kind: "component", value: pds$anonymousNbt.deserialize_bytes(input) };
+		case 6:
+			return {
+				kind: "optional_component",
+				value: pds$anonymousNbt_option.deserialize_bytes(input),
+			};
+		case 7:
+			return { kind: "item_stack", value: pds$Slot.deserialize_bytes(input) };
+		case 8:
+			return { kind: "boolean", value: pds$bool.deserialize_bytes(input) };
+		case 9:
+			return {
+				kind: "rotations",
+				value: pds$entityMetadataEntry_value_rotations.deserialize_bytes(input),
+			};
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "int", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 10) {
-		return { kind: "block_pos", value: pds$position.deserialize_bytes(input) };
-	}
-	if (__tag === 11) {
-		return {
-			kind: "optional_block_pos",
-			value: pds$position_option.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 12) {
-		return { kind: "direction", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 13) {
-		return {
-			kind: "optional_uuid",
-			value: pds$UUID_option.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 14) {
-		return { kind: "block_state", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 15) {
-		return {
-			kind: "optional_block_state",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 16) {
-		return { kind: "particle", value: pds$Particle.deserialize_bytes(input) };
-	}
-	if (__tag === 17) {
-		return {
-			kind: "particles",
-			value: pds$Particle_array_inline_varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 18) {
-		return {
-			kind: "villager_data",
-			value: pds$entityMetadataEntry_value_villager_data.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 19) {
-		return {
-			kind: "optional_unsigned_int",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 2) {
-		return { kind: "long", value: pds$varlong.deserialize_bytes(input) };
-	}
-	if (__tag === 20) {
-		return { kind: "pose", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 21) {
-		return { kind: "cat_variant", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 22) {
-		return { kind: "cow_variant", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 23) {
-		return { kind: "wolf_variant", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 24) {
-		return {
-			kind: "wolf_sound_variant",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 25) {
-		return { kind: "frog_variant", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 26) {
-		return { kind: "pig_variant", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 27) {
-		return {
-			kind: "chicken_variant",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 28) {
-		return {
-			kind: "zombie_nautilus_variant",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 29) {
-		return {
-			kind: "optional_global_pos",
-			value: pds$GlobalPos_option.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 3) {
-		return { kind: "float", value: pds$f32be.deserialize_bytes(input) };
-	}
-	if (__tag === 30) {
-		return {
-			kind: "painting_variant",
-			value: pds$entityMetadataEntry_value_painting_variant.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 31) {
-		return {
-			kind: "sniffer_state",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 32) {
-		return {
-			kind: "armadillo_state",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 33) {
-		return {
-			kind: "copper_golem_state",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 34) {
-		return {
-			kind: "weathering_copper_golem_state",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 35) {
-		return { kind: "vector3", value: pds$vec3f.deserialize_bytes(input) };
-	}
-	if (__tag === 36) {
-		return { kind: "quaternion", value: pds$vec4f.deserialize_bytes(input) };
-	}
-	if (__tag === 37) {
-		return {
-			kind: "resolvable_profile",
-			value: pds$ResolvableProfile.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 38) {
-		return {
-			kind: "humanoid_arm",
-			value: pds$entityMetadataEntry_value_humanoid_arm.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 4) {
-		return {
-			kind: "string",
-			value: pds$pstring_varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 5) {
-		return {
-			kind: "component",
-			value: pds$anonymousNbt.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 6) {
-		return {
-			kind: "optional_component",
-			value: pds$anonymousNbt_option.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 7) {
-		return { kind: "item_stack", value: pds$Slot.deserialize_bytes(input) };
-	}
-	if (__tag === 8) {
-		return { kind: "boolean", value: pds$bool.deserialize_bytes(input) };
-	}
-	if (__tag === 9) {
-		return {
-			kind: "rotations",
-			value: pds$entityMetadataEntry_value_rotations.deserialize_bytes(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "byte":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i8.size_of_bytes(_0.value);
+			return 2;
 		case "int":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "block_pos":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$position.size_of_bytes(_0.value);
+			return 9;
 		case "optional_block_pos":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$position_option.size_of_bytes(_0.value);
+			return 1 + pds$position_option.size_of_bytes(value.value);
 		case "direction":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "optional_uuid":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$UUID_option.size_of_bytes(_0.value);
+			return 1 + pds$UUID_option.size_of_bytes(value.value);
 		case "block_state":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "optional_block_state":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "particle":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$Particle.size_of_bytes(_0.value);
+			return 1 + pds$Particle.size_of_bytes(value.value);
 		case "particles":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$Particle_array_inline_varint.size_of_bytes(_0.value);
+			return 1 + pds$Particle_array_inline_varint.size_of_bytes(value.value);
 		case "villager_data":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$entityMetadataEntry_value_villager_data.size_of_bytes(_0.value);
+			return 1 +
+				pds$entityMetadataEntry_value_villager_data.size_of_bytes(value.value);
 		case "optional_unsigned_int":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "long":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varlong.size_of_bytes(_0.value);
+			return 1 + pds$varlong.size_of_bytes(value.value);
 		case "pose":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "cat_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "cow_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "wolf_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "wolf_sound_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "frog_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "pig_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "chicken_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "zombie_nautilus_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "optional_global_pos":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$GlobalPos_option.size_of_bytes(_0.value);
+			return 1 + pds$GlobalPos_option.size_of_bytes(value.value);
 		case "float":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f32be.size_of_bytes(_0.value);
+			return 5;
 		case "painting_variant":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$entityMetadataEntry_value_painting_variant.size_of_bytes(_0.value);
+			return 1 +
+				pds$entityMetadataEntry_value_painting_variant.size_of_bytes(value.value);
 		case "sniffer_state":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "armadillo_state":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "copper_golem_state":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "weathering_copper_golem_state":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "vector3":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$vec3f.size_of_bytes(_0.value);
+			return 13;
 		case "quaternion":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$vec4f.size_of_bytes(_0.value);
+			return 17;
 		case "resolvable_profile":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$ResolvableProfile.size_of_bytes(_0.value);
+			return 1 + pds$ResolvableProfile.size_of_bytes(value.value);
 		case "humanoid_arm":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$entityMetadataEntry_value_humanoid_arm.size_of_bytes(_0.value);
+			return 1 +
+				pds$entityMetadataEntry_value_humanoid_arm.size_of_bytes(value.value);
 		case "string":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$pstring_varint.size_of_bytes(_0.value);
+			return 1 + pds$pstring_varint.size_of_bytes(value.value);
 		case "component":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$anonymousNbt.size_of_bytes(_0.value);
+			return 1 + pds$anonymousNbt.size_of_bytes(value.value);
 		case "optional_component":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$anonymousNbt_option.size_of_bytes(_0.value);
+			return 1 + pds$anonymousNbt_option.size_of_bytes(value.value);
 		case "item_stack":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$Slot.size_of_bytes(_0.value);
+			return 1 + pds$Slot.size_of_bytes(value.value);
 		case "boolean":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$bool.size_of_bytes(_0.value);
+			return 2;
 		case "rotations":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$entityMetadataEntry_value_rotations.size_of_bytes(_0.value);
+			return 13;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

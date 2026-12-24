@@ -33,8 +33,8 @@ pub enum NodeType {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Blocked => "blocked",
 		Ty::Open => "open",
 		Ty::WaterBorder => "water_border",
@@ -65,8 +65,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::Blocked => 0_i32,
 		Ty::Open => 1_i32,
 		Ty::WaterBorder => 10_i32,
@@ -97,110 +97,135 @@ pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::Blocked => Ok(()),
-		Ty::Open => Ok(()),
-		Ty::WaterBorder => Ok(()),
-		Ty::Rail => Ok(()),
-		Ty::UnpassableRail => Ok(()),
-		Ty::DangerFire => Ok(()),
-		Ty::DamageFire => Ok(()),
-		Ty::DangerOther => Ok(()),
-		Ty::DamageOther => Ok(()),
-		Ty::DoorOpen => Ok(()),
-		Ty::DoorWoodClosed => Ok(()),
-		Ty::DoorIronClosed => Ok(()),
-		Ty::Walkable => Ok(()),
-		Ty::Breach => Ok(()),
-		Ty::Leaves => Ok(()),
-		Ty::StickyHoney => Ok(()),
-		Ty::Cocoa => Ok(()),
-		Ty::DamageCautious => Ok(()),
-		Ty::DangerTrapdoor => Ok(()),
-		Ty::WalkableDoor => Ok(()),
-		Ty::Trapdoor => Ok(()),
-		Ty::PowderSnow => Ok(()),
-		Ty::DangerPowderSnow => Ok(()),
-		Ty::Fence => Ok(()),
-		Ty::Lava => Ok(()),
-		Ty::Water => Ok(()),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Blocked => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::Open => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::WaterBorder => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&10, output)?,
+		Ty::Rail => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&11, output)?,
+		Ty::UnpassableRail => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&12, output)?,
+		Ty::DangerFire => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&13, output)?,
+		Ty::DamageFire => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&14, output)?,
+		Ty::DangerOther => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&15, output)?,
+		Ty::DamageOther => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&16, output)?,
+		Ty::DoorOpen => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&17, output)?,
+		Ty::DoorWoodClosed => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&18, output)?,
+		Ty::DoorIronClosed => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&19, output)?,
+		Ty::Walkable => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::Breach => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&20, output)?,
+		Ty::Leaves => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&21, output)?,
+		Ty::StickyHoney => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&22, output)?,
+		Ty::Cocoa => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&23, output)?,
+		Ty::DamageCautious => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&24, output)?,
+		Ty::DangerTrapdoor => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&25, output)?,
+		Ty::WalkableDoor => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?,
+		Ty::Trapdoor => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?,
+		Ty::PowderSnow => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&5, output)?,
+		Ty::DangerPowderSnow => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&6, output)?,
+		Ty::Fence => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&7, output)?,
+		Ty::Lava => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&8, output)?,
+		Ty::Water => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&9, output)?,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::Blocked),
-		1_i32 => Ok(Ty::Open),
-		10_i32 => Ok(Ty::WaterBorder),
-		11_i32 => Ok(Ty::Rail),
-		12_i32 => Ok(Ty::UnpassableRail),
-		13_i32 => Ok(Ty::DangerFire),
-		14_i32 => Ok(Ty::DamageFire),
-		15_i32 => Ok(Ty::DangerOther),
-		16_i32 => Ok(Ty::DamageOther),
-		17_i32 => Ok(Ty::DoorOpen),
-		18_i32 => Ok(Ty::DoorWoodClosed),
-		19_i32 => Ok(Ty::DoorIronClosed),
-		2_i32 => Ok(Ty::Walkable),
-		20_i32 => Ok(Ty::Breach),
-		21_i32 => Ok(Ty::Leaves),
-		22_i32 => Ok(Ty::StickyHoney),
-		23_i32 => Ok(Ty::Cocoa),
-		24_i32 => Ok(Ty::DamageCautious),
-		25_i32 => Ok(Ty::DangerTrapdoor),
-		3_i32 => Ok(Ty::WalkableDoor),
-		4_i32 => Ok(Ty::Trapdoor),
-		5_i32 => Ok(Ty::PowderSnow),
-		6_i32 => Ok(Ty::DangerPowderSnow),
-		7_i32 => Ok(Ty::Fence),
-		8_i32 => Ok(Ty::Lava),
-		9_i32 => Ok(Ty::Water),
-		__tagv => Ok(Ty::Default(__tagv)),
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::Blocked,
+		1 => Ty::Open,
+		10 => Ty::WaterBorder,
+		11 => Ty::Rail,
+		12 => Ty::UnpassableRail,
+		13 => Ty::DangerFire,
+		14 => Ty::DamageFire,
+		15 => Ty::DangerOther,
+		16 => Ty::DamageOther,
+		17 => Ty::DoorOpen,
+		18 => Ty::DoorWoodClosed,
+		19 => Ty::DoorIronClosed,
+		2 => Ty::Walkable,
+		20 => Ty::Breach,
+		21 => Ty::Leaves,
+		22 => Ty::StickyHoney,
+		23 => Ty::Cocoa,
+		24 => Ty::DamageCautious,
+		25 => Ty::DangerTrapdoor,
+		3 => Ty::WalkableDoor,
+		4 => Ty::Trapdoor,
+		5 => Ty::PowderSnow,
+		6 => Ty::DangerPowderSnow,
+		7 => Ty::Fence,
+		8 => Ty::Lava,
+		9 => Ty::Water,
+		_ => Ty::Default(tag),
+	})
+}
+
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Blocked => 1,
+		Ty::Open => 1,
+		Ty::WaterBorder => 1,
+		Ty::Rail => 1,
+		Ty::UnpassableRail => 1,
+		Ty::DangerFire => 1,
+		Ty::DamageFire => 1,
+		Ty::DangerOther => 1,
+		Ty::DamageOther => 1,
+		Ty::DoorOpen => 1,
+		Ty::DoorWoodClosed => 1,
+		Ty::DoorIronClosed => 1,
+		Ty::Walkable => 1,
+		Ty::Breach => 1,
+		Ty::Leaves => 1,
+		Ty::StickyHoney => 1,
+		Ty::Cocoa => 1,
+		Ty::DamageCautious => 1,
+		Ty::DangerTrapdoor => 1,
+		Ty::WalkableDoor => 1,
+		Ty::Trapdoor => 1,
+		Ty::PowderSnow => 1,
+		Ty::DangerPowderSnow => 1,
+		Ty::Fence => 1,
+		Ty::Lava => 1,
+		Ty::Water => 1,
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Blocked | Ty::Open | Ty::WaterBorder | Ty::Rail | Ty::UnpassableRail | Ty::DangerFire | Ty::DamageFire | Ty::DangerOther | Ty::DamageOther | Ty::DoorOpen | Ty::DoorWoodClosed | Ty::DoorIronClosed | Ty::Walkable | Ty::Breach | Ty::Leaves | Ty::StickyHoney | Ty::Cocoa | Ty::DamageCautious | Ty::DangerTrapdoor | Ty::WalkableDoor | Ty::Trapdoor | Ty::PowderSnow | Ty::DangerPowderSnow | Ty::Fence | Ty::Lava | Ty::Water | Ty::Default(_) => 1,
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Blocked => 1,
+		Ty::Open => 1,
+		Ty::WaterBorder => 1,
+		Ty::Rail => 1,
+		Ty::UnpassableRail => 1,
+		Ty::DangerFire => 1,
+		Ty::DamageFire => 1,
+		Ty::DangerOther => 1,
+		Ty::DamageOther => 1,
+		Ty::DoorOpen => 1,
+		Ty::DoorWoodClosed => 1,
+		Ty::DoorIronClosed => 1,
+		Ty::Walkable => 1,
+		Ty::Breach => 1,
+		Ty::Leaves => 1,
+		Ty::StickyHoney => 1,
+		Ty::Cocoa => 1,
+		Ty::DamageCautious => 1,
+		Ty::DangerTrapdoor => 1,
+		Ty::WalkableDoor => 1,
+		Ty::Trapdoor => 1,
+		Ty::PowderSnow => 1,
+		Ty::DangerPowderSnow => 1,
+		Ty::Fence => 1,
+		Ty::Lava => 1,
+		Ty::Water => 1,
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::Blocked => 0,
-			Ty::Open => 0,
-			Ty::WaterBorder => 0,
-			Ty::Rail => 0,
-			Ty::UnpassableRail => 0,
-			Ty::DangerFire => 0,
-			Ty::DamageFire => 0,
-			Ty::DangerOther => 0,
-			Ty::DamageOther => 0,
-			Ty::DoorOpen => 0,
-			Ty::DoorWoodClosed => 0,
-			Ty::DoorIronClosed => 0,
-			Ty::Walkable => 0,
-			Ty::Breach => 0,
-			Ty::Leaves => 0,
-			Ty::StickyHoney => 0,
-			Ty::Cocoa => 0,
-			Ty::DamageCautious => 0,
-			Ty::DangerTrapdoor => 0,
-			Ty::WalkableDoor => 0,
-			Ty::Trapdoor => 0,
-			Ty::PowderSnow => 0,
-			Ty::DangerPowderSnow => 0,
-			Ty::Fence => 0,
-			Ty::Lava => 0,
-			Ty::Water => 0,
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

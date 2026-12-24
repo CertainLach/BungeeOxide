@@ -14,34 +14,29 @@ export type Ty = {
 	blacklistedHives: Array<pds$position.Ty>;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$position_option.serialize_bytes(_0.hivePos, output);
-	pds$position_option.serialize_bytes(_0.flowerPos, output);
-	pds$varint.serialize_bytes(_0.travelTicks, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$position_option.serialize_bytes(value.hivePos, output);
+	pds$position_option.serialize_bytes(value.flowerPos, output);
+	pds$varint.serialize_bytes(value.travelTicks, output);
 	pds$position_array_inline_varint.serialize_bytes(
-		_0.blacklistedHives,
+		value.blacklistedHives,
 		output,
 	);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_hivePos = pds$position_option.deserialize_bytes(input);
-	const f_flowerPos = pds$position_option.deserialize_bytes(input);
-	const f_travelTicks = pds$varint.deserialize_bytes(input);
-	const f_blacklistedHives = pds$position_array_inline_varint.deserialize_bytes(input);
-	return {
-		hivePos: f_hivePos,
-		flowerPos: f_flowerPos,
-		travelTicks: f_travelTicks,
-		blacklistedHives: f_blacklistedHives,
-	};
+	const hivePos = pds$position_option.deserialize_bytes(input);
+	const flowerPos = pds$position_option.deserialize_bytes(input);
+	const travelTicks = pds$varint.deserialize_bytes(input);
+	const blacklistedHives = pds$position_array_inline_varint.deserialize_bytes(input);
+	return { hivePos, flowerPos, travelTicks, blacklistedHives };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$position_option.size_of_bytes(_0.hivePos) +
-		pds$position_option.size_of_bytes(_0.flowerPos) +
-		pds$varint.size_of_bytes(_0.travelTicks) +
-		pds$position_array_inline_varint.size_of_bytes(_0.blacklistedHives);
+export function size_of_bytes(value: Ty): number {
+	return pds$position_option.size_of_bytes(value.hivePos) +
+		pds$position_option.size_of_bytes(value.flowerPos) +
+		pds$varint.size_of_bytes(value.travelTicks) +
+		pds$position_array_inline_varint.size_of_bytes(value.blacklistedHives);
 }
 
 export {

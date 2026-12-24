@@ -18,38 +18,37 @@ export type Ty = {
 	errorMessage: pds$anonymousNbt.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$string_option.serialize_bytes(_0.test, output);
-	pds$vec3i.serialize_bytes(_0.size, output);
-	pds$varint.serialize_bytes(_0.rotation, output);
-	pds$bool.serialize_bytes(_0.ignoreEntities, output);
-	pds$varint.serialize_bytes(_0.status, output);
-	pds$anonymousNbt_option.serialize_bytes(_0.errorMessage, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$string_option.serialize_bytes(value.test, output);
+	pds$varint.serialize_bytes(value.size.x, output);
+	pds$varint.serialize_bytes(value.size.y, output);
+	pds$varint.serialize_bytes(value.size.z, output);
+	pds$varint.serialize_bytes(value.rotation, output);
+	pds$bool.serialize_bytes(value.ignoreEntities, output);
+	pds$varint.serialize_bytes(value.status, output);
+	pds$anonymousNbt_option.serialize_bytes(value.errorMessage, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_test = pds$string_option.deserialize_bytes(input);
-	const f_size = pds$vec3i.deserialize_bytes(input);
-	const f_rotation = pds$varint.deserialize_bytes(input);
-	const f_ignoreEntities = pds$bool.deserialize_bytes(input);
-	const f_status = pds$varint.deserialize_bytes(input);
-	const f_errorMessage = pds$anonymousNbt_option.deserialize_bytes(input);
-	return {
-		test: f_test,
-		size: f_size,
-		rotation: f_rotation,
-		ignoreEntities: f_ignoreEntities,
-		status: f_status,
-		errorMessage: f_errorMessage,
+	const test = pds$string_option.deserialize_bytes(input);
+	const size = {
+		x: pds$varint.deserialize_bytes(input),
+		y: pds$varint.deserialize_bytes(input),
+		z: pds$varint.deserialize_bytes(input),
 	};
+	const rotation = pds$varint.deserialize_bytes(input);
+	const ignoreEntities = pds$bool.deserialize_bytes(input);
+	const status = pds$varint.deserialize_bytes(input);
+	const errorMessage = pds$anonymousNbt_option.deserialize_bytes(input);
+	return { test, size, rotation, ignoreEntities, status, errorMessage };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$string_option.size_of_bytes(_0.test) +
-		pds$vec3i.size_of_bytes(_0.size) + pds$varint.size_of_bytes(_0.rotation) +
-		pds$bool.size_of_bytes(_0.ignoreEntities) +
-		pds$varint.size_of_bytes(_0.status) +
-		pds$anonymousNbt_option.size_of_bytes(_0.errorMessage);
+export function size_of_bytes(value: Ty): number {
+	return 1 + pds$string_option.size_of_bytes(value.test) +
+		pds$vec3i.size_of_bytes(value.size) +
+		pds$varint.size_of_bytes(value.rotation) +
+		pds$varint.size_of_bytes(value.status) +
+		pds$anonymousNbt_option.size_of_bytes(value.errorMessage);
 }
 
 export {

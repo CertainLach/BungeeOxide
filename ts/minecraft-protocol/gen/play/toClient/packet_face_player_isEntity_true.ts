@@ -9,20 +9,20 @@ export type Ty = {
 	entity_feet_eyes: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
-	pds$varint.serialize_bytes(_0.entity_feet_eyes, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
+	pds$varint.serialize_bytes(value.entity_feet_eyes, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_entity_feet_eyes = pds$varint.deserialize_bytes(input);
-	return { entityId: f_entityId, entity_feet_eyes: f_entity_feet_eyes };
+	const entityId = pds$varint.deserialize_bytes(input);
+	const entity_feet_eyes = pds$varint.deserialize_bytes(input);
+	return { entityId, entity_feet_eyes };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
-		pds$varint.size_of_bytes(_0.entity_feet_eyes);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.entityId) +
+		pds$varint.size_of_bytes(value.entity_feet_eyes);
 }
 
 export {

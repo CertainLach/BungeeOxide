@@ -10,23 +10,19 @@ export type Ty = {
 	disableBlockingForSeconds: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.itemDamagePerAttack, output);
-	pds$f32be.serialize_bytes(_0.disableBlockingForSeconds, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.itemDamagePerAttack, output);
+	pds$f32be.serialize_bytes(value.disableBlockingForSeconds, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_itemDamagePerAttack = pds$varint.deserialize_bytes(input);
-	const f_disableBlockingForSeconds = pds$f32be.deserialize_bytes(input);
-	return {
-		itemDamagePerAttack: f_itemDamagePerAttack,
-		disableBlockingForSeconds: f_disableBlockingForSeconds,
-	};
+	const itemDamagePerAttack = pds$varint.deserialize_bytes(input);
+	const disableBlockingForSeconds = pds$f32be.deserialize_bytes(input);
+	return { itemDamagePerAttack, disableBlockingForSeconds };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.itemDamagePerAttack) +
-		pds$f32be.size_of_bytes(_0.disableBlockingForSeconds);
+export function size_of_bytes(value: Ty): number {
+	return 4 + pds$varint.size_of_bytes(value.itemDamagePerAttack);
 }
 
 export {

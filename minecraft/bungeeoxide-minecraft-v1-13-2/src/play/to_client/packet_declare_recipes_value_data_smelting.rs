@@ -11,42 +11,42 @@ pub struct PacketDeclareRecipesValueDataSmelting {
 	pub cook_time: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(8, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.group, output)?;
-	super::super::super::slot_array_inline_varint::serialize_bytes(&_0.ingredient, output)?;
-	super::super::super::slot::serialize_bytes(&_0.result, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.experience, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.cook_time, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(8, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.group, output)?;
+	super::super::super::slot_array_inline_varint::serialize_bytes(&value.ingredient, output)?;
+	super::super::super::slot::serialize_bytes(&value.result, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.experience, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.cook_time, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(8)?;
-	let f_group = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_ingredient = super::super::super::slot_array_inline_varint::deserialize_bytes(input)?;
-	let f_result = super::super::super::slot::deserialize_bytes(input)?;
-	let f_experience = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
-	let f_cookTime = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let group = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let ingredient = super::super::super::slot_array_inline_varint::deserialize_bytes(input)?;
+	let result = super::super::super::slot::deserialize_bytes(input)?;
+	let experience = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let cook_time = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		group: f_group,
-		ingredient: f_ingredient,
-		result: f_result,
-		experience: f_experience,
-		cook_time: f_cookTime,
+		group,
+		ingredient,
+		result,
+		experience,
+		cook_time,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	7 + _0.group.len() + _0.ingredient.len() + super::super::super::slot::estimate_bytes(&_0.result)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	7 + value.group.len() + value.ingredient.len() + super::super::super::slot::estimate_bytes(&value.result)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.group)
-		+ super::super::super::slot_array_inline_varint::size_of_bytes(&_0.ingredient)
-		+ super::super::super::slot::size_of_bytes(&_0.result)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.experience)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.cook_time)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.group)
+		+ super::super::super::slot_array_inline_varint::size_of_bytes(&value.ingredient)
+		+ super::super::super::slot::size_of_bytes(&value.result)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.cook_time)
 }
 
 pub use self::{

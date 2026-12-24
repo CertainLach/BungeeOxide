@@ -10,20 +10,20 @@ export type Ty = {
 	passengers: Int32Array;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
-	pds$varint_array_inline_varint.serialize_bytes(_0.passengers, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
+	pds$varint_array_inline_varint.serialize_bytes(value.passengers, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_passengers = pds$varint_array_inline_varint.deserialize_bytes(input);
-	return { entityId: f_entityId, passengers: f_passengers };
+	const entityId = pds$varint.deserialize_bytes(input);
+	const passengers = pds$varint_array_inline_varint.deserialize_bytes(input);
+	return { entityId, passengers };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
-		pds$varint_array_inline_varint.size_of_bytes(_0.passengers);
+export function size_of_bytes(value: Ty): number {
+	return pds$varint.size_of_bytes(value.entityId) +
+		pds$varint_array_inline_varint.size_of_bytes(value.passengers);
 }
 
 export {

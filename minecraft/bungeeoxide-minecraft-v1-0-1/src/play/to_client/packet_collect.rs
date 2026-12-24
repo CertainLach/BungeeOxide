@@ -8,26 +8,26 @@ pub struct PacketCollect {
 	pub collector_entity_id: ::bungeeoxide_minecraft_root::I32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(8);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.collected_entity_id, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.collector_entity_id, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<8>(|fixed| {
+		fixed.be(value.collected_entity_id);
+		fixed.be(value.collector_entity_id);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(8)?;
-	let f_collectedEntityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_collectorEntityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<8>()?;
+	let collected_entity_id = fixed.be::<i32>();
+	let collector_entity_id = fixed.be::<i32>();
 	Ok(Ty {
-		collected_entity_id: f_collectedEntityId,
-		collector_entity_id: f_collectorEntityId,
+		collected_entity_id,
+		collector_entity_id,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.collected_entity_id)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.collector_entity_id)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	8
 }
 
 pub use self::{

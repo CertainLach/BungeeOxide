@@ -10,20 +10,20 @@ export type Ty = {
 	value: pds$ItemBlockProperty_value.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.name, output);
-	pds$ItemBlockProperty_value.serialize_bytes(_0.value, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.name, output);
+	pds$ItemBlockProperty_value.serialize_bytes(value.value, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_name = pds$pstring_varint.deserialize_bytes(input);
-	const f_value = pds$ItemBlockProperty_value.deserialize_bytes(input);
-	return { name: f_name, value: f_value };
+	const name = pds$pstring_varint.deserialize_bytes(input);
+	const value = pds$ItemBlockProperty_value.deserialize_bytes(input);
+	return { name, value };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.name) +
-		pds$ItemBlockProperty_value.size_of_bytes(_0.value);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.name) +
+		pds$ItemBlockProperty_value.size_of_bytes(value.value);
 }
 
 export {

@@ -10,38 +10,38 @@ pub struct PacketSettings {
 	pub difficulty: ::bungeeoxide_minecraft_root::U8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::string16::serialize_bytes(&_0.locale, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.view_distance, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.chat_flags, output)?;
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.difficulty, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::string16::serialize_bytes(&value.locale, output)?;
+	output.fixed::<3>(|fixed| {
+		fixed.be(value.view_distance);
+		fixed.be(value.chat_flags);
+		fixed.be(value.difficulty);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_locale = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
-	let f_viewDistance = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_chatFlags = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_difficulty = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	let locale = ::bungeeoxide_minecraft_root::string16::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<3>()?;
+	let view_distance = fixed.be::<i8>();
+	let chat_flags = fixed.be::<i8>();
+	let difficulty = fixed.be::<u8>();
 	Ok(Ty {
-		locale: f_locale,
-		view_distance: f_viewDistance,
-		chat_flags: f_chatFlags,
-		difficulty: f_difficulty,
+		locale,
+		view_distance,
+		chat_flags,
+		difficulty,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.locale.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.locale.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::string16::size_of_bytes(&_0.locale)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.view_distance)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.chat_flags)
-		+ ::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.difficulty)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	3 + ::bungeeoxide_minecraft_root::string16::size_of_bytes(&value.locale)
 }
 
 pub use self::{

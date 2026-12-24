@@ -11,22 +11,21 @@ export type Ty = {
 	flags: pds$play$toServer$MovementFlags.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$f32be.serialize_bytes(_0.yaw, output);
-	pds$f32be.serialize_bytes(_0.pitch, output);
-	pds$play$toServer$MovementFlags.serialize_bytes(_0.flags, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.yaw, output);
+	pds$f32be.serialize_bytes(value.pitch, output);
+	pds$play$toServer$MovementFlags.serialize_bytes(value.flags, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_yaw = pds$f32be.deserialize_bytes(input);
-	const f_pitch = pds$f32be.deserialize_bytes(input);
-	const f_flags = pds$play$toServer$MovementFlags.deserialize_bytes(input);
-	return { yaw: f_yaw, pitch: f_pitch, flags: f_flags };
+	const yaw = pds$f32be.deserialize_bytes(input);
+	const pitch = pds$f32be.deserialize_bytes(input);
+	const flags = pds$play$toServer$MovementFlags.deserialize_bytes(input);
+	return { yaw, pitch, flags };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$f32be.size_of_bytes(_0.yaw) + pds$f32be.size_of_bytes(_0.pitch) +
-		pds$play$toServer$MovementFlags.size_of_bytes(_0.flags);
+export function size_of_bytes(value: Ty): number {
+	return 9;
 }
 
 export {

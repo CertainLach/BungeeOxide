@@ -13,42 +13,43 @@ pub struct ItemEffectDetail {
 	pub hidden_effect: Option<Box<super::ItemEffectDetail>>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(6);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.amplifier, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.duration, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.ambient, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.show_particles, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.show_icon, output)?;
-	super::item_effect_detail_option::serialize_bytes(&_0.hidden_effect, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.amplifier, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.duration, output)?;
+	output.fixed::<3>(|fixed| {
+		fixed.bool(value.ambient);
+		fixed.bool(value.show_particles);
+		fixed.bool(value.show_icon);
+	});
+	super::item_effect_detail_option::serialize_bytes(&value.hidden_effect, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
-	let f_amplifier = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_ambient = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_showParticles = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_showIcon = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_hiddenEffect = super::item_effect_detail_option::deserialize_bytes(input)?;
+	let amplifier = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let duration = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<3>()?;
+	let ambient = fixed.bool();
+	let show_particles = fixed.bool();
+	let show_icon = fixed.bool();
+	let hidden_effect = super::item_effect_detail_option::deserialize_bytes(input)?;
 	Ok(Ty {
-		amplifier: f_amplifier,
-		duration: f_duration,
-		ambient: f_ambient,
-		show_particles: f_showParticles,
-		show_icon: f_showIcon,
-		hidden_effect: f_hiddenEffect,
+		amplifier,
+		duration,
+		ambient,
+		show_particles,
+		show_icon,
+		hidden_effect,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.amplifier)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.duration)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.ambient)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.show_particles)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.show_icon)
-		+ super::item_effect_detail_option::size_of_bytes(&_0.hidden_effect)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	3
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.amplifier)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.duration)
+		+ super::item_effect_detail_option::size_of_bytes(&value.hidden_effect)
 }
 
 pub use self::{
@@ -58,9 +59,9 @@ pub use self::{
 
 pub type Ty = ItemEffectDetail;
 
-pub fn serialize_guarded_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_guarded_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	stack::check()?;
-	serialize_bytes(_0, output)
+	serialize_bytes(value, output)
 }
 
 pub fn deserialize_guarded_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {

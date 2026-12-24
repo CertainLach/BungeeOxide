@@ -8,26 +8,32 @@ pub struct PacketBed {
 	pub location: ::bungeeoxide_minecraft_v1_0_1::PositionIbi,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(13);
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_v1_0_1::position_ibi::serialize_bytes(&_0.location, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<13>(|fixed| {
+		fixed.be(value.entity_id);
+		fixed.be(value.location.x);
+		fixed.be(value.location.y);
+		fixed.be(value.location.z);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(13)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_location = ::bungeeoxide_minecraft_v1_0_1::position_ibi::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<13>()?;
+	let entity_id = fixed.be::<i32>();
+	let location = ::bungeeoxide_minecraft_v1_0_1::PositionIbi {
+		x: fixed.be(),
+		y: fixed.be(),
+		z: fixed.be(),
+	};
 	Ok(Ty {
-		entity_id: f_entityId,
-		location: f_location,
+		entity_id,
+		location,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_v1_0_1::position_ibi::size_of_bytes(&_0.location)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	13
 }
 
 pub use self::{

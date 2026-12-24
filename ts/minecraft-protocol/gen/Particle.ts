@@ -134,8 +134,8 @@ export type Ty =
 	| { kind: "wax_on" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "angry_villager":
 			return 0;
 		case "block":
@@ -367,886 +367,862 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "wax_on":
 			return 99;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "angry_villager":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "block":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(1, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "falling_lava":
-			return;
+			pds$varint.serialize_bytes(10, output);
+			break;
 		case "wax_off":
-			return;
+			pds$varint.serialize_bytes(100, output);
+			break;
 		case "electric_spark":
-			return;
+			pds$varint.serialize_bytes(101, output);
+			break;
 		case "scrape":
-			return;
+			pds$varint.serialize_bytes(102, output);
+			break;
 		case "shriek":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(103, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "egg_crack":
-			return;
+			pds$varint.serialize_bytes(104, output);
+			break;
 		case "dust_plume":
-			return;
+			pds$varint.serialize_bytes(105, output);
+			break;
 		case "trial_spawner_detected_player":
-			return;
+			pds$varint.serialize_bytes(106, output);
+			break;
 		case "trial_spawner_detected_player_ominous":
-			return;
+			pds$varint.serialize_bytes(107, output);
+			break;
 		case "vault_connection":
-			return;
+			pds$varint.serialize_bytes(108, output);
+			break;
 		case "dust_pillar":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(109, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "landing_lava":
-			return;
+			pds$varint.serialize_bytes(11, output);
+			break;
 		case "ominous_spawning":
-			return;
+			pds$varint.serialize_bytes(110, output);
+			break;
 		case "raid_omen":
-			return;
+			pds$varint.serialize_bytes(111, output);
+			break;
 		case "trial_omen":
-			return;
+			pds$varint.serialize_bytes(112, output);
+			break;
 		case "block_crumble":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(113, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "firefly":
-			return;
+			pds$varint.serialize_bytes(114, output);
+			break;
 		case "dripping_water":
-			return;
+			pds$varint.serialize_bytes(12, output);
+			break;
 		case "falling_water":
-			return;
+			pds$varint.serialize_bytes(13, output);
+			break;
 		case "dust":
-			pds$Particle_dust.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(14, output);
+			pds$Particle_dust.serialize_bytes(value.value, output);
+			break;
 		case "dust_color_transition":
-			pds$Particle_dust_color_transition.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(15, output);
+			pds$Particle_dust_color_transition.serialize_bytes(value.value, output);
+			break;
 		case "effect":
-			pds$Particle_effect.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(16, output);
+			pds$Particle_effect.serialize_bytes(value.value, output);
+			break;
 		case "elder_guardian":
-			return;
+			pds$varint.serialize_bytes(17, output);
+			break;
 		case "enchanted_hit":
-			return;
+			pds$varint.serialize_bytes(18, output);
+			break;
 		case "enchant":
-			return;
+			pds$varint.serialize_bytes(19, output);
+			break;
 		case "block_marker":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(2, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "end_rod":
-			return;
+			pds$varint.serialize_bytes(20, output);
+			break;
 		case "entity_effect":
-			pds$i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(21, output);
+			pds$i32be.serialize_bytes(value.value, output);
+			break;
 		case "explosion_emitter":
-			return;
+			pds$varint.serialize_bytes(22, output);
+			break;
 		case "explosion":
-			return;
+			pds$varint.serialize_bytes(23, output);
+			break;
 		case "gust":
-			return;
+			pds$varint.serialize_bytes(24, output);
+			break;
 		case "small_gust":
-			return;
+			pds$varint.serialize_bytes(25, output);
+			break;
 		case "gust_emitter_large":
-			return;
+			pds$varint.serialize_bytes(26, output);
+			break;
 		case "gust_emitter_small":
-			return;
+			pds$varint.serialize_bytes(27, output);
+			break;
 		case "sonic_boom":
-			return;
+			pds$varint.serialize_bytes(28, output);
+			break;
 		case "falling_dust":
-			pds$varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(29, output);
+			pds$varint.serialize_bytes(value.value, output);
+			break;
 		case "bubble":
-			return;
+			pds$varint.serialize_bytes(3, output);
+			break;
 		case "firework":
-			return;
+			pds$varint.serialize_bytes(30, output);
+			break;
 		case "fishing":
-			return;
+			pds$varint.serialize_bytes(31, output);
+			break;
 		case "flame":
-			return;
+			pds$varint.serialize_bytes(32, output);
+			break;
 		case "infested":
-			return;
+			pds$varint.serialize_bytes(33, output);
+			break;
 		case "cherry_leaves":
-			return;
+			pds$varint.serialize_bytes(34, output);
+			break;
 		case "pale_oak_leaves":
-			return;
+			pds$varint.serialize_bytes(35, output);
+			break;
 		case "tinted_leaves":
-			pds$i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(36, output);
+			pds$i32be.serialize_bytes(value.value, output);
+			break;
 		case "sculk_soul":
-			return;
+			pds$varint.serialize_bytes(37, output);
+			break;
 		case "sculk_charge":
-			pds$f32be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(38, output);
+			pds$f32be.serialize_bytes(value.value, output);
+			break;
 		case "sculk_charge_pop":
-			return;
+			pds$varint.serialize_bytes(39, output);
+			break;
 		case "cloud":
-			return;
+			pds$varint.serialize_bytes(4, output);
+			break;
 		case "soul_fire_flame":
-			return;
+			pds$varint.serialize_bytes(40, output);
+			break;
 		case "soul":
-			return;
+			pds$varint.serialize_bytes(41, output);
+			break;
 		case "flash":
-			pds$i32be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(42, output);
+			pds$i32be.serialize_bytes(value.value, output);
+			break;
 		case "happy_villager":
-			return;
+			pds$varint.serialize_bytes(43, output);
+			break;
 		case "composter":
-			return;
+			pds$varint.serialize_bytes(44, output);
+			break;
 		case "heart":
-			return;
+			pds$varint.serialize_bytes(45, output);
+			break;
 		case "instant_effect":
-			pds$Particle_instant_effect.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(46, output);
+			pds$Particle_instant_effect.serialize_bytes(value.value, output);
+			break;
 		case "item":
-			pds$Slot.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(47, output);
+			pds$Slot.serialize_bytes(value.value, output);
+			break;
 		case "vibration":
-			pds$Particle_vibration.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(48, output);
+			pds$Particle_vibration.serialize_bytes(value.value, output);
+			break;
 		case "trail":
-			pds$Particle_trail.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(49, output);
+			pds$Particle_trail.serialize_bytes(value.value, output);
+			break;
 		case "copper_fire_flame":
-			return;
+			pds$varint.serialize_bytes(5, output);
+			break;
 		case "item_slime":
-			return;
+			pds$varint.serialize_bytes(50, output);
+			break;
 		case "item_cobweb":
-			return;
+			pds$varint.serialize_bytes(51, output);
+			break;
 		case "item_snowball":
-			return;
+			pds$varint.serialize_bytes(52, output);
+			break;
 		case "large_smoke":
-			return;
+			pds$varint.serialize_bytes(53, output);
+			break;
 		case "lava":
-			return;
+			pds$varint.serialize_bytes(54, output);
+			break;
 		case "mycelium":
-			return;
+			pds$varint.serialize_bytes(55, output);
+			break;
 		case "note":
-			return;
+			pds$varint.serialize_bytes(56, output);
+			break;
 		case "poof":
-			return;
+			pds$varint.serialize_bytes(57, output);
+			break;
 		case "portal":
-			return;
+			pds$varint.serialize_bytes(58, output);
+			break;
 		case "rain":
-			return;
+			pds$varint.serialize_bytes(59, output);
+			break;
 		case "crit":
-			return;
+			pds$varint.serialize_bytes(6, output);
+			break;
 		case "smoke":
-			return;
+			pds$varint.serialize_bytes(60, output);
+			break;
 		case "white_smoke":
-			return;
+			pds$varint.serialize_bytes(61, output);
+			break;
 		case "sneeze":
-			return;
+			pds$varint.serialize_bytes(62, output);
+			break;
 		case "spit":
-			return;
+			pds$varint.serialize_bytes(63, output);
+			break;
 		case "squid_ink":
-			return;
+			pds$varint.serialize_bytes(64, output);
+			break;
 		case "sweep_attack":
-			return;
+			pds$varint.serialize_bytes(65, output);
+			break;
 		case "totem_of_undying":
-			return;
+			pds$varint.serialize_bytes(66, output);
+			break;
 		case "underwater":
-			return;
+			pds$varint.serialize_bytes(67, output);
+			break;
 		case "splash":
-			return;
+			pds$varint.serialize_bytes(68, output);
+			break;
 		case "witch":
-			return;
+			pds$varint.serialize_bytes(69, output);
+			break;
 		case "damage_indicator":
-			return;
+			pds$varint.serialize_bytes(7, output);
+			break;
 		case "bubble_pop":
-			return;
+			pds$varint.serialize_bytes(70, output);
+			break;
 		case "current_down":
-			return;
+			pds$varint.serialize_bytes(71, output);
+			break;
 		case "bubble_column_up":
-			return;
+			pds$varint.serialize_bytes(72, output);
+			break;
 		case "nautilus":
-			return;
+			pds$varint.serialize_bytes(73, output);
+			break;
 		case "dolphin":
-			return;
+			pds$varint.serialize_bytes(74, output);
+			break;
 		case "campfire_cosy_smoke":
-			return;
+			pds$varint.serialize_bytes(75, output);
+			break;
 		case "campfire_signal_smoke":
-			return;
+			pds$varint.serialize_bytes(76, output);
+			break;
 		case "dripping_honey":
-			return;
+			pds$varint.serialize_bytes(77, output);
+			break;
 		case "falling_honey":
-			return;
+			pds$varint.serialize_bytes(78, output);
+			break;
 		case "landing_honey":
-			return;
+			pds$varint.serialize_bytes(79, output);
+			break;
 		case "dragon_breath":
-			pds$f32be.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(8, output);
+			pds$f32be.serialize_bytes(value.value, output);
+			break;
 		case "falling_nectar":
-			return;
+			pds$varint.serialize_bytes(80, output);
+			break;
 		case "falling_spore_blossom":
-			return;
+			pds$varint.serialize_bytes(81, output);
+			break;
 		case "ash":
-			return;
+			pds$varint.serialize_bytes(82, output);
+			break;
 		case "crimson_spore":
-			return;
+			pds$varint.serialize_bytes(83, output);
+			break;
 		case "warped_spore":
-			return;
+			pds$varint.serialize_bytes(84, output);
+			break;
 		case "spore_blossom_air":
-			return;
+			pds$varint.serialize_bytes(85, output);
+			break;
 		case "dripping_obsidian_tear":
-			return;
+			pds$varint.serialize_bytes(86, output);
+			break;
 		case "falling_obsidian_tear":
-			return;
+			pds$varint.serialize_bytes(87, output);
+			break;
 		case "landing_obsidian_tear":
-			return;
+			pds$varint.serialize_bytes(88, output);
+			break;
 		case "reverse_portal":
-			return;
+			pds$varint.serialize_bytes(89, output);
+			break;
 		case "dripping_lava":
-			return;
+			pds$varint.serialize_bytes(9, output);
+			break;
 		case "white_ash":
-			return;
+			pds$varint.serialize_bytes(90, output);
+			break;
 		case "small_flame":
-			return;
+			pds$varint.serialize_bytes(91, output);
+			break;
 		case "snowflake":
-			return;
+			pds$varint.serialize_bytes(92, output);
+			break;
 		case "dripping_dripstone_lava":
-			return;
+			pds$varint.serialize_bytes(93, output);
+			break;
 		case "falling_dripstone_lava":
-			return;
+			pds$varint.serialize_bytes(94, output);
+			break;
 		case "dripping_dripstone_water":
-			return;
+			pds$varint.serialize_bytes(95, output);
+			break;
 		case "falling_dripstone_water":
-			return;
+			pds$varint.serialize_bytes(96, output);
+			break;
 		case "glow_squid_ink":
-			return;
+			pds$varint.serialize_bytes(97, output);
+			break;
 		case "glow":
-			return;
+			pds$varint.serialize_bytes(98, output);
+			break;
 		case "wax_on":
-			return;
+			pds$varint.serialize_bytes(99, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "angry_villager" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "angry_villager" };
+		case 1:
+			return { kind: "block", value: pds$varint.deserialize_bytes(input) };
+		case 10:
+			return { kind: "falling_lava" };
+		case 100:
+			return { kind: "wax_off" };
+		case 101:
+			return { kind: "electric_spark" };
+		case 102:
+			return { kind: "scrape" };
+		case 103:
+			return { kind: "shriek", value: pds$varint.deserialize_bytes(input) };
+		case 104:
+			return { kind: "egg_crack" };
+		case 105:
+			return { kind: "dust_plume" };
+		case 106:
+			return { kind: "trial_spawner_detected_player" };
+		case 107:
+			return { kind: "trial_spawner_detected_player_ominous" };
+		case 108:
+			return { kind: "vault_connection" };
+		case 109:
+			return { kind: "dust_pillar", value: pds$varint.deserialize_bytes(input) };
+		case 11:
+			return { kind: "landing_lava" };
+		case 110:
+			return { kind: "ominous_spawning" };
+		case 111:
+			return { kind: "raid_omen" };
+		case 112:
+			return { kind: "trial_omen" };
+		case 113:
+			return { kind: "block_crumble", value: pds$varint.deserialize_bytes(input) };
+		case 114:
+			return { kind: "firefly" };
+		case 12:
+			return { kind: "dripping_water" };
+		case 13:
+			return { kind: "falling_water" };
+		case 14:
+			return { kind: "dust", value: pds$Particle_dust.deserialize_bytes(input) };
+		case 15:
+			return {
+				kind: "dust_color_transition",
+				value: pds$Particle_dust_color_transition.deserialize_bytes(input),
+			};
+		case 16:
+			return { kind: "effect", value: pds$Particle_effect.deserialize_bytes(input) };
+		case 17:
+			return { kind: "elder_guardian" };
+		case 18:
+			return { kind: "enchanted_hit" };
+		case 19:
+			return { kind: "enchant" };
+		case 2:
+			return { kind: "block_marker", value: pds$varint.deserialize_bytes(input) };
+		case 20:
+			return { kind: "end_rod" };
+		case 21:
+			return { kind: "entity_effect", value: pds$i32be.deserialize_bytes(input) };
+		case 22:
+			return { kind: "explosion_emitter" };
+		case 23:
+			return { kind: "explosion" };
+		case 24:
+			return { kind: "gust" };
+		case 25:
+			return { kind: "small_gust" };
+		case 26:
+			return { kind: "gust_emitter_large" };
+		case 27:
+			return { kind: "gust_emitter_small" };
+		case 28:
+			return { kind: "sonic_boom" };
+		case 29:
+			return { kind: "falling_dust", value: pds$varint.deserialize_bytes(input) };
+		case 3:
+			return { kind: "bubble" };
+		case 30:
+			return { kind: "firework" };
+		case 31:
+			return { kind: "fishing" };
+		case 32:
+			return { kind: "flame" };
+		case 33:
+			return { kind: "infested" };
+		case 34:
+			return { kind: "cherry_leaves" };
+		case 35:
+			return { kind: "pale_oak_leaves" };
+		case 36:
+			return { kind: "tinted_leaves", value: pds$i32be.deserialize_bytes(input) };
+		case 37:
+			return { kind: "sculk_soul" };
+		case 38:
+			return { kind: "sculk_charge", value: pds$f32be.deserialize_bytes(input) };
+		case 39:
+			return { kind: "sculk_charge_pop" };
+		case 4:
+			return { kind: "cloud" };
+		case 40:
+			return { kind: "soul_fire_flame" };
+		case 41:
+			return { kind: "soul" };
+		case 42:
+			return { kind: "flash", value: pds$i32be.deserialize_bytes(input) };
+		case 43:
+			return { kind: "happy_villager" };
+		case 44:
+			return { kind: "composter" };
+		case 45:
+			return { kind: "heart" };
+		case 46:
+			return {
+				kind: "instant_effect",
+				value: pds$Particle_instant_effect.deserialize_bytes(input),
+			};
+		case 47:
+			return { kind: "item", value: pds$Slot.deserialize_bytes(input) };
+		case 48:
+			return {
+				kind: "vibration",
+				value: pds$Particle_vibration.deserialize_bytes(input),
+			};
+		case 49:
+			return { kind: "trail", value: pds$Particle_trail.deserialize_bytes(input) };
+		case 5:
+			return { kind: "copper_fire_flame" };
+		case 50:
+			return { kind: "item_slime" };
+		case 51:
+			return { kind: "item_cobweb" };
+		case 52:
+			return { kind: "item_snowball" };
+		case 53:
+			return { kind: "large_smoke" };
+		case 54:
+			return { kind: "lava" };
+		case 55:
+			return { kind: "mycelium" };
+		case 56:
+			return { kind: "note" };
+		case 57:
+			return { kind: "poof" };
+		case 58:
+			return { kind: "portal" };
+		case 59:
+			return { kind: "rain" };
+		case 6:
+			return { kind: "crit" };
+		case 60:
+			return { kind: "smoke" };
+		case 61:
+			return { kind: "white_smoke" };
+		case 62:
+			return { kind: "sneeze" };
+		case 63:
+			return { kind: "spit" };
+		case 64:
+			return { kind: "squid_ink" };
+		case 65:
+			return { kind: "sweep_attack" };
+		case 66:
+			return { kind: "totem_of_undying" };
+		case 67:
+			return { kind: "underwater" };
+		case 68:
+			return { kind: "splash" };
+		case 69:
+			return { kind: "witch" };
+		case 7:
+			return { kind: "damage_indicator" };
+		case 70:
+			return { kind: "bubble_pop" };
+		case 71:
+			return { kind: "current_down" };
+		case 72:
+			return { kind: "bubble_column_up" };
+		case 73:
+			return { kind: "nautilus" };
+		case 74:
+			return { kind: "dolphin" };
+		case 75:
+			return { kind: "campfire_cosy_smoke" };
+		case 76:
+			return { kind: "campfire_signal_smoke" };
+		case 77:
+			return { kind: "dripping_honey" };
+		case 78:
+			return { kind: "falling_honey" };
+		case 79:
+			return { kind: "landing_honey" };
+		case 8:
+			return { kind: "dragon_breath", value: pds$f32be.deserialize_bytes(input) };
+		case 80:
+			return { kind: "falling_nectar" };
+		case 81:
+			return { kind: "falling_spore_blossom" };
+		case 82:
+			return { kind: "ash" };
+		case 83:
+			return { kind: "crimson_spore" };
+		case 84:
+			return { kind: "warped_spore" };
+		case 85:
+			return { kind: "spore_blossom_air" };
+		case 86:
+			return { kind: "dripping_obsidian_tear" };
+		case 87:
+			return { kind: "falling_obsidian_tear" };
+		case 88:
+			return { kind: "landing_obsidian_tear" };
+		case 89:
+			return { kind: "reverse_portal" };
+		case 9:
+			return { kind: "dripping_lava" };
+		case 90:
+			return { kind: "white_ash" };
+		case 91:
+			return { kind: "small_flame" };
+		case 92:
+			return { kind: "snowflake" };
+		case 93:
+			return { kind: "dripping_dripstone_lava" };
+		case 94:
+			return { kind: "falling_dripstone_lava" };
+		case 95:
+			return { kind: "dripping_dripstone_water" };
+		case 96:
+			return { kind: "falling_dripstone_water" };
+		case 97:
+			return { kind: "glow_squid_ink" };
+		case 98:
+			return { kind: "glow" };
+		case 99:
+			return { kind: "wax_on" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "block", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 10) {
-		return { kind: "falling_lava" };
-	}
-	if (__tag === 100) {
-		return { kind: "wax_off" };
-	}
-	if (__tag === 101) {
-		return { kind: "electric_spark" };
-	}
-	if (__tag === 102) {
-		return { kind: "scrape" };
-	}
-	if (__tag === 103) {
-		return { kind: "shriek", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 104) {
-		return { kind: "egg_crack" };
-	}
-	if (__tag === 105) {
-		return { kind: "dust_plume" };
-	}
-	if (__tag === 106) {
-		return { kind: "trial_spawner_detected_player" };
-	}
-	if (__tag === 107) {
-		return { kind: "trial_spawner_detected_player_ominous" };
-	}
-	if (__tag === 108) {
-		return { kind: "vault_connection" };
-	}
-	if (__tag === 109) {
-		return { kind: "dust_pillar", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 11) {
-		return { kind: "landing_lava" };
-	}
-	if (__tag === 110) {
-		return { kind: "ominous_spawning" };
-	}
-	if (__tag === 111) {
-		return { kind: "raid_omen" };
-	}
-	if (__tag === 112) {
-		return { kind: "trial_omen" };
-	}
-	if (__tag === 113) {
-		return {
-			kind: "block_crumble",
-			value: pds$varint.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 114) {
-		return { kind: "firefly" };
-	}
-	if (__tag === 12) {
-		return { kind: "dripping_water" };
-	}
-	if (__tag === 13) {
-		return { kind: "falling_water" };
-	}
-	if (__tag === 14) {
-		return { kind: "dust", value: pds$Particle_dust.deserialize_bytes(input) };
-	}
-	if (__tag === 15) {
-		return {
-			kind: "dust_color_transition",
-			value: pds$Particle_dust_color_transition.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 16) {
-		return {
-			kind: "effect",
-			value: pds$Particle_effect.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 17) {
-		return { kind: "elder_guardian" };
-	}
-	if (__tag === 18) {
-		return { kind: "enchanted_hit" };
-	}
-	if (__tag === 19) {
-		return { kind: "enchant" };
-	}
-	if (__tag === 2) {
-		return { kind: "block_marker", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 20) {
-		return { kind: "end_rod" };
-	}
-	if (__tag === 21) {
-		return { kind: "entity_effect", value: pds$i32be.deserialize_bytes(input) };
-	}
-	if (__tag === 22) {
-		return { kind: "explosion_emitter" };
-	}
-	if (__tag === 23) {
-		return { kind: "explosion" };
-	}
-	if (__tag === 24) {
-		return { kind: "gust" };
-	}
-	if (__tag === 25) {
-		return { kind: "small_gust" };
-	}
-	if (__tag === 26) {
-		return { kind: "gust_emitter_large" };
-	}
-	if (__tag === 27) {
-		return { kind: "gust_emitter_small" };
-	}
-	if (__tag === 28) {
-		return { kind: "sonic_boom" };
-	}
-	if (__tag === 29) {
-		return { kind: "falling_dust", value: pds$varint.deserialize_bytes(input) };
-	}
-	if (__tag === 3) {
-		return { kind: "bubble" };
-	}
-	if (__tag === 30) {
-		return { kind: "firework" };
-	}
-	if (__tag === 31) {
-		return { kind: "fishing" };
-	}
-	if (__tag === 32) {
-		return { kind: "flame" };
-	}
-	if (__tag === 33) {
-		return { kind: "infested" };
-	}
-	if (__tag === 34) {
-		return { kind: "cherry_leaves" };
-	}
-	if (__tag === 35) {
-		return { kind: "pale_oak_leaves" };
-	}
-	if (__tag === 36) {
-		return { kind: "tinted_leaves", value: pds$i32be.deserialize_bytes(input) };
-	}
-	if (__tag === 37) {
-		return { kind: "sculk_soul" };
-	}
-	if (__tag === 38) {
-		return { kind: "sculk_charge", value: pds$f32be.deserialize_bytes(input) };
-	}
-	if (__tag === 39) {
-		return { kind: "sculk_charge_pop" };
-	}
-	if (__tag === 4) {
-		return { kind: "cloud" };
-	}
-	if (__tag === 40) {
-		return { kind: "soul_fire_flame" };
-	}
-	if (__tag === 41) {
-		return { kind: "soul" };
-	}
-	if (__tag === 42) {
-		return { kind: "flash", value: pds$i32be.deserialize_bytes(input) };
-	}
-	if (__tag === 43) {
-		return { kind: "happy_villager" };
-	}
-	if (__tag === 44) {
-		return { kind: "composter" };
-	}
-	if (__tag === 45) {
-		return { kind: "heart" };
-	}
-	if (__tag === 46) {
-		return {
-			kind: "instant_effect",
-			value: pds$Particle_instant_effect.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 47) {
-		return { kind: "item", value: pds$Slot.deserialize_bytes(input) };
-	}
-	if (__tag === 48) {
-		return {
-			kind: "vibration",
-			value: pds$Particle_vibration.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 49) {
-		return {
-			kind: "trail",
-			value: pds$Particle_trail.deserialize_bytes(input),
-		};
-	}
-	if (__tag === 5) {
-		return { kind: "copper_fire_flame" };
-	}
-	if (__tag === 50) {
-		return { kind: "item_slime" };
-	}
-	if (__tag === 51) {
-		return { kind: "item_cobweb" };
-	}
-	if (__tag === 52) {
-		return { kind: "item_snowball" };
-	}
-	if (__tag === 53) {
-		return { kind: "large_smoke" };
-	}
-	if (__tag === 54) {
-		return { kind: "lava" };
-	}
-	if (__tag === 55) {
-		return { kind: "mycelium" };
-	}
-	if (__tag === 56) {
-		return { kind: "note" };
-	}
-	if (__tag === 57) {
-		return { kind: "poof" };
-	}
-	if (__tag === 58) {
-		return { kind: "portal" };
-	}
-	if (__tag === 59) {
-		return { kind: "rain" };
-	}
-	if (__tag === 6) {
-		return { kind: "crit" };
-	}
-	if (__tag === 60) {
-		return { kind: "smoke" };
-	}
-	if (__tag === 61) {
-		return { kind: "white_smoke" };
-	}
-	if (__tag === 62) {
-		return { kind: "sneeze" };
-	}
-	if (__tag === 63) {
-		return { kind: "spit" };
-	}
-	if (__tag === 64) {
-		return { kind: "squid_ink" };
-	}
-	if (__tag === 65) {
-		return { kind: "sweep_attack" };
-	}
-	if (__tag === 66) {
-		return { kind: "totem_of_undying" };
-	}
-	if (__tag === 67) {
-		return { kind: "underwater" };
-	}
-	if (__tag === 68) {
-		return { kind: "splash" };
-	}
-	if (__tag === 69) {
-		return { kind: "witch" };
-	}
-	if (__tag === 7) {
-		return { kind: "damage_indicator" };
-	}
-	if (__tag === 70) {
-		return { kind: "bubble_pop" };
-	}
-	if (__tag === 71) {
-		return { kind: "current_down" };
-	}
-	if (__tag === 72) {
-		return { kind: "bubble_column_up" };
-	}
-	if (__tag === 73) {
-		return { kind: "nautilus" };
-	}
-	if (__tag === 74) {
-		return { kind: "dolphin" };
-	}
-	if (__tag === 75) {
-		return { kind: "campfire_cosy_smoke" };
-	}
-	if (__tag === 76) {
-		return { kind: "campfire_signal_smoke" };
-	}
-	if (__tag === 77) {
-		return { kind: "dripping_honey" };
-	}
-	if (__tag === 78) {
-		return { kind: "falling_honey" };
-	}
-	if (__tag === 79) {
-		return { kind: "landing_honey" };
-	}
-	if (__tag === 8) {
-		return { kind: "dragon_breath", value: pds$f32be.deserialize_bytes(input) };
-	}
-	if (__tag === 80) {
-		return { kind: "falling_nectar" };
-	}
-	if (__tag === 81) {
-		return { kind: "falling_spore_blossom" };
-	}
-	if (__tag === 82) {
-		return { kind: "ash" };
-	}
-	if (__tag === 83) {
-		return { kind: "crimson_spore" };
-	}
-	if (__tag === 84) {
-		return { kind: "warped_spore" };
-	}
-	if (__tag === 85) {
-		return { kind: "spore_blossom_air" };
-	}
-	if (__tag === 86) {
-		return { kind: "dripping_obsidian_tear" };
-	}
-	if (__tag === 87) {
-		return { kind: "falling_obsidian_tear" };
-	}
-	if (__tag === 88) {
-		return { kind: "landing_obsidian_tear" };
-	}
-	if (__tag === 89) {
-		return { kind: "reverse_portal" };
-	}
-	if (__tag === 9) {
-		return { kind: "dripping_lava" };
-	}
-	if (__tag === 90) {
-		return { kind: "white_ash" };
-	}
-	if (__tag === 91) {
-		return { kind: "small_flame" };
-	}
-	if (__tag === 92) {
-		return { kind: "snowflake" };
-	}
-	if (__tag === 93) {
-		return { kind: "dripping_dripstone_lava" };
-	}
-	if (__tag === 94) {
-		return { kind: "falling_dripstone_lava" };
-	}
-	if (__tag === 95) {
-		return { kind: "dripping_dripstone_water" };
-	}
-	if (__tag === 96) {
-		return { kind: "falling_dripstone_water" };
-	}
-	if (__tag === 97) {
-		return { kind: "glow_squid_ink" };
-	}
-	if (__tag === 98) {
-		return { kind: "glow" };
-	}
-	if (__tag === 99) {
-		return { kind: "wax_on" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "angry_villager":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "block":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "falling_lava":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "wax_off":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "electric_spark":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "scrape":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "shriek":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "egg_crack":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "dust_plume":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "trial_spawner_detected_player":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "trial_spawner_detected_player_ominous":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "vault_connection":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "dust_pillar":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "landing_lava":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "ominous_spawning":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "raid_omen":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "trial_omen":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "block_crumble":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "firefly":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "dripping_water":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "falling_water":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "dust":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$Particle_dust.size_of_bytes(_0.value);
+			return 17;
 		case "dust_color_transition":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$Particle_dust_color_transition.size_of_bytes(_0.value);
+			return 29;
 		case "effect":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$Particle_effect.size_of_bytes(_0.value);
+			return 9;
 		case "elder_guardian":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "enchanted_hit":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "enchant":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "block_marker":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "end_rod":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "entity_effect":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32be.size_of_bytes(_0.value);
+			return 5;
 		case "explosion_emitter":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "explosion":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "gust":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "small_gust":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "gust_emitter_large":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "gust_emitter_small":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "sonic_boom":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "falling_dust":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$varint.size_of_bytes(_0.value);
+			return 1 + pds$varint.size_of_bytes(value.value);
 		case "bubble":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "firework":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "fishing":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "flame":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "infested":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "cherry_leaves":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "pale_oak_leaves":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "tinted_leaves":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32be.size_of_bytes(_0.value);
+			return 5;
 		case "sculk_soul":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "sculk_charge":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f32be.size_of_bytes(_0.value);
+			return 5;
 		case "sculk_charge_pop":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "cloud":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "soul_fire_flame":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "soul":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "flash":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i32be.size_of_bytes(_0.value);
+			return 5;
 		case "happy_villager":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "composter":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "heart":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "instant_effect":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$Particle_instant_effect.size_of_bytes(_0.value);
+			return 9;
 		case "item":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$Slot.size_of_bytes(_0.value);
+			return 1 + pds$Slot.size_of_bytes(value.value);
 		case "vibration":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$Particle_vibration.size_of_bytes(_0.value);
+			return 1 + pds$Particle_vibration.size_of_bytes(value.value);
 		case "trail":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$Particle_trail.size_of_bytes(_0.value);
+			return 26;
 		case "copper_fire_flame":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "item_slime":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "item_cobweb":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "item_snowball":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "large_smoke":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "lava":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "mycelium":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "note":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "poof":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "portal":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "rain":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "crit":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "smoke":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "white_smoke":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "sneeze":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "spit":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "squid_ink":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "sweep_attack":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "totem_of_undying":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "underwater":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "splash":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "witch":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "damage_indicator":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "bubble_pop":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "current_down":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "bubble_column_up":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "nautilus":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "dolphin":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "campfire_cosy_smoke":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "campfire_signal_smoke":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "dripping_honey":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "falling_honey":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "landing_honey":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "dragon_breath":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$f32be.size_of_bytes(_0.value);
+			return 5;
 		case "falling_nectar":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "falling_spore_blossom":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "ash":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "crimson_spore":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "warped_spore":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "spore_blossom_air":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "dripping_obsidian_tear":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "falling_obsidian_tear":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "landing_obsidian_tear":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "reverse_portal":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "dripping_lava":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "white_ash":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "small_flame":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "snowflake":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "dripping_dripstone_lava":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "falling_dripstone_lava":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "dripping_dripstone_water":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "falling_dripstone_water":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "glow_squid_ink":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "glow":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "wax_on":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

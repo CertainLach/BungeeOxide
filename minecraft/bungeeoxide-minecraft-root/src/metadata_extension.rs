@@ -5,8 +5,8 @@ use crate::pds_native::pds_metadataExtension;
 
 pub use pds_metadataExtension::*;
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> super::BytesResult<()> {
-	Ok(serialize(_0, output)?)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> super::BytesResult<()> {
+	Ok(serialize(value, output)?)
 }
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>, args: Args<'_>) -> super::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>> {

@@ -16,33 +16,26 @@ export type Ty = {
 	displayName: pds$anonymousNbt.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.type, output);
-	pds$i8.serialize_bytes(_0.x, output);
-	pds$i8.serialize_bytes(_0.z, output);
-	pds$u8.serialize_bytes(_0.direction, output);
-	pds$anonymousNbt_option.serialize_bytes(_0.displayName, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.type, output);
+	pds$i8.serialize_bytes(value.x, output);
+	pds$i8.serialize_bytes(value.z, output);
+	pds$u8.serialize_bytes(value.direction, output);
+	pds$anonymousNbt_option.serialize_bytes(value.displayName, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_type = pds$varint.deserialize_bytes(input);
-	const f_x = pds$i8.deserialize_bytes(input);
-	const f_z = pds$i8.deserialize_bytes(input);
-	const f_direction = pds$u8.deserialize_bytes(input);
-	const f_displayName = pds$anonymousNbt_option.deserialize_bytes(input);
-	return {
-		type: f_type,
-		x: f_x,
-		z: f_z,
-		direction: f_direction,
-		displayName: f_displayName,
-	};
+	const type = pds$varint.deserialize_bytes(input);
+	const x = pds$i8.deserialize_bytes(input);
+	const z = pds$i8.deserialize_bytes(input);
+	const direction = pds$u8.deserialize_bytes(input);
+	const displayName = pds$anonymousNbt_option.deserialize_bytes(input);
+	return { type, x, z, direction, displayName };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.type) + pds$i8.size_of_bytes(_0.x) +
-		pds$i8.size_of_bytes(_0.z) + pds$u8.size_of_bytes(_0.direction) +
-		pds$anonymousNbt_option.size_of_bytes(_0.displayName);
+export function size_of_bytes(value: Ty): number {
+	return 3 + pds$varint.size_of_bytes(value.type) +
+		pds$anonymousNbt_option.size_of_bytes(value.displayName);
 }
 
 export {

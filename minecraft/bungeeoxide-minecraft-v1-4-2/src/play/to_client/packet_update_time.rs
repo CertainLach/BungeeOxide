@@ -8,26 +8,23 @@ pub struct PacketUpdateTime {
 	pub time: ::bungeeoxide_minecraft_root::I64be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(16);
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.age, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.time, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<16>(|fixed| {
+		fixed.be(value.age);
+		fixed.be(value.time);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(16)?;
-	let f_age = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_time = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	Ok(Ty {
-		age: f_age,
-		time: f_time,
-	})
+	let mut fixed = input.fixed::<16>()?;
+	let age = fixed.be::<i64>();
+	let time = fixed.be::<i64>();
+	Ok(Ty { age, time })
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.age)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.time)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	16
 }
 
 pub use self::{

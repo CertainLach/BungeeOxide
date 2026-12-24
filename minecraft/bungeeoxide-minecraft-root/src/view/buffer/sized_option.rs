@@ -4,32 +4,35 @@ use crate::pds::{Input, Output};
 
 pub type Ty<'i> = Option<super::Sized<'i>>;
 
-pub fn view<'i>(_0: &'i super::super::super::buffer::SizedOption) -> Ty<'i> {
-	_0.as_ref().map(|v| super::sized::view(v))
+pub fn view<'i>(value: &'i super::super::super::buffer::SizedOption) -> Ty<'i> {
+	value.as_ref().map(|v| super::sized::view(v))
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::super::BytesResult<()> {
-	super::super::super::bool::serialize_bytes(&_0.is_some(), output)?;
-	if let Some(v) = _0 {
-		super::sized::serialize_bytes(v, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::super::BytesResult<()> {
+	match value {
+		Some(v) => {
+			super::super::super::bool::serialize_bytes(&true, output)?;
+			super::sized::check_count(v, &256)?;
+			super::sized::serialize_bytes(v, output)?;
+		}
+		_ => super::super::super::bool::serialize_bytes(&false, output)?,
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::super::BytesResult<Ty<'i>> {
 	Ok(if super::super::super::bool::deserialize_bytes(input)? {
-		Some(super::sized::deserialize_bytes(input, super::sized::Args { count: &256_i32 })?)
+		Some(super::sized::deserialize_bytes(input, super::sized::Args { count: &256 })?)
 	} else {
 		None
 	})
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	let mut n = super::super::super::bool::size_of_bytes(&_0.is_some());
-	if let Some(v) = _0 {
-		n += super::sized::size_of_bytes(v);
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Some(v) => 1 + super::sized::size_of_bytes(v),
+		_ => 1,
 	}
-	n
 }
 
 pub use self::{

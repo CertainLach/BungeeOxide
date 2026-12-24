@@ -11,42 +11,43 @@ pub struct PacketFacePlayer {
 	pub is_entity: super::PacketFacePlayerIsEntity,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(26, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.feet_eyes, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
-	super::packet_face_player_is_entity::serialize_bytes(&_0.is_entity, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(26, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.feet_eyes, output)?;
+	output.fixed::<24>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+	});
+	super::packet_face_player_is_entity::serialize_bytes(&value.is_entity, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(26)?;
-	let f_feet_eyes = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_x = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_y = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_z = ::bungeeoxide_minecraft_root::f64be::deserialize_bytes(input)?;
-	let f_isEntity = super::packet_face_player_is_entity::deserialize_bytes(input)?;
+	let feet_eyes = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<24>()?;
+	let x = fixed.be::<f64>();
+	let y = fixed.be::<f64>();
+	let z = fixed.be::<f64>();
+	let is_entity = super::packet_face_player_is_entity::deserialize_bytes(input)?;
 	Ok(Ty {
-		feet_eyes: f_feet_eyes,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		is_entity: f_isEntity,
+		feet_eyes,
+		x,
+		y,
+		z,
+		is_entity,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	25 + super::packet_face_player_is_entity::estimate_bytes(&_0.is_entity)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	25 + super::packet_face_player_is_entity::estimate_bytes(&value.is_entity)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.feet_eyes)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
-		+ super::packet_face_player_is_entity::size_of_bytes(&_0.is_entity)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	24
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.feet_eyes)
+		+ super::packet_face_player_is_entity::size_of_bytes(&value.is_entity)
 }
 
 pub use self::{

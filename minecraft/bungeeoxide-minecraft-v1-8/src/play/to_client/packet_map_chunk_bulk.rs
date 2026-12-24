@@ -9,35 +9,38 @@ pub struct PacketMapChunkBulk {
 	pub data: ::bungeeoxide_minecraft_root::RestBuffer,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.sky_light_sent, output)?;
-	super::packet_map_chunk_bulk_meta_value_array_inline_varint::serialize_bytes(&_0.meta, output)?;
-	::bungeeoxide_minecraft_root::rest_buffer::serialize_bytes(&_0.data, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.sky_light_sent, output)?;
+	super::packet_map_chunk_bulk_meta_value_array_inline_varint::serialize_bytes(
+		&value.meta,
+		output,
+	)?;
+	::bungeeoxide_minecraft_root::rest_buffer::serialize_bytes(&value.data, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_skyLightSent = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_meta =
+	let sky_light_sent = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let meta =
 		super::packet_map_chunk_bulk_meta_value_array_inline_varint::deserialize_bytes(input)?;
-	let f_data = ::bungeeoxide_minecraft_root::rest_buffer::deserialize_bytes(input)?;
+	let data = ::bungeeoxide_minecraft_root::rest_buffer::deserialize_bytes(input)?;
 	Ok(Ty {
-		sky_light_sent: f_skyLightSent,
-		meta: f_meta,
-		data: f_data,
+		sky_light_sent,
+		meta,
+		data,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.meta.len() * 10 + _0.data.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.meta.len() * 10 + value.data.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.sky_light_sent)
-		+ super::packet_map_chunk_bulk_meta_value_array_inline_varint::size_of_bytes(&_0.meta)
-		+ ::bungeeoxide_minecraft_root::rest_buffer::size_of_bytes(&_0.data)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ super::packet_map_chunk_bulk_meta_value_array_inline_varint::size_of_bytes(&value.meta)
+		+ ::bungeeoxide_minecraft_root::rest_buffer::size_of_bytes(&value.data)
 }
 
 pub use self::{

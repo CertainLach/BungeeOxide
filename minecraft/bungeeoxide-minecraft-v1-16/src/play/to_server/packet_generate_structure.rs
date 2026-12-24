@@ -9,30 +9,28 @@ pub struct PacketGenerateStructure {
 	pub keep_jigsaws: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(10);
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.levels, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.keep_jigsaws, output)?;
+	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&value.location, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.levels, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.keep_jigsaws, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(10)?;
-	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_levels = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_keepJigsaws = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
+	let levels = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let keep_jigsaws = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		location: f_location,
-		levels: f_levels,
-		keep_jigsaws: f_keepJigsaws,
+		location,
+		levels,
+		keep_jigsaws,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.levels)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.keep_jigsaws)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	9 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.levels)
 }
 
 pub use self::{

@@ -8,26 +8,26 @@ pub struct PacketSteerBoat {
 	pub right_paddle: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve(2);
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.left_paddle, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.right_paddle, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.fixed::<2>(|fixed| {
+		fixed.bool(value.left_paddle);
+		fixed.bool(value.right_paddle);
+	});
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	input.expect(2)?;
-	let f_leftPaddle = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
-	let f_rightPaddle = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<2>()?;
+	let left_paddle = fixed.bool();
+	let right_paddle = fixed.bool();
 	Ok(Ty {
-		left_paddle: f_leftPaddle,
-		right_paddle: f_rightPaddle,
+		left_paddle,
+		right_paddle,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.left_paddle)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.right_paddle)
+pub fn size_of_bytes(_value: &Ty) -> usize {
+	2
 }
 
 pub use self::{

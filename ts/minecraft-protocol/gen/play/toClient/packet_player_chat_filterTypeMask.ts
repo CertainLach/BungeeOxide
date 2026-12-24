@@ -9,44 +9,44 @@ export type Ty =
 	| { kind: "v2"; value: BigInt64Array }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "v2":
 			return 2;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "v2":
-			pds$i64be_array_inline_varint.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(2, output);
+			pds$i64be_array_inline_varint.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 2) {
+	const tag = pds$varint.deserialize_bytes(input);
+	if (tag === 2) {
 		return {
 			kind: "v2",
 			value: pds$i64be_array_inline_varint.deserialize_bytes(input),
 		};
 	}
-	return { kind: "default", tag: __tag };
+	return { kind: "default", tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "v2":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$i64be_array_inline_varint.size_of_bytes(_0.value);
+			return 1 + pds$i64be_array_inline_varint.size_of_bytes(value.value);
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

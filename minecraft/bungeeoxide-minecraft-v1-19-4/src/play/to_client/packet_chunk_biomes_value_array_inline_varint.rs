@@ -4,32 +4,36 @@ use crate::pds::{Backing, Error, Input, InvalidLength, Output, plain, plain_outp
 
 pub type Ty = Vec<super::PacketChunkBiomesValue>;
 
-pub fn serialize_bytes<S>(_0: &Ty, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
-	output.reserve(1 + _0.len() * 8);
+pub fn serialize_bytes<S>(value: &Ty, output: &mut Output<S>) -> ::bungeeoxide_minecraft_root::BytesResult<()> where S: crate::pds_native::ChunkContext {
+	output.reserve(1 + value.len() * 8);
 	plain_output(::bungeeoxide_minecraft_root::varint::serialize_bytes)(
-		&_0.len().try_into().map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
+		&::bungeeoxide_minecraft_root::Varint::try_from(value.len()).map_err(|_| ::bungeeoxide_minecraft_root::LengthOverflow {})?,
 		output,
 	)?;
-	for e in _0.iter() {
-		super::packet_chunk_biomes_value::serialize_bytes(e, output)?;
+	for item in value.iter() {
+		super::packet_chunk_biomes_value::serialize_bytes(item, output)?;
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::ChunkContext {
-	let count: usize = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?
-		.try_into()
+	let count = usize::try_from(plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
-	input.list(count, 8, super::packet_chunk_biomes_value::deserialize_bytes)
+	input.list(
+		count,
+		8,
+		super::packet_chunk_biomes_value::deserialize_bytes,
+	)
 }
 
-pub fn size_of_bytes<S>(_0: &Ty, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {
-	let mut n =
-		::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.len().try_into().unwrap_or_default());
-	for e in _0.iter() {
-		n += super::packet_chunk_biomes_value::size_of_bytes(e, context);
-	}
-	n
+pub fn size_of_bytes<S>(value: &Ty, context: &mut S) -> usize where S: crate::pds_native::ChunkContext {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(
+		&::bungeeoxide_minecraft_root::Varint::try_from(value.len()).unwrap_or_default(),
+	)
+		+ value
+			.iter()
+			.map(|item| super::packet_chunk_biomes_value::size_of_bytes(item, context))
+			.sum::<usize>()
 }
 
 pub use self::{

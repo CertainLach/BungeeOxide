@@ -8364,8 +8364,7 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 			(30, 33, 30),
 			(39, 39, 39),
 			(41, 60, 41),
-			(62, 62, 62),
-			(64, 76, 64),
+			(62, 76, 62),
 			(78, 79, 78),
 			(81, 86, 81),
 			(87, 90, 88),
@@ -8386,8 +8385,7 @@ pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i6
 			(41, 45, 41),
 			(47, 52, 47),
 			(55, 59, 55),
-			(62, 62, 62),
-			(64, 64, 64),
+			(62, 64, 62),
 			(66, 76, 66),
 			(78, 79, 78),
 			(81, 82, 81),
@@ -25234,23 +25232,23 @@ fn observe_playtoclient_v1_0_1(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			let key = *_0 as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = *value as ::bungeeoxide_minecraft::Varint as i32;
 			cx.known.entities.forget(key);
 		}
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25264,32 +25262,32 @@ fn observe_playtoclient_v1_0_1(
 			}
 		}
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::Packet::SpawnEntityItem(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Item as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25306,23 +25304,23 @@ fn observe_playtoclient_v1_1(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_1::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			let key = *_0 as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = *value as ::bungeeoxide_minecraft::Varint as i32;
 			cx.known.entities.forget(key);
 		}
 		::bungeeoxide_minecraft::v1_1::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_1::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25336,32 +25334,32 @@ fn observe_playtoclient_v1_1(
 			}
 		}
 		::bungeeoxide_minecraft::v1_1::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_1::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_1::play::to_client::Packet::SpawnEntityItem(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Item as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_1::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_1::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25378,25 +25376,25 @@ fn observe_playtoclient_v1_10(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_10::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_10::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_10::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25410,10 +25408,10 @@ fn observe_playtoclient_v1_10(
 			}
 		}
 		::bungeeoxide_minecraft::v1_10::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &_0.object_data {
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &value.object_data {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -25422,25 +25420,25 @@ fn observe_playtoclient_v1_10(
 					6_i32 => EntityTypeName::CommandBlockMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_10::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_10::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_10::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25457,25 +25455,25 @@ fn observe_playtoclient_v1_11(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_11::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_11::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_11::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25489,10 +25487,10 @@ fn observe_playtoclient_v1_11(
 			}
 		}
 		::bungeeoxide_minecraft::v1_11::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &_0.object_data {
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &value.object_data {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -25501,25 +25499,25 @@ fn observe_playtoclient_v1_11(
 					6_i32 => EntityTypeName::CommandBlockMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_11::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_11::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_11::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25536,25 +25534,25 @@ fn observe_playtoclient_v1_12(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_12::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_12::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_12::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25568,10 +25566,10 @@ fn observe_playtoclient_v1_12(
 			}
 		}
 		::bungeeoxide_minecraft::v1_12::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &_0.object_data {
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &value.object_data {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -25580,25 +25578,25 @@ fn observe_playtoclient_v1_12(
 					6_i32 => EntityTypeName::CommandBlockMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_12::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_12::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_12::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25615,25 +25613,25 @@ fn observe_playtoclient_v1_12_1(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_12_1::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_12_1::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_12_1::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25647,10 +25645,10 @@ fn observe_playtoclient_v1_12_1(
 			}
 		}
 		::bungeeoxide_minecraft::v1_12_1::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &_0.object_data {
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &value.object_data {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -25659,25 +25657,25 @@ fn observe_playtoclient_v1_12_1(
 					6_i32 => EntityTypeName::CommandBlockMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_12_1::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_12_1::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_12_1::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25694,25 +25692,25 @@ fn observe_playtoclient_v1_12_2(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_12_2::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_12_2::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_12_2::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25726,10 +25724,10 @@ fn observe_playtoclient_v1_12_2(
 			}
 		}
 		::bungeeoxide_minecraft::v1_12_2::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &_0.object_data {
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &value.object_data {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -25738,25 +25736,25 @@ fn observe_playtoclient_v1_12_2(
 					6_i32 => EntityTypeName::CommandBlockMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_12_2::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_12_2::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_12_2::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25773,25 +25771,25 @@ fn observe_playtoclient_v1_13(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_13::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25805,10 +25803,10 @@ fn observe_playtoclient_v1_13(
 			}
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &_0.object_data {
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &value.object_data {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -25817,31 +25815,31 @@ fn observe_playtoclient_v1_13(
 					6_i32 => EntityTypeName::CommandBlockMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_client::Packet::SpawnEntityWeather(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::LightningBolt as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25858,25 +25856,25 @@ fn observe_playtoclient_v1_13_2(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25890,10 +25888,10 @@ fn observe_playtoclient_v1_13_2(
 			}
 		}
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &_0.object_data {
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &value.object_data {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -25902,31 +25900,31 @@ fn observe_playtoclient_v1_13_2(
 					6_i32 => EntityTypeName::CommandBlockMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::Packet::SpawnEntityWeather(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::LightningBolt as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25943,25 +25941,25 @@ fn observe_playtoclient_v1_14(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_14::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -25975,32 +25973,32 @@ fn observe_playtoclient_v1_14(
 			}
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::Packet::SpawnEntityWeather(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::LightningBolt as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26017,25 +26015,25 @@ fn observe_playtoclient_v1_14_3(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_14_3::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_14_3::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14_3::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26049,32 +26047,32 @@ fn observe_playtoclient_v1_14_3(
 			}
 		}
 		::bungeeoxide_minecraft::v1_14_3::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14_3::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14_3::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14_3::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14_3::play::to_client::Packet::SpawnEntityWeather(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::LightningBolt as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26091,25 +26089,25 @@ fn observe_playtoclient_v1_14_4(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_14_4::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_14_4::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14_4::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26123,32 +26121,32 @@ fn observe_playtoclient_v1_14_4(
 			}
 		}
 		::bungeeoxide_minecraft::v1_14_4::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14_4::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14_4::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14_4::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_14_4::play::to_client::Packet::SpawnEntityWeather(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::LightningBolt as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26165,25 +26163,25 @@ fn observe_playtoclient_v1_15(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_15::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_15::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_15::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26197,32 +26195,32 @@ fn observe_playtoclient_v1_15(
 			}
 		}
 		::bungeeoxide_minecraft::v1_15::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_15::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_15::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_15::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_15::play::to_client::Packet::SpawnEntityWeather(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::LightningBolt as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26239,25 +26237,25 @@ fn observe_playtoclient_v1_16(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_16::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26271,26 +26269,26 @@ fn observe_playtoclient_v1_16(
 			}
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26307,25 +26305,25 @@ fn observe_playtoclient_v1_16_2(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26339,26 +26337,26 @@ fn observe_playtoclient_v1_16_2(
 			}
 		}
 		::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26375,23 +26373,23 @@ fn observe_playtoclient_v1_17(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::DestroyEntity(p) => {
-			let _0 = p;
-			let key = *_0 as i32;
+			let value = p;
+			let key = *value as i32;
 			cx.known.entities.forget(key);
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26405,26 +26403,26 @@ fn observe_playtoclient_v1_17(
 			}
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26441,25 +26439,25 @@ fn observe_playtoclient_v1_17_1(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26473,26 +26471,26 @@ fn observe_playtoclient_v1_17_1(
 			}
 		}
 		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26509,25 +26507,25 @@ fn observe_playtoclient_v1_18(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26541,26 +26539,26 @@ fn observe_playtoclient_v1_18(
 			}
 		}
 		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26577,25 +26575,25 @@ fn observe_playtoclient_v1_18_2(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26609,26 +26607,26 @@ fn observe_playtoclient_v1_18_2(
 			}
 		}
 		::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26645,25 +26643,25 @@ fn observe_playtoclient_v1_19(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26677,14 +26675,14 @@ fn observe_playtoclient_v1_19(
 			}
 		}
 		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26701,25 +26699,25 @@ fn observe_playtoclient_v1_19_2(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26733,14 +26731,14 @@ fn observe_playtoclient_v1_19_2(
 			}
 		}
 		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26757,25 +26755,25 @@ fn observe_playtoclient_v1_19_3(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26789,14 +26787,14 @@ fn observe_playtoclient_v1_19_3(
 			}
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26813,25 +26811,25 @@ fn observe_playtoclient_v1_19_4(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26845,14 +26843,14 @@ fn observe_playtoclient_v1_19_4(
 			}
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26869,25 +26867,25 @@ fn observe_playtoclient_v1_20(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_20::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26901,14 +26899,14 @@ fn observe_playtoclient_v1_20(
 			}
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26925,19 +26923,19 @@ fn observe_playtoclient_v1_20_2(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26951,14 +26949,14 @@ fn observe_playtoclient_v1_20_2(
 			}
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -26975,19 +26973,19 @@ fn observe_playtoclient_v1_20_3(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27001,14 +26999,14 @@ fn observe_playtoclient_v1_20_3(
 			}
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27025,19 +27023,19 @@ fn observe_playtoclient_v1_20_5(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27051,14 +27049,14 @@ fn observe_playtoclient_v1_20_5(
 			}
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27075,19 +27073,19 @@ fn observe_playtoclient_v1_21_1(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27101,14 +27099,14 @@ fn observe_playtoclient_v1_21_1(
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27125,19 +27123,19 @@ fn observe_playtoclient_v1_21_11(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27151,9 +27149,9 @@ fn observe_playtoclient_v1_21_11(
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		_ => {}
@@ -27169,19 +27167,19 @@ fn observe_playtoclient_v1_21_3(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27195,14 +27193,14 @@ fn observe_playtoclient_v1_21_3(
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27219,19 +27217,19 @@ fn observe_playtoclient_v1_21_4(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27245,14 +27243,14 @@ fn observe_playtoclient_v1_21_4(
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27269,19 +27267,19 @@ fn observe_playtoclient_v1_21_5(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27295,9 +27293,9 @@ fn observe_playtoclient_v1_21_5(
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_5::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		_ => {}
@@ -27313,19 +27311,19 @@ fn observe_playtoclient_v1_21_6(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27339,9 +27337,9 @@ fn observe_playtoclient_v1_21_6(
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		_ => {}
@@ -27357,19 +27355,19 @@ fn observe_playtoclient_v1_21_9(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27383,9 +27381,9 @@ fn observe_playtoclient_v1_21_9(
 			}
 		}
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		_ => {}
@@ -27401,23 +27399,23 @@ fn observe_playtoclient_v1_2_3(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_2_3::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			let key = *_0 as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = *value as ::bungeeoxide_minecraft::Varint as i32;
 			cx.known.entities.forget(key);
 		}
 		::bungeeoxide_minecraft::v1_2_3::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_2_3::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27431,32 +27429,32 @@ fn observe_playtoclient_v1_2_3(
 			}
 		}
 		::bungeeoxide_minecraft::v1_2_3::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_2_3::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_2_3::play::to_client::Packet::SpawnEntityItem(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Item as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_2_3::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_2_3::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27473,23 +27471,23 @@ fn observe_playtoclient_v1_2_5(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			let key = *_0 as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = *value as ::bungeeoxide_minecraft::Varint as i32;
 			cx.known.entities.forget(key);
 		}
 		::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27503,32 +27501,32 @@ fn observe_playtoclient_v1_2_5(
 			}
 		}
 		::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::SpawnEntityItem(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Item as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27545,25 +27543,25 @@ fn observe_playtoclient_v1_3_2(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27577,32 +27575,32 @@ fn observe_playtoclient_v1_3_2(
 			}
 		}
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::SpawnEntityItem(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Item as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27619,25 +27617,25 @@ fn observe_playtoclient_v1_4_2(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_4_2::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_4_2::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_2::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27651,32 +27649,32 @@ fn observe_playtoclient_v1_4_2(
 			}
 		}
 		::bungeeoxide_minecraft::v1_4_2::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_2::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_2::play::to_client::Packet::SpawnEntityItem(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Item as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_2::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_2::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27693,25 +27691,25 @@ fn observe_playtoclient_v1_4_5(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_4_5::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_4_5::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_5::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27725,32 +27723,32 @@ fn observe_playtoclient_v1_4_5(
 			}
 		}
 		::bungeeoxide_minecraft::v1_4_5::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_5::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_5::play::to_client::Packet::SpawnEntityItem(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Item as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_5::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_5::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27767,25 +27765,25 @@ fn observe_playtoclient_v1_4_7(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_4_7::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_4_7::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_7::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27799,26 +27797,26 @@ fn observe_playtoclient_v1_4_7(
 			}
 		}
 		::bungeeoxide_minecraft::v1_4_7::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_7::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_7::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_4_7::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27835,25 +27833,25 @@ fn observe_playtoclient_v1_5_1(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_5_1::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_5_1::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_5_1::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27867,10 +27865,10 @@ fn observe_playtoclient_v1_5_1(
 			}
 		}
 		::bungeeoxide_minecraft::v1_5_1::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &::bungeeoxide_minecraft::v1_4_7::play::to_client::packet_spawn_entity_object_data::virtual_tag(&_0.object_data) {
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &::bungeeoxide_minecraft::v1_4_7::play::to_client::packet_spawn_entity_object_data::virtual_tag(&value.object_data) {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -27878,25 +27876,25 @@ fn observe_playtoclient_v1_5_1(
 					5_i32 => EntityTypeName::HopperMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_5_1::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_5_1::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_5_1::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27913,25 +27911,25 @@ fn observe_playtoclient_v1_6_1(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_6_1::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_6_1::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_6_1::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27945,10 +27943,10 @@ fn observe_playtoclient_v1_6_1(
 			}
 		}
 		::bungeeoxide_minecraft::v1_6_1::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &::bungeeoxide_minecraft::v1_4_7::play::to_client::packet_spawn_entity_object_data::virtual_tag(&_0.object_data) {
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &::bungeeoxide_minecraft::v1_4_7::play::to_client::packet_spawn_entity_object_data::virtual_tag(&value.object_data) {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -27956,25 +27954,25 @@ fn observe_playtoclient_v1_6_1(
 					5_i32 => EntityTypeName::HopperMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_6_1::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_6_1::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_6_1::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -27991,25 +27989,25 @@ fn observe_playtoclient_v1_6_2(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28023,10 +28021,10 @@ fn observe_playtoclient_v1_6_2(
 			}
 		}
 		::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &::bungeeoxide_minecraft::v1_4_7::play::to_client::packet_spawn_entity_object_data::virtual_tag(&_0.object_data) {
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &::bungeeoxide_minecraft::v1_4_7::play::to_client::packet_spawn_entity_object_data::virtual_tag(&value.object_data) {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -28034,25 +28032,25 @@ fn observe_playtoclient_v1_6_2(
 					5_i32 => EntityTypeName::HopperMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			let value = p;
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28069,25 +28067,25 @@ fn observe_playtoclient_v1_7(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_7::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_7::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_7::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28101,10 +28099,10 @@ fn observe_playtoclient_v1_7(
 			}
 		}
 		::bungeeoxide_minecraft::v1_7::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &::bungeeoxide_minecraft::v1_7::play::to_client::packet_spawn_entity_object_data::virtual_tag(&_0.object_data) {
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &::bungeeoxide_minecraft::v1_7::play::to_client::packet_spawn_entity_object_data::virtual_tag(&value.object_data) {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -28113,25 +28111,25 @@ fn observe_playtoclient_v1_7(
 					6_i32 => EntityTypeName::CommandBlockMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_7::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_7::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_7::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28148,25 +28146,25 @@ fn observe_playtoclient_v1_8(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28180,10 +28178,10 @@ fn observe_playtoclient_v1_8(
 			}
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &::bungeeoxide_minecraft::v1_8::play::to_client::packet_spawn_entity_velocity::virtual_tag(&_0.velocity) {
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &::bungeeoxide_minecraft::v1_8::play::to_client::packet_spawn_entity_velocity::virtual_tag(&value.velocity) {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -28192,25 +28190,25 @@ fn observe_playtoclient_v1_8(
 					6_i32 => EntityTypeName::CommandBlockMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28227,25 +28225,25 @@ fn observe_playtoclient_v1_9(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28259,10 +28257,10 @@ fn observe_playtoclient_v1_9(
 			}
 		}
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &_0.object_data {
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &value.object_data {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -28271,25 +28269,25 @@ fn observe_playtoclient_v1_9(
 					6_i32 => EntityTypeName::CommandBlockMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28306,25 +28304,25 @@ fn observe_playtoclient_v1_9_2(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_9_2::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_9_2::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_9_2::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28338,10 +28336,10 @@ fn observe_playtoclient_v1_9_2(
 			}
 		}
 		::bungeeoxide_minecraft::v1_9_2::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &_0.object_data {
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &value.object_data {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -28350,25 +28348,25 @@ fn observe_playtoclient_v1_9_2(
 					6_i32 => EntityTypeName::CommandBlockMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_9_2::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_9_2::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_9_2::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28385,25 +28383,25 @@ fn observe_playtoclient_v1_9_4(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v1_9_4::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v1_9_4::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_9_4::play::to_client::Packet::NamedEntitySpawn(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28417,10 +28415,10 @@ fn observe_playtoclient_v1_9_4(
 			}
 		}
 		::bungeeoxide_minecraft::v1_9_4::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(match &_0.r#type {
-				10_i8 => match &_0.object_data {
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(match &value.r#type {
+				10_i8 => match &value.object_data {
 					1_i32 => EntityTypeName::ChestMinecart as i32,
 					2_i32 => EntityTypeName::FurnaceMinecart as i32,
 					3_i32 => EntityTypeName::TntMinecart as i32,
@@ -28429,25 +28427,25 @@ fn observe_playtoclient_v1_9_4(
 					6_i32 => EntityTypeName::CommandBlockMinecart as i32,
 					_ => EntityTypeName::Minecart as i32,
 				},
-				_ => entry(cx, version, "object", _0.r#type as ::bungeeoxide_minecraft::Varint as i32),
+				_ => entry(cx, version, "object", value.r#type as ::bungeeoxide_minecraft::Varint as i32),
 			});
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_9_4::play::to_client::Packet::SpawnEntityExperienceOrb(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::ExperienceOrb as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_9_4::play::to_client::Packet::SpawnEntityLiving(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type as ::bungeeoxide_minecraft::Varint as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type as ::bungeeoxide_minecraft::Varint as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		::bungeeoxide_minecraft::v1_9_4::play::to_client::Packet::SpawnEntityPainting(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
+			let value = p;
+			let key = value.entity_id as i32;
 			let name = EntityTypeName::at(EntityTypeName::Painting as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28464,19 +28462,19 @@ fn observe_playtoclient_v26_1(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v26_1::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28490,9 +28488,9 @@ fn observe_playtoclient_v26_1(
 			}
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		_ => {}
@@ -28508,19 +28506,19 @@ fn observe_playtoclient_v26_2(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v26_2::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28534,9 +28532,9 @@ fn observe_playtoclient_v26_2(
 			}
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		_ => {}
@@ -28552,19 +28550,19 @@ fn observe_playtoclient_v26_3(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v26_3::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28578,9 +28576,9 @@ fn observe_playtoclient_v26_3(
 			}
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		_ => {}
@@ -28596,19 +28594,19 @@ fn observe_playtoclient_v26_4(
 ) -> crate::pds::convert::Result<()> {
 	match packet {
 		::bungeeoxide_minecraft::v26_4::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = p;
-			for key in _0 {
+			let value = p;
+			for key in value {
 				let key = *key as i32;
 				cx.known.entities.forget(key);
 			}
 		}
 		::bungeeoxide_minecraft::v26_4::play::to_client::Packet::Login(p) => {
-			let _0 = p;
+			let value = p;
 			if before.is_none() {
 				cx.known.entities.clear();
 			}
-			cx.known.player.set(version, before, _0.entity_id as ::bungeeoxide_minecraft::Varint as i32);
-			let key = _0.entity_id as ::bungeeoxide_minecraft::Varint as i32;
+			cx.known.player.set(version, before, value.entity_id as ::bungeeoxide_minecraft::Varint as i32);
+			let key = value.entity_id as ::bungeeoxide_minecraft::Varint as i32;
 			let name = EntityTypeName::at(EntityTypeName::Player as i32);
 			cx.known.entities.set(key, version, before, name);
 		}
@@ -28622,9 +28620,9 @@ fn observe_playtoclient_v26_4(
 			}
 		}
 		::bungeeoxide_minecraft::v26_4::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = p;
-			let key = _0.entity_id as i32;
-			let name = EntityTypeName::at(entry(cx, version, "entity_type", _0.r#type.0 as i32));
+			let value = p;
+			let key = value.entity_id as i32;
+			let name = EntityTypeName::at(entry(cx, version, "entity_type", value.r#type.0 as i32));
 			cx.known.entities.set(key, version, before, name);
 		}
 		_ => {}
@@ -45894,9 +45892,9 @@ fn down_v1_10_1_11_metadata_entry(
 			Err(crate::pds::convert::Error::Dropped)
 		}
 		(MetadataKey::Moving, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Boolean(p)) if matches!(of.from, EntityTypeName::ElderGuardian) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Flags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(match _0 {
+				(MetadataKey::Flags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(match value {
 					true => 6_i8,
 					false => 4_i8,
 					_ => unreachable!("non-exhaustive match"),
@@ -45904,9 +45902,9 @@ fn down_v1_10_1_11_metadata_entry(
 			)
 		}
 		(MetadataKey::Moving, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Boolean(p)) if matches!(of.from, EntityTypeName::Guardian) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Flags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(match _0 {
+				(MetadataKey::Flags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(match value {
 					true => 2_i8,
 					false => 0_i8,
 					_ => unreachable!("non-exhaustive match"),
@@ -45914,36 +45912,36 @@ fn down_v1_10_1_11_metadata_entry(
 			)
 		}
 		(MetadataKey::Pumpkin, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::NoPumpkin, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(16_i8.wrapping_sub(*_0))),
+				(MetadataKey::NoPumpkin, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(16_i8.wrapping_sub(*value))),
 			)
 		}
 		(MetadataKey::Flags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(p)) if matches!(of.from, EntityTypeName::Vex) => {
 			Ok((MetadataKey::Flags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(0_i8)))
 		}
 		(MetadataKey::Profession, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(p)) if matches!(of.from, EntityTypeName::Villager) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Profession, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(match _0 {
+				(MetadataKey::Profession, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(match value {
 					5_i32 => 0_i32,
-					_ => *_0,
+					_ => *value,
 				})),
 			)
 		}
 		(MetadataKey::Flags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(p)) if matches!(of.from, EntityTypeName::Vindicator) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Profession, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(match _0 {
+				(MetadataKey::Profession, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(match value {
 					1_i8 => 2_i32,
 					_ => 4_i32,
 				})),
 			)
 		}
 		(MetadataKey::Profession, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(p)) if matches!(of.from, EntityTypeName::ZombieVillager) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::ZombieType, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(((*_0).wrapping_add(1_i32)).min(5_i32))),
+				(MetadataKey::ZombieType, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(((*value).wrapping_add(1_i32)).min(5_i32))),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -45971,15 +45969,15 @@ fn down_v1_11_1_12_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Byte(p)) if matches!(of.from, EntityTypeName::Illusioner) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(crate::custom::legacy_without_invisible(_0, cx)?)),
+				(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(crate::custom::legacy_without_invisible(value, cx)?)),
 			)
 		}
 		(MetadataKey::Flags, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Byte(p)) if matches!(of.from, EntityTypeName::Parrot) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Flags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte((*_0).wrapping_rem(2_i8))),
+				(MetadataKey::Flags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte((*value).wrapping_rem(2_i8))),
 			)
 		}
 		(name, value) => Ok((name, down_v1_11_1_12_v1_9_entityMetadataItem(value, cx)?)),
@@ -46099,9 +46097,9 @@ fn down_v1_12_2_1_13_metadata_entry(
 			| EntityTypeName::ZombiePigman
 			| EntityTypeName::ZombieVillager
 		) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Byte(crate::custom::legacy_without_using(_0, Version::V1_13, Version::V1_12_2, cx)?)),
+				(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Byte(crate::custom::legacy_without_using(value, Version::V1_13, Version::V1_12_2, cx)?)),
 			)
 		}
 		(MetadataKey::CustomName, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::OptionalComponent(p)) if matches!(of.from, EntityTypeName::AbstractArrow
@@ -46210,30 +46208,30 @@ fn down_v1_12_2_1_13_metadata_entry(
 			| EntityTypeName::ZombiePigman
 			| EntityTypeName::ZombieVillager
 		) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::CustomName, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::String(crate::custom::flattening_name_1_12_2(_0, cx)?)),
+				(MetadataKey::CustomName, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::String(crate::custom::flattening_name_1_12_2(value, cx)?)),
 			)
 		}
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Int(crate::custom::flattening_display_1_12_2(_0, cx)?)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Int(crate::custom::flattening_display_1_12_2(value, cx)?)),
 			)
 		}
 		(MetadataKey::Particle, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Particle(p)) => {
 			Err(crate::pds::convert::Error::Dropped)
 		}
 		(MetadataKey::CarryState, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::OptionalBlockState(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::CarryState, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::OptionalBlockState(crate::custom::flattening_carried_1_12_2(_0, cx)?)),
+				(MetadataKey::CarryState, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::OptionalBlockState(crate::custom::flattening_carried_1_12_2(value, cx)?)),
 			)
 		}
 		(MetadataKey::CollarColor, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::CollarDye, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Int(15_i32.wrapping_sub(*_0))),
+				(MetadataKey::CollarDye, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Int(15_i32.wrapping_sub(*value))),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -46251,9 +46249,9 @@ fn down_v1_13_1_13_1_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Int(down_v1_13_1_13_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Int(down_v1_13_1_13_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, down_v1_13_1_13_1_v1_13_entityMetadataItem(value, cx)?)),
@@ -46352,19 +46350,19 @@ fn down_v1_13_2_1_14_metadata_entry(
 			Err(crate::pds::convert::Error::Dropped)
 		}
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Int(down_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Int(down_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(MetadataKey::Variant, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(p)) if matches!(of.from, EntityTypeName::Cat) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Int(match _0 {
-					0_i32 => *_0,
-					1_i32 => *_0,
-					2_i32 => *_0,
-					3_i32 => *_0,
+				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Int(match value {
+					0_i32 => *value,
+					1_i32 => *value,
+					2_i32 => *value,
+					3_i32 => *value,
 					10_i32 => 1_i32,
 					5_i32 => 2_i32,
 					6_i32 => 2_i32,
@@ -46377,18 +46375,18 @@ fn down_v1_13_2_1_14_metadata_entry(
 			)
 		}
 		(MetadataKey::AttachedToTarget, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::OptionalUnsignedInt(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::AttachedToTarget, ::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Int(((*_0).wrapping_sub(1_i32)).max(0_i32))),
+				(MetadataKey::AttachedToTarget, ::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Int(((*value).wrapping_sub(1_i32)).max(0_i32))),
 			)
 		}
 		(MetadataKey::Flags, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Byte(p)) if matches!(of.from, EntityTypeName::Fox) => {
 			Err(crate::pds::convert::Error::Dropped)
 		}
 		(MetadataKey::VillagerData, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::VillagerData(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Profession, ::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Int(match &_0.villager_profession {
+				(MetadataKey::Profession, ::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Int(match &value.villager_profession {
 					1_i32 => 3_i32,
 					10_i32 => 3_i32,
 					13_i32 => 3_i32,
@@ -46431,9 +46429,9 @@ fn down_v1_14_4_1_15_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(down_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(down_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, down_v1_14_4_1_15_v1_14_entityMetadataItem(value, cx)?)),
@@ -46448,15 +46446,15 @@ fn down_v1_15_2_1_16_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(down_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(down_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(MetadataKey::Baby, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Boolean(p)) if matches!(of.from, EntityTypeName::Strider) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Size, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(match _0 {
+				(MetadataKey::Size, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(match value {
 					true => 1_i32,
 					false => 3_i32,
 					_ => unreachable!("non-exhaustive match"),
@@ -46481,9 +46479,9 @@ fn down_v1_16_1_1_16_2_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Int(down_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Int(down_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, down_v1_16_1_1_16_2_v1_16_entityMetadataItem(value, cx)?)),
@@ -46498,9 +46496,9 @@ fn down_v1_16_2_1_17_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Int(down_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Int(down_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, down_v1_16_2_1_17_v1_16_entityMetadataItem(value, cx)?)),
@@ -46524,14 +46522,14 @@ fn down_v1_18_2_1_19_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_18::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Int(down_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Int(down_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(MetadataKey::Variant, ::bungeeoxide_minecraft::v1_19::EntityMetadataItem::CatVariant(p)) if matches!(of.from, EntityTypeName::Cat) => {
-			let _0 = &p;
-			Ok((MetadataKey::Variant, ::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Int(*_0)))
+			let value = &p;
+			Ok((MetadataKey::Variant, ::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Int(*value)))
 		}
 		(name, value) => Ok((name, down_v1_18_2_1_19_v1_18_entityMetadataItem(value, cx)?)),
 	}
@@ -46554,9 +46552,9 @@ fn down_v1_19_2_1_19_3_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_19::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Int(down_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Int(down_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, down_v1_19_2_1_19_3_v1_19_entityMetadataItem(value, cx)?)),
@@ -46571,21 +46569,21 @@ fn down_v1_19_3_1_19_4_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19_4::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem::Int(down_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem::Int(down_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(MetadataKey::Type, ::bungeeoxide_minecraft::v1_19_4::EntityMetadataItem::Int(p)) if matches!(of.from, EntityTypeName::Boat
 			| EntityTypeName::ChestBoat
 		) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem::Int(match _0 {
+				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem::Int(match value {
 					5_i32 => 0_i32,
-					_ => match &(*_0 > 5_i32) {
-						true => (*_0).wrapping_sub(1_i32),
-						false => *_0,
+					_ => match &(*value > 5_i32) {
+						true => (*value).wrapping_sub(1_i32),
+						false => *value,
 						_ => unreachable!("non-exhaustive match"),
 					},
 				})),
@@ -46603,19 +46601,19 @@ fn down_v1_19_4_1_20_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_19_4::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19_4::EntityMetadataItem::Int(down_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19_4::EntityMetadataItem::Int(down_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(MetadataKey::LeftRotation, ::bungeeoxide_minecraft::v1_20::EntityMetadataItem::Quaternion(p)) if matches!(of.from, EntityTypeName::ItemDisplay) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
 				(MetadataKey::LeftRotation, ::bungeeoxide_minecraft::v1_19_4::EntityMetadataItem::Quaternion(::bungeeoxide_minecraft::v1_19_4::Vec4f {
-					x: _0.z * -1.0_f32,
-					y: _0.w,
-					z: _0.x,
-					w: _0.y * -1.0_f32,
+					x: value.z * -1.0_f32,
+					y: value.w,
+					z: value.x,
+					w: value.y * -1.0_f32,
 				})),
 			)
 		}
@@ -46640,9 +46638,9 @@ fn down_v1_20_1_20_2_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_20::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_2::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20::EntityMetadataItem::Int(down_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20::EntityMetadataItem::Int(down_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -46661,9 +46659,9 @@ fn down_v1_20_2_1_20_3_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_20_2::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_2::EntityMetadataItem::Int(down_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_2::EntityMetadataItem::Int(down_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, down_v1_20_2_1_20_3_v1_20_2_entityMetadataItem(value, cx)?)),
@@ -46678,21 +46676,21 @@ fn down_v1_20_3_1_20_5_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::EffectParticles, ::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::Particles(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::EffectColor, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem::Int(crate::custom::trails_effect_1_20_3(_0, cx)?)),
+				(MetadataKey::EffectColor, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem::Int(crate::custom::trails_effect_1_20_3(value, cx)?)),
 			)
 		}
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem::Int(down_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem::Int(down_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(MetadataKey::EffectColor, ::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::EffectColor, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem::Int(crate::custom::trails_arrow_1_20_3(_0, cx)?)),
+				(MetadataKey::EffectColor, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem::Int(crate::custom::trails_arrow_1_20_3(value, cx)?)),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -46728,9 +46726,9 @@ fn down_v1_21_1_1_21_3_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue::Int(down_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue::Int(down_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, down_v1_21_1_1_21_3_v1_21_1_entityMetadataEntry_value(value, cx)?)),
@@ -46745,15 +46743,15 @@ fn down_v1_21_3_1_21_4_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Int(down_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Int(down_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(MetadataKey::Type, ::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::Int(p)) if matches!(of.from, EntityTypeName::Salmon) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::String(match _0 {
+				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::String(match value {
 					0_i32 => String::from("small"),
 					2_i32 => String::from("large"),
 					_ => String::from("medium"),
@@ -46785,18 +46783,18 @@ fn down_v1_21_4_1_21_5_metadata_entry(
 			Err(crate::pds::convert::Error::Dropped)
 		}
 		(MetadataKey::CustomDisplayBlock, ::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::OptionalBlockState(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::Int(match &(*_0).0 {
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::Int(match &(*value).0 {
 					0_i32 => return Err(crate::pds::convert::Error::Dropped),
-					_ => down_v1_21_4_1_21_5_v1_13_BlockState(*_0, cx)?.0,
+					_ => down_v1_21_4_1_21_5_v1_13_BlockState(*value, cx)?.0,
 				})),
 			)
 		}
 		(MetadataKey::Type, ::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::Int(p)) if matches!(of.from, EntityTypeName::Mooshroom) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::String(match _0 {
+				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::String(match value {
 					0_i32 => String::from("red"),
 					_ => String::from("brown"),
 				})),
@@ -46835,15 +46833,15 @@ fn down_v1_21_8_1_21_9_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue)> {
 	match (name, value) {
 		(MetadataKey::ShoulderParrotLeft, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::OptionalUnsignedInt(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::ShoulderLeft, ::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::CompoundTag(crate::custom::late_shoulder_down_1_21_8(_0, cx)?)),
+				(MetadataKey::ShoulderLeft, ::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::CompoundTag(crate::custom::late_shoulder_down_1_21_8(value, cx)?)),
 			)
 		}
 		(MetadataKey::ShoulderParrotRight, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::OptionalUnsignedInt(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::ShoulderRight, ::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::CompoundTag(crate::custom::late_shoulder_down_1_21_8(_0, cx)?)),
+				(MetadataKey::ShoulderRight, ::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::CompoundTag(crate::custom::late_shoulder_down_1_21_8(value, cx)?)),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -46862,18 +46860,18 @@ fn down_v1_21_9_1_21_11_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue)> {
 	match (name, value) {
 		(MetadataKey::PlayerMainHand, ::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::HumanoidArm(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::PlayerMainHand, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Byte(match _0 {
+				(MetadataKey::PlayerMainHand, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Byte(match value {
 					::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValueHumanoidArm::Left => 0_i8,
 					_ => 1_i8,
 				})),
 			)
 		}
 		(MetadataKey::AngerEndTime, ::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::Long(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::RemainingAngerTime, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Int(crate::custom::late_anger_down_1_21_9(_0, cx)?)),
+				(MetadataKey::RemainingAngerTime, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Int(crate::custom::late_anger_down_1_21_9(value, cx)?)),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -46975,21 +46973,21 @@ fn down_v1_7_1_8_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_7::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayTile, ::bungeeoxide_minecraft::v1_7::EntityMetadataItem::Int(crate::custom::display_1_7(_0, cx)?)),
+				(MetadataKey::DisplayTile, ::bungeeoxide_minecraft::v1_7::EntityMetadataItem::Int(crate::custom::display_1_7(value, cx)?)),
 			)
 		}
 		(MetadataKey::Rotation, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::QuarterRotation, ::bungeeoxide_minecraft::v1_7::EntityMetadataItem::Byte((*_0).wrapping_rem(8_i8).wrapping_div(2_i8))),
+				(MetadataKey::QuarterRotation, ::bungeeoxide_minecraft::v1_7::EntityMetadataItem::Byte((*value).wrapping_rem(8_i8).wrapping_div(2_i8))),
 			)
 		}
 		(MetadataKey::PlayerModeCustomisation, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::HideCape, ::bungeeoxide_minecraft::v1_7::EntityMetadataItem::Byte(match &((*_0).wrapping_rem(2_i8) != 0_i8) {
+				(MetadataKey::HideCape, ::bungeeoxide_minecraft::v1_7::EntityMetadataItem::Byte(match &((*value).wrapping_rem(2_i8) != 0_i8) {
 					true => 0_i8,
 					false => 2_i8,
 					_ => unreachable!("non-exhaustive match"),
@@ -47090,21 +47088,21 @@ fn down_v1_8_1_9_metadata_entry(
 			| EntityTypeName::Zombie
 			| EntityTypeName::ZombiePigman
 		) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(crate::custom::legacy_without_using(_0, Version::V1_9, Version::V1_8, cx)?)),
+				(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(crate::custom::legacy_without_using(value, Version::V1_9, Version::V1_8, cx)?)),
 			)
 		}
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Int(crate::custom::legacy_display_1_8(_0, cx)?)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Int(crate::custom::legacy_display_1_8(value, cx)?)),
 			)
 		}
 		(MetadataKey::MobFlags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::NoAi, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte((*_0).wrapping_rem(2_i8))),
+				(MetadataKey::NoAi, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte((*value).wrapping_rem(2_i8))),
 			)
 		}
 		(MetadataKey::Baby, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Boolean(p)) if matches!(of.from, EntityTypeName::AgeableMob
@@ -47120,9 +47118,9 @@ fn down_v1_8_1_9_metadata_entry(
 			| EntityTypeName::Villager
 			| EntityTypeName::Wolf
 		) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Age, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(match _0 {
+				(MetadataKey::Age, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(match value {
 					true => -1_i8,
 					false => 0_i8,
 					_ => unreachable!("non-exhaustive match"),
@@ -47130,52 +47128,52 @@ fn down_v1_8_1_9_metadata_entry(
 			)
 		}
 		(MetadataKey::LastOutput, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Component(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::LastOutput, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::String(_0.clone())),
+				(MetadataKey::LastOutput, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::String(value.clone())),
 			)
 		}
 		(MetadataKey::CarryState, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::OptionalBlockState(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::CarryState, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Short(crate::custom::legacy_carried_1_8(_0, cx)?)),
+				(MetadataKey::CarryState, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Short(crate::custom::legacy_carried_1_8(value, cx)?)),
 			)
 		}
 		(MetadataKey::ChestFlags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::ChestFlags, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Int(match &(*_0 < 0_i8) {
-					true => (*_0 as ::bungeeoxide_minecraft::I32be).wrapping_add(256_i32),
-					false => *_0 as ::bungeeoxide_minecraft::I32be,
+				(MetadataKey::ChestFlags, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Int(match &(*value < 0_i8) {
+					true => (*value as ::bungeeoxide_minecraft::I32be).wrapping_add(256_i32),
+					false => *value as ::bungeeoxide_minecraft::I32be,
 					_ => unreachable!("non-exhaustive match"),
 				})),
 			)
 		}
 		(MetadataKey::OwnerUuid, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::OptionalUuid(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::OwnerUuid, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::String(crate::custom::legacy_owner_1_8(_0, cx)?)),
+				(MetadataKey::OwnerUuid, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::String(crate::custom::legacy_owner_1_8(value, cx)?)),
 			)
 		}
 		(MetadataKey::Owneruuid, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::OptionalUuid(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Owneruuid, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::String(crate::custom::legacy_owner_1_8(_0, cx)?)),
+				(MetadataKey::Owneruuid, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::String(crate::custom::legacy_owner_1_8(value, cx)?)),
 			)
 		}
 		(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(p)) if matches!(of.from, EntityTypeName::Player) => {
 			Err(crate::pds::convert::Error::Dropped)
 		}
 		(MetadataKey::CollarDye, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::CollarColor, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(15_i32.wrapping_sub(*_0) as ::bungeeoxide_minecraft::I8)),
+				(MetadataKey::CollarColor, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(15_i32.wrapping_sub(*value) as ::bungeeoxide_minecraft::I8)),
 			)
 		}
 		(MetadataKey::ZombieType, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Villager, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(match _0 {
+				(MetadataKey::Villager, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(match value {
 					1_i32 => 1_i8,
 					2_i32 => 1_i8,
 					3_i32 => 1_i8,
@@ -47215,9 +47213,9 @@ fn down_v1_9_4_1_10_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::Standing, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Boolean(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Wool, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(match _0 {
+				(MetadataKey::Wool, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(match value {
 					true => 14_i8,
 					false => 0_i8,
 					_ => unreachable!("non-exhaustive match"),
@@ -47225,20 +47223,20 @@ fn down_v1_9_4_1_10_metadata_entry(
 			)
 		}
 		(MetadataKey::Type, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(p)) if matches!(of.from, EntityTypeName::Skeleton) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(match _0 {
+				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(match value {
 					2_i32 => 0_i32,
-					_ => *_0,
+					_ => *value,
 				})),
 			)
 		}
 		(MetadataKey::ZombieType, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::ZombieType, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(match _0 {
+				(MetadataKey::ZombieType, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(match value {
 					6_i32 => 0_i32,
-					_ => *_0,
+					_ => *value,
 				})),
 			)
 		}
@@ -47284,33 +47282,33 @@ fn up_v1_10_1_11_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::Flags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(p)) if matches!((of.from, of.to), (EntityTypeName::Guardian, Some(EntityTypeName::ElderGuardian))) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Moving, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Boolean((*_0).wrapping_div(2_i8).wrapping_rem(2_i8) != 0_i8)),
+				(MetadataKey::Moving, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Boolean((*value).wrapping_div(2_i8).wrapping_rem(2_i8) != 0_i8)),
 			)
 		}
 		(MetadataKey::Profession, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(p)) if matches!((of.from, of.to), (EntityTypeName::Villager, Some(EntityTypeName::Vindicator))) => {
 			Err(crate::pds::convert::Error::Dropped)
 		}
 		(MetadataKey::Flags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(p)) if matches!(of.from, EntityTypeName::Guardian) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Moving, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Boolean((*_0).wrapping_div(2_i8).wrapping_rem(2_i8) != 0_i8)),
+				(MetadataKey::Moving, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Boolean((*value).wrapping_div(2_i8).wrapping_rem(2_i8) != 0_i8)),
 			)
 		}
 		(MetadataKey::ChestFlags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(p)) => {
 			Err(crate::pds::convert::Error::Dropped)
 		}
 		(MetadataKey::NoPumpkin, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Pumpkin, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(16_i8.wrapping_sub(*_0))),
+				(MetadataKey::Pumpkin, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(16_i8.wrapping_sub(*value))),
 			)
 		}
 		(MetadataKey::ZombieType, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(p)) if matches!(of.from, EntityTypeName::Zombie) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Profession, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(((*_0).wrapping_sub(1_i32)).max(0_i32))),
+				(MetadataKey::Profession, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(((*value).wrapping_sub(1_i32)).max(0_i32))),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -47341,36 +47339,36 @@ fn up_v1_12_2_1_13_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Byte(crate::custom::legacy_without_using(_0, Version::V1_12_2, Version::V1_13, cx)?)),
+				(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Byte(crate::custom::legacy_without_using(value, Version::V1_12_2, Version::V1_13, cx)?)),
 			)
 		}
 		(MetadataKey::CustomName, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::String(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::CustomName, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::OptionalComponent(crate::custom::flattening_name_1_13(_0, cx)?)),
+				(MetadataKey::CustomName, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::OptionalComponent(crate::custom::flattening_name_1_13(value, cx)?)),
 			)
 		}
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Int(crate::custom::flattening_display_1_13(_0, cx)?)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Int(crate::custom::flattening_display_1_13(value, cx)?)),
 			)
 		}
 		(MetadataKey::Particle, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Int(p)) => {
 			Err(crate::pds::convert::Error::Dropped)
 		}
 		(MetadataKey::CarryState, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::OptionalBlockState(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::CarryState, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::OptionalBlockState(crate::custom::flattening_carried_1_13(_0, cx)?)),
+				(MetadataKey::CarryState, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::OptionalBlockState(crate::custom::flattening_carried_1_13(value, cx)?)),
 			)
 		}
 		(MetadataKey::CollarDye, ::bungeeoxide_minecraft::v1_12::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::CollarColor, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Int(15_i32.wrapping_sub(*_0))),
+				(MetadataKey::CollarColor, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Int(15_i32.wrapping_sub(*value))),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -47388,9 +47386,9 @@ fn up_v1_13_1_13_1_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Int(up_v1_13_1_13_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_13::EntityMetadataItem::Int(up_v1_13_1_13_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, up_v1_13_1_13_1_v1_13_entityMetadataItem(value, cx)?)),
@@ -47417,10 +47415,10 @@ fn up_v1_13_2_1_14_metadata_entry(
 			Err(crate::pds::convert::Error::Dropped)
 		}
 		(MetadataKey::Health, ::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Float(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Health, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Float(match &(*_0 == *_0) {
-					true => *_0,
+				(MetadataKey::Health, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Float(match &(*value == *value) {
+					true => *value,
 					false => 1.0_f32,
 					_ => unreachable!("non-exhaustive match"),
 				})),
@@ -47430,26 +47428,26 @@ fn up_v1_13_2_1_14_metadata_entry(
 			Err(crate::pds::convert::Error::Dropped)
 		}
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(up_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(up_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(MetadataKey::AttachedToTarget, ::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::AttachedToTarget, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::OptionalUnsignedInt(match _0 {
+				(MetadataKey::AttachedToTarget, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::OptionalUnsignedInt(match value {
 					0_i32 => 0_i32,
-					_ => (*_0).wrapping_add(1_i32),
+					_ => (*value).wrapping_add(1_i32),
 				})),
 			)
 		}
 		(MetadataKey::Profession, ::bungeeoxide_minecraft::v1_13_2::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
 				(MetadataKey::VillagerData, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::VillagerData(::bungeeoxide_minecraft::v1_14::EntityMetadataItemVillagerData {
 					villager_type: 2_i32,
-					villager_profession: match _0 {
+					villager_profession: match value {
 						0_i32 => 5_i32,
 						1_i32 => 9_i32,
 						2_i32 => 4_i32,
@@ -47487,9 +47485,9 @@ fn up_v1_14_4_1_15_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(up_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(up_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, up_v1_14_4_1_15_v1_14_entityMetadataItem(value, cx)?)),
@@ -47504,9 +47502,9 @@ fn up_v1_15_2_1_16_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_14::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Int(up_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Int(up_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -47524,9 +47522,9 @@ fn up_v1_16_1_1_16_2_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Int(up_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Int(up_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, up_v1_16_1_1_16_2_v1_16_entityMetadataItem(value, cx)?)),
@@ -47541,9 +47539,9 @@ fn up_v1_16_2_1_17_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_17::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Int(up_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Int(up_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, up_v1_16_2_1_17_v1_17_entityMetadataItem(value, cx)?)),
@@ -47567,14 +47565,16 @@ fn up_v1_18_2_1_19_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_19::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Int(up_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Int(up_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(MetadataKey::Variant, ::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Int(p)) if matches!(of.from, EntityTypeName::Cat) => {
-			let _0 = &p;
-			Ok((MetadataKey::Variant, ::bungeeoxide_minecraft::v1_19::EntityMetadataItem::CatVariant(*_0)))
+			let value = &p;
+			Ok(
+				(MetadataKey::Variant, ::bungeeoxide_minecraft::v1_19::EntityMetadataItem::CatVariant(*value)),
+			)
 		}
 		(name, value) => Ok((name, up_v1_18_2_1_19_v1_19_entityMetadataItem(value, cx)?)),
 	}
@@ -47597,9 +47597,9 @@ fn up_v1_19_2_1_19_3_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem::Int(up_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem::Int(up_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, up_v1_19_2_1_19_3_v1_19_3_entityMetadataItem(value, cx)?)),
@@ -47614,19 +47614,19 @@ fn up_v1_19_3_1_19_4_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_19_4::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19_4::EntityMetadataItem::Int(up_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19_4::EntityMetadataItem::Int(up_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(MetadataKey::Type, ::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem::Int(p)) if matches!(of.from, EntityTypeName::Boat
 			| EntityTypeName::ChestBoat
 		) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_19_4::EntityMetadataItem::Int(match &(*_0 > 4_i32) {
-					true => (*_0).wrapping_add(1_i32),
-					false => *_0,
+				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_19_4::EntityMetadataItem::Int(match &(*value > 4_i32) {
+					true => (*value).wrapping_add(1_i32),
+					false => *value,
 					_ => unreachable!("non-exhaustive match"),
 				})),
 			)
@@ -47643,19 +47643,19 @@ fn up_v1_19_4_1_20_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_20::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_19_4::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20::EntityMetadataItem::Int(up_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20::EntityMetadataItem::Int(up_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(MetadataKey::LeftRotation, ::bungeeoxide_minecraft::v1_19_4::EntityMetadataItem::Quaternion(p)) if matches!(of.from, EntityTypeName::ItemDisplay) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
 				(MetadataKey::LeftRotation, ::bungeeoxide_minecraft::v1_20::EntityMetadataItem::Quaternion(::bungeeoxide_minecraft::v1_19_4::Vec4f {
-					x: _0.z * -1.0_f32,
-					y: _0.w,
-					z: _0.x,
-					w: _0.y * -1.0_f32,
+					x: value.z * -1.0_f32,
+					y: value.w,
+					z: value.x,
+					w: value.y * -1.0_f32,
 				})),
 			)
 		}
@@ -47680,9 +47680,9 @@ fn up_v1_20_1_20_2_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_20_2::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_2::EntityMetadataItem::Int(up_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_2::EntityMetadataItem::Int(up_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -47701,9 +47701,9 @@ fn up_v1_20_2_1_20_3_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_2::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem::Int(up_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem::Int(up_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, up_v1_20_2_1_20_3_v1_20_3_entityMetadataItem(value, cx)?)),
@@ -47812,30 +47812,30 @@ fn up_v1_20_3_1_20_5_metadata_entry(
 			| EntityTypeName::ZombieVillager
 			| EntityTypeName::ZombifiedPiglin
 		) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::EffectParticles, ::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::Particles(crate::custom::trails_effect_1_20_5(_0, cx)?)),
+				(MetadataKey::EffectParticles, ::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::Particles(crate::custom::trails_effect_1_20_5(value, cx)?)),
 			)
 		}
 		(MetadataKey::ItemStack, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem::ItemStack(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::ItemStack, ::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::ItemStack(crate::custom::trails_shown_item_1_20_5(_0, cx)?)),
+				(MetadataKey::ItemStack, ::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::ItemStack(crate::custom::trails_shown_item_1_20_5(value, cx)?)),
 			)
 		}
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::Int(up_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::Int(up_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(MetadataKey::Particle, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem::Particle(p)) => {
 			Err(crate::pds::convert::Error::Dropped)
 		}
 		(MetadataKey::EffectColor, ::bungeeoxide_minecraft::v1_20_3::EntityMetadataItem::Int(p)) if matches!(of.from, EntityTypeName::Arrow) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::EffectColor, ::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::Int(crate::custom::trails_arrow_1_20_5(_0, cx)?)),
+				(MetadataKey::EffectColor, ::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::Int(crate::custom::trails_arrow_1_20_5(value, cx)?)),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -47965,9 +47965,9 @@ fn up_v1_21_1_1_21_3_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Int(up_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Int(up_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, up_v1_21_1_1_21_3_v1_21_3_entityMetadataEntry_value(value, cx)?)),
@@ -47982,15 +47982,15 @@ fn up_v1_21_3_1_21_4_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::Int(up_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::Int(up_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(MetadataKey::Type, ::bungeeoxide_minecraft::v1_21_3::EntityMetadataEntryValue::String(p)) if matches!(of.from, EntityTypeName::Salmon) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::Int(match _0 {
+				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::Int(match value {
 					__p0 if __p0 == &"small" => 0_i32,
 					__p0 if __p0 == &"large" => 2_i32,
 					_ => 1_i32,
@@ -48009,18 +48009,18 @@ fn up_v1_21_4_1_21_5_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue)> {
 	match (name, value) {
 		(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::CustomDisplayBlock, ::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::OptionalBlockState(match _0 {
+				(MetadataKey::CustomDisplayBlock, ::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::OptionalBlockState(match value {
 					0_i32 => return Err(crate::pds::convert::Error::Dropped),
-					_ => up_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*_0), cx)?,
+					_ => up_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(*value), cx)?,
 				})),
 			)
 		}
 		(MetadataKey::Type, ::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::String(p)) if matches!(of.from, EntityTypeName::Mooshroom) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::Int(match _0 {
+				(MetadataKey::Type, ::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::Int(match value {
 					__p0 if __p0 == &"red" => 0_i32,
 					_ => 1_i32,
 				})),
@@ -48059,15 +48059,15 @@ fn up_v1_21_8_1_21_9_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue)> {
 	match (name, value) {
 		(MetadataKey::ShoulderLeft, ::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::CompoundTag(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::ShoulderParrotLeft, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::OptionalUnsignedInt(crate::custom::late_shoulder_up_1_21_9(_0, cx)?)),
+				(MetadataKey::ShoulderParrotLeft, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::OptionalUnsignedInt(crate::custom::late_shoulder_up_1_21_9(value, cx)?)),
 			)
 		}
 		(MetadataKey::ShoulderRight, ::bungeeoxide_minecraft::v1_21_6::EntityMetadataEntryValue::CompoundTag(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::ShoulderParrotRight, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::OptionalUnsignedInt(crate::custom::late_shoulder_up_1_21_9(_0, cx)?)),
+				(MetadataKey::ShoulderParrotRight, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::OptionalUnsignedInt(crate::custom::late_shoulder_up_1_21_9(value, cx)?)),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -48086,18 +48086,18 @@ fn up_v1_21_9_1_21_11_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue)> {
 	match (name, value) {
 		(MetadataKey::PlayerMainHand, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::PlayerMainHand, ::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::HumanoidArm(match _0 {
+				(MetadataKey::PlayerMainHand, ::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::HumanoidArm(match value {
 					0_i8 => ::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValueHumanoidArm::Left,
 					_ => ::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValueHumanoidArm::Right,
 				})),
 			)
 		}
 		(MetadataKey::RemainingAngerTime, ::bungeeoxide_minecraft::v1_21_9::EntityMetadataEntryValue::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::AngerEndTime, ::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::Long(crate::custom::late_anger_up_1_21_11(_0, cx)?)),
+				(MetadataKey::AngerEndTime, ::bungeeoxide_minecraft::v1_21_11::EntityMetadataEntryValue::Long(crate::custom::late_anger_up_1_21_11(value, cx)?)),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -48188,27 +48188,27 @@ fn up_v1_7_1_8_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::DisplayTile, ::bungeeoxide_minecraft::v1_7::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Int(crate::custom::legacy_display_1_8_up(_0, cx)?)),
+				(MetadataKey::DisplayBlock, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Int(crate::custom::legacy_display_1_8_up(value, cx)?)),
 			)
 		}
 		(MetadataKey::Age, ::bungeeoxide_minecraft::v1_7::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Age, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte((*_0).clamp(-1_i32, 1_i32) as ::bungeeoxide_minecraft::I8)),
+				(MetadataKey::Age, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte((*value).clamp(-1_i32, 1_i32) as ::bungeeoxide_minecraft::I8)),
 			)
 		}
 		(MetadataKey::QuarterRotation, ::bungeeoxide_minecraft::v1_7::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Rotation, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte((*_0).wrapping_rem(4_i8).wrapping_mul(2_i8))),
+				(MetadataKey::Rotation, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte((*value).wrapping_rem(4_i8).wrapping_mul(2_i8))),
 			)
 		}
 		(MetadataKey::HideCape, ::bungeeoxide_minecraft::v1_7::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::PlayerModeCustomisation, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(match &((*_0).wrapping_div(2_i8).wrapping_rem(2_i8) != 0_i8) {
+				(MetadataKey::PlayerModeCustomisation, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(match &((*value).wrapping_div(2_i8).wrapping_rem(2_i8) != 0_i8) {
 					true => 126_i8,
 					false => 127_i8,
 					_ => unreachable!("non-exhaustive match"),
@@ -48232,74 +48232,76 @@ fn up_v1_8_1_9_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem)> {
 	match (name, value) {
 		(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(crate::custom::legacy_without_using(_0, Version::V1_8, Version::V1_9, cx)?)),
+				(MetadataKey::SharedFlags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(crate::custom::legacy_without_using(value, Version::V1_8, Version::V1_9, cx)?)),
 			)
 		}
 		(MetadataKey::Age, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
-			Ok((MetadataKey::Baby, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Boolean(*_0 < 0_i8)))
+			let value = &p;
+			Ok(
+				(MetadataKey::Baby, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Boolean(*value < 0_i8)),
+			)
 		}
 		(MetadataKey::NoAi, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::MobFlags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte((*_0).wrapping_rem(2_i8))),
+				(MetadataKey::MobFlags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte((*value).wrapping_rem(2_i8))),
 			)
 		}
 		(MetadataKey::LastOutput, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::String(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::LastOutput, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Component(match _0 {
+				(MetadataKey::LastOutput, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Component(match value {
 					__p0 if __p0 == &"" => String::from("{\"text\":\"\"}"),
 					__p0 if __p0 == &"\"\"" => String::from("{\"text\":\"\"}"),
 					__p0 if __p0 == &"null" => String::from("{\"text\":\"\"}"),
-					_ => _0.clone(),
+					_ => value.clone(),
 				})),
 			)
 		}
 		(MetadataKey::CarryState, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Short(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::CarryState, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::OptionalBlockState(match &(*_0 < 0_i16) {
-					true => (*_0 as ::bungeeoxide_minecraft::Varint).wrapping_add(65536_i32),
-					false => *_0 as ::bungeeoxide_minecraft::Varint,
+				(MetadataKey::CarryState, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::OptionalBlockState(match &(*value < 0_i16) {
+					true => (*value as ::bungeeoxide_minecraft::Varint).wrapping_add(65536_i32),
+					false => *value as ::bungeeoxide_minecraft::Varint,
 					_ => unreachable!("non-exhaustive match"),
 				})),
 			)
 		}
 		(MetadataKey::ChestFlags, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::ChestFlags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(match &(*_0 > 127_i32) {
-					true => (*_0).wrapping_sub(256_i32) as ::bungeeoxide_minecraft::I8,
-					false => *_0 as ::bungeeoxide_minecraft::I8,
+				(MetadataKey::ChestFlags, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(match &(*value > 127_i32) {
+					true => (*value).wrapping_sub(256_i32) as ::bungeeoxide_minecraft::I8,
+					false => *value as ::bungeeoxide_minecraft::I8,
 					_ => unreachable!("non-exhaustive match"),
 				})),
 			)
 		}
 		(MetadataKey::OwnerUuid, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::String(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::OwnerUuid, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::OptionalUuid(crate::custom::legacy_owner_1_9(_0, cx)?)),
+				(MetadataKey::OwnerUuid, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::OptionalUuid(crate::custom::legacy_owner_1_9(value, cx)?)),
 			)
 		}
 		(MetadataKey::Owneruuid, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::String(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Owneruuid, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::OptionalUuid(crate::custom::legacy_owner_1_9(_0, cx)?)),
+				(MetadataKey::Owneruuid, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::OptionalUuid(crate::custom::legacy_owner_1_9(value, cx)?)),
 			)
 		}
 		(MetadataKey::CollarColor, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::CollarDye, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(15_i32.wrapping_sub(*_0 as ::bungeeoxide_minecraft::Varint))),
+				(MetadataKey::CollarDye, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(15_i32.wrapping_sub(*value as ::bungeeoxide_minecraft::Varint))),
 			)
 		}
 		(MetadataKey::Villager, ::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::ZombieType, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(*_0 as ::bungeeoxide_minecraft::Varint)),
+				(MetadataKey::ZombieType, ::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(*value as ::bungeeoxide_minecraft::Varint)),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -48337,15 +48339,15 @@ fn up_v26_1_26_2_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue)> {
 	match (name, value) {
 		(MetadataKey::AttachedToTarget, ::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::OptionalUnsignedInt(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::AttachedToTarget, ::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::OptionalUnsignedInt(crate::custom::late_fake_target_up_26_2(_0, cx)?)),
+				(MetadataKey::AttachedToTarget, ::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::OptionalUnsignedInt(crate::custom::late_fake_target_up_26_2(value, cx)?)),
 			)
 		}
 		(MetadataKey::TongueTarget, ::bungeeoxide_minecraft::v26_1::EntityMetadataEntryValue::OptionalUnsignedInt(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::TongueTarget, ::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::OptionalUnsignedInt(crate::custom::late_fake_target_up_26_2(_0, cx)?)),
+				(MetadataKey::TongueTarget, ::bungeeoxide_minecraft::v26_2::EntityMetadataEntryValue::OptionalUnsignedInt(crate::custom::late_fake_target_up_26_2(value, cx)?)),
 			)
 		}
 		(name, value) => Ok((name, up_v26_1_26_2_v26_2_entityMetadataEntry_value(value, cx)?)),
@@ -58597,6 +58599,8 @@ pub mod v1_18 {
 	pub use ::bungeeoxide_minecraft::v1_16::play::to_server::packet_use_entity as play_to_server_packet_use_entity;
 	pub use ::bungeeoxide_minecraft::v1_16::play::to_server::packet_use_entity_mouse as play_to_server_packet_use_entity_mouse;
 	pub use ::bungeeoxide_minecraft::v1_16::play::to_server::packet_use_entity_mouse_v2 as play_to_server_packet_use_entity_mouse_v2;
+	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_multi_block_change as play_to_client_packet_multi_block_change;
+	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_multi_block_change_chunk_coordinates as play_to_client_packet_multi_block_change_chunk_coordinates;
 	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_unlock_recipes as play_to_client_packet_unlock_recipes;
 	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_unlock_recipes_recipes2 as play_to_client_packet_unlock_recipes_recipes2;
@@ -58660,8 +58664,6 @@ pub mod v1_18 {
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_login as play_to_client_packet_login;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_map_chunk as play_to_client_packet_map_chunk;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_map_chunk_chunk_data as play_to_client_packet_map_chunk_chunk_data;
-	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_multi_block_change as play_to_client_packet_multi_block_change;
-	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_multi_block_change_chunk_coordinates as play_to_client_packet_multi_block_change_chunk_coordinates;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_tile_entity_data as play_to_client_packet_tile_entity_data;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_world_particles as play_to_client_packet_world_particles;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_server::packet as play_to_server_packet;
@@ -58876,6 +58878,8 @@ pub mod v1_18_2 {
 	pub use ::bungeeoxide_minecraft::v1_16::play::to_server::packet_use_entity as play_to_server_packet_use_entity;
 	pub use ::bungeeoxide_minecraft::v1_16::play::to_server::packet_use_entity_mouse as play_to_server_packet_use_entity_mouse;
 	pub use ::bungeeoxide_minecraft::v1_16::play::to_server::packet_use_entity_mouse_v2 as play_to_server_packet_use_entity_mouse_v2;
+	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_multi_block_change as play_to_client_packet_multi_block_change;
+	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_multi_block_change_chunk_coordinates as play_to_client_packet_multi_block_change_chunk_coordinates;
 	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_respawn as play_to_client_packet_respawn;
 	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_unlock_recipes as play_to_client_packet_unlock_recipes;
 	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_unlock_recipes_recipes2 as play_to_client_packet_unlock_recipes_recipes2;
@@ -58938,8 +58942,6 @@ pub mod v1_18_2 {
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_login as play_to_client_packet_login;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_map_chunk as play_to_client_packet_map_chunk;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_map_chunk_chunk_data as play_to_client_packet_map_chunk_chunk_data;
-	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_multi_block_change as play_to_client_packet_multi_block_change;
-	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_multi_block_change_chunk_coordinates as play_to_client_packet_multi_block_change_chunk_coordinates;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_tile_entity_data as play_to_client_packet_tile_entity_data;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_world_particles as play_to_client_packet_world_particles;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_server::packet as play_to_server_packet;
@@ -59104,6 +59106,8 @@ pub mod v1_19 {
 	pub use ::bungeeoxide_minecraft::v1_16::play::to_server::packet_use_entity as play_to_server_packet_use_entity;
 	pub use ::bungeeoxide_minecraft::v1_16::play::to_server::packet_use_entity_mouse as play_to_server_packet_use_entity_mouse;
 	pub use ::bungeeoxide_minecraft::v1_16::play::to_server::packet_use_entity_mouse_v2 as play_to_server_packet_use_entity_mouse_v2;
+	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_multi_block_change as play_to_client_packet_multi_block_change;
+	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_multi_block_change_chunk_coordinates as play_to_client_packet_multi_block_change_chunk_coordinates;
 	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_unlock_recipes as play_to_client_packet_unlock_recipes;
 	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_client::packet_unlock_recipes_recipes2 as play_to_client_packet_unlock_recipes_recipes2;
 	pub use ::bungeeoxide_minecraft::v1_16_2::play::to_server::packet_recipe_book as play_to_server_packet_recipe_book;
@@ -59150,8 +59154,6 @@ pub mod v1_19 {
 	pub use ::bungeeoxide_minecraft::v1_18::chunk_section_states;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_map_chunk as play_to_client_packet_map_chunk;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_map_chunk_chunk_data as play_to_client_packet_map_chunk_chunk_data;
-	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_multi_block_change as play_to_client_packet_multi_block_change;
-	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_multi_block_change_chunk_coordinates as play_to_client_packet_multi_block_change_chunk_coordinates;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_client::packet_tile_entity_data as play_to_client_packet_tile_entity_data;
 	pub use ::bungeeoxide_minecraft::v1_18::play::to_server::packet_settings as play_to_server_packet_settings;
 	pub use ::bungeeoxide_minecraft::v1_18_2::effect_id;
@@ -73762,10 +73764,10 @@ pub fn down_v1_0_1_1_1_v1_0_1_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_1,
 		Version::V1_0_1,
 		false,
@@ -73943,10 +73945,10 @@ pub fn down_v1_0_1_1_1_v1_0_1_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_1,
 		Version::V1_0_1,
 		true,
@@ -74206,10 +74208,10 @@ pub fn up_v1_1_1_2_3_v1_0_1_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_1,
 		Version::V1_2_3,
 		false,
@@ -74419,8 +74421,8 @@ pub fn up_v1_1_1_2_3_v1_2_3_play_toClient_packet_login(
 	v: ::bungeeoxide_minecraft::v1_1::play::to_client::PacketLogin,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_2_3::play::to_client::PacketLogin> {
-	let _0 = &v;
-	let __f_dimension = _0.dimension as ::bungeeoxide_minecraft::I32be;
+	let value = &v;
+	let __f_dimension = value.dimension as ::bungeeoxide_minecraft::I32be;
 	let ::bungeeoxide_minecraft::v1_1::play::to_client::PacketLogin {
 		entity_id,
 		username,
@@ -74449,8 +74451,8 @@ pub fn up_v1_1_1_2_3_v1_2_3_play_toClient_packet_respawn(
 	v: ::bungeeoxide_minecraft::v1_1::play::to_client::PacketRespawn,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_2_3::play::to_client::PacketRespawn> {
-	let _0 = &v;
-	let __f_dimension = _0.dimension as ::bungeeoxide_minecraft::I32be;
+	let value = &v;
+	let __f_dimension = value.dimension as ::bungeeoxide_minecraft::I32be;
 	let ::bungeeoxide_minecraft::v1_1::play::to_client::PacketRespawn {
 		difficulty,
 		gamemode,
@@ -74475,11 +74477,11 @@ pub fn up_v1_1_1_2_3_v1_2_3_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_2_3::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
-	let __f_headPitch = _0.yaw;
+	let value = &v;
+	let __f_headPitch = value.yaw;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_1,
 		Version::V1_2_3,
 		true,
@@ -74648,8 +74650,8 @@ pub fn up_v1_1_1_2_3_v1_2_3_play_toServer_packet_set_protocol(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_2_3::play::to_server::PacketSetProtocol>
 {
-	let _0 = &v;
-	let __f_usernameAndHost = _0.username.clone();
+	let value = &v;
+	let __f_usernameAndHost = value.username.clone();
 	Ok(
 		::bungeeoxide_minecraft::v1_2_3::play::to_server::PacketSetProtocol {
 			username_and_host: __f_usernameAndHost,
@@ -74820,10 +74822,10 @@ pub fn down_v1_1_1_2_3_v1_0_1_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_2_3,
 		Version::V1_1,
 		false,
@@ -74927,8 +74929,8 @@ pub fn down_v1_1_1_2_3_v1_0_1_play_toServer_packet_set_protocol(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::play::to_server::PacketSetProtocol>
 {
-	let _0 = &v;
-	let __f_username = crate::custom::prenetty_username_1_1(_0, cx)?;
+	let value = &v;
+	let __f_username = crate::custom::prenetty_username_1_1(value, cx)?;
 	Ok(
 		::bungeeoxide_minecraft::v1_0_1::play::to_server::PacketSetProtocol {
 			username: __f_username,
@@ -75184,9 +75186,9 @@ pub fn down_v1_1_1_2_3_v1_1_play_toClient_packet_login(
 	v: ::bungeeoxide_minecraft::v1_2_3::play::to_client::PacketLogin,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_1::play::to_client::PacketLogin> {
-	let _0 = &v;
+	let value = &v;
 	let __f_seed = 0_i64;
-	let __f_dimension = crate::custom::prenetty_login_dimension_1_1(_0, cx)?;
+	let __f_dimension = crate::custom::prenetty_login_dimension_1_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_2_3::play::to_client::PacketLogin {
 		entity_id,
 		username,
@@ -75216,8 +75218,8 @@ pub fn down_v1_1_1_2_3_v1_1_play_toClient_packet_respawn(
 	v: ::bungeeoxide_minecraft::v1_2_3::play::to_client::PacketRespawn,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_1::play::to_client::PacketRespawn> {
-	let _0 = &v;
-	let __f_dimension = crate::custom::prenetty_respawn_dimension_1_1(_0, cx)?;
+	let value = &v;
+	let __f_dimension = crate::custom::prenetty_respawn_dimension_1_1(value, cx)?;
 	let __f_seed = 0_i64;
 	let ::bungeeoxide_minecraft::v1_2_3::play::to_client::PacketRespawn {
 		difficulty,
@@ -75874,10 +75876,10 @@ pub fn down_v1_2_3_1_2_5_v1_0_1_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_2_5,
 		Version::V1_2_3,
 		false,
@@ -76369,10 +76371,10 @@ pub fn down_v1_2_3_1_2_5_v1_2_3_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_2_3::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_2_5,
 		Version::V1_2_3,
 		true,
@@ -76560,10 +76562,10 @@ pub fn up_v1_2_5_1_3_2_v1_0_1_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_2_5,
 		Version::V1_3_2,
 		false,
@@ -76660,8 +76662,8 @@ pub fn up_v1_2_5_1_3_2_v1_3_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::EntityVelocity(p)]
 		}
 		::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = &p;
-			vec![::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::EntityDestroy(vec![*_0])]
+			let value = &p;
+			vec![::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::EntityDestroy(vec![*value])]
 		}
 		::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::Entity(p) => {
 			vec![::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::Entity(p)]
@@ -76773,11 +76775,11 @@ pub fn up_v1_2_5_1_3_2_v1_3_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::PlayerInfo(p)]
 		}
 		::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::Abilities(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::Abilities(
 					::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketAbilities {
-						flags: ::bungeeoxide_minecraft::I8::from(_0.invulnerable).wrapping_add(::bungeeoxide_minecraft::I8::from(_0.flying).wrapping_mul(2_i8)).wrapping_add(::bungeeoxide_minecraft::I8::from(_0.can_fly).wrapping_mul(4_i8)).wrapping_add(::bungeeoxide_minecraft::I8::from(_0.instant_build).wrapping_mul(8_i8)),
+						flags: ::bungeeoxide_minecraft::I8::from(value.invulnerable).wrapping_add(::bungeeoxide_minecraft::I8::from(value.flying).wrapping_mul(2_i8)).wrapping_add(::bungeeoxide_minecraft::I8::from(value.can_fly).wrapping_mul(4_i8)).wrapping_add(::bungeeoxide_minecraft::I8::from(value.instant_build).wrapping_mul(8_i8)),
 						flying_speed: 12_i8,
 						walking_speed: 25_i8,
 					},
@@ -76958,7 +76960,7 @@ pub fn up_v1_2_5_1_3_2_v1_3_2_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_velocity = ::bungeeoxide_minecraft::v1_0_1::Vec3i16 {
 		x: 0_i16,
 		y: 0_i16,
@@ -76966,7 +76968,7 @@ pub fn up_v1_2_5_1_3_2_v1_3_2_play_toClient_packet_spawn_entity_living(
 	};
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_2_5,
 		Version::V1_3_2,
 		true,
@@ -77081,11 +77083,11 @@ pub fn up_v1_2_5_1_3_2_v1_3_2_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_3_2::play::to_server::Packet::UpdateSign(p)]
 		}
 		::bungeeoxide_minecraft::v1_2_5::play::to_server::Packet::Abilities(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_3_2::play::to_server::Packet::Abilities(
 					::bungeeoxide_minecraft::v1_3_2::play::to_server::PacketAbilities {
-						flags: ::bungeeoxide_minecraft::I8::from(_0.invulnerable).wrapping_add(::bungeeoxide_minecraft::I8::from(_0.flying).wrapping_mul(2_i8)).wrapping_add(::bungeeoxide_minecraft::I8::from(_0.can_fly).wrapping_mul(4_i8)).wrapping_add(::bungeeoxide_minecraft::I8::from(_0.instant_build).wrapping_mul(8_i8)),
+						flags: ::bungeeoxide_minecraft::I8::from(value.invulnerable).wrapping_add(::bungeeoxide_minecraft::I8::from(value.flying).wrapping_mul(2_i8)).wrapping_add(::bungeeoxide_minecraft::I8::from(value.can_fly).wrapping_mul(4_i8)).wrapping_add(::bungeeoxide_minecraft::I8::from(value.instant_build).wrapping_mul(8_i8)),
 						flying_speed: 12_i8,
 						walking_speed: 25_i8,
 					},
@@ -77386,10 +77388,10 @@ pub fn down_v1_2_5_1_3_2_v1_0_1_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_3_2,
 		Version::V1_2_5,
 		false,
@@ -77740,10 +77742,10 @@ pub fn down_v1_2_5_1_3_2_v1_2_3_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_2_3::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_3_2,
 		Version::V1_2_5,
 		true,
@@ -77865,10 +77867,10 @@ pub fn down_v1_2_5_1_3_2_v1_2_5_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::EntityVelocity(p)]
 		}
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::EntityDestroy(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				for b_item_1 in _0 {
+				for b_item_1 in value {
 					items.push(match b_item_1 {
 						b_id => ::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::EntityDestroy(*b_id),
 					});
@@ -77998,14 +78000,14 @@ pub fn down_v1_2_5_1_3_2_v1_2_5_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::PlayerInfo(p)]
 		}
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::Packet::Abilities(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_2_5::play::to_client::Packet::Abilities(
 					::bungeeoxide_minecraft::v1_2_5::play::to_client::PacketAbilities {
-						invulnerable: (_0.flags as ::bungeeoxide_minecraft::U8).wrapping_rem(2_u8) != 0_u8,
-						flying: (_0.flags as ::bungeeoxide_minecraft::U8).wrapping_div(2_u8).wrapping_rem(2_u8) != 0_u8,
-						can_fly: (_0.flags as ::bungeeoxide_minecraft::U8).wrapping_div(4_u8).wrapping_rem(2_u8) != 0_u8,
-						instant_build: (_0.flags as ::bungeeoxide_minecraft::U8).wrapping_div(8_u8).wrapping_rem(2_u8) != 0_u8,
+						invulnerable: (value.flags as ::bungeeoxide_minecraft::U8).wrapping_rem(2_u8) != 0_u8,
+						flying: (value.flags as ::bungeeoxide_minecraft::U8).wrapping_div(2_u8).wrapping_rem(2_u8) != 0_u8,
+						can_fly: (value.flags as ::bungeeoxide_minecraft::U8).wrapping_div(4_u8).wrapping_rem(2_u8) != 0_u8,
+						instant_build: (value.flags as ::bungeeoxide_minecraft::U8).wrapping_div(8_u8).wrapping_rem(2_u8) != 0_u8,
 					},
 				),
 			]
@@ -78041,11 +78043,11 @@ pub fn down_v1_2_5_1_3_2_v1_2_5_play_toServer_packet(
 		}
 		::bungeeoxide_minecraft::v1_3_2::play::to_server::Packet::Login(p) => return Ok(vec![]),
 		::bungeeoxide_minecraft::v1_3_2::play::to_server::Packet::SetProtocol(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_2_5::play::to_server::Packet::SetProtocol(
 					::bungeeoxide_minecraft::v1_2_3::play::to_server::PacketSetProtocol {
-						username_and_host: format!("{};{}:{}", &_0.username, &_0.server_host, &_0.server_port),
+						username_and_host: format!("{};{}:{}", &value.username, &value.server_host, &value.server_port),
 					},
 				),
 			]
@@ -78111,14 +78113,14 @@ pub fn down_v1_2_5_1_3_2_v1_2_5_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_2_5::play::to_server::Packet::UpdateSign(p)]
 		}
 		::bungeeoxide_minecraft::v1_3_2::play::to_server::Packet::Abilities(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_2_5::play::to_server::Packet::Abilities(
 					::bungeeoxide_minecraft::v1_2_5::play::to_server::PacketAbilities {
-						invulnerable: (_0.flags as ::bungeeoxide_minecraft::U8).wrapping_rem(2_u8) != 0_u8,
-						flying: (_0.flags as ::bungeeoxide_minecraft::U8).wrapping_div(2_u8).wrapping_rem(2_u8) != 0_u8,
-						can_fly: (_0.flags as ::bungeeoxide_minecraft::U8).wrapping_div(4_u8).wrapping_rem(2_u8) != 0_u8,
-						instant_build: (_0.flags as ::bungeeoxide_minecraft::U8).wrapping_div(8_u8).wrapping_rem(2_u8) != 0_u8,
+						invulnerable: (value.flags as ::bungeeoxide_minecraft::U8).wrapping_rem(2_u8) != 0_u8,
+						flying: (value.flags as ::bungeeoxide_minecraft::U8).wrapping_div(2_u8).wrapping_rem(2_u8) != 0_u8,
+						can_fly: (value.flags as ::bungeeoxide_minecraft::U8).wrapping_div(4_u8).wrapping_rem(2_u8) != 0_u8,
+						instant_build: (value.flags as ::bungeeoxide_minecraft::U8).wrapping_div(8_u8).wrapping_rem(2_u8) != 0_u8,
 					},
 				),
 			]
@@ -78128,8 +78130,8 @@ pub fn down_v1_2_5_1_3_2_v1_2_5_play_toServer_packet(
 		}
 		::bungeeoxide_minecraft::v1_3_2::play::to_server::Packet::Settings(p) => return Ok(vec![]),
 		::bungeeoxide_minecraft::v1_3_2::play::to_server::Packet::ClientCommand(p) => {
-			let _0 = &p;
-			match _0 {
+			let value = &p;
+			match value {
 				::bungeeoxide_minecraft::v1_3_2::play::to_server::PacketClientCommand::PerformRespawn => vec![
 					::bungeeoxide_minecraft::v1_2_5::play::to_server::Packet::Respawn(
 						::bungeeoxide_minecraft::v1_2_3::play::to_server::PacketRespawn {
@@ -78200,8 +78202,8 @@ pub fn up_v1_3_2_1_4_2_v1_0_1_play_toClient_packet_spawn_entity_painting(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketSpawnEntityPainting,
 > {
-	let _0 = &v;
-	let __f_direction = match &_0.direction {
+	let value = &v;
+	let __f_direction = match &value.direction {
 		0_i32 => 2_i32,
 		2_i32 => 0_i32,
 		b_v => *b_v,
@@ -78224,8 +78226,8 @@ pub fn up_v1_3_2_1_4_2_v1_1_play_toClient_packet_custom_payload(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_1::play::to_client::PacketCustomPayload>
 {
-	let _0 = &v;
-	let __f_data = crate::custom::prenetty_custom_payload_up_1_4_2(_0, cx)?;
+	let value = &v;
+	let __f_data = crate::custom::prenetty_custom_payload_up_1_4_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_1::play::to_client::PacketCustomPayload { channel, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_1::play::to_client::PacketCustomPayload {
@@ -78502,10 +78504,10 @@ pub fn up_v1_3_2_1_4_2_v1_4_2_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_3_2,
 		Version::V1_4_2,
 		false,
@@ -78527,10 +78529,10 @@ pub fn up_v1_3_2_1_4_2_v1_4_2_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_3_2,
 		Version::V1_4_2,
 		true,
@@ -78568,10 +78570,10 @@ pub fn up_v1_3_2_1_4_2_v1_4_2_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_3_2,
 		Version::V1_4_2,
 		true,
@@ -78600,8 +78602,8 @@ pub fn up_v1_3_2_1_4_2_v1_4_2_play_toClient_packet_update_time(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketUpdateTime>
 {
-	let _0 = &v;
-	let __f_age = _0.time;
+	let value = &v;
+	let __f_age = value.time;
 	let ::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketUpdateTime { time, .. } = v;
 	Ok(::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketUpdateTime { age: __f_age, time })
 }
@@ -78865,10 +78867,10 @@ pub fn down_v1_3_2_1_4_2_v1_0_1_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_2,
 		Version::V1_3_2,
 		false,
@@ -78911,36 +78913,36 @@ pub fn down_v1_3_2_1_4_2_v1_0_1_play_toClient_packet_spawn_entity_painting(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketSpawnEntityPainting,
 > {
-	let _0 = &v;
-	let __f_title = match &_0.title {
+	let value = &v;
+	let __f_title = match &value.title {
 		__p0 if __p0 == &"Wither" => String::from("SkullAndRoses"),
-		__p0 if __p0 == &"Aztec" => _0.title.clone(),
-		__p0 if __p0 == &"Alban" => _0.title.clone(),
-		__p0 if __p0 == &"Aztec2" => _0.title.clone(),
-		__p0 if __p0 == &"Bomb" => _0.title.clone(),
-		__p0 if __p0 == &"Plant" => _0.title.clone(),
-		__p0 if __p0 == &"Wasteland" => _0.title.clone(),
-		__p0 if __p0 == &"Pool" => _0.title.clone(),
-		__p0 if __p0 == &"Courbet" => _0.title.clone(),
-		__p0 if __p0 == &"Sea" => _0.title.clone(),
-		__p0 if __p0 == &"Sunset" => _0.title.clone(),
-		__p0 if __p0 == &"Creebet" => _0.title.clone(),
-		__p0 if __p0 == &"Wanderer" => _0.title.clone(),
-		__p0 if __p0 == &"Graham" => _0.title.clone(),
-		__p0 if __p0 == &"Match" => _0.title.clone(),
-		__p0 if __p0 == &"Bust" => _0.title.clone(),
-		__p0 if __p0 == &"Stage" => _0.title.clone(),
-		__p0 if __p0 == &"Void" => _0.title.clone(),
-		__p0 if __p0 == &"SkullAndRoses" => _0.title.clone(),
-		__p0 if __p0 == &"Fighters" => _0.title.clone(),
-		__p0 if __p0 == &"Pointer" => _0.title.clone(),
-		__p0 if __p0 == &"Pigscene" => _0.title.clone(),
-		__p0 if __p0 == &"BurningSkull" => _0.title.clone(),
-		__p0 if __p0 == &"Skeleton" => _0.title.clone(),
-		__p0 if __p0 == &"DonkeyKong" => _0.title.clone(),
+		__p0 if __p0 == &"Aztec" => value.title.clone(),
+		__p0 if __p0 == &"Alban" => value.title.clone(),
+		__p0 if __p0 == &"Aztec2" => value.title.clone(),
+		__p0 if __p0 == &"Bomb" => value.title.clone(),
+		__p0 if __p0 == &"Plant" => value.title.clone(),
+		__p0 if __p0 == &"Wasteland" => value.title.clone(),
+		__p0 if __p0 == &"Pool" => value.title.clone(),
+		__p0 if __p0 == &"Courbet" => value.title.clone(),
+		__p0 if __p0 == &"Sea" => value.title.clone(),
+		__p0 if __p0 == &"Sunset" => value.title.clone(),
+		__p0 if __p0 == &"Creebet" => value.title.clone(),
+		__p0 if __p0 == &"Wanderer" => value.title.clone(),
+		__p0 if __p0 == &"Graham" => value.title.clone(),
+		__p0 if __p0 == &"Match" => value.title.clone(),
+		__p0 if __p0 == &"Bust" => value.title.clone(),
+		__p0 if __p0 == &"Stage" => value.title.clone(),
+		__p0 if __p0 == &"Void" => value.title.clone(),
+		__p0 if __p0 == &"SkullAndRoses" => value.title.clone(),
+		__p0 if __p0 == &"Fighters" => value.title.clone(),
+		__p0 if __p0 == &"Pointer" => value.title.clone(),
+		__p0 if __p0 == &"Pigscene" => value.title.clone(),
+		__p0 if __p0 == &"BurningSkull" => value.title.clone(),
+		__p0 if __p0 == &"Skeleton" => value.title.clone(),
+		__p0 if __p0 == &"DonkeyKong" => value.title.clone(),
 		_ => String::from("Kebab"),
 	};
-	let __f_direction = match &_0.direction {
+	let __f_direction = match &value.direction {
 		0_i32 => 2_i32,
 		2_i32 => 0_i32,
 		b_v => *b_v,
@@ -78972,8 +78974,8 @@ pub fn down_v1_3_2_1_4_2_v1_1_play_toClient_packet_custom_payload(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_1::play::to_client::PacketCustomPayload>
 {
-	let _0 = &v;
-	let __f_data = crate::custom::prenetty_custom_payload_down_1_3_2(_0, cx)?;
+	let value = &v;
+	let __f_data = crate::custom::prenetty_custom_payload_down_1_3_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_1::play::to_client::PacketCustomPayload { channel, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_1::play::to_client::PacketCustomPayload {
@@ -79368,10 +79370,10 @@ pub fn down_v1_3_2_1_4_2_v1_3_2_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_2,
 		Version::V1_3_2,
 		true,
@@ -79716,8 +79718,8 @@ pub fn up_v1_4_2_1_4_5_entityMetadataItem_item_stack_default(
 	v: ::bungeeoxide_minecraft::v1_4_2::EntityMetadataItemItemStackDefault,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_3_2::SlotDefault> {
-	let _0 = &v;
-	let __f_nbtData = crate::custom::prenetty_no_nbt(_0, cx)?;
+	let value = &v;
+	let __f_nbtData = crate::custom::prenetty_no_nbt(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_4_2::EntityMetadataItemItemStackDefault {
 		item_count, item, ..
 	} = v;
@@ -80000,10 +80002,10 @@ pub fn up_v1_4_2_1_4_5_v1_4_5_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_2,
 		Version::V1_4_5,
 		false,
@@ -80044,10 +80046,10 @@ pub fn up_v1_4_2_1_4_5_v1_4_5_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_2,
 		Version::V1_4_5,
 		true,
@@ -80085,10 +80087,10 @@ pub fn up_v1_4_2_1_4_5_v1_4_5_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_2,
 		Version::V1_4_5,
 		true,
@@ -80685,10 +80687,10 @@ pub fn down_v1_4_2_1_4_5_v1_4_2_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_5,
 		Version::V1_4_2,
 		false,
@@ -80710,10 +80712,10 @@ pub fn down_v1_4_2_1_4_5_v1_4_2_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_5,
 		Version::V1_4_2,
 		true,
@@ -80774,10 +80776,10 @@ pub fn down_v1_4_2_1_4_5_v1_4_2_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_5,
 		Version::V1_4_2,
 		true,
@@ -81020,10 +81022,10 @@ pub fn up_v1_4_5_1_4_7_v1_4_5_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_5,
 		Version::V1_4_7,
 		false,
@@ -81045,10 +81047,10 @@ pub fn up_v1_4_5_1_4_7_v1_4_5_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_5,
 		Version::V1_4_7,
 		true,
@@ -81086,10 +81088,10 @@ pub fn up_v1_4_5_1_4_7_v1_4_5_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_5,
 		Version::V1_4_7,
 		true,
@@ -81845,16 +81847,16 @@ pub fn down_v1_4_5_1_4_7_v1_4_2_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_4_2::play::to_server::Packet::PositionLook(p)]
 		}
 		::bungeeoxide_minecraft::v1_4_2::play::to_server::Packet::BlockDig(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_4_2::play::to_server::Packet::BlockDig(
 					::bungeeoxide_minecraft::v1_0_1::play::to_server::PacketBlockDig {
-						status: match &_0.status {
+						status: match &value.status {
 							3_i8 => 4_i8,
 							b_v => *b_v,
 						},
-						location: _0.location.clone(),
-						face: _0.face,
+						location: value.location.clone(),
+						face: value.face,
 					},
 				),
 			]
@@ -82083,12 +82085,12 @@ pub fn down_v1_4_5_1_4_7_v1_4_5_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_4_5::play::to_client::Packet::AttachEntity(p)]
 		}
 		::bungeeoxide_minecraft::v1_4_7::play::to_client::Packet::EntityMetadata(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::prenetty_item_1_4_5(_0, cx)?);
+				items.extend(crate::custom::prenetty_item_1_4_5(value, cx)?);
 				items.push(::bungeeoxide_minecraft::v1_4_5::play::to_client::Packet::EntityMetadata(
-					down_v1_4_5_1_4_7_v1_4_5_play_toClient_packet_entity_metadata(_0.clone(), cx)?,
+					down_v1_4_5_1_4_7_v1_4_5_play_toClient_packet_entity_metadata(value.clone(), cx)?,
 				));
 				items
 			}
@@ -82213,10 +82215,10 @@ pub fn down_v1_4_5_1_4_7_v1_4_5_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_7,
 		Version::V1_4_5,
 		false,
@@ -82238,10 +82240,10 @@ pub fn down_v1_4_5_1_4_7_v1_4_5_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_7,
 		Version::V1_4_5,
 		true,
@@ -82279,10 +82281,10 @@ pub fn down_v1_4_5_1_4_7_v1_4_5_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_7,
 		Version::V1_4_5,
 		true,
@@ -82421,10 +82423,10 @@ pub fn up_v1_4_7_1_5_1_v1_4_5_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_7,
 		Version::V1_5_1,
 		false,
@@ -82446,10 +82448,10 @@ pub fn up_v1_4_7_1_5_1_v1_4_5_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_7,
 		Version::V1_5_1,
 		true,
@@ -82487,10 +82489,10 @@ pub fn up_v1_4_7_1_5_1_v1_4_5_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_4_7,
 		Version::V1_5_1,
 		true,
@@ -83244,10 +83246,10 @@ pub fn down_v1_4_7_1_5_1_v1_4_5_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_5_1,
 		Version::V1_4_7,
 		false,
@@ -83269,10 +83271,10 @@ pub fn down_v1_4_7_1_5_1_v1_4_5_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_5_1,
 		Version::V1_4_7,
 		true,
@@ -83310,10 +83312,10 @@ pub fn down_v1_4_7_1_5_1_v1_4_5_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_5_1,
 		Version::V1_4_7,
 		true,
@@ -84272,10 +84274,10 @@ pub fn up_v1_5_2_1_6_1_v1_4_5_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_5_2,
 		Version::V1_6_1,
 		false,
@@ -84297,10 +84299,10 @@ pub fn up_v1_5_2_1_6_1_v1_4_5_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_5_2,
 		Version::V1_6_1,
 		true,
@@ -84338,10 +84340,10 @@ pub fn up_v1_5_2_1_6_1_v1_4_5_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_5_2,
 		Version::V1_6_1,
 		true,
@@ -84604,9 +84606,9 @@ pub fn up_v1_5_2_1_6_1_v1_6_1_play_toClient_packet_abilities(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketAbilities>
 {
-	let _0 = &v;
-	let __f_flyingSpeed = _0.flying_speed as ::bungeeoxide_minecraft::F32be / 255.0_f32;
-	let __f_walkingSpeed = _0.walking_speed as ::bungeeoxide_minecraft::F32be / 255.0_f32;
+	let value = &v;
+	let __f_flyingSpeed = value.flying_speed as ::bungeeoxide_minecraft::F32be / 255.0_f32;
+	let __f_walkingSpeed = value.walking_speed as ::bungeeoxide_minecraft::F32be / 255.0_f32;
 	let ::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketAbilities { flags, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketAbilities {
@@ -84622,9 +84624,9 @@ pub fn up_v1_5_2_1_6_1_v1_6_1_play_toClient_packet_open_window(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketOpenWindow>
 {
-	let _0 = &v;
+	let value = &v;
 	let __f_entityId = ::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketOpenWindowEntityId::Default(
-		_0.inventory_type,
+		value.inventory_type,
 	);
 	let ::bungeeoxide_minecraft::v1_5_1::play::to_client::PacketOpenWindow {
 		window_id,
@@ -84667,8 +84669,8 @@ pub fn up_v1_5_2_1_6_1_v1_6_1_play_toClient_packet_update_health(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketUpdateHealth>
 {
-	let _0 = &v;
-	let __f_health = _0.health as ::bungeeoxide_minecraft::F32be;
+	let value = &v;
+	let __f_health = value.health as ::bungeeoxide_minecraft::F32be;
 	let ::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketUpdateHealth {
 		food,
 		food_saturation,
@@ -84790,9 +84792,9 @@ pub fn up_v1_5_2_1_6_1_v1_6_1_play_toServer_packet_abilities(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_6_1::play::to_server::PacketAbilities>
 {
-	let _0 = &v;
-	let __f_flyingSpeed = _0.flying_speed as ::bungeeoxide_minecraft::F32be / 255.0_f32;
-	let __f_walkingSpeed = _0.walking_speed as ::bungeeoxide_minecraft::F32be / 255.0_f32;
+	let value = &v;
+	let __f_flyingSpeed = value.flying_speed as ::bungeeoxide_minecraft::F32be / 255.0_f32;
+	let __f_walkingSpeed = value.walking_speed as ::bungeeoxide_minecraft::F32be / 255.0_f32;
 	let ::bungeeoxide_minecraft::v1_3_2::play::to_server::PacketAbilities { flags, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_6_1::play::to_server::PacketAbilities {
@@ -84929,9 +84931,9 @@ pub fn down_v1_5_2_1_6_1_v1_0_1_play_toClient_packet_update_health(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketUpdateHealth>
 {
-	let _0 = &v;
-	let __f_health = match &(_0.health > 0.0_f32) {
-		true => ((_0.health).round() as ::bungeeoxide_minecraft::I16be).max(1_i16),
+	let value = &v;
+	let __f_health = match &(value.health > 0.0_f32) {
+		true => ((value.health).round() as ::bungeeoxide_minecraft::I16be).max(1_i16),
 		false => 0_i16,
 		_ => unreachable!("non-exhaustive match"),
 	};
@@ -85049,9 +85051,9 @@ pub fn down_v1_5_2_1_6_1_v1_3_2_play_toClient_packet_abilities(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketAbilities>
 {
-	let _0 = &v;
-	let __f_flyingSpeed = (_0.flying_speed * 255.0_f32) as ::bungeeoxide_minecraft::I8;
-	let __f_walkingSpeed = (_0.walking_speed * 255.0_f32) as ::bungeeoxide_minecraft::I8;
+	let value = &v;
+	let __f_flyingSpeed = (value.flying_speed * 255.0_f32) as ::bungeeoxide_minecraft::I8;
+	let __f_walkingSpeed = (value.walking_speed * 255.0_f32) as ::bungeeoxide_minecraft::I8;
 	let ::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketAbilities { flags, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_client::PacketAbilities {
@@ -85168,9 +85170,9 @@ pub fn down_v1_5_2_1_6_1_v1_3_2_play_toServer_packet_abilities(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_3_2::play::to_server::PacketAbilities>
 {
-	let _0 = &v;
-	let __f_flyingSpeed = (_0.flying_speed * 255.0_f32) as ::bungeeoxide_minecraft::I8;
-	let __f_walkingSpeed = (_0.walking_speed * 255.0_f32) as ::bungeeoxide_minecraft::I8;
+	let value = &v;
+	let __f_flyingSpeed = (value.flying_speed * 255.0_f32) as ::bungeeoxide_minecraft::I8;
+	let __f_walkingSpeed = (value.walking_speed * 255.0_f32) as ::bungeeoxide_minecraft::I8;
 	let ::bungeeoxide_minecraft::v1_6_1::play::to_server::PacketAbilities { flags, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_3_2::play::to_server::PacketAbilities {
@@ -85294,8 +85296,8 @@ pub fn down_v1_5_2_1_6_1_v1_4_2_play_toClient_packet_update_time(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketUpdateTime>
 {
-	let _0 = &v;
-	let __f_time = (_0.time).abs();
+	let value = &v;
+	let __f_time = (value.time).abs();
 	let ::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketUpdateTime { age, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketUpdateTime {
@@ -85355,8 +85357,8 @@ pub fn down_v1_5_2_1_6_1_v1_4_2_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_4_2::play::to_server::Packet::ArmAnimation(p)]
 		}
 		::bungeeoxide_minecraft::v1_6_1::play::to_server::Packet::EntityAction(p) => {
-			let _0 = &p;
-			match &(_0.action_id > 5_i8) {
+			let value = &p;
+			match &(value.action_id > 5_i8) {
 				true => return Ok(vec![]),
 				false => vec![
 					::bungeeoxide_minecraft::v1_4_2::play::to_server::Packet::EntityAction(
@@ -85463,10 +85465,10 @@ pub fn down_v1_5_2_1_6_1_v1_4_5_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_6_1,
 		Version::V1_5_2,
 		false,
@@ -85488,10 +85490,10 @@ pub fn down_v1_5_2_1_6_1_v1_4_5_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_6_1,
 		Version::V1_5_2,
 		true,
@@ -85646,8 +85648,8 @@ pub fn down_v1_5_2_1_6_1_v1_5_1_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_5_1::play::to_client::Packet::EntityStatus(p)]
 		}
 		::bungeeoxide_minecraft::v1_6_1::play::to_client::Packet::AttachEntity(p) => {
-			let _0 = &p;
-			match &_0.leash {
+			let value = &p;
+			match &value.leash {
 				true => return Ok(vec![]),
 				false => vec![
 					::bungeeoxide_minecraft::v1_5_1::play::to_client::Packet::AttachEntity(
@@ -85805,8 +85807,8 @@ pub fn down_v1_5_2_1_6_1_v1_5_1_play_toClient_packet_open_window(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_5_1::play::to_client::PacketOpenWindow>
 {
-	let _0 = &v;
-	let __f_inventoryType = ::bungeeoxide_minecraft::v1_6_1::play::to_client::packet_open_window_entity_id::virtual_tag(&_0.entity_id);
+	let value = &v;
+	let __f_inventoryType = ::bungeeoxide_minecraft::v1_6_1::play::to_client::packet_open_window_entity_id::virtual_tag(&value.entity_id);
 	let ::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketOpenWindow {
 		window_id,
 		window_title,
@@ -87694,8 +87696,8 @@ pub fn up_v1_6_4_1_7_v1_7_play_toClient_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::Bed(p) => {
-			let _0 = &p;
-			match &_0.action {
+			let value = &p;
+			match &value.action {
 				0_i8 => vec![
 					::bungeeoxide_minecraft::v1_7::play::to_client::Packet::Bed(
 						up_v1_6_4_1_7_v1_7_play_toClient_packet_bed(p, cx)?,
@@ -87705,39 +87707,39 @@ pub fn up_v1_6_4_1_7_v1_7_play_toClient_packet(
 			}
 		}
 		::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::Animation(p) => {
-			let _0 = &p;
-			match &_0.animation {
+			let value = &p;
+			match &value.animation {
 				0_u8 => return Ok(vec![]),
 				4_u8 => return Ok(vec![]),
 				1_u8 => vec![
 					::bungeeoxide_minecraft::v1_7::play::to_client::Packet::Animation(
 						::bungeeoxide_minecraft::v1_7::play::to_client::PacketAnimation {
-							entity_id: _0.entity_id as ::bungeeoxide_minecraft::Varint,
-							animation: _0.animation.wrapping_sub(1_u8),
+							entity_id: value.entity_id as ::bungeeoxide_minecraft::Varint,
+							animation: value.animation.wrapping_sub(1_u8),
 						},
 					),
 				],
 				2_u8 => vec![
 					::bungeeoxide_minecraft::v1_7::play::to_client::Packet::Animation(
 						::bungeeoxide_minecraft::v1_7::play::to_client::PacketAnimation {
-							entity_id: _0.entity_id as ::bungeeoxide_minecraft::Varint,
-							animation: _0.animation.wrapping_sub(1_u8),
+							entity_id: value.entity_id as ::bungeeoxide_minecraft::Varint,
+							animation: value.animation.wrapping_sub(1_u8),
 						},
 					),
 				],
 				3_u8 => vec![
 					::bungeeoxide_minecraft::v1_7::play::to_client::Packet::Animation(
 						::bungeeoxide_minecraft::v1_7::play::to_client::PacketAnimation {
-							entity_id: _0.entity_id as ::bungeeoxide_minecraft::Varint,
-							animation: _0.animation.wrapping_sub(1_u8),
+							entity_id: value.entity_id as ::bungeeoxide_minecraft::Varint,
+							animation: value.animation.wrapping_sub(1_u8),
 						},
 					),
 				],
 				_ => vec![
 					::bungeeoxide_minecraft::v1_7::play::to_client::Packet::Animation(
 						::bungeeoxide_minecraft::v1_7::play::to_client::PacketAnimation {
-							entity_id: _0.entity_id as ::bungeeoxide_minecraft::Varint,
-							animation: _0.animation.wrapping_sub(2_u8),
+							entity_id: value.entity_id as ::bungeeoxide_minecraft::Varint,
+							animation: value.animation.wrapping_sub(2_u8),
 						},
 					),
 				],
@@ -87907,8 +87909,8 @@ pub fn up_v1_6_4_1_7_v1_7_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_7::play::to_client::Packet::TileEntityData(p)]
 		}
 		::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::OpenSignEntity(p) => {
-			let _0 = &p;
-			vec![::bungeeoxide_minecraft::v1_7::play::to_client::Packet::OpenSignEntity(_0.location.clone())]
+			let value = &p;
+			vec![::bungeeoxide_minecraft::v1_7::play::to_client::Packet::OpenSignEntity(value.location.clone())]
 		}
 		::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::Statistics(p) => {
 			return crate::custom::prenetty_statistics_1_7(p, cx);
@@ -88052,10 +88054,10 @@ pub fn up_v1_6_4_1_7_v1_7_play_toClient_packet_entity_metadata(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_7::play::to_client::PacketEntityMetadata>
 {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_6_4,
 		Version::V1_7,
 		false,
@@ -88484,10 +88486,10 @@ pub fn up_v1_6_4_1_7_v1_7_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_7::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_6_4,
 		Version::V1_7,
 		true,
@@ -88701,8 +88703,8 @@ pub fn up_v1_6_4_1_7_v1_7_play_toClient_packet_world_particles(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_7::play::to_client::PacketWorldParticles>
 {
-	let _0 = &v;
-	let __f_particleName = crate::custom::prenetty_particle_1_7(_0, cx)?;
+	let value = &v;
+	let __f_particleName = crate::custom::prenetty_particle_1_7(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_5_1::play::to_client::PacketWorldParticles {
 		x,
 		y,
@@ -88747,12 +88749,12 @@ pub fn up_v1_6_4_1_7_v1_7_play_toServer_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v1_6_1::play::to_server::Packet::UseEntity(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_7::play::to_server::Packet::UseEntity(
 					::bungeeoxide_minecraft::v1_7::play::to_server::PacketUseEntity {
-						target: _0.target,
-						mouse: ::bungeeoxide_minecraft::v1_7::play::to_server::PacketUseEntityMouse::Default(_0.mouse),
+						target: value.target,
+						mouse: ::bungeeoxide_minecraft::v1_7::play::to_server::PacketUseEntityMouse::Default(value.mouse),
 					},
 				),
 			]
@@ -88819,28 +88821,28 @@ pub fn up_v1_6_4_1_7_v1_7_play_toServer_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v1_6_1::play::to_server::Packet::Settings(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_7::play::to_server::Packet::Settings(
 					::bungeeoxide_minecraft::v1_7::play::to_server::PacketSettings {
-						locale: up_v1_6_4_1_7_pstring_varint_from_string16(_0.locale.clone(), cx)?,
-						view_distance: match &_0.view_distance {
+						locale: up_v1_6_4_1_7_pstring_varint_from_string16(value.locale.clone(), cx)?,
+						view_distance: match &value.view_distance {
 							0_i8 => 16_i8,
 							1_i8 => 8_i8,
 							2_i8 => 4_i8,
 							_ => 2_i8,
 						},
-						chat_flags: (_0.chat_flags as ::bungeeoxide_minecraft::U8).wrapping_rem(8_u8) as ::bungeeoxide_minecraft::I8,
-						chat_colors: (_0.chat_flags as ::bungeeoxide_minecraft::U8).wrapping_div(8_u8).wrapping_rem(2_u8) != 0_u8,
-						difficulty: _0.difficulty,
-						show_cape: _0.show_cape,
+						chat_flags: (value.chat_flags as ::bungeeoxide_minecraft::U8).wrapping_rem(8_u8) as ::bungeeoxide_minecraft::I8,
+						chat_colors: (value.chat_flags as ::bungeeoxide_minecraft::U8).wrapping_div(8_u8).wrapping_rem(2_u8) != 0_u8,
+						difficulty: value.difficulty,
+						show_cape: value.show_cape,
 					},
 				),
 			]
 		}
 		::bungeeoxide_minecraft::v1_6_1::play::to_server::Packet::ClientCommand(p) => {
-			let _0 = &p;
-			match _0 {
+			let value = &p;
+			match value {
 				::bungeeoxide_minecraft::v1_3_2::play::to_server::PacketClientCommand::PerformRespawn => vec![
 					::bungeeoxide_minecraft::v1_7::play::to_server::Packet::ClientCommand(
 						::bungeeoxide_minecraft::v1_7::play::to_server::PacketClientCommand::PerformRespawn,
@@ -88892,8 +88894,8 @@ pub fn up_v1_6_4_1_7_v1_7_play_toServer_packet_entity_action(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_7::play::to_server::PacketEntityAction>
 {
-	let _0 = &v;
-	let __f_actionId = match &_0.action_id {
+	let value = &v;
+	let __f_actionId = match &value.action_id {
 		1_i8 => ::bungeeoxide_minecraft::v1_7::play::to_server::PacketEntityActionActionId::StartSneaking,
 		2_i8 => ::bungeeoxide_minecraft::v1_7::play::to_server::PacketEntityActionActionId::StopSneaking,
 		3_i8 => ::bungeeoxide_minecraft::v1_7::play::to_server::PacketEntityActionActionId::StopSleeping,
@@ -89654,10 +89656,10 @@ pub fn down_v1_6_4_1_7_v1_4_5_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_7,
 		Version::V1_6_4,
 		false,
@@ -89698,10 +89700,10 @@ pub fn down_v1_6_4_1_7_v1_4_5_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_4_5::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_7,
 		Version::V1_6_4,
 		true,
@@ -89918,8 +89920,8 @@ pub fn down_v1_6_4_1_7_v1_5_1_play_toClient_packet_world_particles(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_5_1::play::to_client::PacketWorldParticles,
 > {
-	let _0 = &v;
-	let __f_particleName = crate::custom::prenetty_particle_1_6_4(_0, cx)?;
+	let value = &v;
+	let __f_particleName = crate::custom::prenetty_particle_1_6_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_7::play::to_client::PacketWorldParticles {
 		x,
 		y,
@@ -89951,8 +89953,8 @@ pub fn down_v1_6_4_1_7_v1_6_1_play_toClient_packet_open_window(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketOpenWindow>
 {
-	let _0 = &v;
-	let __f_windowTitle = crate::custom::prenetty_window_title_1_6_4(_0, cx)?;
+	let value = &v;
+	let __f_windowTitle = crate::custom::prenetty_window_title_1_6_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_7::play::to_client::PacketOpenWindow {
 		window_id,
 		slot_count,
@@ -90089,8 +90091,8 @@ pub fn down_v1_6_4_1_7_v1_6_1_play_toServer_packet_entity_action(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_6_1::play::to_server::PacketEntityAction>
 {
-	let _0 = &v;
-	let __f_actionId = ::bungeeoxide_minecraft::v1_7::play::to_server::packet_entity_action_action_id::virtual_tag(&_0.action_id);
+	let value = &v;
+	let __f_actionId = ::bungeeoxide_minecraft::v1_7::play::to_server::packet_entity_action_action_id::virtual_tag(&value.action_id);
 	let ::bungeeoxide_minecraft::v1_7::play::to_server::PacketEntityAction {
 		entity_id, jump_boost, ..
 	} = v;
@@ -90332,12 +90334,12 @@ pub fn down_v1_6_4_1_7_v1_6_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::TileEntityData(p)]
 		}
 		::bungeeoxide_minecraft::v1_7::play::to_client::Packet::OpenSignEntity(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_6_2::play::to_client::Packet::OpenSignEntity(
 					::bungeeoxide_minecraft::v1_6_2::play::to_client::PacketOpenSignEntity {
 						tile_entity_id: 0_i8,
-						location: _0.clone(),
+						location: value.clone(),
 					},
 				),
 			]
@@ -90513,15 +90515,15 @@ pub fn up_v1_7_1_8_play_toClient_packet_bed_location(
 	v: ::bungeeoxide_minecraft::v1_0_1::PositionIbi,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::Position> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_8::Position {
-		x: _0.x,
-		y: match &((_0.x == -1_i32 && _0.y == 255_u8) && _0.z == -1_i32) {
+		x: value.x,
+		y: match &((value.x == -1_i32 && value.y == 255_u8) && value.z == -1_i32) {
 			true => -1_i16,
-			false => _0.y as ::bungeeoxide_minecraft::I16be,
+			false => value.y as ::bungeeoxide_minecraft::I16be,
 			_ => unreachable!("non-exhaustive match"),
 		},
-		z: _0.z,
+		z: value.z,
 	})
 }
 
@@ -90529,11 +90531,11 @@ pub fn up_v1_7_1_8_play_toClient_packet_block_action_location(
 	v: ::bungeeoxide_minecraft::v1_0_1::PositionIsi,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::Position> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_8::Position {
-		x: _0.x,
-		y: _0.y,
-		z: _0.z,
+		x: value.x,
+		y: value.y,
+		z: value.z,
 	})
 }
 
@@ -90541,11 +90543,11 @@ pub fn up_v1_7_1_8_play_toClient_packet_block_break_animation_location(
 	v: ::bungeeoxide_minecraft::v1_0_1::PositionIii,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::Position> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_8::Position {
-		x: _0.x,
-		y: _0.y as ::bungeeoxide_minecraft::I16be,
-		z: _0.z,
+		x: value.x,
+		y: value.y as ::bungeeoxide_minecraft::I16be,
+		z: value.z,
 	})
 }
 
@@ -90553,15 +90555,15 @@ pub fn up_v1_7_1_8_play_toClient_packet_block_change_location(
 	v: ::bungeeoxide_minecraft::v1_0_1::PositionIbi,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::Position> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_8::Position {
-		x: _0.x,
-		y: match &((_0.x == -1_i32 && _0.y == 255_u8) && _0.z == -1_i32) {
+		x: value.x,
+		y: match &((value.x == -1_i32 && value.y == 255_u8) && value.z == -1_i32) {
 			true => -1_i16,
-			false => _0.y as ::bungeeoxide_minecraft::I16be,
+			false => value.y as ::bungeeoxide_minecraft::I16be,
 			_ => unreachable!("non-exhaustive match"),
 		},
-		z: _0.z,
+		z: value.z,
 	})
 }
 
@@ -90609,11 +90611,11 @@ pub fn up_v1_7_1_8_play_toClient_packet_open_sign_entity(
 	v: ::bungeeoxide_minecraft::v1_0_1::PositionIii,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::Position> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_8::Position {
-		x: _0.x,
-		y: _0.y as ::bungeeoxide_minecraft::I16be,
-		z: _0.z,
+		x: value.x,
+		y: value.y as ::bungeeoxide_minecraft::I16be,
+		z: value.z,
 	})
 }
 
@@ -90710,11 +90712,11 @@ pub fn up_v1_7_1_8_play_toClient_packet_spawn_position(
 	v: ::bungeeoxide_minecraft::v1_0_1::PositionIii,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::Position> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_8::Position {
-		x: _0.x,
-		y: _0.y as ::bungeeoxide_minecraft::I16be,
-		z: _0.z,
+		x: value.x,
+		y: value.y as ::bungeeoxide_minecraft::I16be,
+		z: value.z,
 	})
 }
 
@@ -90722,11 +90724,11 @@ pub fn up_v1_7_1_8_play_toClient_packet_update_sign_location(
 	v: ::bungeeoxide_minecraft::v1_0_1::PositionIsi,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::Position> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_8::Position {
-		x: _0.x,
-		y: _0.y,
-		z: _0.z,
+		x: value.x,
+		y: value.y,
+		z: value.z,
 	})
 }
 
@@ -90762,15 +90764,15 @@ pub fn up_v1_7_1_8_play_toClient_packet_world_event_location(
 	v: ::bungeeoxide_minecraft::v1_0_1::PositionIbi,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::Position> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_8::Position {
-		x: _0.x,
-		y: match &((_0.x == -1_i32 && _0.y == 255_u8) && _0.z == -1_i32) {
+		x: value.x,
+		y: match &((value.x == -1_i32 && value.y == 255_u8) && value.z == -1_i32) {
 			true => -1_i16,
-			false => _0.y as ::bungeeoxide_minecraft::I16be,
+			false => value.y as ::bungeeoxide_minecraft::I16be,
 			_ => unreachable!("non-exhaustive match"),
 		},
-		z: _0.z,
+		z: value.z,
 	})
 }
 
@@ -90778,15 +90780,15 @@ pub fn up_v1_7_1_8_play_toServer_packet_block_dig_location(
 	v: ::bungeeoxide_minecraft::v1_0_1::PositionIbi,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::Position> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_8::Position {
-		x: _0.x,
-		y: match &((_0.x == -1_i32 && _0.y == 255_u8) && _0.z == -1_i32) {
+		x: value.x,
+		y: match &((value.x == -1_i32 && value.y == 255_u8) && value.z == -1_i32) {
 			true => -1_i16,
-			false => _0.y as ::bungeeoxide_minecraft::I16be,
+			false => value.y as ::bungeeoxide_minecraft::I16be,
 			_ => unreachable!("non-exhaustive match"),
 		},
-		z: _0.z,
+		z: value.z,
 	})
 }
 
@@ -90794,15 +90796,15 @@ pub fn up_v1_7_1_8_play_toServer_packet_block_place_location(
 	v: ::bungeeoxide_minecraft::v1_0_1::PositionIbi,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::Position> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_8::Position {
-		x: _0.x,
-		y: match &((_0.x == -1_i32 && _0.y == 255_u8) && _0.z == -1_i32) {
+		x: value.x,
+		y: match &((value.x == -1_i32 && value.y == 255_u8) && value.z == -1_i32) {
 			true => -1_i16,
-			false => _0.y as ::bungeeoxide_minecraft::I16be,
+			false => value.y as ::bungeeoxide_minecraft::I16be,
 			_ => unreachable!("non-exhaustive match"),
 		},
-		z: _0.z,
+		z: value.z,
 	})
 }
 
@@ -90811,10 +90813,10 @@ pub fn up_v1_7_1_8_play_toServer_packet_tab_complete(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_server::PacketTabComplete>
 {
-	let _0 = &v;
+	let value = &v;
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_server::PacketTabComplete {
-			text: _0.clone(),
+			text: value.clone(),
 			block: None,
 		},
 	)
@@ -90824,11 +90826,11 @@ pub fn up_v1_7_1_8_play_toServer_packet_update_sign_location(
 	v: ::bungeeoxide_minecraft::v1_0_1::PositionIsi,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::Position> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_8::Position {
-		x: _0.x,
-		y: _0.y,
-		z: _0.z,
+		x: value.x,
+		y: value.y,
+		z: value.z,
 	})
 }
 
@@ -91080,11 +91082,11 @@ pub fn up_v1_7_1_8_v1_8_play_toClient_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v1_7::play::to_client::Packet::Chat(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Chat(
 					::bungeeoxide_minecraft::v1_8::play::to_client::PacketChat {
-						message: _0.clone(),
+						message: value.clone(),
 						position: 0_i8,
 					},
 				),
@@ -91112,15 +91114,15 @@ pub fn up_v1_7_1_8_v1_8_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Respawn(p)]
 		}
 		::bungeeoxide_minecraft::v1_7::play::to_client::Packet::Position(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Position(
 					::bungeeoxide_minecraft::v1_8::play::to_client::PacketPosition {
-						x: _0.x,
-						y: _0.y - 1.6200000047683716_f64,
-						z: _0.z,
-						yaw: _0.yaw,
-						pitch: _0.pitch,
+						x: value.x,
+						y: value.y - 1.6200000047683716_f64,
+						z: value.z,
+						yaw: value.yaw,
+						pitch: value.pitch,
 						flags: 0_i8,
 					},
 				),
@@ -91321,21 +91323,21 @@ pub fn up_v1_7_1_8_v1_8_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_8::play::to_client::Packet::TabComplete(p)]
 		}
 		::bungeeoxide_minecraft::v1_7::play::to_client::Packet::ScoreboardObjective(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_8::play::to_client::Packet::ScoreboardObjective(
 					::bungeeoxide_minecraft::v1_8::play::to_client::PacketScoreboardObjective {
-						name: _0.name.clone(),
-						action: match &_0.action {
+						name: value.name.clone(),
+						action: match &value.action {
 							0_i8 => ::bungeeoxide_minecraft::v1_8::play::to_client::PacketScoreboardObjectiveAction::V0(
 								::bungeeoxide_minecraft::v1_8::play::to_client::PacketScoreboardObjectiveActionV0 {
-									display_text: _0.display_text.clone(),
+									display_text: value.display_text.clone(),
 									r#type: String::from("integer"),
 								},
 							),
 							2_i8 => ::bungeeoxide_minecraft::v1_8::play::to_client::PacketScoreboardObjectiveAction::V2(
 								::bungeeoxide_minecraft::v1_8::play::to_client::PacketScoreboardObjectiveActionV2 {
-									display_text: _0.display_text.clone(),
+									display_text: value.display_text.clone(),
 									r#type: String::from("integer"),
 								},
 							),
@@ -91535,10 +91537,10 @@ pub fn up_v1_7_1_8_v1_8_play_toClient_packet_entity_metadata(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityMetadata>
 {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as ::bungeeoxide_minecraft::Varint as i32,
+		value.entity_id as ::bungeeoxide_minecraft::Varint as i32,
 		Version::V1_7,
 		Version::V1_8,
 		false,
@@ -91992,8 +91994,8 @@ pub fn up_v1_7_1_8_v1_8_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_8::play::to_server::Packet::HeldItemSlot(p)]
 		}
 		::bungeeoxide_minecraft::v1_7::play::to_server::Packet::ArmAnimation(p) => {
-			let _0 = &p;
-			match &_0.animation {
+			let value = &p;
+			match &value.animation {
 				1_i8 => vec![
 					::bungeeoxide_minecraft::v1_8::play::to_server::Packet::ArmAnimation(
 						::bungeeoxide_minecraft::v1_8::play::to_server::PacketArmAnimation {},
@@ -92065,10 +92067,10 @@ pub fn up_v1_7_1_8_v1_8_play_toServer_packet_block_dig(
 	v: ::bungeeoxide_minecraft::v1_0_1::play::to_server::PacketBlockDig,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_server::PacketBlockDig> {
-	let _0 = &v;
-	let __f_face = match &(_0.face >= 0_i8) {
-		true => match &(_0.face <= 5_i8) {
-			true => _0.face,
+	let value = &v;
+	let __f_face = match &(value.face >= 0_i8) {
+		true => match &(value.face <= 5_i8) {
+			true => value.face,
 			false => 0_i8,
 			_ => unreachable!("non-exhaustive match"),
 		},
@@ -92203,8 +92205,8 @@ pub fn up_v1_7_1_8_v1_8_play_toServer_packet_settings(
 	v: ::bungeeoxide_minecraft::v1_7::play::to_server::PacketSettings,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_server::PacketSettings> {
-	let _0 = &v;
-	let __f_skinParts = match &_0.show_cape {
+	let value = &v;
+	let __f_skinParts = match &value.show_cape {
 		true => 127_u8,
 		false => 126_u8,
 		_ => unreachable!("non-exhaustive match"),
@@ -92232,14 +92234,14 @@ pub fn up_v1_7_1_8_v1_8_play_toServer_packet_steer_vehicle(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_server::PacketSteerVehicle>
 {
-	let _0 = &v;
-	let __f_jump = match &_0.unmount {
-		true => match &_0.jump {
+	let value = &v;
+	let __f_jump = match &value.unmount {
+		true => match &value.jump {
 			true => 3_u8,
 			false => 2_u8,
 			_ => unreachable!("non-exhaustive match"),
 		},
-		false => match &_0.jump {
+		false => match &value.jump {
 			true => 1_u8,
 			false => 0_u8,
 			_ => unreachable!("non-exhaustive match"),
@@ -92337,11 +92339,11 @@ pub fn down_v1_7_1_8_play_toClient_packet_bed_location(
 	v: ::bungeeoxide_minecraft::v1_8::Position,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::PositionIbi> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_0_1::PositionIbi {
-		x: _0.x,
-		y: _0.y as ::bungeeoxide_minecraft::U8,
-		z: _0.z,
+		x: value.x,
+		y: value.y as ::bungeeoxide_minecraft::U8,
+		z: value.z,
 	})
 }
 
@@ -92349,11 +92351,11 @@ pub fn down_v1_7_1_8_play_toClient_packet_block_action_location(
 	v: ::bungeeoxide_minecraft::v1_8::Position,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::PositionIsi> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_0_1::PositionIsi {
-		x: _0.x,
-		y: _0.y,
-		z: _0.z,
+		x: value.x,
+		y: value.y,
+		z: value.z,
 	})
 }
 
@@ -92361,11 +92363,11 @@ pub fn down_v1_7_1_8_play_toClient_packet_block_break_animation_location(
 	v: ::bungeeoxide_minecraft::v1_8::Position,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::PositionIii> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_0_1::PositionIii {
-		x: _0.x,
-		y: _0.y as ::bungeeoxide_minecraft::I32be,
-		z: _0.z,
+		x: value.x,
+		y: value.y as ::bungeeoxide_minecraft::I32be,
+		z: value.z,
 	})
 }
 
@@ -92373,11 +92375,11 @@ pub fn down_v1_7_1_8_play_toClient_packet_block_change_location(
 	v: ::bungeeoxide_minecraft::v1_8::Position,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::PositionIbi> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_0_1::PositionIbi {
-		x: _0.x,
-		y: _0.y as ::bungeeoxide_minecraft::U8,
-		z: _0.z,
+		x: value.x,
+		y: value.y as ::bungeeoxide_minecraft::U8,
+		z: value.z,
 	})
 }
 
@@ -92428,11 +92430,11 @@ pub fn down_v1_7_1_8_play_toClient_packet_open_sign_entity(
 	v: ::bungeeoxide_minecraft::v1_8::Position,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::PositionIii> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_0_1::PositionIii {
-		x: _0.x,
-		y: _0.y as ::bungeeoxide_minecraft::I32be,
-		z: _0.z,
+		x: value.x,
+		y: value.y as ::bungeeoxide_minecraft::I32be,
+		z: value.z,
 	})
 }
 
@@ -92521,11 +92523,11 @@ pub fn down_v1_7_1_8_play_toClient_packet_spawn_position(
 	v: ::bungeeoxide_minecraft::v1_8::Position,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::PositionIii> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_0_1::PositionIii {
-		x: _0.x,
-		y: _0.y as ::bungeeoxide_minecraft::I32be,
-		z: _0.z,
+		x: value.x,
+		y: value.y as ::bungeeoxide_minecraft::I32be,
+		z: value.z,
 	})
 }
 
@@ -92533,11 +92535,11 @@ pub fn down_v1_7_1_8_play_toClient_packet_update_sign_location(
 	v: ::bungeeoxide_minecraft::v1_8::Position,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::PositionIsi> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_0_1::PositionIsi {
-		x: _0.x,
-		y: _0.y,
-		z: _0.z,
+		x: value.x,
+		y: value.y,
+		z: value.z,
 	})
 }
 
@@ -92573,11 +92575,11 @@ pub fn down_v1_7_1_8_play_toServer_packet_block_dig_location(
 	v: ::bungeeoxide_minecraft::v1_8::Position,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::PositionIbi> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_0_1::PositionIbi {
-		x: _0.x,
-		y: _0.y as ::bungeeoxide_minecraft::U8,
-		z: _0.z,
+		x: value.x,
+		y: value.y as ::bungeeoxide_minecraft::U8,
+		z: value.z,
 	})
 }
 
@@ -92585,11 +92587,11 @@ pub fn down_v1_7_1_8_play_toServer_packet_block_place_location(
 	v: ::bungeeoxide_minecraft::v1_8::Position,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::PositionIbi> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_0_1::PositionIbi {
-		x: _0.x,
-		y: _0.y as ::bungeeoxide_minecraft::U8,
-		z: _0.z,
+		x: value.x,
+		y: value.y as ::bungeeoxide_minecraft::U8,
+		z: value.z,
 	})
 }
 
@@ -92597,19 +92599,19 @@ pub fn down_v1_7_1_8_play_toServer_packet_tab_complete(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_server::PacketTabComplete,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	let _0 = &v;
-	Ok(_0.text.clone())
+	let value = &v;
+	Ok(value.text.clone())
 }
 
 pub fn down_v1_7_1_8_play_toServer_packet_update_sign_location(
 	v: ::bungeeoxide_minecraft::v1_8::Position,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::PositionIsi> {
-	let _0 = &v;
+	let value = &v;
 	Ok(::bungeeoxide_minecraft::v1_0_1::PositionIsi {
-		x: _0.x,
-		y: _0.y,
-		z: _0.z,
+		x: value.x,
+		y: value.y,
+		z: value.z,
 	})
 }
 
@@ -92699,8 +92701,8 @@ pub fn down_v1_7_1_8_v1_0_1_play_toClient_packet_entity_effect(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketEntityEffect>
 {
-	let _0 = &v;
-	let __f_duration = (_0.duration).clamp(-32768_i32, 32767_i32) as ::bungeeoxide_minecraft::I16be;
+	let value = &v;
+	let __f_duration = (value.duration).clamp(-32768_i32, 32767_i32) as ::bungeeoxide_minecraft::I16be;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityEffect {
 		entity_id, effect_id, amplifier, ..
 	} = v;
@@ -92774,9 +92776,9 @@ pub fn down_v1_7_1_8_v1_0_1_play_toClient_packet_experience(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketExperience>
 {
-	let _0 = &v;
-	let __f_level = (_0.level).clamp(-32768_i32, 32767_i32) as ::bungeeoxide_minecraft::I16be;
-	let __f_totalExperience = (_0.total_experience).clamp(-32768_i32, 32767_i32) as ::bungeeoxide_minecraft::I16be;
+	let value = &v;
+	let __f_level = (value.level).clamp(-32768_i32, 32767_i32) as ::bungeeoxide_minecraft::I16be;
+	let __f_totalExperience = (value.total_experience).clamp(-32768_i32, 32767_i32) as ::bungeeoxide_minecraft::I16be;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketExperience { experience_bar, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketExperience {
@@ -92860,8 +92862,8 @@ pub fn down_v1_7_1_8_v1_0_1_play_toServer_packet_position(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_server::PacketPosition,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::play::to_server::PacketPosition> {
-	let _0 = &v;
-	let __f_stance = _0.y + 1.6200000047683716_f64;
+	let value = &v;
+	let __f_stance = value.y + 1.6200000047683716_f64;
 	let ::bungeeoxide_minecraft::v1_8::play::to_server::PacketPosition {
 		x, y, z, on_ground, ..
 	} = v;
@@ -92881,8 +92883,8 @@ pub fn down_v1_7_1_8_v1_0_1_play_toServer_packet_position_look(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::play::to_server::PacketPositionLook>
 {
-	let _0 = &v;
-	let __f_stance = _0.y + 1.6200000047683716_f64;
+	let value = &v;
+	let __f_stance = value.y + 1.6200000047683716_f64;
 	let ::bungeeoxide_minecraft::v1_8::play::to_server::PacketPositionLook {
 		x, y, z, yaw, pitch, on_ground, ..
 	} = v;
@@ -92922,8 +92924,8 @@ pub fn down_v1_7_1_8_v1_2_3_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_2_3::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
-	let __f_dataLength = ((&_0.records).len() as ::bungeeoxide_minecraft::I32be).wrapping_mul(4_i32);
+	let value = &v;
+	let __f_dataLength = ((&value.records).len() as ::bungeeoxide_minecraft::I32be).wrapping_mul(4_i32);
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketMultiBlockChange {
 		chunk_x, chunk_z, records, ..
 	} = v;
@@ -93071,9 +93073,9 @@ pub fn down_v1_7_1_8_v1_6_1_play_toServer_packet_steer_vehicle(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_6_1::play::to_server::PacketSteerVehicle>
 {
-	let _0 = &v;
-	let __f_jump = _0.jump.wrapping_rem(2_u8) != 0_u8;
-	let __f_unmount = _0.jump.wrapping_div(2_u8).wrapping_rem(2_u8) != 0_u8;
+	let value = &v;
+	let __f_jump = value.jump.wrapping_rem(2_u8) != 0_u8;
+	let __f_unmount = value.jump.wrapping_div(2_u8).wrapping_rem(2_u8) != 0_u8;
 	let ::bungeeoxide_minecraft::v1_8::play::to_server::PacketSteerVehicle {
 		sideways, forward, ..
 	} = v;
@@ -93671,10 +93673,10 @@ pub fn down_v1_7_1_8_v1_7_play_toClient_packet_entity_metadata(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_7::play::to_client::PacketEntityMetadata>
 {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_8,
 		Version::V1_7,
 		false,
@@ -94067,9 +94069,9 @@ pub fn down_v1_7_1_8_v1_7_play_toServer_packet_settings(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_server::PacketSettings,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_7::play::to_server::PacketSettings> {
-	let _0 = &v;
+	let value = &v;
 	let __f_difficulty = 2_u8;
-	let __f_showCape = _0.skin_parts.wrapping_rem(2_u8) != 0_u8;
+	let __f_showCape = value.skin_parts.wrapping_rem(2_u8) != 0_u8;
 	let ::bungeeoxide_minecraft::v1_8::play::to_server::PacketSettings {
 		locale,
 		view_distance,
@@ -94857,8 +94859,10 @@ pub fn up_v1_8_1_9_v1_9_entityMetadataItem(
 			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Byte(p)
 		}
 		::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Short(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(*_0 as ::bungeeoxide_minecraft::Varint)
+			let value = &p;
+			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(
+				*value as ::bungeeoxide_minecraft::Varint,
+			)
 		}
 		::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Int(p) => {
 			::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Int(p as ::bungeeoxide_minecraft::Varint)
@@ -94925,11 +94929,11 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::UpdateHealth(p)]
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::Respawn(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.push(::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Respawn(_0.clone()));
-				items.extend(crate::custom::last_spawn_position_1_9(_0, cx)?);
+				items.push(::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Respawn(value.clone()));
+				items.extend(crate::custom::last_spawn_position_1_9(value, cx)?);
 				items
 			}
 		}
@@ -95028,14 +95032,14 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_9::play::to_client::Packet::Experience(p)]
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_client::Packet::UpdateAttributes(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_9::play::to_client::Packet::EntityUpdateAttributes(
 					::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityUpdateAttributes {
-						entity_id: _0.entity_id,
+						entity_id: value.entity_id,
 						properties: {
 							let mut items = Vec::new();
-							for b_item_1 in &_0.properties {
+							for b_item_1 in &value.properties {
 								items.push(match b_item_1 {
 									b_p => ::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityUpdateAttributesPropertiesValue {
 										key: b_p.key.clone(),
@@ -95222,8 +95226,8 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_entity_effect(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityEffect>
 {
-	let _0 = &v;
-	let __f_hideParticles = match &_0.hide_particles {
+	let value = &v;
+	let __f_hideParticles = match &value.hide_particles {
 		true => 0_i8,
 		false => 2_i8,
 		_ => unreachable!("non-exhaustive match"),
@@ -95248,8 +95252,8 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_entity_equipment(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityEquipment,
 > {
-	let _0 = &v;
-	let __f_slot = match &_0.slot {
+	let value = &v;
+	let __f_slot = match &value.slot {
 		0_i16 => 0_i32,
 		b_v => (*b_v as ::bungeeoxide_minecraft::Varint).wrapping_add(1_i32),
 	};
@@ -95270,10 +95274,10 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_entity_metadata(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityMetadata>
 {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_8,
 		Version::V1_9,
 		false,
@@ -95294,10 +95298,10 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_entity_move_look(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityMoveLook>
 {
-	let _0 = &v;
-	let __f_dX = (_0.d_x as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
-	let __f_dY = (_0.d_y as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
-	let __f_dZ = (_0.d_z as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
+	let value = &v;
+	let __f_dX = (value.d_x as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
+	let __f_dY = (value.d_y as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
+	let __f_dZ = (value.d_z as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityMoveLook {
 		entity_id, yaw, pitch, on_ground, ..
 	} = v;
@@ -95319,10 +95323,10 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_entity_teleport(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityTeleport>
 {
-	let _0 = &v;
-	let __f_x = _0.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
-	let __f_y = _0.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
-	let __f_z = _0.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let value = &v;
+	let __f_x = value.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_y = value.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_z = value.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityTeleport {
 		entity_id, yaw, pitch, on_ground, ..
 	} = v;
@@ -95431,13 +95435,13 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
-	let __f_x = _0.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
-	let __f_y = _0.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
-	let __f_z = _0.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let value = &v;
+	let __f_x = value.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_y = value.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_z = value.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_8,
 		Version::V1_9,
 		true,
@@ -95470,9 +95474,9 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_named_sound_effect(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketNamedSoundEffect,
 > {
-	let _0 = &v;
-	let __f_soundName = crate::custom::legacy_sound_name_1_9(_0, cx)?;
-	let __f_soundCategory = crate::custom::legacy_sound_category_1_9(_0, cx)?;
+	let value = &v;
+	let __f_soundName = crate::custom::legacy_sound_name_1_9(value, cx)?;
+	let __f_soundCategory = crate::custom::legacy_sound_category_1_9(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_7::play::to_client::PacketNamedSoundEffect {
 		x, y, z, volume, pitch, ..
 	} = v;
@@ -95493,8 +95497,8 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_position(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPosition,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketPosition> {
-	let _0 = &v;
-	let __f_teleportId = crate::custom::teleport_id_1_9(_0, cx)?;
+	let value = &v;
+	let __f_teleportId = crate::custom::teleport_id_1_9(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPosition {
 		x, y, z, yaw, pitch, flags, ..
 	} = v;
@@ -95516,10 +95520,10 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_rel_entity_move(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketRelEntityMove>
 {
-	let _0 = &v;
-	let __f_dX = (_0.d_x as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
-	let __f_dY = (_0.d_y as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
-	let __f_dZ = (_0.d_z as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
+	let value = &v;
+	let __f_dX = (value.d_x as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
+	let __f_dY = (value.d_y as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
+	let __f_dZ = (value.d_z as ::bungeeoxide_minecraft::I16be).wrapping_mul(128_i16);
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketRelEntityMove {
 		entity_id, on_ground, ..
 	} = v;
@@ -95539,13 +95543,13 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectUUID = crate::custom::object_uuid_1_9(_0, cx)?;
-	let __f_x = _0.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
-	let __f_y = _0.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
-	let __f_z = _0.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
-	let __f_objectData = ::bungeeoxide_minecraft::v1_8::play::to_client::packet_spawn_entity_velocity::virtual_tag(&_0.velocity);
-	let __f_velocity = match &_0.velocity {
+	let value = &v;
+	let __f_objectUUID = crate::custom::object_uuid_1_9(value, cx)?;
+	let __f_x = value.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_y = value.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_z = value.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_objectData = ::bungeeoxide_minecraft::v1_8::play::to_client::packet_spawn_entity_velocity::virtual_tag(&value.velocity);
+	let __f_velocity = match &value.velocity {
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketSpawnEntityVelocity::Default(_, b_v) => b_v.clone(),
 		_ => ::bungeeoxide_minecraft::v1_0_1::Vec3i16 {
 			x: 0_i16,
@@ -95578,10 +95582,10 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_spawn_entity_experience_orb(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityExperienceOrb,
 > {
-	let _0 = &v;
-	let __f_x = _0.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
-	let __f_y = _0.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
-	let __f_z = _0.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let value = &v;
+	let __f_x = value.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_y = value.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_z = value.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
 	let ::bungeeoxide_minecraft::v1_7::play::to_client::PacketSpawnEntityExperienceOrb {
 		entity_id, count, ..
 	} = v;
@@ -95602,14 +95606,14 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
-	let __f_entityUUID = crate::custom::mob_uuid_1_9(_0, cx)?;
-	let __f_x = _0.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
-	let __f_y = _0.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
-	let __f_z = _0.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let value = &v;
+	let __f_entityUUID = crate::custom::mob_uuid_1_9(value, cx)?;
+	let __f_x = value.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_y = value.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_z = value.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_8,
 		Version::V1_9,
 		true,
@@ -95640,8 +95644,8 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_spawn_entity_painting(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityPainting,
 > {
-	let _0 = &v;
-	let __f_entityUUID = crate::custom::painting_uuid_1_9(_0, cx)?;
+	let value = &v;
+	let __f_entityUUID = crate::custom::painting_uuid_1_9(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketSpawnEntityPainting {
 		entity_id, title, location, direction, ..
 	} = v;
@@ -95662,10 +95666,10 @@ pub fn up_v1_8_1_9_v1_9_play_toClient_packet_spawn_entity_weather(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityWeather,
 > {
-	let _0 = &v;
-	let __f_x = _0.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
-	let __f_y = _0.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
-	let __f_z = _0.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let value = &v;
+	let __f_x = value.x as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_y = value.y as ::bungeeoxide_minecraft::F64be / 32.0_f64;
+	let __f_z = value.z as ::bungeeoxide_minecraft::F64be / 32.0_f64;
 	let ::bungeeoxide_minecraft::v1_7::play::to_client::PacketSpawnEntityWeather {
 		entity_id, r#type, ..
 	} = v;
@@ -95719,18 +95723,18 @@ pub fn up_v1_8_1_9_v1_9_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_9::play::to_server::Packet::BlockDig(p)]
 		}
 		::bungeeoxide_minecraft::v1_8::play::to_server::Packet::BlockPlace(p) => {
-			let _0 = &p;
-			match &_0.direction {
+			let value = &p;
+			match &value.direction {
 				-1_i8 => vec![::bungeeoxide_minecraft::v1_9::play::to_server::Packet::UseItem(0_i32)],
 				_ => vec![
 					::bungeeoxide_minecraft::v1_9::play::to_server::Packet::BlockPlace(
 						::bungeeoxide_minecraft::v1_9::play::to_server::PacketBlockPlace {
-							location: _0.location.clone(),
-							direction: _0.direction as ::bungeeoxide_minecraft::Varint,
+							location: value.location.clone(),
+							direction: value.direction as ::bungeeoxide_minecraft::Varint,
 							hand: 0_i32,
-							cursor_x: _0.cursor_x,
-							cursor_y: _0.cursor_y,
-							cursor_z: _0.cursor_z,
+							cursor_x: value.cursor_x,
+							cursor_y: value.cursor_y,
+							cursor_z: value.cursor_z,
 						},
 					),
 				],
@@ -96386,8 +96390,8 @@ pub fn down_v1_8_1_9_v1_7_play_toClient_packet_named_sound_effect(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_7::play::to_client::PacketNamedSoundEffect,
 > {
-	let _0 = &v;
-	let __f_soundName = crate::custom::legacy_sound_name_1_8(_0, cx)?;
+	let value = &v;
+	let __f_soundName = crate::custom::legacy_sound_name_1_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketNamedSoundEffect {
 		x, y, z, volume, pitch, ..
 	} = v;
@@ -96409,10 +96413,10 @@ pub fn down_v1_8_1_9_v1_7_play_toClient_packet_spawn_entity_experience_orb(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_7::play::to_client::PacketSpawnEntityExperienceOrb,
 > {
-	let _0 = &v;
-	let __f_x = (_0.x * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
-	let __f_y = (_0.y * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
-	let __f_z = (_0.z * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
+	let value = &v;
+	let __f_x = (value.x * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
+	let __f_y = (value.y * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
+	let __f_z = (value.z * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityExperienceOrb {
 		entity_id, count, ..
 	} = v;
@@ -96433,10 +96437,10 @@ pub fn down_v1_8_1_9_v1_7_play_toClient_packet_spawn_entity_weather(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_7::play::to_client::PacketSpawnEntityWeather,
 > {
-	let _0 = &v;
-	let __f_x = (_0.x * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
-	let __f_y = (_0.y * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
-	let __f_z = (_0.z * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
+	let value = &v;
+	let __f_x = (value.x * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
+	let __f_y = (value.y * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
+	let __f_z = (value.z * 32.0_f64) as ::bungeeoxide_minecraft::I32be;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityWeather {
 		entity_id, r#type, ..
 	} = v;
@@ -96502,15 +96506,15 @@ pub fn down_v1_8_1_9_v1_8_entityMetadataItem(
 			::bungeeoxide_minecraft::v1_8::EntityMetadataItem::String(p)
 		}
 		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Component(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v1_8::EntityMetadataItem::String(_0.clone())
+			let value = &p;
+			::bungeeoxide_minecraft::v1_8::EntityMetadataItem::String(value.clone())
 		}
 		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::ItemStack(p) => {
 			::bungeeoxide_minecraft::v1_8::EntityMetadataItem::ItemStack(down_v1_8_1_9_v1_8_slot(p, cx)?)
 		}
 		::bungeeoxide_minecraft::v1_9::EntityMetadataItem::Boolean(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(match _0 {
+			let value = &p;
+			::bungeeoxide_minecraft::v1_8::EntityMetadataItem::Byte(match value {
 				true => 1_i8,
 				false => 0_i8,
 				_ => unreachable!("non-exhaustive match"),
@@ -96865,12 +96869,12 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v1_9::play::to_client::Packet::AttachEntity(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_8::play::to_client::Packet::AttachEntity(
 					::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketAttachEntity {
-						entity_id: _0.entity_id,
-						vehicle_id: _0.vehicle_id,
+						entity_id: value.entity_id,
+						vehicle_id: value.vehicle_id,
 						leash: true,
 					},
 				),
@@ -97020,8 +97024,8 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet_entity_effect(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityEffect>
 {
-	let _0 = &v;
-	let __f_hideParticles = (_0.hide_particles as ::bungeeoxide_minecraft::U8).wrapping_div(2_u8).wrapping_rem(2_u8) == 0_u8;
+	let value = &v;
+	let __f_hideParticles = (value.hide_particles as ::bungeeoxide_minecraft::U8).wrapping_div(2_u8).wrapping_rem(2_u8) == 0_u8;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityEffect {
 		entity_id, effect_id, amplifier, duration, ..
 	} = v;
@@ -97042,8 +97046,8 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet_entity_equipment(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityEquipment,
 > {
-	let _0 = &v;
-	let __f_slot = match &_0.slot {
+	let value = &v;
+	let __f_slot = match &value.slot {
 		0_i32 => 0_i16,
 		1_i32 => return Err(crate::pds::convert::Error::Dropped),
 		b_v => (*b_v as ::bungeeoxide_minecraft::I16be).wrapping_sub(1_i16),
@@ -97065,10 +97069,10 @@ pub fn down_v1_8_1_9_v1_8_play_toClient_packet_entity_metadata(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityMetadata>
 {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_9,
 		Version::V1_8,
 		false,
@@ -97430,8 +97434,8 @@ pub fn down_v1_8_1_9_v1_8_play_toServer_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v1_9::play::to_server::Packet::ArmAnimation(p) => {
-			let _0 = &p;
-			match _0 {
+			let value = &p;
+			match value {
 				0_i32 => vec![
 					::bungeeoxide_minecraft::v1_8::play::to_server::Packet::ArmAnimation(
 						::bungeeoxide_minecraft::v1_8::play::to_server::PacketArmAnimation {},
@@ -97449,8 +97453,8 @@ pub fn down_v1_8_1_9_v1_8_play_toServer_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v1_9::play::to_server::Packet::UseItem(p) => {
-			let _0 = &p;
-			match _0 {
+			let value = &p;
+			match value {
 				0_i32 => vec![
 					::bungeeoxide_minecraft::v1_8::play::to_server::Packet::BlockPlace(
 						::bungeeoxide_minecraft::v1_8::play::to_server::PacketBlockPlace {
@@ -100185,8 +100189,8 @@ pub fn up_v1_9_4_1_10_v1_10_play_toClient_packet_named_sound_effect(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_10::play::to_client::PacketNamedSoundEffect,
 > {
-	let _0 = &v;
-	let __f_pitch = _0.pitch as ::bungeeoxide_minecraft::F32be / 63.0_f32;
+	let value = &v;
+	let __f_pitch = value.pitch as ::bungeeoxide_minecraft::F32be / 63.0_f32;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketNamedSoundEffect {
 		sound_name,
 		sound_category,
@@ -100214,8 +100218,8 @@ pub fn up_v1_9_4_1_10_v1_10_play_toClient_packet_sound_effect(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_10::play::to_client::PacketSoundEffect>
 {
-	let _0 = &v;
-	let __f_pitch = _0.pitch as ::bungeeoxide_minecraft::F32be / 63.0_f32;
+	let value = &v;
+	let __f_pitch = value.pitch as ::bungeeoxide_minecraft::F32be / 63.0_f32;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketSoundEffect {
 		sound_id,
 		sound_category,
@@ -100369,8 +100373,8 @@ pub fn up_v1_9_4_1_10_v1_10_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_10::play::to_server::Packet::SteerVehicle(p)]
 		}
 		::bungeeoxide_minecraft::v1_9::play::to_server::Packet::ResourcePackReceive(p) => {
-			let _0 = &p;
-			vec![::bungeeoxide_minecraft::v1_10::play::to_server::Packet::ResourcePackReceive(_0.result)]
+			let value = &p;
+			vec![::bungeeoxide_minecraft::v1_10::play::to_server::Packet::ResourcePackReceive(value.result)]
 		}
 		::bungeeoxide_minecraft::v1_9::play::to_server::Packet::HeldItemSlot(p) => {
 			vec![::bungeeoxide_minecraft::v1_10::play::to_server::Packet::HeldItemSlot(p)]
@@ -100583,10 +100587,10 @@ pub fn up_v1_9_4_1_10_v1_9_play_toClient_packet_entity_metadata(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityMetadata>
 {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_9_4,
 		Version::V1_10,
 		false,
@@ -100608,10 +100612,10 @@ pub fn up_v1_9_4_1_10_v1_9_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_9_4,
 		Version::V1_10,
 		true,
@@ -100647,10 +100651,10 @@ pub fn up_v1_9_4_1_10_v1_9_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_9_4,
 		Version::V1_10,
 		true,
@@ -101487,10 +101491,10 @@ pub fn down_v1_9_4_1_10_v1_9_play_toClient_packet_entity_metadata(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityMetadata>
 {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_10,
 		Version::V1_9_4,
 		false,
@@ -101512,10 +101516,10 @@ pub fn down_v1_9_4_1_10_v1_9_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_10,
 		Version::V1_9_4,
 		true,
@@ -101551,8 +101555,8 @@ pub fn down_v1_9_4_1_10_v1_9_play_toClient_packet_named_sound_effect(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketNamedSoundEffect,
 > {
-	let _0 = &v;
-	let __f_pitch = (_0.pitch * 63.0_f32) as ::bungeeoxide_minecraft::U8;
+	let value = &v;
+	let __f_pitch = (value.pitch * 63.0_f32) as ::bungeeoxide_minecraft::U8;
 	let ::bungeeoxide_minecraft::v1_10::play::to_client::PacketNamedSoundEffect {
 		sound_name,
 		sound_category,
@@ -101598,8 +101602,8 @@ pub fn down_v1_9_4_1_10_v1_9_play_toClient_packet_sound_effect(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketSoundEffect>
 {
-	let _0 = &v;
-	let __f_pitch = (_0.pitch * 63.0_f32) as ::bungeeoxide_minecraft::U8;
+	let value = &v;
+	let __f_pitch = (value.pitch * 63.0_f32) as ::bungeeoxide_minecraft::U8;
 	let ::bungeeoxide_minecraft::v1_10::play::to_client::PacketSoundEffect {
 		sound_id,
 		sound_category,
@@ -101696,12 +101700,12 @@ pub fn down_v1_9_4_1_10_v1_9_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_9::play::to_server::Packet::SteerVehicle(p)]
 		}
 		::bungeeoxide_minecraft::v1_10::play::to_server::Packet::ResourcePackReceive(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_9::play::to_server::Packet::ResourcePackReceive(
 					::bungeeoxide_minecraft::v1_8::play::to_server::PacketResourcePackReceive {
 						hash: String::from(""),
-						result: *_0,
+						result: *value,
 					},
 				),
 			]
@@ -102062,11 +102066,11 @@ pub fn up_v1_10_1_11_v1_11_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_11::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
-	let __f_type = crate::custom::legacy_mob_type_1_11(_0, cx)?;
+	let value = &v;
+	let __f_type = crate::custom::legacy_mob_type_1_11(value, cx)?;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_10,
 		Version::V1_11,
 		true,
@@ -102105,8 +102109,8 @@ pub fn up_v1_10_1_11_v1_11_play_toClient_packet_title(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle> {
-	let _0 = &v;
-	Ok(match _0 {
+	let value = &v;
+	Ok(match value {
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V0(b_t) => ::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V0(b_t.clone()),
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V1(b_t) => ::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V1(b_t.clone()),
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V2(b_t) => ::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V3(
@@ -102234,10 +102238,10 @@ pub fn up_v1_10_1_11_v1_11_play_toServer_packet_block_place(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_11::play::to_server::PacketBlockPlace>
 {
-	let _0 = &v;
-	let __f_cursorX = _0.cursor_x as ::bungeeoxide_minecraft::F32be / 16.0_f32;
-	let __f_cursorY = _0.cursor_y as ::bungeeoxide_minecraft::F32be / 16.0_f32;
-	let __f_cursorZ = _0.cursor_z as ::bungeeoxide_minecraft::F32be / 16.0_f32;
+	let value = &v;
+	let __f_cursorX = value.cursor_x as ::bungeeoxide_minecraft::F32be / 16.0_f32;
+	let __f_cursorY = value.cursor_y as ::bungeeoxide_minecraft::F32be / 16.0_f32;
+	let __f_cursorZ = value.cursor_z as ::bungeeoxide_minecraft::F32be / 16.0_f32;
 	let ::bungeeoxide_minecraft::v1_9::play::to_server::PacketBlockPlace {
 		location, direction, hand, ..
 	} = v;
@@ -102435,10 +102439,10 @@ pub fn up_v1_10_1_11_v1_9_play_toClient_packet_entity_metadata(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityMetadata>
 {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_10,
 		Version::V1_11,
 		false,
@@ -102460,10 +102464,10 @@ pub fn up_v1_10_1_11_v1_9_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_10,
 		Version::V1_11,
 		true,
@@ -102701,20 +102705,20 @@ pub fn down_v1_10_1_11_v1_10_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_10::play::to_client::Packet::TileEntityData(p)]
 		}
 		::bungeeoxide_minecraft::v1_11::play::to_client::Packet::BlockAction(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_10::play::to_client::Packet::BlockAction(
 					::bungeeoxide_minecraft::v1_8::play::to_client::PacketBlockAction {
-						location: _0.location.clone(),
-						byte1: _0.byte1,
-						byte2: _0.byte2,
-						block_id: match &((_0.block_id.0 as ::bungeeoxide_minecraft::I32be) >= 219_i32) {
-							true => match &((_0.block_id.0 as ::bungeeoxide_minecraft::I32be) <= 234_i32) {
+						location: value.location.clone(),
+						byte1: value.byte1,
+						byte2: value.byte2,
+						block_id: match &((value.block_id.0 as ::bungeeoxide_minecraft::I32be) >= 219_i32) {
+							true => match &((value.block_id.0 as ::bungeeoxide_minecraft::I32be) <= 234_i32) {
 								true => ::bungeeoxide_minecraft::v1_7::legacy_block_id::LegacyBlockId(130_i32),
-								false => _0.block_id,
+								false => value.block_id,
 								_ => unreachable!("non-exhaustive match"),
 							},
-							false => _0.block_id,
+							false => value.block_id,
 							_ => unreachable!("non-exhaustive match"),
 						},
 					},
@@ -102750,22 +102754,22 @@ pub fn down_v1_10_1_11_v1_10_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_10::play::to_client::Packet::CloseWindow(p)]
 		}
 		::bungeeoxide_minecraft::v1_11::play::to_client::Packet::OpenWindow(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_10::play::to_client::Packet::OpenWindow(
 					::bungeeoxide_minecraft::v1_8::play::to_client::PacketOpenWindow {
-						window_id: _0.window_id,
-						inventory_type: match &_0.inventory_type {
+						window_id: value.window_id,
+						inventory_type: match &value.inventory_type {
 							__p0 if __p0 == &"minecraft:shulker_box" => String::from("minecraft:chest"),
 							b_v => b_v.clone(),
 						},
-						window_title: _0.window_title.clone(),
-						slot_count: _0.slot_count,
-						entity_id: match &_0.inventory_type {
+						window_title: value.window_title.clone(),
+						slot_count: value.slot_count,
+						entity_id: match &value.inventory_type {
 							__p0 if __p0 == &"minecraft:shulker_box" => ::bungeeoxide_minecraft::v1_8::play::to_client::PacketOpenWindowEntityId::Default(
 								String::from("minecraft:chest"),
 							),
-							_ => _0.entity_id.clone(),
+							_ => value.entity_id.clone(),
 						},
 					},
 				),
@@ -103263,8 +103267,8 @@ pub fn down_v1_10_1_11_v1_8_play_toClient_packet_title(
 	v: ::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle> {
-	let _0 = &v;
-	Ok(match _0 {
+	let value = &v;
+	Ok(match value {
 		::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V0(b_t) => ::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V0(b_t.clone()),
 		::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V1(b_t) => ::bungeeoxide_minecraft::v1_8::play::to_client::PacketTitle::V1(b_t.clone()),
 		::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V2(_) => return Err(crate::pds::convert::Error::Dropped),
@@ -103517,10 +103521,10 @@ pub fn down_v1_10_1_11_v1_9_play_toClient_packet_entity_metadata(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityMetadata>
 {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_11,
 		Version::V1_10,
 		false,
@@ -103542,10 +103546,10 @@ pub fn down_v1_10_1_11_v1_9_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_11,
 		Version::V1_10,
 		true,
@@ -103597,10 +103601,10 @@ pub fn down_v1_10_1_11_v1_9_play_toServer_packet_block_place(
 	v: ::bungeeoxide_minecraft::v1_11::play::to_server::PacketBlockPlace,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_server::PacketBlockPlace> {
-	let _0 = &v;
-	let __f_cursorX = (_0.cursor_x * 16.0_f32) as ::bungeeoxide_minecraft::I8;
-	let __f_cursorY = (_0.cursor_y * 16.0_f32) as ::bungeeoxide_minecraft::I8;
-	let __f_cursorZ = (_0.cursor_z * 16.0_f32) as ::bungeeoxide_minecraft::I8;
+	let value = &v;
+	let __f_cursorX = (value.cursor_x * 16.0_f32) as ::bungeeoxide_minecraft::I8;
+	let __f_cursorY = (value.cursor_y * 16.0_f32) as ::bungeeoxide_minecraft::I8;
+	let __f_cursorZ = (value.cursor_z * 16.0_f32) as ::bungeeoxide_minecraft::I8;
 	let ::bungeeoxide_minecraft::v1_11::play::to_server::PacketBlockPlace {
 		location, direction, hand, ..
 	} = v;
@@ -104306,10 +104310,10 @@ pub fn up_v1_11_1_12_v1_12_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_12::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_11,
 		Version::V1_12,
 		false,
@@ -104331,10 +104335,10 @@ pub fn up_v1_11_1_12_v1_12_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_12::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_11,
 		Version::V1_12,
 		true,
@@ -104370,10 +104374,10 @@ pub fn up_v1_11_1_12_v1_12_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_12::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_11,
 		Version::V1_12,
 		true,
@@ -106277,10 +106281,10 @@ pub fn down_v1_11_1_12_v1_9_play_toClient_packet_entity_metadata(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityMetadata>
 {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_12,
 		Version::V1_11,
 		false,
@@ -106302,10 +106306,10 @@ pub fn down_v1_11_1_12_v1_9_play_toClient_packet_entity_update_attributes(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityUpdateAttributes,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_properties = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.properties {
+		for b_item_1 in &value.properties {
 			'item: {
 				items.push(match b_item_1 {
 					b_p => match &b_p.key {
@@ -106334,10 +106338,10 @@ pub fn down_v1_11_1_12_v1_9_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_12,
 		Version::V1_11,
 		true,
@@ -109132,13 +109136,13 @@ pub fn up_v1_12_2_1_13_play_toClient_packet_map_icons_items(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::play::to_client::PacketMapIconsValue>
 {
-	let _0 = &v;
+	let value = &v;
 	Ok(
 		::bungeeoxide_minecraft::v1_13::play::to_client::PacketMapIconsValue {
-			r#type: (_0.direction_and_type as ::bungeeoxide_minecraft::U8).wrapping_div(16_u8) as ::bungeeoxide_minecraft::Varint,
-			x: _0.x,
-			z: _0.z,
-			direction: (_0.direction_and_type as ::bungeeoxide_minecraft::U8).wrapping_rem(16_u8),
+			r#type: (value.direction_and_type as ::bungeeoxide_minecraft::U8).wrapping_div(16_u8) as ::bungeeoxide_minecraft::Varint,
+			x: value.x,
+			z: value.z,
+			direction: (value.direction_and_type as ::bungeeoxide_minecraft::U8).wrapping_rem(16_u8),
 			display_name: None,
 		},
 	)
@@ -109270,8 +109274,8 @@ pub fn up_v1_12_2_1_13_play_toClient_packet_scoreboard_objective_action_v0(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketScoreboardObjectiveActionV0,
 > {
-	let _0 = &v;
-	let __f_type = match &_0.r#type {
+	let value = &v;
+	let __f_type = match &value.r#type {
 		__p0 if __p0 == &"hearts" => 1_i32,
 		_ => 0_i32,
 	};
@@ -109303,8 +109307,8 @@ pub fn up_v1_12_2_1_13_play_toClient_packet_scoreboard_objective_action_v2(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketScoreboardObjectiveActionV2,
 > {
-	let _0 = &v;
-	let __f_type = match &_0.r#type {
+	let value = &v;
+	let __f_type = match &value.r#type {
 		__p0 if __p0 == &"hearts" => 1_i32,
 		_ => 0_i32,
 	};
@@ -109414,10 +109418,10 @@ pub fn up_v1_12_2_1_13_play_toClient_packet_unlock_recipes_recipes2(
 > {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_12::play::to_client::PacketUnlockRecipesRecipes2::V0(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_13::play::to_client::PacketUnlockRecipesRecipes2::V0({
 				let mut items = Vec::new();
-				for b_item_1 in _0 {
+				for b_item_1 in value {
 					items.push(match b_item_1 {
 						b_id => format!("pds2:legacy_{}", b_id),
 					});
@@ -109437,8 +109441,8 @@ pub fn up_v1_12_2_1_13_v1_0_1_play_toClient_packet_craft_progress_bar(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketCraftProgressBar,
 > {
-	let _0 = &v;
-	let __f_value = crate::custom::flattening_window_property_1_13(_0, cx)?;
+	let value = &v;
+	let __f_value = crate::custom::flattening_window_property_1_13(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketCraftProgressBar {
 		window_id, property, ..
 	} = v;
@@ -110211,8 +110215,8 @@ pub fn up_v1_12_2_1_13_v1_13_play_toClient_packet_craft_recipe_response(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketCraftRecipeResponse,
 > {
-	let _0 = &v;
-	let __f_recipe = format!("pds2:legacy_{}", &_0.recipe);
+	let value = &v;
+	let __f_recipe = format!("pds2:legacy_{}", &value.recipe);
 	let ::bungeeoxide_minecraft::v1_12_1::play::to_client::PacketCraftRecipeResponse {
 		window_id, ..
 	} = v;
@@ -110248,10 +110252,10 @@ pub fn up_v1_12_2_1_13_v1_13_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_12_2,
 		Version::V1_13,
 		false,
@@ -110343,10 +110347,10 @@ pub fn up_v1_12_2_1_13_v1_13_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_12_2,
 		Version::V1_13,
 		true,
@@ -110415,11 +110419,11 @@ pub fn up_v1_12_2_1_13_v1_13_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
-	let __f_type = crate::custom::flattening_mob_type_1_13(_0, cx)?;
+	let value = &v;
+	let __f_type = crate::custom::flattening_mob_type_1_13(value, cx)?;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_12_2,
 		Version::V1_13,
 		true,
@@ -110460,8 +110464,8 @@ pub fn up_v1_12_2_1_13_v1_13_play_toClient_packet_spawn_entity_painting(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketSpawnEntityPainting,
 > {
-	let _0 = &v;
-	let __f_title = crate::custom::flattening_painting_1_13(_0, cx)?;
+	let value = &v;
+	let __f_title = crate::custom::flattening_painting_1_13(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityPainting {
 		entity_id,
 		entity_uuid,
@@ -110498,12 +110502,12 @@ pub fn up_v1_12_2_1_13_v1_13_play_toClient_packet_unlock_recipes(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::play::to_client::PacketUnlockRecipes>
 {
-	let _0 = &v;
+	let value = &v;
 	let __f_smeltingBookOpen = false;
 	let __f_filteringSmeltable = false;
 	let __f_recipes1 = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.recipes1 {
+		for b_item_1 in &value.recipes1 {
 			items.push(match b_item_1 {
 				b_id => format!("pds2:legacy_{}", b_id),
 			});
@@ -110829,8 +110833,8 @@ pub fn up_v1_12_2_1_13_v1_8_play_toClient_packet_world_event(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent> {
-	let _0 = &v;
-	let __f_data = crate::custom::flattening_world_event_data_1_13(_0, cx)?;
+	let value = &v;
+	let __f_data = crate::custom::flattening_world_event_data_1_13(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
 	} = v;
@@ -110848,8 +110852,8 @@ pub fn up_v1_12_2_1_13_v1_8_play_toServer_packet_position(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_server::PacketPosition,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_server::PacketPosition> {
-	let _0 = &v;
-	let __f_x = crate::custom::flattening_moved_1_13(_0, cx)?;
+	let value = &v;
+	let __f_x = crate::custom::flattening_moved_1_13(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_server::PacketPosition {
 		y, z, on_ground, ..
 	} = v;
@@ -110868,8 +110872,8 @@ pub fn up_v1_12_2_1_13_v1_8_play_toServer_packet_position_look(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_server::PacketPositionLook>
 {
-	let _0 = &v;
-	let __f_x = crate::custom::flattening_moved_look_1_13(_0, cx)?;
+	let value = &v;
+	let __f_x = crate::custom::flattening_moved_look_1_13(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_server::PacketPositionLook {
 		y, z, yaw, pitch, on_ground, ..
 	} = v;
@@ -110905,10 +110909,10 @@ pub fn up_v1_12_2_1_13_v1_9_play_toClient_packet_entity_effect(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityEffect>
 {
-	let _0 = &v;
-	let __f_hideParticles = match &((_0.hide_particles as ::bungeeoxide_minecraft::U8).wrapping_div(4_u8).wrapping_rem(2_u8) == 0_u8) {
-		true => _0.hide_particles.wrapping_add(4_i8),
-		false => _0.hide_particles,
+	let value = &v;
+	let __f_hideParticles = match &((value.hide_particles as ::bungeeoxide_minecraft::U8).wrapping_div(4_u8).wrapping_rem(2_u8) == 0_u8) {
+		true => value.hide_particles.wrapping_add(4_i8),
+		false => value.hide_particles,
 		_ => unreachable!("non-exhaustive match"),
 	};
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityEffect {
@@ -110957,8 +110961,8 @@ pub fn up_v1_12_2_1_13_v1_9_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = crate::custom::flattening_object_data_1_13(_0, cx)?;
+	let value = &v;
+	let __f_objectData = crate::custom::flattening_object_data_1_13(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntity {
 		entity_id,
 		object_uuid,
@@ -110992,8 +110996,8 @@ pub fn up_v1_12_2_1_13_v1_9_play_toServer_packet_vehicle_move(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_server::PacketVehicleMove>
 {
-	let _0 = &v;
-	let __f_x = crate::custom::flattening_vehicle_moved_1_13(_0, cx)?;
+	let value = &v;
+	let __f_x = crate::custom::flattening_vehicle_moved_1_13(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_9::play::to_server::PacketVehicleMove {
 		y, z, yaw, pitch, ..
 	} = v;
@@ -111107,12 +111111,12 @@ pub fn down_v1_12_2_1_13_play_toClient_packet_map_icons_items(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketMapIconsValue>
 {
-	let _0 = &v;
-	Ok(match &(_0.r#type >= 0_i32 && _0.r#type <= 9_i32) {
+	let value = &v;
+	Ok(match &(value.r#type >= 0_i32 && value.r#type <= 9_i32) {
 		true => ::bungeeoxide_minecraft::v1_9::play::to_client::PacketMapIconsValue {
-			direction_and_type: _0.r#type.wrapping_mul(16_i32).wrapping_add(_0.direction.wrapping_rem(16_u8) as ::bungeeoxide_minecraft::Varint) as ::bungeeoxide_minecraft::I8,
-			x: _0.x,
-			z: _0.z,
+			direction_and_type: value.r#type.wrapping_mul(16_i32).wrapping_add(value.direction.wrapping_rem(16_u8) as ::bungeeoxide_minecraft::Varint) as ::bungeeoxide_minecraft::I8,
+			x: value.x,
+			z: value.z,
 		},
 		false => return Err(crate::pds::convert::Error::Dropped),
 		_ => unreachable!("non-exhaustive match"),
@@ -111141,8 +111145,8 @@ pub fn down_v1_12_2_1_13_play_toClient_packet_player_info_data_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue,
 > {
-	let _0 = &v;
-	let __f_uuid = crate::custom::flattening_player_uuid_1_12_2(_0, cx)?;
+	let value = &v;
+	let __f_uuid = crate::custom::flattening_player_uuid_1_12_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue { anon, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_client::PacketPlayerInfoDataValue {
@@ -111245,8 +111249,8 @@ pub fn down_v1_12_2_1_13_play_toClient_packet_scoreboard_objective_action_v0(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_8::play::to_client::PacketScoreboardObjectiveActionV0,
 > {
-	let _0 = &v;
-	let __f_type = match &_0.r#type {
+	let value = &v;
+	let __f_type = match &value.r#type {
 		1_i32 => String::from("hearts"),
 		_ => String::from("integer"),
 	};
@@ -111278,8 +111282,8 @@ pub fn down_v1_12_2_1_13_play_toClient_packet_scoreboard_objective_action_v2(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_8::play::to_client::PacketScoreboardObjectiveActionV2,
 > {
-	let _0 = &v;
-	let __f_type = match &_0.r#type {
+	let value = &v;
+	let __f_type = match &value.r#type {
 		1_i32 => String::from("hearts"),
 		_ => String::from("integer"),
 	};
@@ -111418,8 +111422,8 @@ pub fn down_v1_12_2_1_13_v1_0_1_play_toClient_packet_craft_progress_bar(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketCraftProgressBar,
 > {
-	let _0 = &v;
-	let __f_value = crate::custom::flattening_window_property_1_12_2(_0, cx)?;
+	let value = &v;
+	let __f_value = crate::custom::flattening_window_property_1_12_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketCraftProgressBar {
 		window_id, property, ..
 	} = v;
@@ -111506,8 +111510,8 @@ pub fn down_v1_12_2_1_13_v1_12_1_play_toClient_packet_craft_recipe_response(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_12_1::play::to_client::PacketCraftRecipeResponse,
 > {
-	let _0 = &v;
-	let __f_recipe = crate::custom::flattening_ghost_recipe_1_12_2(_0, cx)?;
+	let value = &v;
+	let __f_recipe = crate::custom::flattening_ghost_recipe_1_12_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketCraftRecipeResponse {
 		window_id, ..
 	} = v;
@@ -111525,8 +111529,8 @@ pub fn down_v1_12_2_1_13_v1_12_1_play_toServer_packet_craft_recipe_request(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_12_1::play::to_server::PacketCraftRecipeRequest,
 > {
-	let _0 = &v;
-	let __f_recipe = crate::custom::flattening_recipe_request_1_12_2(_0, cx)?;
+	let value = &v;
+	let __f_recipe = crate::custom::flattening_recipe_request_1_12_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_server::PacketCraftRecipeRequest {
 		window_id, make_all, ..
 	} = v;
@@ -112478,10 +112482,10 @@ pub fn down_v1_12_2_1_13_v1_12_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_12::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13,
 		Version::V1_12_2,
 		false,
@@ -112503,10 +112507,10 @@ pub fn down_v1_12_2_1_13_v1_12_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_12::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13,
 		Version::V1_12_2,
 		true,
@@ -112542,11 +112546,11 @@ pub fn down_v1_12_2_1_13_v1_12_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_12::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
-	let __f_type = crate::custom::flattening_mob_type_1_12_2(_0, cx)?;
+	let value = &v;
+	let __f_type = crate::custom::flattening_mob_type_1_12_2(value, cx)?;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13,
 		Version::V1_12_2,
 		true,
@@ -112586,8 +112590,8 @@ pub fn down_v1_12_2_1_13_v1_12_play_toClient_packet_unlock_recipes(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_12::play::to_client::PacketUnlockRecipes>
 {
-	let _0 = &v;
-	let __f_recipes1 = crate::custom::flattening_recipe_list_1_12_2(_0, cx)?;
+	let value = &v;
+	let __f_recipes1 = crate::custom::flattening_recipe_list_1_12_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketUnlockRecipes {
 		crafting_book_open,
 		filtering_craftable,
@@ -112615,11 +112619,11 @@ pub fn down_v1_12_2_1_13_v1_12_play_toServer_packet_crafting_book_data(
 			crate::custom::flattening_recipe_seen_1_12_2(p, cx)?
 		}
 		::bungeeoxide_minecraft::v1_13::play::to_server::PacketCraftingBookData::V1(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_12::play::to_server::PacketCraftingBookData::V1(
 				::bungeeoxide_minecraft::v1_12::play::to_server::PacketCraftingBookDataV1 {
-					crafting_book_open: _0.crafting_book_open,
-					crafting_filter: _0.crafting_filter,
+					crafting_book_open: value.crafting_book_open,
+					crafting_filter: value.crafting_filter,
 				},
 			)
 		}
@@ -112824,8 +112828,8 @@ pub fn down_v1_12_2_1_13_v1_8_play_toClient_packet_world_event(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent> {
-	let _0 = &v;
-	let __f_data = crate::custom::flattening_world_event_data_1_12_2(_0, cx)?;
+	let value = &v;
+	let __f_data = crate::custom::flattening_world_event_data_1_12_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
 	} = v;
@@ -112958,8 +112962,8 @@ pub fn down_v1_12_2_1_13_v1_9_play_toClient_packet_entity_effect(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityEffect>
 {
-	let _0 = &v;
-	let __f_hideParticles = (_0.hide_particles as ::bungeeoxide_minecraft::U8).wrapping_rem(4_u8) as ::bungeeoxide_minecraft::I8;
+	let value = &v;
+	let __f_hideParticles = (value.hide_particles as ::bungeeoxide_minecraft::U8).wrapping_rem(4_u8) as ::bungeeoxide_minecraft::I8;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityEffect {
 		entity_id, effect_id, amplifier, duration, ..
 	} = v;
@@ -113046,8 +113050,8 @@ pub fn down_v1_12_2_1_13_v1_9_play_toClient_packet_position(
 	v: ::bungeeoxide_minecraft::v1_9::play::to_client::PacketPosition,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketPosition> {
-	let _0 = &v;
-	let __f_x = crate::custom::flattening_teleported_1_12_2(_0, cx)?;
+	let value = &v;
+	let __f_x = crate::custom::flattening_teleported_1_12_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketPosition {
 		y,
 		z,
@@ -113075,12 +113079,12 @@ pub fn down_v1_12_2_1_13_v1_9_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_type = match &_0.r#type {
+	let value = &v;
+	let __f_type = match &value.r#type {
 		94_i8 => 60_i8,
 		b_v => *b_v,
 	};
-	let __f_objectData = crate::custom::flattening_object_data_1_12_2(_0, cx)?;
+	let __f_objectData = crate::custom::flattening_object_data_1_12_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntity {
 		entity_id,
 		object_uuid,
@@ -113114,8 +113118,8 @@ pub fn down_v1_12_2_1_13_v1_9_play_toClient_packet_spawn_entity_painting(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityPainting,
 > {
-	let _0 = &v;
-	let __f_title = crate::custom::flattening_painting_1_12_2(_0, cx)?;
+	let value = &v;
+	let __f_title = crate::custom::flattening_painting_1_12_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketSpawnEntityPainting {
 		entity_id,
 		entity_uuid,
@@ -113239,11 +113243,11 @@ pub fn up_v1_13_1_13_1_play_toClient_packet_boss_bar_action(
 			::bungeeoxide_minecraft::v1_9::play::to_client::PacketBossBarAction::V4(p)
 		}
 		::bungeeoxide_minecraft::v1_9::play::to_client::PacketBossBarAction::V5(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_9::play::to_client::PacketBossBarAction::V5(
-				match &((*_0).wrapping_div(2_u8).wrapping_rem(4_u8) == 1_u8) {
-					true => (*_0).wrapping_add(4_u8),
-					false => *_0,
+				match &((*value).wrapping_div(2_u8).wrapping_rem(4_u8) == 1_u8) {
+					true => (*value).wrapping_add(4_u8),
+					false => *value,
 					_ => unreachable!("non-exhaustive match"),
 				},
 			)
@@ -113260,10 +113264,10 @@ pub fn up_v1_13_1_13_1_play_toClient_packet_boss_bar_action_v0(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketBossBarActionV0,
 > {
-	let _0 = &v;
-	let __f_flags = match &(_0.flags.wrapping_div(2_u8).wrapping_rem(4_u8) == 1_u8) {
-		true => _0.flags.wrapping_add(4_u8),
-		false => _0.flags,
+	let value = &v;
+	let __f_flags = match &(value.flags.wrapping_div(2_u8).wrapping_rem(4_u8) == 1_u8) {
+		true => value.flags.wrapping_add(4_u8),
+		false => value.flags,
 		_ => unreachable!("non-exhaustive match"),
 	};
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketBossBarActionV0 {
@@ -114341,10 +114345,10 @@ pub fn up_v1_13_1_13_1_v1_13_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13,
 		Version::V1_13_1,
 		false,
@@ -114458,10 +114462,10 @@ pub fn up_v1_13_1_13_1_v1_13_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13,
 		Version::V1_13_1,
 		true,
@@ -114531,10 +114535,10 @@ pub fn up_v1_13_1_13_1_v1_13_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13,
 		Version::V1_13_1,
 		true,
@@ -114575,8 +114579,8 @@ pub fn up_v1_13_1_13_1_v1_13_play_toClient_packet_tab_complete(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::play::to_client::PacketTabComplete>
 {
-	let _0 = &v;
-	let __f_start = _0.start.wrapping_add(1_i32);
+	let value = &v;
+	let __f_start = value.start.wrapping_add(1_i32);
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketTabComplete {
 		transaction_id,
 		length,
@@ -114699,8 +114703,8 @@ pub fn up_v1_13_1_13_1_v1_13_play_toServer_packet_tab_complete(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::play::to_server::PacketTabComplete>
 {
-	let _0 = &v;
-	let __f_text = format!("/{}", &(&_0.text).strip_prefix("/").unwrap_or(&_0.text).to_owned());
+	let value = &v;
+	let __f_text = format!("/{}", &(&value.text).strip_prefix("/").unwrap_or(&value.text).to_owned());
 	let ::bungeeoxide_minecraft::v1_13::play::to_server::PacketTabComplete {
 		transaction_id,
 		..
@@ -114805,8 +114809,8 @@ pub fn up_v1_13_1_13_1_v1_8_play_toClient_packet_world_event(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent> {
-	let _0 = &v;
-	let __f_data = crate::custom::flattening_event_data_1_13_1(_0, cx)?;
+	let value = &v;
+	let __f_data = crate::custom::flattening_event_data_1_13_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
 	} = v;
@@ -114842,12 +114846,12 @@ pub fn up_v1_13_1_13_1_v1_9_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_13) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_13) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_13_1_13_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
+			up_v1_13_1_13_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -114903,18 +114907,18 @@ pub fn down_v1_13_1_13_1_command_node_extraNodeData_v2(
 	v: ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2> {
-	let _0 = &v;
-	let __f_parser = match &_0.parser {
+	let value = &v;
+	let __f_parser = match &value.parser {
 		__p0 if __p0 == &"minecraft:column_pos" => String::from("minecraft:vec2"),
 		__p0 if __p0 == &"minecraft:dimension" => String::from("brigadier:string"),
 		b_v => b_v.clone(),
 	};
-	let __f_properties = match &_0.parser {
+	let __f_properties = match &value.parser {
 		__p0 if __p0 == &"minecraft:column_pos" => ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2Properties::MinecraftVec2,
 		__p0 if __p0 == &"minecraft:dimension" => ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2Properties::BrigadierString(
 			::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2PropertiesBrigadierString::SingleWord,
 		),
-		_ => _0.properties.clone(),
+		_ => value.properties.clone(),
 	};
 	let ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2 {
 		name,
@@ -114973,11 +114977,11 @@ pub fn down_v1_13_1_13_1_play_toClient_packet_boss_bar_action(
 			::bungeeoxide_minecraft::v1_9::play::to_client::PacketBossBarAction::V4(p)
 		}
 		::bungeeoxide_minecraft::v1_9::play::to_client::PacketBossBarAction::V5(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_9::play::to_client::PacketBossBarAction::V5(
-				match &((*_0).wrapping_div(2_u8).wrapping_rem(4_u8) == 2_u8) {
-					true => (*_0).wrapping_add(2_u8),
-					false => *_0,
+				match &((*value).wrapping_div(2_u8).wrapping_rem(4_u8) == 2_u8) {
+					true => (*value).wrapping_add(2_u8),
+					false => *value,
 					_ => unreachable!("non-exhaustive match"),
 				},
 			)
@@ -114994,10 +114998,10 @@ pub fn down_v1_13_1_13_1_play_toClient_packet_boss_bar_action_v0(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketBossBarActionV0,
 > {
-	let _0 = &v;
-	let __f_flags = match &(_0.flags.wrapping_div(2_u8).wrapping_rem(4_u8) == 2_u8) {
-		true => _0.flags.wrapping_add(2_u8),
-		false => _0.flags,
+	let value = &v;
+	let __f_flags = match &(value.flags.wrapping_div(2_u8).wrapping_rem(4_u8) == 2_u8) {
+		true => value.flags.wrapping_add(2_u8),
+		false => value.flags,
 		_ => unreachable!("non-exhaustive match"),
 	};
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketBossBarActionV0 {
@@ -116045,10 +116049,10 @@ pub fn down_v1_13_1_13_1_v1_13_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13_1,
 		Version::V1_13,
 		false,
@@ -116162,10 +116166,10 @@ pub fn down_v1_13_1_13_1_v1_13_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13_1,
 		Version::V1_13,
 		true,
@@ -116235,10 +116239,10 @@ pub fn down_v1_13_1_13_1_v1_13_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13_1,
 		Version::V1_13,
 		true,
@@ -116279,8 +116283,8 @@ pub fn down_v1_13_1_13_1_v1_13_play_toClient_packet_tab_complete(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::play::to_client::PacketTabComplete>
 {
-	let _0 = &v;
-	let __f_start = _0.start.wrapping_sub(1_i32);
+	let value = &v;
+	let __f_start = value.start.wrapping_sub(1_i32);
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketTabComplete {
 		transaction_id,
 		length,
@@ -116424,8 +116428,8 @@ pub fn down_v1_13_1_13_1_v1_13_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_13::play::to_server::Packet::CustomPayload(p)]
 		}
 		::bungeeoxide_minecraft::v1_13_1::play::to_server::Packet::EditBook(p) => {
-			let _0 = &p;
-			match &_0.hand {
+			let value = &p;
+			match &value.hand {
 				1_i32 => return Ok(vec![]),
 				_ => vec![
 					::bungeeoxide_minecraft::v1_13::play::to_server::Packet::EditBook(
@@ -116572,8 +116576,8 @@ pub fn down_v1_13_1_13_1_v1_13_play_toServer_packet_tab_complete(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::play::to_server::PacketTabComplete>
 {
-	let _0 = &v;
-	let __f_text = (&_0.text).strip_prefix("/").unwrap_or(&_0.text).to_owned();
+	let value = &v;
+	let __f_text = (&value.text).strip_prefix("/").unwrap_or(&value.text).to_owned();
 	let ::bungeeoxide_minecraft::v1_13::play::to_server::PacketTabComplete {
 		transaction_id,
 		..
@@ -116686,8 +116690,8 @@ pub fn down_v1_13_1_13_1_v1_8_play_toClient_packet_open_window(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketOpenWindow,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketOpenWindow> {
-	let _0 = &v;
-	let __f_windowTitle = crate::custom::flattening_window_title_1_13(_0, cx)?;
+	let value = &v;
+	let __f_windowTitle = crate::custom::flattening_window_title_1_13(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketOpenWindow {
 		window_id,
 		inventory_type,
@@ -116710,24 +116714,24 @@ pub fn down_v1_13_1_13_1_v1_8_play_toClient_packet_world_event(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent> {
-	let _0 = &v;
-	let __f_location = match &_0.effect_id {
-		2000_i32 => match &_0.data {
+	let value = &v;
+	let __f_location = match &value.effect_id {
+		2000_i32 => match &value.data {
 			0_i32 => ::bungeeoxide_minecraft::v1_8::Position {
-				x: _0.location.x,
-				y: _0.location.y.wrapping_sub(1_i16),
-				z: _0.location.z,
+				x: value.location.x,
+				y: value.location.y.wrapping_sub(1_i16),
+				z: value.location.z,
 			},
 			1_i32 => ::bungeeoxide_minecraft::v1_8::Position {
-				x: _0.location.x,
-				y: _0.location.y.wrapping_add(1_i16),
-				z: _0.location.z,
+				x: value.location.x,
+				y: value.location.y.wrapping_add(1_i16),
+				z: value.location.z,
 			},
-			_ => _0.location.clone(),
+			_ => value.location.clone(),
 		},
-		_ => _0.location.clone(),
+		_ => value.location.clone(),
 	};
-	let __f_data = crate::custom::flattening_event_data_1_13(_0, cx)?;
+	let __f_data = crate::custom::flattening_event_data_1_13(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent {
 		effect_id, global, ..
 	} = v;
@@ -116763,12 +116767,12 @@ pub fn down_v1_13_1_13_1_v1_9_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_13_1) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_13_1) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v1_13_1_13_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
+			down_v1_13_1_13_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -117759,10 +117763,10 @@ pub fn up_v1_13_1_1_13_2_v1_13_2_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13_1,
 		Version::V1_13_2,
 		false,
@@ -117784,10 +117788,10 @@ pub fn up_v1_13_1_1_13_2_v1_13_2_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13_1,
 		Version::V1_13_2,
 		true,
@@ -117839,10 +117843,10 @@ pub fn up_v1_13_1_1_13_2_v1_13_2_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13_1,
 		Version::V1_13_2,
 		true,
@@ -119474,10 +119478,10 @@ pub fn down_v1_13_1_1_13_2_v1_13_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13_2,
 		Version::V1_13_1,
 		false,
@@ -119499,10 +119503,10 @@ pub fn down_v1_13_1_1_13_2_v1_13_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13_2,
 		Version::V1_13_1,
 		true,
@@ -119554,10 +119558,10 @@ pub fn down_v1_13_1_1_13_2_v1_13_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13_2,
 		Version::V1_13_1,
 		true,
@@ -119785,14 +119789,14 @@ pub fn up_v1_13_2_1_14_command_node_extraNodeData_v2(
 	v: ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2> {
-	let _0 = &v;
-	let __f_parser = match &_0.parser {
+	let value = &v;
+	let __f_parser = match &value.parser {
 		__p0 if __p0 == &"minecraft:nbt" => String::from("minecraft:nbt_compound_tag"),
 		b_v => b_v.clone(),
 	};
-	let __f_properties = match &_0.parser {
+	let __f_properties = match &value.parser {
 		__p0 if __p0 == &"minecraft:nbt" => ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2Properties::MinecraftNbtCompoundTag,
-		_ => _0.properties.clone(),
+		_ => value.properties.clone(),
 	};
 	let ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2 {
 		name,
@@ -119914,10 +119918,14 @@ pub fn up_v1_13_2_1_14_play_toClient_packet_declare_recipes_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValue,
 > {
-	let _0 = &v;
-	let __f_type = match &_0.data {
+	let value = &v;
+	let __f_type = match &value.data {
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketDeclareRecipesValueData::Default(_) => return Err(crate::pds::convert::Error::Dropped),
-		_ => format!("minecraft:{}", &(&_0.r#type).strip_prefix("minecraft:").unwrap_or(&_0.r#type).to_owned()),
+		_ => format!("minecraft:{}", &(&value.r#type)
+			.strip_prefix("minecraft:")
+			.unwrap_or(&value.r#type)
+			.to_owned()
+		),
 	};
 	let ::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketDeclareRecipesValue {
 		recipe_id, data, ..
@@ -120925,13 +120933,13 @@ pub fn up_v1_13_2_1_14_v1_14_play_toClient_packet(
 			]
 		}
 		::bungeeoxide_minecraft::v1_13_2::play::to_client::Packet::EntityMetadata(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
 				items.push(::bungeeoxide_minecraft::v1_14::play::to_client::Packet::EntityMetadata(
-					up_v1_13_2_1_14_v1_14_play_toClient_packet_entity_metadata(_0.clone(), cx)?,
+					up_v1_13_2_1_14_v1_14_play_toClient_packet_entity_metadata(value.clone(), cx)?,
 				));
-				items.extend(crate::custom::village_horse_armor_1_14(_0, cx)?);
+				items.extend(crate::custom::village_horse_armor_1_14(value, cx)?);
 				items
 			}
 		}
@@ -121139,16 +121147,16 @@ pub fn up_v1_13_2_1_14_v1_14_play_toClient_packet_difficulty(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketDifficulty>
 {
-	let _0 = &v;
+	let value = &v;
 	Ok(
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDifficulty {
-			difficulty: match _0 {
+			difficulty: match value {
 				::bungeeoxide_minecraft::v1_8::play::to_client::PacketDifficulty::Peaceful => ::bungeeoxide_minecraft::v1_14::play::to_client::PacketDifficultyDifficulty::Peaceful,
 				::bungeeoxide_minecraft::v1_8::play::to_client::PacketDifficulty::Easy => ::bungeeoxide_minecraft::v1_14::play::to_client::PacketDifficultyDifficulty::Easy,
 				::bungeeoxide_minecraft::v1_8::play::to_client::PacketDifficulty::Normal => ::bungeeoxide_minecraft::v1_14::play::to_client::PacketDifficultyDifficulty::Normal,
 				::bungeeoxide_minecraft::v1_8::play::to_client::PacketDifficulty::Hard => ::bungeeoxide_minecraft::v1_14::play::to_client::PacketDifficultyDifficulty::Hard,
 				_ => ::bungeeoxide_minecraft::v1_14::play::to_client::PacketDifficultyDifficulty::Default(
-					::bungeeoxide_minecraft::v1_8::play::to_client::packet_difficulty::virtual_tag(_0),
+					::bungeeoxide_minecraft::v1_8::play::to_client::packet_difficulty::virtual_tag(value),
 				),
 			},
 			difficulty_locked: false,
@@ -121162,10 +121170,10 @@ pub fn up_v1_13_2_1_14_v1_14_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_13_2,
 		Version::V1_14,
 		false,
@@ -121376,13 +121384,13 @@ pub fn up_v1_13_2_1_14_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => up_v1_13_2_1_14_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => up_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => up_v1_13_2_1_14_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => up_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -121743,20 +121751,20 @@ pub fn up_v1_13_2_1_14_v1_7_play_toClient_packet_explosion(
 	v: ::bungeeoxide_minecraft::v1_7::play::to_client::PacketExplosion,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_7::play::to_client::PacketExplosion> {
-	let _0 = &v;
-	let __f_x = match &(_0.x < 0.0_f32) {
-		true => (_0.x).ceil(),
-		false => _0.x,
+	let value = &v;
+	let __f_x = match &(value.x < 0.0_f32) {
+		true => (value.x).ceil(),
+		false => value.x,
 		_ => unreachable!("non-exhaustive match"),
 	};
-	let __f_y = match &(_0.y < 0.0_f32) {
-		true => (_0.y).ceil(),
-		false => _0.y,
+	let __f_y = match &(value.y < 0.0_f32) {
+		true => (value.y).ceil(),
+		false => value.y,
 		_ => unreachable!("non-exhaustive match"),
 	};
-	let __f_z = match &(_0.z < 0.0_f32) {
-		true => (_0.z).ceil(),
-		false => _0.z,
+	let __f_z = match &(value.z < 0.0_f32) {
+		true => (value.z).ceil(),
+		false => value.z,
 		_ => unreachable!("non-exhaustive match"),
 	};
 	let ::bungeeoxide_minecraft::v1_7::play::to_client::PacketExplosion {
@@ -121873,14 +121881,14 @@ pub fn down_v1_13_2_1_14_command_node_extraNodeData_v2(
 	v: ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2> {
-	let _0 = &v;
-	let __f_parser = match &_0.parser {
+	let value = &v;
+	let __f_parser = match &value.parser {
 		__p0 if __p0 == &"minecraft:nbt_compound_tag" => String::from("minecraft:nbt"),
 		__p0 if __p0 == &"minecraft:nbt_tag" => String::from("brigadier:string"),
 		__p0 if __p0 == &"minecraft:time" => String::from("brigadier:integer"),
 		b_v => b_v.clone(),
 	};
-	let __f_properties = match &_0.parser {
+	let __f_properties = match &value.parser {
 		__p0 if __p0 == &"minecraft:nbt_compound_tag" => ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2Properties::MinecraftNbt,
 		__p0 if __p0 == &"minecraft:nbt_tag" => ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2Properties::BrigadierString(
 			::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2PropertiesBrigadierString::GreedyPhrase,
@@ -121900,7 +121908,7 @@ pub fn down_v1_13_2_1_14_command_node_extraNodeData_v2(
 				),
 			},
 		),
-		_ => _0.properties.clone(),
+		_ => value.properties.clone(),
 	};
 	let ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2 {
 		name,
@@ -122038,10 +122046,14 @@ pub fn down_v1_13_2_1_14_play_toClient_packet_declare_recipes_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketDeclareRecipesValue,
 > {
-	let _0 = &v;
-	let __f_type = match &_0.data {
+	let value = &v;
+	let __f_type = match &value.data {
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValueData::Default(_) => return Err(crate::pds::convert::Error::Dropped),
-		_ => (&_0.r#type).strip_prefix("minecraft:").unwrap_or(&_0.r#type).to_owned(),
+		_ => (&value.r#type)
+			.strip_prefix("minecraft:")
+			.unwrap_or(&value.r#type)
+			.to_owned()
+		,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketDeclareRecipesValue {
 		recipe_id, data, ..
@@ -122626,16 +122638,16 @@ pub fn down_v1_13_2_1_14_v1_13_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_13_2::play::to_client::Packet::GameStateChange(p)]
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::Packet::OpenHorseWindow(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_13_2::play::to_client::Packet::OpenWindow(
 					::bungeeoxide_minecraft::v1_8::play::to_client::PacketOpenWindow {
-						window_id: _0.window_id,
+						window_id: value.window_id,
 						inventory_type: String::from("EntityHorse"),
 						window_title: String::from("{\"translate\":\"entity.minecraft.horse\"}"),
-						slot_count: _0.nb_slots as ::bungeeoxide_minecraft::U8,
+						slot_count: value.nb_slots as ::bungeeoxide_minecraft::U8,
 						entity_id: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketOpenWindowEntityId::EntityHorse(
-							_0.entity_id,
+							value.entity_id,
 						),
 					},
 				),
@@ -122761,13 +122773,13 @@ pub fn down_v1_13_2_1_14_v1_13_2_play_toClient_packet(
 			]
 		}
 		::bungeeoxide_minecraft::v1_14::play::to_client::Packet::EntityMetadata(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
 				items.push(::bungeeoxide_minecraft::v1_13_2::play::to_client::Packet::EntityMetadata(
-					down_v1_13_2_1_14_v1_13_2_play_toClient_packet_entity_metadata(_0.clone(), cx)?,
+					down_v1_13_2_1_14_v1_13_2_play_toClient_packet_entity_metadata(value.clone(), cx)?,
 				));
-				items.extend(crate::custom::village_bed_1_13_2(_0, cx)?);
+				items.extend(crate::custom::village_bed_1_13_2(value, cx)?);
 				items
 			}
 		}
@@ -123071,10 +123083,10 @@ pub fn down_v1_13_2_1_14_v1_13_2_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_14,
 		Version::V1_13_2,
 		false,
@@ -123883,20 +123895,20 @@ pub fn down_v1_13_2_1_14_v1_7_play_toClient_packet_explosion(
 	v: ::bungeeoxide_minecraft::v1_7::play::to_client::PacketExplosion,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_7::play::to_client::PacketExplosion> {
-	let _0 = &v;
-	let __f_x = match &(_0.x < 0.0_f32) {
-		true => (_0.x).floor(),
-		false => _0.x,
+	let value = &v;
+	let __f_x = match &(value.x < 0.0_f32) {
+		true => (value.x).floor(),
+		false => value.x,
 		_ => unreachable!("non-exhaustive match"),
 	};
-	let __f_y = match &(_0.y < 0.0_f32) {
-		true => (_0.y).floor(),
-		false => _0.y,
+	let __f_y = match &(value.y < 0.0_f32) {
+		true => (value.y).floor(),
+		false => value.y,
 		_ => unreachable!("non-exhaustive match"),
 	};
-	let __f_z = match &(_0.z < 0.0_f32) {
-		true => (_0.z).floor(),
-		false => _0.z,
+	let __f_z = match &(value.z < 0.0_f32) {
+		true => (value.z).floor(),
+		false => value.z,
 		_ => unreachable!("non-exhaustive match"),
 	};
 	let ::bungeeoxide_minecraft::v1_7::play::to_client::PacketExplosion {
@@ -124035,13 +124047,13 @@ pub fn down_v1_13_2_1_14_v1_8_play_toClient_packet_world_event(
 	v: ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldEvent> {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => down_v1_13_2_1_14_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => down_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => down_v1_13_2_1_14_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => down_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_13_2_1_14_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -124170,10 +124182,10 @@ pub fn down_v1_13_2_1_14_v1_9_play_toClient_packet_entity_update_attributes(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityUpdateAttributes,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_properties = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.properties {
+		for b_item_1 in &value.properties {
 			'item: {
 				items.push(match b_item_1 {
 					b_p => match &b_p.key {
@@ -124514,10 +124526,10 @@ pub fn up_v1_14_1_14_1_v1_14_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_14,
 		Version::V1_14_1,
 		false,
@@ -124539,10 +124551,10 @@ pub fn up_v1_14_1_14_1_v1_14_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_14,
 		Version::V1_14_1,
 		true,
@@ -124578,10 +124590,10 @@ pub fn up_v1_14_1_14_1_v1_14_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_14,
 		Version::V1_14_1,
 		true,
@@ -125754,10 +125766,10 @@ pub fn down_v1_14_1_14_1_v1_14_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_14_1,
 		Version::V1_14,
 		false,
@@ -125779,10 +125791,10 @@ pub fn down_v1_14_1_14_1_v1_14_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_14_1,
 		Version::V1_14,
 		true,
@@ -125818,10 +125830,10 @@ pub fn down_v1_14_1_14_1_v1_14_play_toClient_packet_spawn_entity_living(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntityLiving,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_14_1,
 		Version::V1_14,
 		true,
@@ -126565,8 +126577,8 @@ pub fn up_v1_14_1_1_14_3_v1_14_3_play_toClient_packet_trade_list(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14_3::play::to_client::PacketTradeList>
 {
-	let _0 = &v;
-	let __f_canRestock = _0.is_regular_villager;
+	let value = &v;
+	let __f_canRestock = value.is_regular_villager;
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketTradeList {
 		window_id,
 		trades,
@@ -129418,14 +129430,14 @@ pub fn down_v1_14_3_1_14_4_v1_14_3_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_14_3::play::to_client::Packet::Tags(p)]
 		}
 		::bungeeoxide_minecraft::v1_14_4::play::to_client::Packet::AcknowledgePlayerDigging(p) => {
-			let _0 = &p;
-			match &(_0.successful && _0.status == 0_i32) {
+			let value = &p;
+			match &(value.successful && value.status == 0_i32) {
 				true => return Ok(vec![]),
 				false => vec![
 					::bungeeoxide_minecraft::v1_14_3::play::to_client::Packet::BlockChange(
 						::bungeeoxide_minecraft::v1_14::play::to_client::PacketBlockChange {
-							location: _0.location.clone(),
-							r#type: _0.block,
+							location: value.location.clone(),
+							r#type: value.block,
 						},
 					),
 				],
@@ -130176,35 +130188,35 @@ pub fn up_v1_14_4_1_15_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id).0,
-		1_i32 => match up_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id).0,
+		1_i32 => match up_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_14_4_1_15_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_14_4_1_15_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v1_14_4_1_15_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_14_4_1_15_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_14_4, Version::V1_15, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_14_4, Version::V1_15, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -131110,10 +131122,10 @@ pub fn up_v1_14_4_1_15_v1_14_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_14_4,
 		Version::V1_15,
 		false,
@@ -131159,12 +131171,12 @@ pub fn up_v1_14_4_1_15_v1_14_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_14_4) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_14_4) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
+			up_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -131237,13 +131249,13 @@ pub fn up_v1_14_4_1_15_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => up_v1_14_4_1_15_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => up_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => up_v1_14_4_1_15_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => up_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -131916,35 +131928,35 @@ pub fn down_v1_14_4_1_15_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_14_4_1_15_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_14_4_1_15_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_14_4_1_15_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_14_4_1_15_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_14_4_1_15_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v1_14_4_1_15_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_14_4_1_15_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_15, Version::V1_14_4, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_15, Version::V1_14_4, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -133358,10 +133370,10 @@ pub fn down_v1_14_4_1_15_v1_14_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_15,
 		Version::V1_14_4,
 		false,
@@ -133423,12 +133435,12 @@ pub fn down_v1_14_4_1_15_v1_14_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_15) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_15) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
+			down_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -133501,13 +133513,13 @@ pub fn down_v1_14_4_1_15_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => down_v1_14_4_1_15_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => down_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => down_v1_14_4_1_15_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => down_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_14_4_1_15_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -136942,39 +136954,39 @@ pub fn up_v1_15_2_1_16_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v1_15_2_1_16_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v1_15_2_1_16_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_15_2_1_16_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_15_2_1_16_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => match &(_0.statistic_id >= 19_i32) {
-			true => _0.statistic_id.wrapping_add(1_i32),
-			false => _0.statistic_id,
+		6_i32 => up_v1_15_2_1_16_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_15_2_1_16_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => match &(value.statistic_id >= 19_i32) {
+			true => value.statistic_id.wrapping_add(1_i32),
+			false => value.statistic_id,
 			_ => unreachable!("non-exhaustive match"),
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_15_2, Version::V1_16, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_15_2, Version::V1_16, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -136992,8 +137004,8 @@ pub fn up_v1_15_2_1_16_play_toServer_packet_abilities(
 	v: ::bungeeoxide_minecraft::v1_6_1::play::to_server::PacketAbilities,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::I8> {
-	let _0 = &v;
-	Ok(_0.flags)
+	let value = &v;
+	Ok(value.flags)
 }
 
 pub fn up_v1_15_2_1_16_v1_0_1_play_toClient_packet_craft_progress_bar(
@@ -137729,10 +137741,10 @@ pub fn up_v1_15_2_1_16_v1_14_play_toClient_packet_open_window(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketOpenWindow>
 {
-	let _0 = &v;
-	let __f_inventoryType = match &(_0.inventory_type >= 20_i32) {
-		true => _0.inventory_type.wrapping_add(1_i32),
-		false => _0.inventory_type,
+	let value = &v;
+	let __f_inventoryType = match &(value.inventory_type >= 20_i32) {
+		true => value.inventory_type.wrapping_add(1_i32),
+		false => value.inventory_type,
 		_ => unreachable!("non-exhaustive match"),
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketOpenWindow {
@@ -137754,12 +137766,12 @@ pub fn up_v1_15_2_1_16_v1_14_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_15_2) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_15_2) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
+			up_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -137841,13 +137853,13 @@ pub fn up_v1_15_2_1_16_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => up_v1_15_2_1_16_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => up_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => up_v1_15_2_1_16_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => up_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -138283,25 +138295,25 @@ pub fn up_v1_15_2_1_16_v1_16_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_16::play::to_client::Packet::ResourcePackSend(p)]
 		}
 		::bungeeoxide_minecraft::v1_15::play::to_client::Packet::Respawn(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16::play::to_client::Packet::Respawn(
 					::bungeeoxide_minecraft::v1_16::play::to_client::PacketRespawn {
-						dimension: match &_0.dimension {
+						dimension: match &value.dimension {
 							-1_i32 => String::from("minecraft:the_nether"),
 							1_i32 => String::from("minecraft:the_end"),
 							_ => String::from("minecraft:overworld"),
 						},
-						world_name: match &_0.dimension {
+						world_name: match &value.dimension {
 							-1_i32 => String::from("minecraft:the_nether"),
 							1_i32 => String::from("minecraft:the_end"),
 							_ => String::from("minecraft:overworld"),
 						},
-						hashed_seed: _0.hashed_seed,
-						gamemode: _0.gamemode,
+						hashed_seed: value.hashed_seed,
+						gamemode: value.gamemode,
 						previous_gamemode: 255_u8,
 						is_debug: false,
-						is_flat: match &_0.level_type {
+						is_flat: match &value.level_type {
 							__p0 if __p0 == &"flat" => true,
 							_ => false,
 						},
@@ -138346,15 +138358,15 @@ pub fn up_v1_15_2_1_16_v1_16_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_16::play::to_client::Packet::EntityVelocity(p)]
 		}
 		::bungeeoxide_minecraft::v1_15::play::to_client::Packet::EntityEquipment(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16::play::to_client::Packet::EntityEquipment(
 					::bungeeoxide_minecraft::v1_16::play::to_client::PacketEntityEquipment {
-						entity_id: _0.entity_id,
+						entity_id: value.entity_id,
 						equipments: vec![
 							::bungeeoxide_minecraft::v1_16::play::to_client::PacketEntityEquipmentEquipmentsValue {
-								slot: _0.slot as ::bungeeoxide_minecraft::I8,
-								item: up_v1_15_2_1_16_v1_13_2_slot(_0.item.clone(), cx)?,
+								slot: value.slot as ::bungeeoxide_minecraft::I8,
+								item: up_v1_15_2_1_16_v1_13_2_slot(value.item.clone(), cx)?,
 							},
 						],
 					},
@@ -138519,10 +138531,10 @@ pub fn up_v1_15_2_1_16_v1_16_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_16::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_15_2,
 		Version::V1_16,
 		false,
@@ -138760,10 +138772,10 @@ pub fn up_v1_15_2_1_16_v1_16_play_toServer_packet_update_jigsaw_block(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_16::play::to_server::PacketUpdateJigsawBlock,
 > {
-	let _0 = &v;
-	let __f_name = _0.attachment_type.clone();
-	let __f_target = _0.attachment_type.clone();
-	let __f_pool = _0.target_pool.clone();
+	let value = &v;
+	let __f_name = value.attachment_type.clone();
+	let __f_target = value.attachment_type.clone();
+	let __f_pool = value.target_pool.clone();
 	let __f_jointType = String::from("rollable");
 	let ::bungeeoxide_minecraft::v1_14::play::to_server::PacketUpdateJigsawBlock {
 		location,
@@ -138786,8 +138798,8 @@ pub fn up_v1_15_2_1_16_v1_16_play_toServer_packet_use_entity(
 	v: ::bungeeoxide_minecraft::v1_9::play::to_server::PacketUseEntity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_16::play::to_server::PacketUseEntity> {
-	let _0 = &v;
-	let __f_sneaking = crate::custom::nether_sneaking_1_16(_0, cx)?;
+	let value = &v;
+	let __f_sneaking = crate::custom::nether_sneaking_1_16(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_9::play::to_server::PacketUseEntity { target, mouse, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_16::play::to_server::PacketUseEntity {
@@ -138912,16 +138924,16 @@ pub fn down_v1_15_2_1_16_command_node_extraNodeData_v2(
 	v: ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2> {
-	let _0 = &v;
-	let __f_parser = match &_0.parser {
+	let value = &v;
+	let __f_parser = match &value.parser {
 		__p0 if __p0 == &"minecraft:uuid" => String::from("brigadier:string"),
 		b_v => b_v.clone(),
 	};
-	let __f_properties = match &_0.parser {
+	let __f_properties = match &value.parser {
 		__p0 if __p0 == &"minecraft:uuid" => ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2Properties::BrigadierString(
 			::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2PropertiesBrigadierString::SingleWord,
 		),
-		_ => _0.properties.clone(),
+		_ => value.properties.clone(),
 	};
 	let ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2 {
 		name,
@@ -139596,38 +139608,38 @@ pub fn down_v1_15_2_1_16_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_15_2_1_16_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_15_2_1_16_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_15_2_1_16_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_15_2_1_16_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_15_2_1_16_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => match &_0.statistic_id {
+		6_i32 => down_v1_15_2_1_16_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_15_2_1_16_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => match &value.statistic_id {
 			19_i32 => return Err(crate::pds::convert::Error::Dropped),
-			_ => match &(_0.statistic_id >= 72_i32) {
+			_ => match &(value.statistic_id >= 72_i32) {
 				true => return Err(crate::pds::convert::Error::Dropped),
-				false => match &(_0.statistic_id > 19_i32) {
-					true => _0.statistic_id.wrapping_sub(1_i32),
-					false => _0.statistic_id,
+				false => match &(value.statistic_id > 19_i32) {
+					true => value.statistic_id.wrapping_sub(1_i32),
+					false => value.statistic_id,
 					_ => unreachable!("non-exhaustive match"),
 				},
 				_ => unreachable!("non-exhaustive match"),
@@ -139635,7 +139647,7 @@ pub fn down_v1_15_2_1_16_play_toClient_packet_statistics_items(
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_16, Version::V1_15_2, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_16, Version::V1_15_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -140794,10 +140806,10 @@ pub fn down_v1_15_2_1_16_v1_14_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_16,
 		Version::V1_15_2,
 		false,
@@ -140873,10 +140885,10 @@ pub fn down_v1_15_2_1_16_v1_14_play_toClient_packet_open_window(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketOpenWindow>
 {
-	let _0 = &v;
-	let __f_inventoryType = match &(_0.inventory_type > 20_i32) {
-		true => _0.inventory_type.wrapping_sub(1_i32),
-		false => match &_0.inventory_type {
+	let value = &v;
+	let __f_inventoryType = match &(value.inventory_type > 20_i32) {
+		true => value.inventory_type.wrapping_sub(1_i32),
+		false => match &value.inventory_type {
 			20_i32 => 7_i32,
 			b_v => *b_v,
 		},
@@ -140901,12 +140913,12 @@ pub fn down_v1_15_2_1_16_v1_14_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_16) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_16) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
+			down_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -141016,13 +141028,13 @@ pub fn down_v1_15_2_1_16_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => down_v1_15_2_1_16_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => down_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => down_v1_15_2_1_16_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => down_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_15_2_1_16_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -141209,9 +141221,9 @@ pub fn down_v1_15_2_1_16_v1_14_play_toServer_packet_update_jigsaw_block(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_server::PacketUpdateJigsawBlock,
 > {
-	let _0 = &v;
-	let __f_attachmentType = _0.target.clone();
-	let __f_targetPool = _0.pool.clone();
+	let value = &v;
+	let __f_attachmentType = value.target.clone();
+	let __f_targetPool = value.pool.clone();
 	let ::bungeeoxide_minecraft::v1_16::play::to_server::PacketUpdateJigsawBlock {
 		location,
 		final_state,
@@ -141333,16 +141345,16 @@ pub fn down_v1_15_2_1_16_v1_15_play_toClient_packet(
 	}
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_16::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = &p;
-			match cx.known.entities.get(_0.entity_id as i32, Version::V1_16) {
+			let value = &p;
+			match cx.known.entities.get(value.entity_id as i32, Version::V1_16) {
 				Some(EntityTypeName::LightningBolt) => vec![
 					::bungeeoxide_minecraft::v1_15::play::to_client::Packet::SpawnEntityWeather(
 						::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityWeather {
-							entity_id: _0.entity_id,
+							entity_id: value.entity_id,
 							r#type: 1_i8,
-							x: _0.x,
-							y: _0.y,
-							z: _0.z,
+							x: value.x,
+							y: value.y,
+							z: value.z,
 						},
 					),
 				],
@@ -141620,15 +141632,15 @@ pub fn down_v1_15_2_1_16_v1_15_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_15::play::to_client::Packet::EntityVelocity(p)]
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_client::Packet::EntityEquipment(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				for b_item_1 in &_0.equipments {
+				for b_item_1 in &value.equipments {
 					'item: {
 						items.push(match b_item_1 {
 							b_e => ::bungeeoxide_minecraft::v1_15::play::to_client::Packet::EntityEquipment(
 								::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketEntityEquipment {
-									entity_id: _0.entity_id,
+									entity_id: value.entity_id,
 									slot: b_e.slot as ::bungeeoxide_minecraft::Varint,
 									item: match down_v1_15_2_1_16_v1_13_2_slot(b_e.item.clone(), cx) {
 										Err(crate::pds::convert::Error::Dropped) => break 'item,
@@ -141791,8 +141803,8 @@ pub fn down_v1_15_2_1_16_v1_6_1_play_toClient_packet_abilities(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_6_1::play::to_client::PacketAbilities>
 {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn down_v1_15_2_1_16_v1_7_login_toClient_packet_success(
@@ -141928,8 +141940,8 @@ pub fn down_v1_15_2_1_16_v1_9_play_toServer_packet_entity_action(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_server::PacketEntityAction>
 {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn down_v1_15_2_1_16_v1_9_play_toServer_packet_use_entity(
@@ -143587,35 +143599,35 @@ pub fn up_v1_16_1_1_16_2_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id).0,
-		1_i32 => match up_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id).0,
+		1_i32 => match up_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_16_1_1_16_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_16_1_1_16_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v1_16_1_1_16_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_16_1_1_16_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_16_1, Version::V1_16_2, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_16_1, Version::V1_16_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -143872,8 +143884,8 @@ pub fn up_v1_16_1_1_16_2_v1_13_2_play_toServer_packet_edit_book(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13_2::play::to_server::PacketEditBook>
 {
-	let _0 = &v;
-	let __f_hand = crate::custom::nether_edit_book_slot_1_16_2(_0, cx)?;
+	let value = &v;
+	let __f_hand = crate::custom::nether_edit_book_slot_1_16_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_13_2::play::to_server::PacketEditBook {
 		new_book, signing, ..
 	} = v;
@@ -144244,12 +144256,12 @@ pub fn up_v1_16_1_1_16_2_v1_14_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_16_1) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_16_1) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
+			up_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -144322,13 +144334,13 @@ pub fn up_v1_16_1_1_16_2_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => up_v1_16_1_1_16_2_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => up_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => up_v1_16_1_1_16_2_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => up_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -144900,8 +144912,8 @@ pub fn up_v1_16_1_1_16_2_v1_16_2_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_16_2::play::to_server::Packet::SteerVehicle(p)]
 		}
 		::bungeeoxide_minecraft::v1_16::play::to_server::Packet::CraftingBookData(p) => {
-			let _0 = &p;
-			match _0 {
+			let value = &p;
+			match value {
 				::bungeeoxide_minecraft::v1_14::play::to_server::PacketCraftingBookData::V0(b_recipe) => vec![::bungeeoxide_minecraft::v1_16_2::play::to_server::Packet::DisplayedRecipe(b_recipe.clone())],
 				::bungeeoxide_minecraft::v1_14::play::to_server::PacketCraftingBookData::V1(b_s) => vec![
 					::bungeeoxide_minecraft::v1_16_2::play::to_server::Packet::RecipeBook(
@@ -145355,10 +145367,10 @@ pub fn up_v1_16_1_1_16_2_v1_16_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_16::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_16_1,
 		Version::V1_16_2,
 		false,
@@ -145439,16 +145451,16 @@ pub fn down_v1_16_1_1_16_2_command_node_extraNodeData_v2(
 	v: ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2> {
-	let _0 = &v;
-	let __f_parser = match &_0.parser {
+	let value = &v;
+	let __f_parser = match &value.parser {
 		__p0 if __p0 == &"minecraft:angle" => String::from("brigadier:string"),
-		_ => _0.parser.clone(),
+		_ => value.parser.clone(),
 	};
-	let __f_properties = match &_0.parser {
+	let __f_properties = match &value.parser {
 		__p0 if __p0 == &"minecraft:angle" => ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2Properties::BrigadierString(
 			::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2PropertiesBrigadierString::SingleWord,
 		),
-		_ => _0.properties.clone(),
+		_ => value.properties.clone(),
 	};
 	let ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2 {
 		name,
@@ -145508,35 +145520,35 @@ pub fn down_v1_16_1_1_16_2_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id).0,
-		1_i32 => match down_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id).0,
+		1_i32 => match down_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_16_1_1_16_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_16_1_1_16_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_16_1_1_16_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v1_16_1_1_16_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_16_1_1_16_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_16_2, Version::V1_16_1, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_16_2, Version::V1_16_1, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -145793,8 +145805,8 @@ pub fn down_v1_16_1_1_16_2_v1_13_2_play_toServer_packet_edit_book(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13_2::play::to_server::PacketEditBook>
 {
-	let _0 = &v;
-	let __f_hand = match &_0.hand {
+	let value = &v;
+	let __f_hand = match &value.hand {
 		40_i32 => 1_i32,
 		_ => 0_i32,
 	};
@@ -146217,12 +146229,12 @@ pub fn down_v1_16_1_1_16_2_v1_14_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_16_2) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_16_2) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
+			down_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -146295,13 +146307,13 @@ pub fn down_v1_16_1_1_16_2_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => down_v1_16_1_1_16_2_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => down_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => down_v1_16_1_1_16_2_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => down_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_16_1_1_16_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -147215,10 +147227,10 @@ pub fn down_v1_16_1_1_16_2_v1_16_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_16::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_16_2,
 		Version::V1_16_1,
 		false,
@@ -147371,29 +147383,29 @@ pub fn down_v1_16_1_1_16_2_v1_16_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_16::play::to_server::Packet::SteerVehicle(p)]
 		}
 		::bungeeoxide_minecraft::v1_16_2::play::to_server::Packet::RecipeBook(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16::play::to_server::Packet::CraftingBookData(
 					::bungeeoxide_minecraft::v1_14::play::to_server::PacketCraftingBookData::V1(
 						::bungeeoxide_minecraft::v1_14::play::to_server::PacketCraftingBookDataV1 {
-							crafting_book_open: (_0.book_id == 0_i32 && _0.book_open),
-							crafting_filter: _0.filter_active,
-							smelting_book_open: (_0.book_id == 1_i32 && _0.book_open),
-							smelting_filter: _0.filter_active,
-							blasting_book_open: (_0.book_id == 2_i32 && _0.book_open),
-							blasting_filter: _0.filter_active,
-							smoking_book_open: (_0.book_id == 3_i32 && _0.book_open),
-							smoking_filter: _0.filter_active,
+							crafting_book_open: (value.book_id == 0_i32 && value.book_open),
+							crafting_filter: value.filter_active,
+							smelting_book_open: (value.book_id == 1_i32 && value.book_open),
+							smelting_filter: value.filter_active,
+							blasting_book_open: (value.book_id == 2_i32 && value.book_open),
+							blasting_filter: value.filter_active,
+							smoking_book_open: (value.book_id == 3_i32 && value.book_open),
+							smoking_filter: value.filter_active,
 						},
 					),
 				),
 			]
 		}
 		::bungeeoxide_minecraft::v1_16_2::play::to_server::Packet::DisplayedRecipe(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16::play::to_server::Packet::CraftingBookData(
-					::bungeeoxide_minecraft::v1_14::play::to_server::PacketCraftingBookData::V0(_0.clone()),
+					::bungeeoxide_minecraft::v1_14::play::to_server::PacketCraftingBookData::V0(value.clone()),
 				),
 			]
 		}
@@ -147648,39 +147660,39 @@ pub fn up_v1_16_2_1_17_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v1_16_2_1_17_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v1_16_2_1_17_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_16_2_1_17_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_16_2_1_17_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => match &(_0.statistic_id >= 2_i32) {
-			true => _0.statistic_id.wrapping_add(1_i32),
-			false => _0.statistic_id,
+		6_i32 => up_v1_16_2_1_17_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_16_2_1_17_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => match &(value.statistic_id >= 2_i32) {
+			true => value.statistic_id.wrapping_add(1_i32),
+			false => value.statistic_id,
 			_ => unreachable!("non-exhaustive match"),
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_16_2, Version::V1_17, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_16_2, Version::V1_17, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -147700,8 +147712,8 @@ pub fn up_v1_16_2_1_17_v1_10_play_toClient_packet_named_sound_effect(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_10::play::to_client::PacketNamedSoundEffect,
 > {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn up_v1_16_2_1_17_v1_10_play_toClient_packet_sound_effect(
@@ -147709,8 +147721,8 @@ pub fn up_v1_16_2_1_17_v1_10_play_toClient_packet_sound_effect(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_10::play::to_client::PacketSoundEffect>
 {
-	let _0 = &v;
-	let __f_y = crate::custom::nether_sound_y_1_17(_0, cx)?;
+	let value = &v;
+	let __f_y = crate::custom::nether_sound_y_1_17(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_10::play::to_client::PacketSoundEffect {
 		sound_id,
 		sound_category,
@@ -148070,8 +148082,8 @@ pub fn up_v1_16_2_1_17_v1_13_play_toClient_packet_face_player(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::play::to_client::PacketFacePlayer>
 {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn up_v1_16_2_1_17_v1_13_play_toClient_packet_set_cooldown(
@@ -148098,8 +148110,8 @@ pub fn up_v1_16_2_1_17_v1_14_4_play_toClient_packet_acknowledge_player_digging(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14_4::play::to_client::PacketAcknowledgePlayerDigging,
 > {
-	let _0 = &v;
-	let __f_location = crate::custom::nether_acknowledge_location_1_17(_0, cx)?;
+	let value = &v;
+	let __f_location = crate::custom::nether_acknowledge_location_1_17(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_14_4::play::to_client::PacketAcknowledgePlayerDigging {
 		block, status, successful, ..
 	} = v;
@@ -148226,8 +148238,8 @@ pub fn up_v1_16_2_1_17_v1_14_play_toClient_packet_block_action(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketBlockAction>
 {
-	let _0 = &v;
-	let __f_location = crate::custom::nether_action_location_1_17(_0, cx)?;
+	let value = &v;
+	let __f_location = crate::custom::nether_action_location_1_17(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketBlockAction {
 		byte1, byte2, block_id, ..
 	} = v;
@@ -148267,8 +148279,8 @@ pub fn up_v1_16_2_1_17_v1_14_play_toClient_packet_block_change(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketBlockChange>
 {
-	let _0 = &v;
-	let __f_location = crate::custom::nether_block_location_1_17(_0, cx)?;
+	let value = &v;
+	let __f_location = crate::custom::nether_block_location_1_17(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketBlockChange { r#type, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketBlockChange {
@@ -148309,8 +148321,8 @@ pub fn up_v1_16_2_1_17_v1_14_play_toClient_packet_spawn_entity_painting(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketSpawnEntityPainting,
 > {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn up_v1_16_2_1_17_v1_14_play_toClient_packet_tile_entity_data(
@@ -148319,8 +148331,8 @@ pub fn up_v1_16_2_1_17_v1_14_play_toClient_packet_tile_entity_data(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketTileEntityData,
 > {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn up_v1_16_2_1_17_v1_14_play_toClient_packet_world_event(
@@ -148328,14 +148340,14 @@ pub fn up_v1_16_2_1_17_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_location = crate::custom::nether_world_event_location_1_17(_0, cx)?;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => up_v1_16_2_1_17_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => up_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_location = crate::custom::nether_world_event_location_1_17(value, cx)?;
+	let __f_data = match &value.effect_id {
+		1010_i32 => up_v1_16_2_1_17_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => up_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, global, ..
@@ -148495,8 +148507,8 @@ pub fn up_v1_16_2_1_17_v1_15_play_toClient_packet_named_entity_spawn(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_15::play::to_client::PacketNamedEntitySpawn,
 > {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn up_v1_16_2_1_17_v1_15_play_toClient_packet_spawn_entity_living(
@@ -148908,10 +148920,10 @@ pub fn up_v1_16_2_1_17_v1_17_entityMetadataItem(
 			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::OptionalUnsignedInt(p)
 		}
 		::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Pose(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Pose(match &(*_0 > 5_i32) {
-				true => (*_0).wrapping_add(1_i32),
-				false => *_0,
+			let value = &p;
+			::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Pose(match &(*value > 5_i32) {
+				true => (*value).wrapping_add(1_i32),
+				false => *value,
 				_ => unreachable!("non-exhaustive match"),
 			})
 		}
@@ -149068,12 +149080,12 @@ pub fn up_v1_16_2_1_17_v1_17_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_17::play::to_client::Packet::DeclareCommands(p)]
 		}
 		::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Transaction(p) => {
-			let _0 = &p;
-			match &_0.accepted {
+			let value = &p;
+			match &value.accepted {
 				true => return Ok(vec![]),
 				false => vec![
 					::bungeeoxide_minecraft::v1_17::play::to_client::Packet::Ping(
-						1073741824_i32.wrapping_add((_0.window_id as ::bungeeoxide_minecraft::U8 as ::bungeeoxide_minecraft::I32be).wrapping_mul(65536_i32)).wrapping_add(_0.action as ::bungeeoxide_minecraft::U16be as ::bungeeoxide_minecraft::I32be),
+						1073741824_i32.wrapping_add((value.window_id as ::bungeeoxide_minecraft::U8 as ::bungeeoxide_minecraft::I32be).wrapping_mul(65536_i32)).wrapping_add(value.action as ::bungeeoxide_minecraft::U16be as ::bungeeoxide_minecraft::I32be),
 					),
 				],
 				_ => unreachable!("non-exhaustive match"),
@@ -149203,8 +149215,8 @@ pub fn up_v1_16_2_1_17_v1_17_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_17::play::to_client::Packet::Abilities(p)]
 		}
 		::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::CombatEvent(p) => {
-			let _0 = &p;
-			match _0 {
+			let value = &p;
+			match value {
 				::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::V1(b_e) => vec![
 					::bungeeoxide_minecraft::v1_17::play::to_client::Packet::EndCombatEvent(
 						::bungeeoxide_minecraft::v1_17::play::to_client::PacketEndCombatEvent {
@@ -149270,8 +149282,8 @@ pub fn up_v1_16_2_1_17_v1_17_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_17::play::to_client::Packet::SelectAdvancementTab(p)]
 		}
 		::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::WorldBorder(p) => {
-			let _0 = &p;
-			match _0 {
+			let value = &p;
+			match value {
 				::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorder::V0(b_size) => vec![::bungeeoxide_minecraft::v1_17::play::to_client::Packet::WorldBorderSize(*b_size)],
 				::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorder::V1(b_b) => vec![
 					::bungeeoxide_minecraft::v1_17::play::to_client::Packet::WorldBorderLerpSize(
@@ -149364,8 +149376,8 @@ pub fn up_v1_16_2_1_17_v1_17_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_17::play::to_client::Packet::UpdateTime(p)]
 		}
 		::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Title(p) => {
-			let _0 = &p;
-			match _0 {
+			let value = &p;
+			match value {
 				::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V0(b_text) => vec![::bungeeoxide_minecraft::v1_17::play::to_client::Packet::SetTitleText(b_text.clone())],
 				::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V1(b_text) => vec![::bungeeoxide_minecraft::v1_17::play::to_client::Packet::SetTitleSubtitle(b_text.clone())],
 				::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V2(b_text) => vec![::bungeeoxide_minecraft::v1_17::play::to_client::Packet::ActionBar(b_text.clone())],
@@ -149447,10 +149459,10 @@ pub fn up_v1_16_2_1_17_v1_17_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_17::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_16_2,
 		Version::V1_17,
 		false,
@@ -149535,8 +149547,8 @@ pub fn up_v1_16_2_1_17_v1_17_play_toClient_packet_map(
 	v: ::bungeeoxide_minecraft::v1_14::play::to_client::PacketMap,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_17::play::to_client::PacketMap> {
-	let _0 = &v;
-	let __f_icons = crate::custom::nether_map_icons_1_17(_0, cx)?;
+	let value = &v;
+	let __f_icons = crate::custom::nether_map_icons_1_17(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketMap {
 		item_damage,
 		scale,
@@ -149637,11 +149649,11 @@ pub fn up_v1_16_2_1_17_v1_17_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_17::play::to_server::Packet::TabComplete(p)]
 		}
 		::bungeeoxide_minecraft::v1_16_2::play::to_server::Packet::Transaction(p) => {
-			let _0 = &p;
-			match &(_0.window_id == 0_i8 && _0.accepted) {
+			let value = &p;
+			match &(value.window_id == 0_i8 && value.accepted) {
 				true => vec![
 					::bungeeoxide_minecraft::v1_17::play::to_server::Packet::Pong(
-						_0.action as ::bungeeoxide_minecraft::I32be,
+						value.action as ::bungeeoxide_minecraft::I32be,
 					),
 				],
 				false => return Ok(vec![]),
@@ -149857,8 +149869,8 @@ pub fn up_v1_16_2_1_17_v1_8_play_toClient_packet_entity_look(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityLook,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityLook> {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn up_v1_16_2_1_17_v1_8_play_toServer_packet_position(
@@ -149896,8 +149908,8 @@ pub fn up_v1_16_2_1_17_v1_9_play_toClient_packet_entity_move_look(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityMoveLook>
 {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn up_v1_16_2_1_17_v1_9_play_toClient_packet_entity_teleport(
@@ -149905,8 +149917,8 @@ pub fn up_v1_16_2_1_17_v1_9_play_toClient_packet_entity_teleport(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityTeleport>
 {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn up_v1_16_2_1_17_v1_9_play_toClient_packet_rel_entity_move(
@@ -149914,8 +149926,8 @@ pub fn up_v1_16_2_1_17_v1_9_play_toClient_packet_rel_entity_move(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketRelEntityMove>
 {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn up_v1_16_2_1_17_v1_9_play_toClient_packet_spawn_entity_experience_orb(
@@ -149924,8 +149936,8 @@ pub fn up_v1_16_2_1_17_v1_9_play_toClient_packet_spawn_entity_experience_orb(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_9::play::to_client::PacketSpawnEntityExperienceOrb,
 > {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn up_v1_16_2_1_17_v1_9_play_toClient_packet_vehicle_move(
@@ -149933,8 +149945,8 @@ pub fn up_v1_16_2_1_17_v1_9_play_toClient_packet_vehicle_move(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketVehicleMove>
 {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn up_v1_16_2_1_17_v1_9_play_toServer_packet_vehicle_move(
@@ -150112,42 +150124,42 @@ pub fn down_v1_16_2_1_17_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_16_2_1_17_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_16_2_1_17_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_16_2_1_17_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_16_2_1_17_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_16_2_1_17_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => match &_0.statistic_id {
+		6_i32 => down_v1_16_2_1_17_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_16_2_1_17_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => match &value.statistic_id {
 			2_i32 => return Err(crate::pds::convert::Error::Dropped),
-			_ => match &(_0.statistic_id > 2_i32) {
-				true => _0.statistic_id.wrapping_sub(1_i32),
-				false => _0.statistic_id,
+			_ => match &(value.statistic_id > 2_i32) {
+				true => value.statistic_id.wrapping_sub(1_i32),
+				false => value.statistic_id,
 				_ => unreachable!("non-exhaustive match"),
 			},
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_17, Version::V1_16_2, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_17, Version::V1_16_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -150175,8 +150187,8 @@ pub fn down_v1_16_2_1_17_v1_10_play_toClient_packet_sound_effect(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_10::play::to_client::PacketSoundEffect>
 {
-	let _0 = &v;
-	let __f_y = crate::custom::nether_sound_y_1_16_2(_0, cx)?;
+	let value = &v;
+	let __f_y = crate::custom::nether_sound_y_1_16_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_10::play::to_client::PacketSoundEffect {
 		sound_id,
 		sound_category,
@@ -150448,12 +150460,12 @@ pub fn down_v1_16_2_1_17_v1_13_2_play_toServer_packet_window_click(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13_2::play::to_server::PacketWindowClick>
 {
-	let _0 = &v;
+	let value = &v;
 	let __f_action = 0_i16;
-	let __f_item = match &_0.mode {
+	let __f_item = match &value.mode {
 		1_i8 => ::bungeeoxide_minecraft::v1_13_2::Slot::False,
 		5_i8 => ::bungeeoxide_minecraft::v1_13_2::Slot::False,
-		_ => down_v1_16_2_1_17_v1_13_2_slot(_0.cursor_item.clone(), cx)?,
+		_ => down_v1_16_2_1_17_v1_13_2_slot(value.cursor_item.clone(), cx)?,
 	};
 	let ::bungeeoxide_minecraft::v1_17::play::to_server::PacketWindowClick {
 		window_id,
@@ -150601,8 +150613,8 @@ pub fn down_v1_16_2_1_17_v1_14_4_play_toClient_packet_acknowledge_player_digging
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14_4::play::to_client::PacketAcknowledgePlayerDigging,
 > {
-	let _0 = &v;
-	let __f_location = crate::custom::nether_acknowledge_location_1_16_2(_0, cx)?;
+	let value = &v;
+	let __f_location = crate::custom::nether_acknowledge_location_1_16_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_14_4::play::to_client::PacketAcknowledgePlayerDigging {
 		block, status, successful, ..
 	} = v;
@@ -150732,8 +150744,8 @@ pub fn down_v1_16_2_1_17_v1_14_play_toClient_packet_block_action(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketBlockAction>
 {
-	let _0 = &v;
-	let __f_location = crate::custom::nether_action_location_1_16_2(_0, cx)?;
+	let value = &v;
+	let __f_location = crate::custom::nether_action_location_1_16_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketBlockAction {
 		byte1, byte2, block_id, ..
 	} = v;
@@ -150812,9 +150824,9 @@ pub fn down_v1_16_2_1_17_v1_14_play_toClient_packet_map(
 		}
 		_ => {}
 	}
-	let _0 = &v;
+	let value = &v;
 	let __f_trackingPosition = true;
-	let __f_icons = crate::custom::nether_map_icons_1_16_2(_0, cx)?;
+	let __f_icons = crate::custom::nether_map_icons_1_16_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_17::play::to_client::PacketMap {
 		item_damage,
 		scale,
@@ -150898,14 +150910,14 @@ pub fn down_v1_16_2_1_17_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_location = crate::custom::nether_world_event_location_1_16_2(_0, cx)?;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => down_v1_16_2_1_17_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => down_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_location = crate::custom::nether_world_event_location_1_16_2(value, cx)?;
+	let __f_data = match &value.effect_id {
+		1010_i32 => down_v1_16_2_1_17_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => down_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_16_2_1_17_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, global, ..
@@ -151259,10 +151271,10 @@ pub fn down_v1_16_2_1_17_v1_16_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Chat(p)]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::ClearTitles(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Title(
-					::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::Default(match _0 {
+					::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::Default(match value {
 						true => 5_i32,
 						false => 4_i32,
 						_ => unreachable!("non-exhaustive match"),
@@ -151326,19 +151338,19 @@ pub fn down_v1_16_2_1_17_v1_16_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::OpenHorseWindow(p)]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::InitializeWorldBorder(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::WorldBorder(
 					::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorder::V3(
 						::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorderV3 {
-							x: _0.x,
-							z: _0.z,
-							old_radius: _0.old_diameter,
-							new_radius: _0.new_diameter,
-							speed: _0.speed,
-							portal_boundary: _0.portal_teleport_boundary,
-							warning_time: _0.warning_time,
-							warning_blocks: _0.warning_blocks,
+							x: value.x,
+							z: value.z,
+							old_radius: value.old_diameter,
+							new_radius: value.new_diameter,
+							speed: value.speed,
+							portal_boundary: value.portal_teleport_boundary,
+							warning_time: value.warning_time,
+							warning_blocks: value.warning_blocks,
 						},
 					),
 				),
@@ -151412,13 +151424,13 @@ pub fn down_v1_16_2_1_17_v1_16_2_play_toClient_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::Ping(p) => {
-			let _0 = &p;
-			match &(*_0 == *_0 as ::bungeeoxide_minecraft::I16be as ::bungeeoxide_minecraft::I32be) {
+			let value = &p;
+			match &(*value == *value as ::bungeeoxide_minecraft::I16be as ::bungeeoxide_minecraft::I32be) {
 				true => vec![
 					::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Transaction(
 						::bungeeoxide_minecraft::v1_8::play::to_client::PacketTransaction {
 							window_id: 0_i8,
-							action: *_0 as ::bungeeoxide_minecraft::I16be,
+							action: *value as ::bungeeoxide_minecraft::I16be,
 							accepted: false,
 						},
 					),
@@ -151434,13 +151446,13 @@ pub fn down_v1_16_2_1_17_v1_16_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Abilities(p)]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::EndCombatEvent(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::CombatEvent(
 					::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::V1(
 						::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEventV1 {
-							duration: _0.duration,
-							entity_id: _0.entity_id,
+							duration: value.duration,
+							entity_id: value.entity_id,
 						},
 					),
 				),
@@ -151452,14 +151464,14 @@ pub fn down_v1_16_2_1_17_v1_16_2_play_toClient_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::DeathCombatEvent(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::CombatEvent(
 					::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEvent::V2(
 						::bungeeoxide_minecraft::v1_8::play::to_client::PacketCombatEventV2 {
-							player_id: _0.player_id,
-							entity_id: _0.entity_id,
-							message: _0.message.clone(),
+							player_id: value.player_id,
+							entity_id: value.entity_id,
+							message: value.message.clone(),
 						},
 					),
 				),
@@ -151505,58 +151517,61 @@ pub fn down_v1_16_2_1_17_v1_16_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::SelectAdvancementTab(p)]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::ActionBar(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Title(
-					::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V2(_0.clone()),
+					::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V2(value.clone()),
 				),
 			]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::WorldBorderCenter(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::WorldBorder(
 					::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorder::V2(
-						::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorderV2 { x: _0.x, z: _0.z },
+						::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorderV2 {
+							x: value.x,
+							z: value.z,
+						},
 					),
 				),
 			]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::WorldBorderLerpSize(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::WorldBorder(
 					::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorder::V1(
 						::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorderV1 {
-							old_radius: _0.old_diameter,
-							new_radius: _0.new_diameter,
-							speed: _0.speed,
+							old_radius: value.old_diameter,
+							new_radius: value.new_diameter,
+							speed: value.speed,
 						},
 					),
 				),
 			]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::WorldBorderSize(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::WorldBorder(
-					::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorder::V0(*_0),
+					::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorder::V0(*value),
 				),
 			]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::WorldBorderWarningDelay(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::WorldBorder(
-					::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorder::V4(*_0),
+					::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorder::V4(*value),
 				),
 			]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::WorldBorderWarningReach(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::WorldBorder(
-					::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorder::V5(*_0),
+					::bungeeoxide_minecraft::v1_8::play::to_client::PacketWorldBorder::V5(*value),
 				),
 			]
 		}
@@ -151615,10 +151630,10 @@ pub fn down_v1_16_2_1_17_v1_16_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::ScoreboardScore(p)]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::SetTitleSubtitle(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Title(
-					::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V1(_0.clone()),
+					::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V1(value.clone()),
 				),
 			]
 		}
@@ -151626,22 +151641,22 @@ pub fn down_v1_16_2_1_17_v1_16_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::UpdateTime(p)]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::SetTitleText(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Title(
-					::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V0(_0.clone()),
+					::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V0(value.clone()),
 				),
 			]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::SetTitleTime(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_16_2::play::to_client::Packet::Title(
 					::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitle::V3(
 						::bungeeoxide_minecraft::v1_11::play::to_client::PacketTitleV3 {
-							fade_in: _0.fade_in,
-							stay: _0.stay,
-							fade_out: _0.fade_out,
+							fade_in: value.fade_in,
+							stay: value.stay,
+							fade_out: value.fade_out,
 						},
 					),
 				),
@@ -151830,13 +151845,13 @@ pub fn down_v1_16_2_1_17_v1_16_2_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_16_2::play::to_server::Packet::SteerVehicle(p)]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_server::Packet::Pong(p) => {
-			let _0 = &p;
-			match &((*_0 as ::bungeeoxide_minecraft::U32be).wrapping_div(1073741824_u32).wrapping_rem(2_u32) == 1_u32) {
+			let value = &p;
+			match &((*value as ::bungeeoxide_minecraft::U32be).wrapping_div(1073741824_u32).wrapping_rem(2_u32) == 1_u32) {
 				true => vec![
 					::bungeeoxide_minecraft::v1_16_2::play::to_server::Packet::Transaction(
 						::bungeeoxide_minecraft::v1_0_1::play::to_server::PacketTransaction {
-							window_id: (*_0 as ::bungeeoxide_minecraft::U32be).wrapping_div(65536_u32) as ::bungeeoxide_minecraft::I8,
-							action: *_0 as ::bungeeoxide_minecraft::I16be,
+							window_id: (*value as ::bungeeoxide_minecraft::U32be).wrapping_div(65536_u32) as ::bungeeoxide_minecraft::I8,
+							action: *value as ::bungeeoxide_minecraft::I16be,
 							accepted: true,
 						},
 					),
@@ -151961,12 +151976,12 @@ pub fn down_v1_16_2_1_17_v1_16_entityMetadataItem(
 			::bungeeoxide_minecraft::v1_16::EntityMetadataItem::OptionalUnsignedInt(p)
 		}
 		::bungeeoxide_minecraft::v1_17::EntityMetadataItem::Pose(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Pose(match _0 {
+			let value = &p;
+			::bungeeoxide_minecraft::v1_16::EntityMetadataItem::Pose(match value {
 				6_i32 => 0_i32,
-				_ => match &(*_0 > 6_i32) {
-					true => (*_0).wrapping_sub(1_i32),
-					false => *_0,
+				_ => match &(*value > 6_i32) {
+					true => (*value).wrapping_sub(1_i32),
+					false => *value,
 					_ => unreachable!("non-exhaustive match"),
 				},
 			})
@@ -152360,10 +152375,10 @@ pub fn down_v1_16_2_1_17_v1_16_play_toClient_packet_entity_metadata(
 > {
 	let mut v = v;
 	crate::custom::nether_moved_entities(&mut v.entity_id, Version::V1_17, Version::V1_16_2, cx)?;
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_17,
 		Version::V1_16_2,
 		false,
@@ -152498,8 +152513,8 @@ pub fn down_v1_16_2_1_17_v1_8_play_toServer_packet_position(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_server::PacketPosition,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_server::PacketPosition> {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn down_v1_16_2_1_17_v1_8_play_toServer_packet_position_look(
@@ -152507,8 +152522,8 @@ pub fn down_v1_16_2_1_17_v1_8_play_toServer_packet_position_look(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_server::PacketPositionLook>
 {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn down_v1_16_2_1_17_v1_9_SoundId(
@@ -152648,8 +152663,8 @@ pub fn down_v1_16_2_1_17_v1_9_play_toServer_packet_vehicle_move(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_server::PacketVehicleMove>
 {
-	let _0 = &v;
-	Ok(_0.clone())
+	let value = &v;
+	Ok(value.clone())
 }
 
 pub fn up_v1_17_1_17_1_v1_13_2_slot_array_inline_varint_from_slot_array_inline_i16be(
@@ -152843,8 +152858,8 @@ pub fn up_v1_17_1_17_1_v1_17_1_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::UnlockRecipes(p)]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::DestroyEntity(p) => {
-			let _0 = &p;
-			vec![::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::EntityDestroy(vec![*_0])]
+			let value = &p;
+			vec![::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::EntityDestroy(vec![*value])]
 		}
 		::bungeeoxide_minecraft::v1_17::play::to_client::Packet::RemoveEntityEffect(p) => {
 			vec![::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::RemoveEntityEffect(p)]
@@ -152988,13 +153003,13 @@ pub fn up_v1_17_1_17_1_v1_17_1_play_toClient_packet_set_slot(
 	v: ::bungeeoxide_minecraft::v1_13_2::play::to_client::PacketSetSlot,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_17_1::play::to_client::PacketSetSlot> {
-	let _0 = &v;
+	let value = &v;
 	Ok(
 		::bungeeoxide_minecraft::v1_17_1::play::to_client::PacketSetSlot {
-			window_id: _0.window_id,
+			window_id: value.window_id,
 			state_id: 0_i32,
-			slot: _0.slot,
-			item: _0.item.clone(),
+			slot: value.slot,
+			item: value.item.clone(),
 		},
 	)
 }
@@ -153191,8 +153206,8 @@ pub fn up_v1_17_1_17_1_v1_17_1_play_toServer_packet_window_click(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_17_1::play::to_server::PacketWindowClick>
 {
-	let _0 = &v;
-	let __f_stateId = crate::custom::nether_state_id_1_17_1(_0, cx)?;
+	let value = &v;
+	let __f_stateId = crate::custom::nether_state_id_1_17_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_17::play::to_server::PacketWindowClick {
 		window_id,
 		slot,
@@ -154829,24 +154844,6 @@ pub fn up_v1_17_1_1_18_metadata(
 	converted_metadata(v, (Version::V1_17_1, Version::V1_18), &of, up_v1_17_1_1_18_metadata_entry, cx)
 }
 
-pub fn up_v1_17_1_1_18_play_toClient_packet_multi_block_change_chunkCoordinates(
-	v: ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChangeChunkCoordinates,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<
-	::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChangeChunkCoordinates,
-> {
-	let ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChangeChunkCoordinates {
-		x, z, y, ..
-	} = v;
-	Ok(
-		::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChangeChunkCoordinates {
-			x,
-			z,
-			y: y as ::bungeeoxide_minecraft::I32be,
-		},
-	)
-}
-
 pub fn up_v1_17_1_1_18_play_toClient_packet_statistics(
 	v: Vec<::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue>,
 	cx: &mut crate::Session,
@@ -154869,35 +154866,35 @@ pub fn up_v1_17_1_1_18_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id).0,
-		1_i32 => match up_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id).0,
+		1_i32 => match up_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		8_i32 => _0.statistic_id,
+		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_17_1, Version::V1_18, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_17_1, Version::V1_18, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -155321,13 +155318,13 @@ pub fn up_v1_17_1_1_18_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => up_v1_17_1_1_18_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => ::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => ::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => ::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => up_v1_17_1_1_18_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => ::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => ::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => ::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -156063,11 +156060,9 @@ pub fn up_v1_17_1_1_18_v1_18_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::EntityHeadRotation(p) => {
 			vec![::bungeeoxide_minecraft::v1_18::play::to_client::Packet::EntityHeadRotation(p)]
 		}
-		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::MultiBlockChange(p) => vec![
-			::bungeeoxide_minecraft::v1_18::play::to_client::Packet::MultiBlockChange(
-				up_v1_17_1_1_18_v1_18_play_toClient_packet_multi_block_change(p, cx)?,
-			),
-		],
+		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::MultiBlockChange(p) => {
+			vec![::bungeeoxide_minecraft::v1_18::play::to_client::Packet::MultiBlockChange(p)]
+		}
 		::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::SelectAdvancementTab(p) => {
 			vec![::bungeeoxide_minecraft::v1_18::play::to_client::Packet::SelectAdvancementTab(p)]
 		}
@@ -156211,10 +156206,10 @@ pub fn up_v1_17_1_1_18_v1_18_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_18::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_17_1,
 		Version::V1_18,
 		false,
@@ -156234,8 +156229,8 @@ pub fn up_v1_17_1_1_18_v1_18_play_toClient_packet_login(
 	v: ::bungeeoxide_minecraft::v1_17::play::to_client::PacketLogin,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_18::play::to_client::PacketLogin> {
-	let _0 = &v;
-	let __f_simulationDistance = crate::custom::caves_simulation_distance_1_18(_0, cx)?;
+	let value = &v;
+	let __f_simulationDistance = crate::custom::caves_simulation_distance_1_18(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_17::play::to_client::PacketLogin {
 		entity_id,
 		is_hardcore,
@@ -156276,45 +156271,15 @@ pub fn up_v1_17_1_1_18_v1_18_play_toClient_packet_login(
 	)
 }
 
-pub fn up_v1_17_1_1_18_v1_18_play_toClient_packet_multi_block_change(
-	v: ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<
-	::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange,
-> {
-	let _0 = &v;
-	let __f_records = {
-		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
-			items.push(match b_item_1 {
-				b_r => (::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::Varlong).wrapping_mul(4096_i64).wrapping_add((*b_r).wrapping_rem(4096_i64)),
-			});
-		}
-		items
-	};
-	let ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange {
-		chunk_coordinates,
-		not_trust_edges,
-		..
-	} = v;
-	Ok(
-		::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange {
-			chunk_coordinates: up_v1_17_1_1_18_play_toClient_packet_multi_block_change_chunkCoordinates(chunk_coordinates, cx)?,
-			not_trust_edges,
-			records: __f_records,
-		},
-	)
-}
-
 pub fn up_v1_17_1_1_18_v1_18_play_toClient_packet_tile_entity_data(
 	v: ::bungeeoxide_minecraft::v1_14::play::to_client::PacketTileEntityData,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_18::play::to_client::PacketTileEntityData,
 > {
-	let _0 = &v;
-	let __f_action = crate::custom::caves_tile_entity_action_1_18(_0, cx)?;
-	let __f_nbtData = crate::custom::caves_tile_entity_nbt_1_18(_0, cx)?;
+	let value = &v;
+	let __f_action = crate::custom::caves_tile_entity_action_1_18(value, cx)?;
+	let __f_nbtData = crate::custom::caves_tile_entity_nbt_1_18(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketTileEntityData { location, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_18::play::to_client::PacketTileEntityData {
@@ -156585,24 +156550,6 @@ pub fn down_v1_17_1_1_18_metadata(
 	converted_metadata(v, (Version::V1_18, Version::V1_17_1), &of, down_v1_17_1_1_18_metadata_entry, cx)
 }
 
-pub fn down_v1_17_1_1_18_play_toClient_packet_multi_block_change_chunkCoordinates(
-	v: ::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChangeChunkCoordinates,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<
-	::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChangeChunkCoordinates,
-> {
-	let ::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChangeChunkCoordinates {
-		x, z, y, ..
-	} = v;
-	Ok(
-		::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChangeChunkCoordinates {
-			x,
-			z,
-			y: y as ::bungeeoxide_minecraft::U32be,
-		},
-	)
-}
-
 pub fn down_v1_17_1_1_18_play_toClient_packet_statistics(
 	v: Vec<::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue>,
 	cx: &mut crate::Session,
@@ -156625,35 +156572,35 @@ pub fn down_v1_17_1_1_18_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id).0,
-		1_i32 => match down_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id).0,
+		1_i32 => match down_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_17_1_1_18_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		8_i32 => _0.statistic_id,
+		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_18, Version::V1_17_1, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_18, Version::V1_17_1, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -157088,9 +157035,9 @@ pub fn down_v1_17_1_1_18_v1_14_play_toClient_packet_tile_entity_data(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketTileEntityData,
 > {
-	let _0 = &v;
-	let __f_action = crate::custom::caves_tile_entity_action_down_1_17_1(_0, cx)?;
-	let __f_nbtData = crate::custom::caves_tile_entity_nbt_down_1_17_1(_0, cx)?;
+	let value = &v;
+	let __f_action = crate::custom::caves_tile_entity_action_down_1_17_1(value, cx)?;
+	let __f_nbtData = crate::custom::caves_tile_entity_nbt_down_1_17_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_18::play::to_client::PacketTileEntityData { location, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_14::play::to_client::PacketTileEntityData {
@@ -157106,13 +157053,13 @@ pub fn down_v1_17_1_1_18_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => down_v1_17_1_1_18_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => ::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => ::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => ::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => down_v1_17_1_1_18_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => ::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => ::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => ::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -157123,39 +157070,6 @@ pub fn down_v1_17_1_1_18_v1_14_play_toClient_packet_world_event(
 			location,
 			data: __f_data,
 			global,
-		},
-	)
-}
-
-pub fn down_v1_17_1_1_18_v1_16_2_play_toClient_packet_multi_block_change(
-	v: ::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<
-	::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange,
-> {
-	let _0 = &v;
-	let __f_records = {
-		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
-			items.push(match b_item_1 {
-				b_r => (::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::Varlong).wrapping_mul(4096_i64).wrapping_add((*b_r).wrapping_rem(4096_i64)),
-			});
-		}
-		items
-	};
-	let ::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange {
-		chunk_coordinates,
-		not_trust_edges,
-		..
-	} = v;
-	Ok(
-		::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange {
-			chunk_coordinates: down_v1_17_1_1_18_play_toClient_packet_multi_block_change_chunkCoordinates(
-				chunk_coordinates,
-				cx,
-			)?,
-			not_trust_edges,
-			records: __f_records,
 		},
 	)
 }
@@ -157820,11 +157734,9 @@ pub fn down_v1_17_1_1_18_v1_17_1_play_toClient_packet(
 		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::EntityHeadRotation(p) => {
 			vec![::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::EntityHeadRotation(p)]
 		}
-		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::MultiBlockChange(p) => vec![
-			::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::MultiBlockChange(
-				down_v1_17_1_1_18_v1_16_2_play_toClient_packet_multi_block_change(p, cx)?,
-			),
-		],
+		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::MultiBlockChange(p) => {
+			vec![::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::MultiBlockChange(p)]
+		}
 		::bungeeoxide_minecraft::v1_18::play::to_client::Packet::SelectAdvancementTab(p) => {
 			vec![::bungeeoxide_minecraft::v1_17_1::play::to_client::Packet::SelectAdvancementTab(p)]
 		}
@@ -158347,10 +158259,10 @@ pub fn down_v1_17_1_1_18_v1_17_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_17::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_18,
 		Version::V1_17_1,
 		false,
@@ -159116,16 +159028,16 @@ pub fn down_v1_18_1_18_2_command_node_extraNodeData_v2(
 	v: ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2> {
-	let _0 = &v;
-	let __f_parser = match &_0.parser {
+	let value = &v;
+	let __f_parser = match &value.parser {
 		__p0 if __p0 == &"minecraft:resource" => String::from("minecraft:resource_location"),
 		__p0 if __p0 == &"minecraft:resource_or_tag" => String::from("minecraft:resource_location"),
-		_ => _0.parser.clone(),
+		_ => value.parser.clone(),
 	};
-	let __f_properties = match &_0.parser {
+	let __f_properties = match &value.parser {
 		__p0 if __p0 == &"minecraft:resource" => ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2Properties::MinecraftResourceLocation,
 		__p0 if __p0 == &"minecraft:resource_or_tag" => ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2Properties::MinecraftResourceLocation,
-		_ => _0.properties.clone(),
+		_ => value.properties.clone(),
 	};
 	let ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2 {
 		name,
@@ -160968,8 +160880,8 @@ pub fn up_v1_18_2_1_19_command_node_extraNodeData_v2(
 	v: ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::CommandNodeExtraNodeDataV2> {
-	let _0 = &v;
-	let __f_properties = crate::custom::caves_parser_properties_1_19(_0, cx)?;
+	let value = &v;
+	let __f_properties = crate::custom::caves_parser_properties_1_19(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2 {
 		name,
 		suggestion_type,
@@ -161015,35 +160927,35 @@ pub fn up_v1_18_2_1_19_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v1_18_2_1_19_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v1_18_2_1_19_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_18_2_1_19_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_18_2_1_19_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v1_18_2_1_19_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_18_2_1_19_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_18_2, Version::V1_19, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_18_2, Version::V1_19, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -161079,8 +160991,8 @@ pub fn up_v1_18_2_1_19_play_toClient_packet_trade_list_trades_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19::play::to_client::PacketTradeListTradesValue,
 > {
-	let _0 = &v;
-	let __f_inputItem2 = match &_0.input_item2 {
+	let value = &v;
+	let __f_inputItem2 = match &value.input_item2 {
 		None => ::bungeeoxide_minecraft::v1_13_2::Slot::False,
 		Some(b_some_1) => {
 			match b_some_1 {
@@ -161447,13 +161359,13 @@ pub fn up_v1_18_2_1_19_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => up_v1_18_2_1_19_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => up_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => up_v1_18_2_1_19_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => up_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -161464,6 +161376,41 @@ pub fn up_v1_18_2_1_19_v1_14_play_toClient_packet_world_event(
 			location,
 			data: __f_data,
 			global,
+		},
+	)
+}
+
+pub fn up_v1_18_2_1_19_v1_16_2_play_toClient_packet_multi_block_change(
+	v: ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange,
+> {
+	let value = &v;
+	let __f_records = {
+		let mut items = Vec::new();
+		for b_item_1 in &value.records {
+			'item: {
+				items.push(match b_item_1 {
+					b_r => (match up_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
+						Err(crate::pds::convert::Error::Dropped) => break 'item,
+						r => r?,
+					}.0 as ::bungeeoxide_minecraft::Varlong).wrapping_mul(4096_i64).wrapping_add((*b_r).wrapping_rem(4096_i64)),
+				});
+			}
+		}
+		items
+	};
+	let ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange {
+		chunk_coordinates,
+		not_trust_edges,
+		..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange {
+			chunk_coordinates,
+			not_trust_edges,
+			records: __f_records,
 		},
 	)
 }
@@ -161929,41 +161876,6 @@ pub fn up_v1_18_2_1_19_v1_18_play_toClient_packet_map_chunk_chunkData(
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
-pub fn up_v1_18_2_1_19_v1_18_play_toClient_packet_multi_block_change(
-	v: ::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<
-	::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange,
-> {
-	let _0 = &v;
-	let __f_records = {
-		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
-			'item: {
-				items.push(match b_item_1 {
-					b_r => (match up_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
-						Err(crate::pds::convert::Error::Dropped) => break 'item,
-						r => r?,
-					}.0 as ::bungeeoxide_minecraft::Varlong).wrapping_mul(4096_i64).wrapping_add((*b_r).wrapping_rem(4096_i64)),
-				});
-			}
-		}
-		items
-	};
-	let ::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange {
-		chunk_coordinates,
-		not_trust_edges,
-		..
-	} = v;
-	Ok(
-		::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange {
-			chunk_coordinates,
-			not_trust_edges,
-			records: __f_records,
-		},
-	)
-}
-
 pub fn up_v1_18_2_1_19_v1_19_command_node(
 	v: ::bungeeoxide_minecraft::v1_13::CommandNode,
 	cx: &mut crate::Session,
@@ -162202,11 +162114,11 @@ pub fn up_v1_18_2_1_19_v1_19_login_toServer_packet(
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_19::login::to_server::Packet>> {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_13::login::to_server::Packet::LoginStart(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_19::login::to_server::Packet::LoginStart(
 					::bungeeoxide_minecraft::v1_19::login::to_server::PacketLoginStart {
-						username: _0.clone(),
+						username: value.clone(),
 						signature: None,
 					},
 				),
@@ -162232,9 +162144,9 @@ pub fn up_v1_18_2_1_19_v1_19_login_toServer_packet_encryption_begin(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19::login::to_server::PacketEncryptionBegin,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_crypto = ::bungeeoxide_minecraft::v1_19::login::to_server::PacketEncryptionBeginCrypto::True(
-		_0.verify_token.clone(),
+		value.verify_token.clone(),
 	);
 	let ::bungeeoxide_minecraft::v1_8::login::to_server::PacketEncryptionBegin {
 		shared_secret,
@@ -162310,12 +162222,12 @@ pub fn up_v1_18_2_1_19_v1_19_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_19::play::to_client::Packet::Difficulty(p)]
 		}
 		::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::Chat(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_19::play::to_client::Packet::SystemChat(
 					::bungeeoxide_minecraft::v1_19::play::to_client::PacketSystemChat {
-						content: _0.message.clone(),
-						r#type: match &_0.position {
+						content: value.message.clone(),
+						r#type: match &value.position {
 							2_i8 => 2_i32,
 							_ => 1_i32,
 						},
@@ -162489,13 +162401,13 @@ pub fn up_v1_18_2_1_19_v1_19_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_19::play::to_client::Packet::EntityHeadRotation(p)]
 		}
 		::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::MultiBlockChange(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
 				items.push(::bungeeoxide_minecraft::v1_19::play::to_client::Packet::MultiBlockChange(
-					up_v1_18_2_1_19_v1_18_play_toClient_packet_multi_block_change(_0.clone(), cx)?,
+					up_v1_18_2_1_19_v1_16_2_play_toClient_packet_multi_block_change(value.clone(), cx)?,
 				));
-				items.extend(crate::custom::caves_block_change_acknowledged_1_19(_0, cx)?);
+				items.extend(crate::custom::caves_block_change_acknowledged_1_19(value, cx)?);
 				items
 			}
 		}
@@ -162690,10 +162602,10 @@ pub fn up_v1_18_2_1_19_v1_19_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_18_2,
 		Version::V1_19,
 		false,
@@ -162715,8 +162627,8 @@ pub fn up_v1_18_2_1_19_v1_19_play_toClient_packet_entity_sound_effect(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19::play::to_client::PacketEntitySoundEffect,
 > {
-	let _0 = &v;
-	let __f_seed = crate::custom::caves_seed_1_19(_0, cx)?;
+	let value = &v;
+	let __f_seed = crate::custom::caves_seed_1_19(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketEntitySoundEffect {
 		sound_id,
 		sound_category,
@@ -162741,9 +162653,9 @@ pub fn up_v1_18_2_1_19_v1_19_play_toClient_packet_login(
 	v: ::bungeeoxide_minecraft::v1_18::play::to_client::PacketLogin,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketLogin> {
-	let _0 = &v;
-	let __f_dimensionCodec = crate::custom::caves_codec_1_19(_0, cx)?;
-	let __f_worldType = crate::custom::caves_world_type_1_19(_0, cx)?;
+	let value = &v;
+	let __f_dimensionCodec = crate::custom::caves_codec_1_19(value, cx)?;
+	let __f_worldType = crate::custom::caves_world_type_1_19(value, cx)?;
 	let __f_death = None;
 	let ::bungeeoxide_minecraft::v1_18::play::to_client::PacketLogin {
 		entity_id,
@@ -162791,8 +162703,8 @@ pub fn up_v1_18_2_1_19_v1_19_play_toClient_packet_named_sound_effect(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19::play::to_client::PacketNamedSoundEffect,
 > {
-	let _0 = &v;
-	let __f_seed = crate::custom::caves_seed_1_19(_0, cx)?;
+	let value = &v;
+	let __f_seed = crate::custom::caves_seed_1_19(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_10::play::to_client::PacketNamedSoundEffect {
 		sound_name,
 		sound_category,
@@ -162829,8 +162741,8 @@ pub fn up_v1_18_2_1_19_v1_19_play_toClient_packet_respawn(
 	v: ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketRespawn,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketRespawn> {
-	let _0 = &v;
-	let __f_dimension = crate::custom::caves_respawn_dimension_1_19(_0, cx)?;
+	let value = &v;
+	let __f_dimension = crate::custom::caves_respawn_dimension_1_19(value, cx)?;
 	let __f_death = None;
 	let ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketRespawn {
 		world_name,
@@ -162862,8 +162774,8 @@ pub fn up_v1_18_2_1_19_v1_19_play_toClient_packet_sound_effect(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSoundEffect>
 {
-	let _0 = &v;
-	let __f_seed = crate::custom::caves_seed_1_19(_0, cx)?;
+	let value = &v;
+	let __f_seed = crate::custom::caves_seed_1_19(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_10::play::to_client::PacketSoundEffect {
 		sound_id,
 		sound_category,
@@ -163091,8 +163003,8 @@ pub fn up_v1_18_2_1_19_v1_19_play_toServer_packet_block_dig(
 	v: ::bungeeoxide_minecraft::v1_14::play::to_server::PacketBlockDig,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig> {
-	let _0 = &v;
-	let __f_sequence = crate::custom::caves_sequence_1_19(_0, cx)?;
+	let value = &v;
+	let __f_sequence = crate::custom::caves_sequence_1_19(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_14::play::to_server::PacketBlockDig {
 		status, location, face, ..
 	} = v;
@@ -163111,8 +163023,8 @@ pub fn up_v1_18_2_1_19_v1_19_play_toServer_packet_block_place(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockPlace>
 {
-	let _0 = &v;
-	let __f_sequence = crate::custom::caves_sequence_1_19(_0, cx)?;
+	let value = &v;
+	let __f_sequence = crate::custom::caves_sequence_1_19(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_14::play::to_server::PacketBlockPlace {
 		hand,
 		location,
@@ -163143,14 +163055,14 @@ pub fn up_v1_18_2_1_19_v1_19_play_toServer_packet_set_beacon_effect(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19::play::to_server::PacketSetBeaconEffect,
 > {
-	let _0 = &v;
-	let __f_primary_effect = match &(_0.primary_effect >= 0_i32) {
-		true => Some(::bungeeoxide_minecraft::v1_18_2::effect_id::EffectId(_0.primary_effect)),
+	let value = &v;
+	let __f_primary_effect = match &(value.primary_effect >= 0_i32) {
+		true => Some(::bungeeoxide_minecraft::v1_18_2::effect_id::EffectId(value.primary_effect)),
 		false => None,
 		_ => unreachable!("non-exhaustive match"),
 	};
-	let __f_secondary_effect = match &(_0.secondary_effect >= 0_i32) {
-		true => Some(::bungeeoxide_minecraft::v1_18_2::effect_id::EffectId(_0.secondary_effect)),
+	let __f_secondary_effect = match &(value.secondary_effect >= 0_i32) {
+		true => Some(::bungeeoxide_minecraft::v1_18_2::effect_id::EffectId(value.secondary_effect)),
 		false => None,
 		_ => unreachable!("non-exhaustive match"),
 	};
@@ -163218,9 +163130,9 @@ pub fn down_v1_18_2_1_19_command_node_extraNodeData_v2(
 	v: ::bungeeoxide_minecraft::v1_19::CommandNodeExtraNodeDataV2,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::CommandNodeExtraNodeDataV2> {
-	let _0 = &v;
-	let __f_parser = crate::custom::caves_parser_down_1_18_2(_0, cx)?;
-	let __f_properties = crate::custom::caves_parser_properties_down_1_18_2(_0, cx)?;
+	let value = &v;
+	let __f_parser = crate::custom::caves_parser_down_1_18_2(value, cx)?;
+	let __f_properties = crate::custom::caves_parser_properties_down_1_18_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_19::CommandNodeExtraNodeDataV2 {
 		name,
 		suggestion_type,
@@ -163279,35 +163191,35 @@ pub fn down_v1_18_2_1_19_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_18_2_1_19_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_18_2_1_19_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_18_2_1_19_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_18_2_1_19_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_18_2_1_19_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v1_18_2_1_19_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_18_2_1_19_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_19, Version::V1_18_2, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_19, Version::V1_18_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -163343,10 +163255,10 @@ pub fn down_v1_18_2_1_19_play_toClient_packet_trade_list_trades_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14_4::play::to_client::PacketTradeListTradesValue,
 > {
-	let _0 = &v;
-	let __f_inputItem2 = match &_0.input_item2 {
+	let value = &v;
+	let __f_inputItem2 = match &value.input_item2 {
 		__p0 if __p0 == &::bungeeoxide_minecraft::v1_13_2::Slot::False => None,
-		_ => match down_v1_18_2_1_19_v1_13_2_slot(_0.input_item2.clone(), cx) {
+		_ => match down_v1_18_2_1_19_v1_13_2_slot(value.input_item2.clone(), cx) {
 			Ok(v) => Some(v),
 			Err(crate::pds::convert::Error::Dropped) => None,
 			Err(e) => return Err(e),
@@ -163791,8 +163703,8 @@ pub fn down_v1_18_2_1_19_v1_13_login_toServer_packet(
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v1_13::login::to_server::Packet>> {
 	Ok(match v {
 		::bungeeoxide_minecraft::v1_19::login::to_server::Packet::LoginStart(p) => {
-			let _0 = &p;
-			vec![::bungeeoxide_minecraft::v1_13::login::to_server::Packet::LoginStart(_0.username.clone())]
+			let value = &p;
+			vec![::bungeeoxide_minecraft::v1_13::login::to_server::Packet::LoginStart(value.username.clone())]
 		}
 		::bungeeoxide_minecraft::v1_19::login::to_server::Packet::EncryptionBegin(p) => vec![
 			::bungeeoxide_minecraft::v1_13::login::to_server::Packet::EncryptionBegin(
@@ -163849,8 +163761,8 @@ pub fn down_v1_18_2_1_19_v1_13_play_toServer_packet_set_beacon_effect(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_server::PacketSetBeaconEffect,
 > {
-	let _0 = &v;
-	let __f_primary_effect = match &_0.primary_effect {
+	let value = &v;
+	let __f_primary_effect = match &value.primary_effect {
 		None => -1_i32,
 		Some(b_some_1) => {
 			match b_some_1 {
@@ -163858,7 +163770,7 @@ pub fn down_v1_18_2_1_19_v1_13_play_toServer_packet_set_beacon_effect(
 			}
 		}
 	};
-	let __f_secondary_effect = match &_0.secondary_effect {
+	let __f_secondary_effect = match &value.secondary_effect {
 		None => -1_i32,
 		Some(b_some_1) => {
 			match b_some_1 {
@@ -163995,13 +163907,13 @@ pub fn down_v1_18_2_1_19_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => down_v1_18_2_1_19_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => down_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => down_v1_18_2_1_19_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => down_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -164016,12 +163928,47 @@ pub fn down_v1_18_2_1_19_v1_14_play_toClient_packet_world_event(
 	)
 }
 
+pub fn down_v1_18_2_1_19_v1_16_2_play_toClient_packet_multi_block_change(
+	v: ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange,
+> {
+	let value = &v;
+	let __f_records = {
+		let mut items = Vec::new();
+		for b_item_1 in &value.records {
+			'item: {
+				items.push(match b_item_1 {
+					b_r => (match down_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
+						Err(crate::pds::convert::Error::Dropped) => break 'item,
+						r => r?,
+					}.0 as ::bungeeoxide_minecraft::Varlong).wrapping_mul(4096_i64).wrapping_add((*b_r).wrapping_rem(4096_i64)),
+				});
+			}
+		}
+		items
+	};
+	let ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange {
+		chunk_coordinates,
+		not_trust_edges,
+		..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange {
+			chunk_coordinates,
+			not_trust_edges,
+			records: __f_records,
+		},
+	)
+}
+
 pub fn down_v1_18_2_1_19_v1_16_2_play_toClient_packet_respawn(
 	v: ::bungeeoxide_minecraft::v1_19::play::to_client::PacketRespawn,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketRespawn> {
-	let _0 = &v;
-	let __f_dimension = crate::custom::caves_respawn_dimension_down_1_18_2(_0, cx)?;
+	let value = &v;
+	let __f_dimension = crate::custom::caves_respawn_dimension_down_1_18_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketRespawn {
 		world_name,
 		hashed_seed,
@@ -164837,7 +164784,7 @@ pub fn down_v1_18_2_1_19_v1_18_2_play_toClient_packet(
 		}
 		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::MultiBlockChange(p) => vec![
 			::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::MultiBlockChange(
-				down_v1_18_2_1_19_v1_18_play_toClient_packet_multi_block_change(p, cx)?,
+				down_v1_18_2_1_19_v1_16_2_play_toClient_packet_multi_block_change(p, cx)?,
 			),
 		],
 		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::SelectAdvancementTab(p) => {
@@ -164886,12 +164833,12 @@ pub fn down_v1_18_2_1_19_v1_18_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::ScoreboardDisplayObjective(p)]
 		}
 		::bungeeoxide_minecraft::v1_19::play::to_client::Packet::EntityMetadata(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::caves_painting_down_1_18_2(_0, cx)?);
+				items.extend(crate::custom::caves_painting_down_1_18_2(value, cx)?);
 				items.push(::bungeeoxide_minecraft::v1_18_2::play::to_client::Packet::EntityMetadata(
-					down_v1_18_2_1_19_v1_18_play_toClient_packet_entity_metadata(_0.clone(), cx)?,
+					down_v1_18_2_1_19_v1_18_play_toClient_packet_entity_metadata(value.clone(), cx)?,
 				));
 				items
 			}
@@ -165147,10 +165094,10 @@ pub fn down_v1_18_2_1_19_v1_18_entityMetadataItem(
 			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::OptionalUnsignedInt(p)
 		}
 		::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Pose(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Pose(match &(*_0 >= 8_i32) {
+			let value = &p;
+			::bungeeoxide_minecraft::v1_18::EntityMetadataItem::Pose(match &(*value >= 8_i32) {
 				true => 0_i32,
-				false => *_0,
+				false => *value,
 				_ => unreachable!("non-exhaustive match"),
 			})
 		}
@@ -165242,10 +165189,10 @@ pub fn down_v1_18_2_1_19_v1_18_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_18::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_19,
 		Version::V1_18_2,
 		false,
@@ -165265,9 +165212,9 @@ pub fn down_v1_18_2_1_19_v1_18_play_toClient_packet_login(
 	v: ::bungeeoxide_minecraft::v1_19::play::to_client::PacketLogin,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_18::play::to_client::PacketLogin> {
-	let _0 = &v;
-	let __f_dimensionCodec = crate::custom::caves_codec_down_1_18_2(_0, cx)?;
-	let __f_dimension = crate::custom::caves_login_dimension_down_1_18_2(_0, cx)?;
+	let value = &v;
+	let __f_dimensionCodec = crate::custom::caves_codec_down_1_18_2(value, cx)?;
+	let __f_dimension = crate::custom::caves_login_dimension_down_1_18_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketLogin {
 		entity_id,
 		is_hardcore,
@@ -165358,41 +165305,6 @@ pub fn down_v1_18_2_1_19_v1_18_play_toClient_packet_map_chunk_chunkData(
 		.collect::<crate::pds::convert::Result<Vec<_>>>()
 }
 
-pub fn down_v1_18_2_1_19_v1_18_play_toClient_packet_multi_block_change(
-	v: ::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<
-	::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange,
-> {
-	let _0 = &v;
-	let __f_records = {
-		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
-			'item: {
-				items.push(match b_item_1 {
-					b_r => (match down_v1_18_2_1_19_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
-						Err(crate::pds::convert::Error::Dropped) => break 'item,
-						r => r?,
-					}.0 as ::bungeeoxide_minecraft::Varlong).wrapping_mul(4096_i64).wrapping_add((*b_r).wrapping_rem(4096_i64)),
-				});
-			}
-		}
-		items
-	};
-	let ::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange {
-		chunk_coordinates,
-		not_trust_edges,
-		..
-	} = v;
-	Ok(
-		::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange {
-			chunk_coordinates,
-			not_trust_edges,
-			records: __f_records,
-		},
-	)
-}
-
 pub fn down_v1_18_2_1_19_v1_18_play_toClient_packet_tile_entity_data(
 	v: ::bungeeoxide_minecraft::v1_18::play::to_client::PacketTileEntityData,
 	cx: &mut crate::Session,
@@ -165435,12 +165347,12 @@ pub fn down_v1_18_2_1_19_v1_18_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_18::play::to_server::Packet::SetDifficulty(p)]
 		}
 		::bungeeoxide_minecraft::v1_19::play::to_server::Packet::ChatCommand(p) => {
-			let _0 = &p;
-			vec![::bungeeoxide_minecraft::v1_18::play::to_server::Packet::Chat(format!("/{}", &_0.command))]
+			let value = &p;
+			vec![::bungeeoxide_minecraft::v1_18::play::to_server::Packet::Chat(format!("/{}", &value.command))]
 		}
 		::bungeeoxide_minecraft::v1_19::play::to_server::Packet::ChatMessage(p) => {
-			let _0 = &p;
-			vec![::bungeeoxide_minecraft::v1_18::play::to_server::Packet::Chat(_0.message.clone())]
+			let value = &p;
+			vec![::bungeeoxide_minecraft::v1_18::play::to_server::Packet::Chat(value.message.clone())]
 		}
 		::bungeeoxide_minecraft::v1_19::play::to_server::Packet::ChatPreview(p) => {
 			return Ok(vec![]);
@@ -165619,8 +165531,8 @@ pub fn down_v1_18_2_1_19_v1_8_login_toServer_packet_encryption_begin(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_8::login::to_server::PacketEncryptionBegin,
 > {
-	let _0 = &v;
-	let __f_verifyToken = crate::custom::caves_encryption_verify_token_down_1_18_2(_0, cx)?;
+	let value = &v;
+	let __f_verifyToken = crate::custom::caves_encryption_verify_token_down_1_18_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_19::login::to_server::PacketEncryptionBegin {
 		shared_secret,
 		..
@@ -166091,22 +166003,22 @@ pub fn up_v1_19_1_19_2_v1_19_2_play_toClient_packet(
 }
 
 pub fn up_v1_19_1_19_2_v1_19_2_play_toClient_packet_multi_block_change(
-	v: ::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange,
+	v: ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			items.push(match b_item_1 {
 				b_r => (::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::Varlong).wrapping_mul(4096_i64).wrapping_add((*b_r).wrapping_rem(4096_i64)),
 			});
 		}
 		items
 	};
-	let ::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange {
+	let ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange {
 		chunk_coordinates,
 		not_trust_edges,
 		..
@@ -166124,12 +166036,12 @@ pub fn up_v1_19_1_19_2_v1_19_2_play_toClient_packet_multi_block_change(
 }
 
 pub fn up_v1_19_1_19_2_v1_19_2_play_toClient_packet_multi_block_change_chunkCoordinates(
-	v: ::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChangeChunkCoordinates,
+	v: ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChangeChunkCoordinates,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChangeChunkCoordinates,
 > {
-	let ::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChangeChunkCoordinates {
+	let ::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChangeChunkCoordinates {
 		x, z, y, ..
 	} = v;
 	Ok(
@@ -166228,8 +166140,8 @@ pub fn up_v1_19_1_19_2_v1_19_2_play_toClient_packet_system_chat(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketSystemChat>
 {
-	let _0 = &v;
-	let __f_isActionBar = crate::custom::caves_action_bar_1_19_2(_0, cx)?;
+	let value = &v;
+	let __f_isActionBar = crate::custom::caves_action_bar_1_19_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSystemChat { content, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketSystemChat {
@@ -166584,10 +166496,10 @@ pub fn up_v1_19_1_19_2_v1_19_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_19,
 		Version::V1_19_2,
 		false,
@@ -166922,6 +166834,53 @@ pub fn down_v1_19_1_19_2_v1_14_minecraft_smelting_format(
 		experience,
 		cook_time,
 	})
+}
+
+pub fn down_v1_19_1_19_2_v1_16_2_play_toClient_packet_multi_block_change(
+	v: ::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChange,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange,
+> {
+	let value = &v;
+	let __f_records = {
+		let mut items = Vec::new();
+		for b_item_1 in &value.records {
+			items.push(match b_item_1 {
+				b_r => (::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::Varlong).wrapping_mul(4096_i64).wrapping_add((*b_r).wrapping_rem(4096_i64)),
+			});
+		}
+		items
+	};
+	let ::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChange {
+		chunk_coordinates,
+		suppress_light_updates,
+		..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChange {
+			chunk_coordinates: down_v1_19_1_19_2_v1_16_2_play_toClient_packet_multi_block_change_chunkCoordinates(
+				chunk_coordinates,
+				cx,
+			)?,
+			not_trust_edges: suppress_light_updates,
+			records: __f_records,
+		},
+	)
+}
+
+pub fn down_v1_19_1_19_2_v1_16_2_play_toClient_packet_multi_block_change_chunkCoordinates(
+	v: ::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChangeChunkCoordinates,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<
+	::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChangeChunkCoordinates,
+> {
+	let ::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChangeChunkCoordinates {
+		x, z, y, ..
+	} = v;
+	Ok(
+		::bungeeoxide_minecraft::v1_16_2::play::to_client::PacketMultiBlockChangeChunkCoordinates { x, z, y },
+	)
 }
 
 pub fn down_v1_19_1_19_2_v1_16_play_toClient_packet_declare_recipes_Value(
@@ -167311,53 +167270,6 @@ pub fn down_v1_19_1_19_2_v1_17_play_toClient_packet_tags_Value_array_inline_vari
 > {
 	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
 	Ok(tag_groups(groups, Version::V1_19_2, Version::V1_19, true, cx))
-}
-
-pub fn down_v1_19_1_19_2_v1_18_play_toClient_packet_multi_block_change(
-	v: ::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChange,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<
-	::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange,
-> {
-	let _0 = &v;
-	let __f_records = {
-		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
-			items.push(match b_item_1 {
-				b_r => (::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::Varlong).wrapping_mul(4096_i64).wrapping_add((*b_r).wrapping_rem(4096_i64)),
-			});
-		}
-		items
-	};
-	let ::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChange {
-		chunk_coordinates,
-		suppress_light_updates,
-		..
-	} = v;
-	Ok(
-		::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChange {
-			chunk_coordinates: down_v1_19_1_19_2_v1_18_play_toClient_packet_multi_block_change_chunkCoordinates(
-				chunk_coordinates,
-				cx,
-			)?,
-			not_trust_edges: suppress_light_updates,
-			records: __f_records,
-		},
-	)
-}
-
-pub fn down_v1_19_1_19_2_v1_18_play_toClient_packet_multi_block_change_chunkCoordinates(
-	v: ::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChangeChunkCoordinates,
-	cx: &mut crate::Session,
-) -> crate::pds::convert::Result<
-	::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChangeChunkCoordinates,
-> {
-	let ::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChangeChunkCoordinates {
-		x, z, y, ..
-	} = v;
-	Ok(
-		::bungeeoxide_minecraft::v1_18::play::to_client::PacketMultiBlockChangeChunkCoordinates { x, z, y },
-	)
 }
 
 pub fn down_v1_19_1_19_2_v1_19_entityMetadataItem(
@@ -167936,7 +167848,7 @@ pub fn down_v1_19_1_19_2_v1_19_play_toClient_packet(
 		}
 		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::MultiBlockChange(p) => vec![
 			::bungeeoxide_minecraft::v1_19::play::to_client::Packet::MultiBlockChange(
-				down_v1_19_1_19_2_v1_18_play_toClient_packet_multi_block_change(p, cx)?,
+				down_v1_19_1_19_2_v1_16_2_play_toClient_packet_multi_block_change(p, cx)?,
 			),
 		],
 		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::SelectAdvancementTab(p) => {
@@ -168094,10 +168006,10 @@ pub fn down_v1_19_1_19_2_v1_19_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_19_2,
 		Version::V1_19,
 		false,
@@ -168256,8 +168168,8 @@ pub fn down_v1_19_1_19_2_v1_19_play_toClient_packet_system_chat(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSystemChat>
 {
-	let _0 = &v;
-	let __f_type = match &_0.is_action_bar {
+	let value = &v;
+	let __f_type = match &value.is_action_bar {
 		true => 2_i32,
 		false => 1_i32,
 		_ => unreachable!("non-exhaustive match"),
@@ -169154,35 +169066,35 @@ pub fn up_v1_19_2_1_19_3_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v1_19_2_1_19_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v1_19_2_1_19_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_19_2_1_19_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_19_2_1_19_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v1_19_2_1_19_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_19_2_1_19_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_19_2, Version::V1_19_3, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_19_2, Version::V1_19_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -169527,13 +169439,13 @@ pub fn up_v1_19_2_1_19_3_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => up_v1_19_2_1_19_3_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => up_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => up_v1_19_2_1_19_3_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => up_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -169855,10 +169767,10 @@ pub fn up_v1_19_2_1_19_3_v1_19_2_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -170508,10 +170420,10 @@ pub fn up_v1_19_2_1_19_3_v1_19_3_entityMetadataItem(
 			::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem::OptionalUnsignedInt(p)
 		}
 		::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Pose(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem::Pose(match &(*_0 >= 10_i32) {
-				true => (*_0).wrapping_add(1_i32),
-				false => *_0,
+			let value = &p;
+			::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem::Pose(match &(*value >= 10_i32) {
+				true => (*value).wrapping_add(1_i32),
+				false => *value,
 				_ => unreachable!("non-exhaustive match"),
 			})
 		}
@@ -170813,8 +170725,8 @@ pub fn up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::WorldEvent(p) => {
-			let _0 = &p;
-			match &_0.effect_id {
+			let value = &p;
+			match &value.effect_id {
 				1005_i32 => crate::custom::caves_removed_event_1_19_3(p, cx)?,
 				1006_i32 => crate::custom::caves_removed_event_1_19_3(p, cx)?,
 				1007_i32 => crate::custom::caves_removed_event_1_19_3(p, cx)?,
@@ -171140,10 +171052,10 @@ pub fn up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_19_2,
 		Version::V1_19_3,
 		false,
@@ -171165,9 +171077,9 @@ pub fn up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_entity_sound_effect(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketEntitySoundEffect,
 > {
-	let _0 = &v;
-	let __f_soundEvent = crate::custom::caves_entity_sound_event_1_19_3(_0, cx)?;
-	let __f_soundCategory = match &_0.sound_category {
+	let value = &v;
+	let __f_soundEvent = crate::custom::caves_entity_sound_event_1_19_3(value, cx)?;
+	let __f_soundCategory = match &value.sound_category {
 		0_i32 => ::bungeeoxide_minecraft::v1_19_3::SoundSource::Master,
 		1_i32 => ::bungeeoxide_minecraft::v1_19_3::SoundSource::Music,
 		2_i32 => ::bungeeoxide_minecraft::v1_19_3::SoundSource::Record,
@@ -171283,9 +171195,9 @@ pub fn up_v1_19_2_1_19_3_v1_19_3_play_toClient_packet_sound_effect(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketSoundEffect>
 {
-	let _0 = &v;
-	let __f_sound = crate::custom::caves_sound_holder_1_19_3(_0, cx)?;
-	let __f_soundCategory = match &_0.sound_category {
+	let value = &v;
+	let __f_sound = crate::custom::caves_sound_holder_1_19_3(value, cx)?;
+	let __f_soundCategory = match &value.sound_category {
 		0_i32 => ::bungeeoxide_minecraft::v1_19_3::SoundSource::Master,
 		1_i32 => ::bungeeoxide_minecraft::v1_19_3::SoundSource::Music,
 		2_i32 => ::bungeeoxide_minecraft::v1_19_3::SoundSource::Record,
@@ -171545,12 +171457,12 @@ pub fn up_v1_19_2_1_19_3_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_19_2) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_19_2) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -171597,8 +171509,8 @@ pub fn up_v1_19_2_1_19_3_v1_8_login_toServer_packet_encryption_begin(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_8::login::to_server::PacketEncryptionBegin,
 > {
-	let _0 = &v;
-	let __f_verifyToken = crate::custom::caves_encryption_verify_token_1_19_3(_0, cx)?;
+	let value = &v;
+	let __f_verifyToken = crate::custom::caves_encryption_verify_token_1_19_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_19::login::to_server::PacketEncryptionBegin {
 		shared_secret,
 		..
@@ -171802,18 +171714,18 @@ pub fn down_v1_19_2_1_19_3_command_node_extraNodeData_v2_properties(
 			::bungeeoxide_minecraft::v1_19::CommandNodeExtraNodeDataV2Properties::MinecraftResourceOrTag(p)
 		}
 		::bungeeoxide_minecraft::v1_19_3::CommandNodeExtraNodeDataV2Properties::MinecraftResourceOrTagKey(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_19::CommandNodeExtraNodeDataV2Properties::MinecraftResourceOrTag(
-				_0.clone(),
+				value.clone(),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::CommandNodeExtraNodeDataV2Properties::MinecraftResource(p) => {
 			::bungeeoxide_minecraft::v1_19::CommandNodeExtraNodeDataV2Properties::MinecraftResource(p)
 		}
 		::bungeeoxide_minecraft::v1_19_3::CommandNodeExtraNodeDataV2Properties::MinecraftResourceKey(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_19::CommandNodeExtraNodeDataV2Properties::MinecraftResource(
-				_0.clone(),
+				value.clone(),
 			)
 		}
 		::bungeeoxide_minecraft::v1_19_3::CommandNodeExtraNodeDataV2Properties::MinecraftTemplateMirror => {
@@ -172082,35 +171994,35 @@ pub fn down_v1_19_2_1_19_3_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_19_2_1_19_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_19_2_1_19_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_19_2_1_19_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_19_2_1_19_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_19_2_1_19_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v1_19_2_1_19_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_19_2_1_19_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_19_3, Version::V1_19_2, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_19_3, Version::V1_19_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -172478,13 +172390,13 @@ pub fn down_v1_19_2_1_19_3_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => down_v1_19_2_1_19_3_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => down_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => down_v1_19_2_1_19_3_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => down_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -173188,8 +173100,8 @@ pub fn down_v1_19_2_1_19_3_v1_19_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::CustomPayload(p)]
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::HideMessage(p) => {
-			let _0 = &p;
-			match _0 {
+			let value = &p;
+			match value {
 				::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketHideMessage::V0(b_signature) => vec![
 					::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::HideMessage(
 						down_v1_19_2_1_19_3_buffer_inline_varint_from_buffer_sized(b_signature.clone(), cx)?,
@@ -173299,14 +173211,14 @@ pub fn down_v1_19_2_1_19_3_v1_19_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::DeathCombatEvent(p)]
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::PlayerRemove(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_19_2::play::to_client::Packet::PlayerInfo(
 					::bungeeoxide_minecraft::v1_19::play::to_client::PacketPlayerInfo {
 						action: ::bungeeoxide_minecraft::v1_19::play::to_client::PacketPlayerInfoAction::RemovePlayer,
 						data: {
 							let mut items = Vec::new();
-							for b_item_1 in _0 {
+							for b_item_1 in value {
 								items.push(match b_item_1 {
 									b_uuid => ::bungeeoxide_minecraft::v1_19::play::to_client::PacketPlayerInfoDataValue {
 										uuid: b_uuid.clone(),
@@ -173509,10 +173421,10 @@ pub fn down_v1_19_2_1_19_3_v1_19_2_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -174403,12 +174315,12 @@ pub fn down_v1_19_2_1_19_3_v1_19_entityMetadataItem(
 			::bungeeoxide_minecraft::v1_19::EntityMetadataItem::OptionalUnsignedInt(p)
 		}
 		::bungeeoxide_minecraft::v1_19_3::EntityMetadataItem::Pose(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Pose(match _0 {
+			let value = &p;
+			::bungeeoxide_minecraft::v1_19::EntityMetadataItem::Pose(match value {
 				10_i32 => 0_i32,
-				_ => match &(*_0 > 10_i32) {
-					true => (*_0).wrapping_sub(1_i32),
-					false => *_0,
+				_ => match &(*value > 10_i32) {
+					true => (*value).wrapping_sub(1_i32),
+					false => *value,
 					_ => unreachable!("non-exhaustive match"),
 				},
 			})
@@ -174560,9 +174472,9 @@ pub fn down_v1_19_2_1_19_3_v1_19_login_toServer_packet_encryption_begin(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19::login::to_server::PacketEncryptionBegin,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_crypto = ::bungeeoxide_minecraft::v1_19::login::to_server::PacketEncryptionBeginCrypto::True(
-		_0.verify_token.clone(),
+		value.verify_token.clone(),
 	);
 	let ::bungeeoxide_minecraft::v1_8::login::to_server::PacketEncryptionBegin {
 		shared_secret,
@@ -174606,10 +174518,10 @@ pub fn down_v1_19_2_1_19_3_v1_19_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_19_3,
 		Version::V1_19_2,
 		false,
@@ -174631,9 +174543,9 @@ pub fn down_v1_19_2_1_19_3_v1_19_play_toClient_packet_entity_sound_effect(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19::play::to_client::PacketEntitySoundEffect,
 > {
-	let _0 = &v;
-	let __f_soundId = crate::custom::caves_entity_sound_id_down_1_19_2(_0, cx)?;
-	let __f_soundCategory = ::bungeeoxide_minecraft::v1_19_3::sound_source::virtual_tag(&_0.sound_category);
+	let value = &v;
+	let __f_soundId = crate::custom::caves_entity_sound_id_down_1_19_2(value, cx)?;
+	let __f_soundCategory = ::bungeeoxide_minecraft::v1_19_3::sound_source::virtual_tag(&value.sound_category);
 	let ::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketEntitySoundEffect {
 		entity_id, volume, pitch, seed, ..
 	} = v;
@@ -174654,12 +174566,12 @@ pub fn down_v1_19_2_1_19_3_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_19_3) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_19_3) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			down_v1_19_2_1_19_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -175186,35 +175098,35 @@ pub fn up_v1_19_3_1_19_4_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v1_19_3_1_19_4_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v1_19_3_1_19_4_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_19_3_1_19_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_19_3_1_19_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v1_19_3_1_19_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_19_3_1_19_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_19_3, Version::V1_19_4, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_19_3, Version::V1_19_4, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -175559,13 +175471,13 @@ pub fn up_v1_19_3_1_19_4_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => up_v1_19_3_1_19_4_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => up_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => up_v1_19_3_1_19_4_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => up_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -176623,12 +176535,12 @@ pub fn up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::NamedEntitySpawn(p)]
 		}
 		::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::Animation(p) => {
-			let _0 = &p;
-			match &_0.animation {
+			let value = &p;
+			match &value.animation {
 				1_u8 => vec![
 					::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::HurtAnimation(
 						::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketHurtAnimation {
-							entity_id: _0.entity_id,
+							entity_id: value.entity_id,
 							yaw: 0.0_f32,
 						},
 					),
@@ -177083,10 +176995,10 @@ pub fn up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_19_3,
 		Version::V1_19_4,
 		false,
@@ -177139,10 +177051,10 @@ pub fn up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -177190,8 +177102,8 @@ pub fn up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_server_data(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketServerData>
 {
-	let _0 = &v;
-	let __f_motd = match &_0.motd {
+	let value = &v;
+	let __f_motd = match &value.motd {
 		None => String::from("{\"text\":\"\"}"),
 		Some(b_some_1) => {
 			match b_some_1 {
@@ -177199,7 +177111,7 @@ pub fn up_v1_19_3_1_19_4_v1_19_4_play_toClient_packet_server_data(
 			}
 		}
 	};
-	let __f_iconBytes = crate::custom::caves_icon_up_1_19_4(_0, cx)?;
+	let __f_iconBytes = crate::custom::caves_icon_up_1_19_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketServerData {
 		enforces_secure_chat,
 		..
@@ -177415,8 +177327,8 @@ pub fn up_v1_19_3_1_19_4_v1_19_play_toClient_packet_login(
 	v: ::bungeeoxide_minecraft::v1_19::play::to_client::PacketLogin,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketLogin> {
-	let _0 = &v;
-	let __f_dimensionCodec = crate::custom::caves_codec_up_1_19_4(_0, cx)?;
+	let value = &v;
+	let __f_dimensionCodec = crate::custom::caves_codec_up_1_19_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketLogin {
 		entity_id,
 		is_hardcore,
@@ -177464,12 +177376,12 @@ pub fn up_v1_19_3_1_19_4_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_19_3) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_19_3) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -177998,35 +177910,35 @@ pub fn down_v1_19_3_1_19_4_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_19_3_1_19_4_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_19_3_1_19_4_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_19_3_1_19_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_19_3_1_19_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_19_3_1_19_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v1_19_3_1_19_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_19_3_1_19_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_19_4, Version::V1_19_3, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_19_4, Version::V1_19_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -178378,13 +178290,13 @@ pub fn down_v1_19_3_1_19_4_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => down_v1_19_3_1_19_4_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => down_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => down_v1_19_3_1_19_4_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => down_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -178789,10 +178701,10 @@ pub fn down_v1_19_3_1_19_4_v1_19_2_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19_2::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -179854,11 +179766,11 @@ pub fn down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::CustomPayload(p)]
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::DamageEvent(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::EntityStatus(
 					::bungeeoxide_minecraft::v1_0_1::play::to_client::PacketEntityStatus {
-						entity_id: _0.entity_id as ::bungeeoxide_minecraft::I32be,
+						entity_id: value.entity_id as ::bungeeoxide_minecraft::I32be,
 						entity_status: 2_i8,
 					},
 				),
@@ -179889,11 +179801,11 @@ pub fn down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::OpenHorseWindow(p)]
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::HurtAnimation(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_19_3::play::to_client::Packet::Animation(
 					::bungeeoxide_minecraft::v1_7::play::to_client::PacketAnimation {
-						entity_id: _0.entity_id,
+						entity_id: value.entity_id,
 						animation: 1_u8,
 					},
 				),
@@ -180256,10 +180168,10 @@ pub fn down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_19_4,
 		Version::V1_19_3,
 		false,
@@ -180307,9 +180219,9 @@ pub fn down_v1_19_3_1_19_4_v1_19_3_play_toClient_packet_server_data(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19_3::play::to_client::PacketServerData>
 {
-	let _0 = &v;
-	let __f_motd = Some(_0.motd.clone());
-	let __f_icon = crate::custom::caves_icon_down_1_19_3(_0, cx)?;
+	let value = &v;
+	let __f_motd = Some(value.motd.clone());
+	let __f_icon = crate::custom::caves_icon_down_1_19_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketServerData {
 		enforces_secure_chat,
 		..
@@ -180565,8 +180477,8 @@ pub fn down_v1_19_3_1_19_4_v1_19_play_toClient_packet_login(
 	v: ::bungeeoxide_minecraft::v1_19::play::to_client::PacketLogin,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketLogin> {
-	let _0 = &v;
-	let __f_dimensionCodec = crate::custom::caves_codec_down_1_19_3(_0, cx)?;
+	let value = &v;
+	let __f_dimensionCodec = crate::custom::caves_codec_down_1_19_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketLogin {
 		entity_id,
 		is_hardcore,
@@ -180614,12 +180526,12 @@ pub fn down_v1_19_3_1_19_4_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_19_4) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_19_4) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			down_v1_19_3_1_19_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -181004,35 +180916,35 @@ pub fn up_v1_19_4_1_20_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v1_19_4_1_20_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v1_19_4_1_20_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		8_i32 => _0.statistic_id,
+		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_19_4, Version::V1_20, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_19_4, Version::V1_20, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -181226,13 +181138,13 @@ pub fn up_v1_19_4_1_20_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => up_v1_19_4_1_20_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => up_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => up_v1_19_4_1_20_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => up_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -181456,8 +181368,8 @@ pub fn up_v1_19_4_1_20_v1_18_chunkBlockEntity(
 	v: ::bungeeoxide_minecraft::v1_18::ChunkBlockEntity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_18::ChunkBlockEntity> {
-	let _0 = &v;
-	let __f_nbtData = crate::custom::trails_chunk_entity_1_20(_0, cx)?;
+	let value = &v;
+	let __f_nbtData = crate::custom::trails_chunk_entity_1_20(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_18::ChunkBlockEntity {
 		anon, y, r#type, ..
 	} = v;
@@ -181666,12 +181578,12 @@ pub fn up_v1_19_4_1_20_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_19_4) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_19_4) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -181853,14 +181765,14 @@ pub fn up_v1_19_4_1_20_v1_20_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_20::play::to_client::Packet::BundleDelimiter]
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = &p;
-			match cx.known.entities.get(_0.entity_id as i32, Version::V1_19_4) {
+			let value = &p;
+			match cx.known.entities.get(value.entity_id as i32, Version::V1_19_4) {
 				Some(EntityTypeName::ItemDisplay) => {
 					let mut items = Vec::new();
 					items.push(::bungeeoxide_minecraft::v1_20::play::to_client::Packet::SpawnEntity(
-						up_v1_19_4_1_20_v1_19_play_toClient_packet_spawn_entity(_0.clone(), cx)?,
+						up_v1_19_4_1_20_v1_19_play_toClient_packet_spawn_entity(value.clone(), cx)?,
 					));
-					items.extend(crate::custom::trails_facing_1_19_4_to_1_20(_0, cx)?);
+					items.extend(crate::custom::trails_facing_1_19_4_to_1_20(value, cx)?);
 					items
 				},
 				_ => vec![
@@ -182034,11 +181946,11 @@ pub fn up_v1_19_4_1_20_v1_20_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_20::play::to_client::Packet::OpenWindow(p)]
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::OpenSignEntity(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_20::play::to_client::Packet::OpenSignEntity(
 					::bungeeoxide_minecraft::v1_20::play::to_client::PacketOpenSignEntity {
-						location: _0.clone(),
+						location: value.clone(),
 						is_front_text: true,
 					},
 				),
@@ -182057,8 +181969,8 @@ pub fn up_v1_19_4_1_20_v1_20_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_20::play::to_client::Packet::PlayerChat(p)]
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::EndCombatEvent(p) => {
-			let _0 = &p;
-			vec![::bungeeoxide_minecraft::v1_20::play::to_client::Packet::EndCombatEvent(_0.duration)]
+			let value = &p;
+			vec![::bungeeoxide_minecraft::v1_20::play::to_client::Packet::EndCombatEvent(value.duration)]
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::EnterCombatEvent(p) => {
 			vec![::bungeeoxide_minecraft::v1_20::play::to_client::Packet::EnterCombatEvent(p)]
@@ -182233,11 +182145,11 @@ pub fn up_v1_19_4_1_20_v1_20_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_20::play::to_client::Packet::EntityUpdateAttributes(p)]
 		}
 		::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::FeatureFlags(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_20::play::to_client::Packet::FeatureFlags({
 					let mut items = Vec::new();
-					for b_item_1 in _0 {
+					for b_item_1 in value {
 						'item: {
 							items.push(match b_item_1 {
 								__p0 if __p0 == &"minecraft:update_1_20" => break 'item,
@@ -182618,10 +182530,10 @@ pub fn up_v1_19_4_1_20_v1_20_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_19_4,
 		Version::V1_20,
 		false,
@@ -182782,10 +182694,10 @@ pub fn up_v1_19_4_1_20_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -183099,8 +183011,8 @@ pub fn up_v1_19_4_1_20_v1_20_play_toServer_packet_update_sign(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20::play::to_server::PacketUpdateSign>
 {
-	let _0 = &v;
-	let __f_isFrontText = crate::custom::trails_sign_front_1_19_4_to_1_20(_0, cx)?;
+	let value = &v;
+	let __f_isFrontText = crate::custom::trails_sign_front_1_19_4_to_1_20(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_14::play::to_server::PacketUpdateSign {
 		location, text1, text2, text3, text4, ..
 	} = v;
@@ -183427,35 +183339,35 @@ pub fn down_v1_19_4_1_20_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_19_4_1_20_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_19_4_1_20_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_19_4_1_20_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		8_i32 => _0.statistic_id,
+		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_20, Version::V1_19_4, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_20, Version::V1_19_4, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -183880,13 +183792,13 @@ pub fn down_v1_19_4_1_20_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => down_v1_19_4_1_20_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => down_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => down_v1_19_4_1_20_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => down_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -184180,8 +184092,8 @@ pub fn down_v1_19_4_1_20_v1_18_chunkBlockEntity(
 	v: ::bungeeoxide_minecraft::v1_18::ChunkBlockEntity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_18::ChunkBlockEntity> {
-	let _0 = &v;
-	let __f_nbtData = crate::custom::trails_chunk_entity_1_19_4(_0, cx)?;
+	let value = &v;
+	let __f_nbtData = crate::custom::trails_chunk_entity_1_19_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_18::ChunkBlockEntity {
 		anon, y, r#type, ..
 	} = v;
@@ -184776,14 +184688,14 @@ pub fn down_v1_19_4_1_20_v1_19_4_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::BundleDelimiter]
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::Packet::SpawnEntity(p) => {
-			let _0 = &p;
-			match cx.known.entities.get(_0.entity_id as i32, Version::V1_20) {
+			let value = &p;
+			match cx.known.entities.get(value.entity_id as i32, Version::V1_20) {
 				Some(EntityTypeName::ItemDisplay) => {
 					let mut items = Vec::new();
 					items.push(::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::SpawnEntity(
-						down_v1_19_4_1_20_v1_19_play_toClient_packet_spawn_entity(_0.clone(), cx)?,
+						down_v1_19_4_1_20_v1_19_play_toClient_packet_spawn_entity(value.clone(), cx)?,
 					));
-					items.extend(crate::custom::trails_facing_1_20_to_1_19_4(_0, cx)?);
+					items.extend(crate::custom::trails_facing_1_20_to_1_19_4(value, cx)?);
 					items
 				},
 				_ => vec![
@@ -184972,11 +184884,11 @@ pub fn down_v1_19_4_1_20_v1_19_4_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::PlayerChat(p)]
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_client::Packet::EndCombatEvent(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_19_4::play::to_client::Packet::EndCombatEvent(
 					::bungeeoxide_minecraft::v1_17::play::to_client::PacketEndCombatEvent {
-						duration: *_0,
+						duration: *value,
 						entity_id: -1_i32,
 					},
 				),
@@ -185289,10 +185201,10 @@ pub fn down_v1_19_4_1_20_v1_19_4_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_20,
 		Version::V1_19_4,
 		false,
@@ -185314,11 +185226,11 @@ pub fn down_v1_19_4_1_20_v1_19_4_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_19_4::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_suppressLightUpdates = false;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -185508,8 +185420,8 @@ pub fn down_v1_19_4_1_20_v1_19_4_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_19_4::play::to_server::Packet::UpdateStructureBlock(p)]
 		}
 		::bungeeoxide_minecraft::v1_20::play::to_server::Packet::UpdateSign(p) => {
-			let _0 = &p;
-			match &_0.is_front_text {
+			let value = &p;
+			match &value.is_front_text {
 				true => vec![
 					::bungeeoxide_minecraft::v1_19_4::play::to_server::Packet::UpdateSign(
 						down_v1_19_4_1_20_v1_14_play_toServer_packet_update_sign(p, cx)?,
@@ -185663,12 +185575,12 @@ pub fn down_v1_19_4_1_20_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_20) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_20) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			down_v1_19_4_1_20_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -185912,13 +185824,13 @@ pub fn up_v1_20_1_20_2_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => ::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => up_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => ::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => up_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -186099,12 +186011,12 @@ pub fn up_v1_20_1_20_2_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_20) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_20) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -186159,8 +186071,8 @@ pub fn up_v1_20_1_20_2_v1_20_2_chunkBlockEntity(
 	v: ::bungeeoxide_minecraft::v1_18::ChunkBlockEntity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_2::ChunkBlockEntity> {
-	let _0 = &v;
-	let __f_nbtData = crate::custom::trails_chunk_entity_1_20_2(_0, cx)?;
+	let value = &v;
+	let __f_nbtData = crate::custom::trails_chunk_entity_1_20_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_18::ChunkBlockEntity {
 		anon, y, r#type, ..
 	} = v;
@@ -186395,8 +186307,8 @@ pub fn up_v1_20_1_20_2_v1_20_2_login_toServer_packet_login_start(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_2::login::to_server::PacketLoginStart>
 {
-	let _0 = &v;
-	let __f_playerUUID = crate::custom::trails_login_uuid_1_20_to_1_20_2(_0, cx)?;
+	let value = &v;
+	let __f_playerUUID = crate::custom::trails_login_uuid_1_20_to_1_20_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_19_3::login::to_server::PacketLoginStart { username, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_20_2::login::to_server::PacketLoginStart {
@@ -187391,10 +187303,10 @@ pub fn up_v1_20_1_20_2_v1_20_2_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_20,
 		Version::V1_20_2,
 		false,
@@ -187432,8 +187344,8 @@ pub fn up_v1_20_1_20_2_v1_20_2_play_toClient_packet_map_chunk(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketMapChunk>
 {
-	let _0 = &v;
-	let __f_heightmaps = crate::custom::trails_heightmaps_1_20_2(_0, cx)?;
+	let value = &v;
+	let __f_heightmaps = crate::custom::trails_heightmaps_1_20_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20::play::to_client::PacketMapChunk {
 		x,
 		z,
@@ -188004,10 +187916,10 @@ pub fn up_v1_20_1_20_2_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -188093,8 +188005,8 @@ pub fn down_v1_20_1_20_2_play_toClient_packet_advancements_advancementMapping_it
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketAdvancementsAdvancementMappingValueValue,
 > {
-	let _0 = &v;
-	let __f_criteria = crate::custom::trails_criteria_1_20_2_to_1_20(_0, cx)?;
+	let value = &v;
+	let __f_criteria = crate::custom::trails_criteria_1_20_2_to_1_20(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketAdvancementsAdvancementMappingValueValue {
 		parent_id,
 		display_data,
@@ -188358,13 +188270,13 @@ pub fn down_v1_20_1_20_2_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => ::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => down_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => ::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint).0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => down_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -188634,8 +188546,8 @@ pub fn down_v1_20_1_20_2_v1_18_chunkBlockEntity(
 	v: ::bungeeoxide_minecraft::v1_20_2::ChunkBlockEntity,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_18::ChunkBlockEntity> {
-	let _0 = &v;
-	let __f_nbtData = crate::custom::trails_chunk_entity_1_20_2_down(_0, cx)?;
+	let value = &v;
+	let __f_nbtData = crate::custom::trails_chunk_entity_1_20_2_down(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_2::ChunkBlockEntity {
 		anon, y, r#type, ..
 	} = v;
@@ -188821,8 +188733,8 @@ pub fn down_v1_20_1_20_2_v1_19_3_login_toServer_packet_login_start(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19_3::login::to_server::PacketLoginStart>
 {
-	let _0 = &v;
-	let __f_playerUUID = Some(_0.player_uuid.clone());
+	let value = &v;
+	let __f_playerUUID = Some(value.player_uuid.clone());
 	let ::bungeeoxide_minecraft::v1_20_2::login::to_server::PacketLoginStart { username, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_19_3::login::to_server::PacketLoginStart {
@@ -190133,10 +190045,10 @@ pub fn down_v1_20_1_20_2_v1_20_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_20_2,
 		Version::V1_20,
 		false,
@@ -190156,8 +190068,8 @@ pub fn down_v1_20_1_20_2_v1_20_play_toClient_packet_map_chunk(
 	v: ::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketMapChunk,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20::play::to_client::PacketMapChunk> {
-	let _0 = &v;
-	let __f_heightmaps = crate::custom::trails_heightmaps_1_20(_0, cx)?;
+	let value = &v;
+	let __f_heightmaps = crate::custom::trails_heightmaps_1_20(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketMapChunk {
 		x,
 		z,
@@ -190208,10 +190120,10 @@ pub fn down_v1_20_1_20_2_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v1_20_1_20_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -191506,35 +191418,35 @@ pub fn up_v1_20_2_1_20_3_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v1_20_2_1_20_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v1_20_2_1_20_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_20_2_1_20_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_20_2_1_20_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v1_20_2_1_20_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_20_2_1_20_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_20_2, Version::V1_20_3, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_20_2, Version::V1_20_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -191852,13 +191764,13 @@ pub fn up_v1_20_2_1_20_3_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => up_v1_20_2_1_20_3_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => up_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => up_v1_20_2_1_20_3_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => up_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -191995,12 +191907,12 @@ pub fn up_v1_20_2_1_20_3_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_20_2) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_20_2) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -193259,9 +193171,9 @@ pub fn up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::UpdateLight(p)]
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Login(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
-				::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Login(_0.clone()),
+				::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Login(value.clone()),
 				::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::GameStateChange(
 					::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketGameStateChange {
 						reason: ::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketGameStateChangeReason::LevelChunksLoadStart,
@@ -193358,9 +193270,9 @@ pub fn up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet(
 			return crate::custom::trails_resource_pack_send_1_20_2_to_1_20_3(p, cx);
 		}
 		::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::Respawn(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
-				::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Respawn(_0.clone()),
+				::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::Respawn(value.clone()),
 				::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::GameStateChange(
 					::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketGameStateChange {
 						reason: ::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketGameStateChangeReason::LevelChunksLoadStart,
@@ -194040,10 +193952,10 @@ pub fn up_v1_20_2_1_20_3_v1_20_3_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_20_2,
 		Version::V1_20_3,
 		false,
@@ -194678,10 +194590,10 @@ pub fn up_v1_20_2_1_20_3_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -195266,8 +195178,8 @@ pub fn down_v1_20_2_1_20_3_play_toClient_packet_face_player_isEntity_true_entity
 	v: ::bungeeoxide_minecraft::Varint,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	let _0 = &v;
-	Ok(match _0 {
+	let value = &v;
+	Ok(match value {
 		1_i32 => String::from("eyes"),
 		_ => String::from("feet"),
 	})
@@ -195712,35 +195624,35 @@ pub fn down_v1_20_2_1_20_3_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_20_2_1_20_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_20_2_1_20_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_20_2_1_20_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_20_2_1_20_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_20_2_1_20_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v1_20_2_1_20_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_20_2_1_20_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_20_3, Version::V1_20_2, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_20_3, Version::V1_20_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -196128,13 +196040,13 @@ pub fn down_v1_20_2_1_20_3_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => down_v1_20_2_1_20_3_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => down_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => down_v1_20_2_1_20_3_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => down_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -197201,12 +197113,12 @@ pub fn down_v1_20_2_1_20_3_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_20_3) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_20_3) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			down_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -197362,14 +197274,14 @@ pub fn down_v1_20_2_1_20_3_v1_20_2_configuration_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_20_2::configuration::to_server::Packet::Pong(p)]
 		}
 		::bungeeoxide_minecraft::v1_20_3::configuration::to_server::Packet::ResourcePackReceive(p) => {
-			let _0 = &p;
-			match &_0.result {
+			let value = &p;
+			match &value.result {
 				4_i32 => return Ok(vec![]),
-				_ => match &(_0.result > 4_i32) {
+				_ => match &(value.result > 4_i32) {
 					true => vec![::bungeeoxide_minecraft::v1_20_2::configuration::to_server::Packet::ResourcePackReceive(2_i32)],
 					false => vec![
 						::bungeeoxide_minecraft::v1_20_2::configuration::to_server::Packet::ResourcePackReceive(
-							_0.result,
+							value.result,
 						),
 					],
 					_ => unreachable!("non-exhaustive match"),
@@ -198009,12 +197921,12 @@ pub fn down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::RemoveEntityEffect(p)]
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::ResetScore(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_20_2::play::to_client::Packet::ScoreboardScore(
 					::bungeeoxide_minecraft::v1_8::play::to_client::PacketScoreboardScore {
-						item_name: _0.entity_name.clone(),
-						score_name: match &_0.objective_name {
+						item_name: value.entity_name.clone(),
+						score_name: match &value.objective_name {
 							None => String::from(""),
 							Some(b_some_1) => {
 								match b_some_1 {
@@ -198709,10 +198621,10 @@ pub fn down_v1_20_2_1_20_3_v1_20_2_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_20_3,
 		Version::V1_20_2,
 		false,
@@ -199060,12 +198972,12 @@ pub fn down_v1_20_2_1_20_3_v1_20_2_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_20_2::play::to_server::Packet::NameItem(p)]
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_server::Packet::ResourcePackReceive(p) => {
-			let _0 = &p;
-			match &_0.result {
+			let value = &p;
+			match &value.result {
 				4_i32 => return Ok(vec![]),
-				_ => match &(_0.result > 4_i32) {
+				_ => match &(value.result > 4_i32) {
 					true => vec![::bungeeoxide_minecraft::v1_20_2::play::to_server::Packet::ResourcePackReceive(2_i32)],
-					false => vec![::bungeeoxide_minecraft::v1_20_2::play::to_server::Packet::ResourcePackReceive(_0.result)],
+					false => vec![::bungeeoxide_minecraft::v1_20_2::play::to_server::Packet::ResourcePackReceive(value.result)],
 					_ => unreachable!("non-exhaustive match"),
 				},
 			}
@@ -199252,10 +199164,10 @@ pub fn down_v1_20_2_1_20_3_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v1_20_2_1_20_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -200001,8 +199913,8 @@ pub fn up_v1_20_3_1_20_5_play_toClient_packet_entity_update_attributes_propertie
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketEntityUpdateAttributesPropertiesValue,
 > {
-	let _0 = &v;
-	let __f_key = crate::custom::trails_attribute_key_1_20_3_to_1_20_5(_0, cx)?;
+	let value = &v;
+	let __f_key = crate::custom::trails_attribute_key_1_20_3_to_1_20_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_17::play::to_client::PacketEntityUpdateAttributesPropertiesValue {
 		value, modifiers, ..
 	} = v;
@@ -200210,35 +200122,35 @@ pub fn up_v1_20_3_1_20_5_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id).0,
-		1_i32 => match up_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id).0,
+		1_i32 => match up_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_20_3_1_20_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_20_3_1_20_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v1_20_3_1_20_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_20_3_1_20_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_20_3, Version::V1_20_5, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_20_3, Version::V1_20_5, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -200501,13 +200413,13 @@ pub fn up_v1_20_3_1_20_5_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => up_v1_20_3_1_20_5_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => up_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => up_v1_20_3_1_20_5_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => up_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -200617,12 +200529,12 @@ pub fn up_v1_20_3_1_20_5_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_20_3) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_20_3) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -200660,8 +200572,8 @@ pub fn up_v1_20_3_1_20_5_v1_20_2_chunkBlockEntity(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_2::ChunkBlockEntity> {
 	let mut v = v;
 	crate::custom::remap_nbt(&mut v.nbt_data, Version::V1_20_3, Version::V1_20_5, cx)?;
-	let _0 = &v;
-	let __f_nbtData = crate::custom::trails_chunk_entity_1_20_5(_0, cx)?;
+	let value = &v;
+	let __f_nbtData = crate::custom::trails_chunk_entity_1_20_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_2::ChunkBlockEntity {
 		anon, y, r#type, ..
 	} = v;
@@ -202229,13 +202141,13 @@ pub fn up_v1_20_3_1_20_5_v1_20_5_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::ScoreboardDisplayObjective(p)]
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::Packet::EntityMetadata(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
 				items.push(::bungeeoxide_minecraft::v1_20_5::play::to_client::Packet::EntityMetadata(
-					up_v1_20_3_1_20_5_v1_20_5_play_toClient_packet_entity_metadata(_0.clone(), cx)?,
+					up_v1_20_3_1_20_5_v1_20_5_play_toClient_packet_entity_metadata(value.clone(), cx)?,
 				));
-				items.extend(crate::custom::trails_carpet_1_20_5(_0, cx)?);
+				items.extend(crate::custom::trails_carpet_1_20_5(value, cx)?);
 				items
 			}
 		}
@@ -202557,10 +202469,10 @@ pub fn up_v1_20_3_1_20_5_v1_20_5_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_20_3,
 		Version::V1_20_5,
 		false,
@@ -202625,8 +202537,8 @@ pub fn up_v1_20_3_1_20_5_v1_20_5_play_toClient_packet_explosion(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketExplosion>
 {
-	let _0 = &v;
-	let __f_sound = ::bungeeoxide_minecraft::v1_19_3::ItemSoundHolder::Inline(_0.sound.clone());
+	let value = &v;
+	let __f_sound = ::bungeeoxide_minecraft::v1_19_3::ItemSoundHolder::Inline(value.sound.clone());
 	let ::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketExplosion {
 		x,
 		y,
@@ -202821,10 +202733,10 @@ pub fn up_v1_20_3_1_20_5_v1_20_5_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_20_5::play::to_server::Packet::MessageAcknowledgement(p)]
 		}
 		::bungeeoxide_minecraft::v1_20_3::play::to_server::Packet::ChatCommand(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_20_5::play::to_server::Packet::ChatCommandSigned(
-					up_v1_20_3_1_20_5_v1_20_5_play_toServer_packet_chat_command_signed_from_play_toServer_packet_chat_command(_0.clone(), cx)?,
+					up_v1_20_3_1_20_5_v1_20_5_play_toServer_packet_chat_command_signed_from_play_toServer_packet_chat_command(value.clone(), cx)?,
 				),
 			]
 		}
@@ -203131,10 +203043,10 @@ pub fn up_v1_20_3_1_20_5_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -203846,8 +203758,8 @@ pub fn down_v1_20_3_1_20_5_play_toClient_packet_entity_update_attributes_propert
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_17::play::to_client::PacketEntityUpdateAttributesPropertiesValue,
 > {
-	let _0 = &v;
-	let __f_name = crate::custom::trails_attribute_name_1_20_5_to_1_20_3(_0, cx)?;
+	let value = &v;
+	let __f_name = crate::custom::trails_attribute_name_1_20_5_to_1_20_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketEntityUpdateAttributesPropertiesValue {
 		value, modifiers, ..
 	} = v;
@@ -204053,35 +203965,35 @@ pub fn down_v1_20_3_1_20_5_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_20_3_1_20_5_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_20_3_1_20_5_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_20_3_1_20_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_20_3_1_20_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_20_3_1_20_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v1_20_3_1_20_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_20_3_1_20_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_20_5, Version::V1_20_3, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_20_5, Version::V1_20_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -204409,8 +204321,8 @@ pub fn down_v1_20_3_1_20_5_v1_14_play_toClient_packet_open_horse_window(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_14::play::to_client::PacketOpenHorseWindow,
 > {
-	let _0 = &v;
-	let __f_nbSlots = _0.nb_slots.wrapping_add(1_i32);
+	let value = &v;
+	let __f_nbSlots = value.nb_slots.wrapping_add(1_i32);
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketOpenHorseWindow {
 		window_id, entity_id, ..
 	} = v;
@@ -204428,13 +204340,13 @@ pub fn down_v1_20_3_1_20_5_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		1010_i32 => down_v1_20_3_1_20_5_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2001_i32 => down_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		1010_i32 => down_v1_20_3_1_20_5_v1_13_ItemId(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2001_i32 => down_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -204856,12 +204768,12 @@ pub fn down_v1_20_3_1_20_5_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_20_5) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_20_5) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			down_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -204918,8 +204830,8 @@ pub fn down_v1_20_3_1_20_5_v1_20_2_chunkBlockEntity(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_2::ChunkBlockEntity> {
 	let mut v = v;
 	crate::custom::remap_nbt(&mut v.nbt_data, Version::V1_20_5, Version::V1_20_3, cx)?;
-	let _0 = &v;
-	let __f_nbtData = crate::custom::trails_chunk_entity_1_20_3(_0, cx)?;
+	let value = &v;
+	let __f_nbtData = crate::custom::trails_chunk_entity_1_20_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_2::ChunkBlockEntity {
 		anon, y, r#type, ..
 	} = v;
@@ -205709,12 +205621,12 @@ pub fn down_v1_20_3_1_20_5_v1_20_3_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::Disconnect(p)]
 		}
 		::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::FinishConfiguration(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::trails_pending_registries_1_20_3(_0, cx)?);
+				items.extend(crate::custom::trails_pending_registries_1_20_3(value, cx)?);
 				items.push(::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::FinishConfiguration(
-					_0.clone(),
+					value.clone(),
 				));
 				items
 			}
@@ -205754,12 +205666,12 @@ pub fn down_v1_20_3_1_20_5_v1_20_3_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::FeatureFlags(p)]
 		}
 		::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::Tags(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::trails_pending_registries_1_20_3(_0, cx)?);
+				items.extend(crate::custom::trails_pending_registries_1_20_3(value, cx)?);
 				items.push(::bungeeoxide_minecraft::v1_20_3::configuration::to_client::Packet::Tags(
-					down_v1_20_3_1_20_5_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+					down_v1_20_3_1_20_5_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(value.clone(), cx)?,
 				));
 				items
 			}
@@ -206709,10 +206621,10 @@ pub fn down_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_20_5,
 		Version::V1_20_3,
 		false,
@@ -206733,8 +206645,8 @@ pub fn down_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_explosion(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketExplosion>
 {
-	let _0 = &v;
-	let __f_sound = crate::custom::trails_explosion_sound_1_20_5_to_1_20_3(_0, cx)?;
+	let value = &v;
+	let __f_sound = crate::custom::trails_explosion_sound_1_20_5_to_1_20_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketExplosion {
 		x,
 		y,
@@ -206902,8 +206814,8 @@ pub fn down_v1_20_3_1_20_5_v1_20_3_play_toClient_packet_server_data(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketServerData>
 {
-	let _0 = &v;
-	let __f_enforcesSecureChat = crate::custom::trails_secure_chat_1_20_5_to_1_20_3(_0, cx)?;
+	let value = &v;
+	let __f_enforcesSecureChat = crate::custom::trails_secure_chat_1_20_5_to_1_20_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketServerData {
 		motd, icon_bytes, ..
 	} = v;
@@ -206955,10 +206867,10 @@ pub fn down_v1_20_3_1_20_5_v1_20_3_play_toServer_packet(
 			return crate::custom::trails_chat_command_1_20_5_to_1_20_3(p, cx);
 		}
 		::bungeeoxide_minecraft::v1_20_5::play::to_server::Packet::ChatCommandSigned(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_20_3::play::to_server::Packet::ChatCommand(
-					down_v1_20_3_1_20_5_v1_19_3_play_toServer_packet_chat_command_from_play_toServer_packet_chat_command_signed(_0.clone(), cx)?,
+					down_v1_20_3_1_20_5_v1_19_3_play_toServer_packet_chat_command_from_play_toServer_packet_chat_command_signed(value.clone(), cx)?,
 				),
 			]
 		}
@@ -207140,10 +207052,10 @@ pub fn down_v1_20_3_1_20_5_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v1_20_3_1_20_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -207294,8 +207206,8 @@ pub fn up_v1_20_5_1_21_1_SlotComponent_attribute_modifiers_attributes_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_1::SlotComponentAttributeModifiersAttributesValue,
 > {
-	let _0 = &v;
-	let __f_name = crate::custom::tricky_attribute_name_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_name = crate::custom::tricky_attribute_name_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_5::SlotComponentAttributeModifiersAttributesValue {
 		type_id, value, operation, slot, ..
 	} = v;
@@ -207380,8 +207292,8 @@ pub fn up_v1_20_5_1_21_1_SlotComponent_enchantments_enchantments_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_1::SlotComponentEnchantmentsEnchantmentsValue,
 > {
-	let _0 = &v;
-	let __f_id = crate::custom::tricky_enchantment_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_id = crate::custom::tricky_enchantment_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_5::SlotComponentEnchantmentsEnchantmentsValue {
 		level, ..
 	} = v;
@@ -207453,8 +207365,8 @@ pub fn up_v1_20_5_1_21_1_SlotComponent_stored_enchantments_enchantments_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_1::SlotComponentStoredEnchantmentsEnchantmentsValue,
 > {
-	let _0 = &v;
-	let __f_id = crate::custom::tricky_stored_enchantment_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_id = crate::custom::tricky_stored_enchantment_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_5::SlotComponentStoredEnchantmentsEnchantmentsValue {
 		level, ..
 	} = v;
@@ -207523,9 +207435,9 @@ pub fn up_v1_20_5_1_21_1_entityMetadataEntry_value(
 			::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue::CatVariant(p)
 		}
 		::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::WolfVariant(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValue::WolfVariant(
-				::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValueWolfVariant::Id(*_0),
+				::bungeeoxide_minecraft::v1_21_1::EntityMetadataEntryValueWolfVariant::Id(*value),
 			)
 		}
 		::bungeeoxide_minecraft::v1_20_5::EntityMetadataEntryValue::FrogVariant(p) => {
@@ -207689,8 +207601,8 @@ pub fn up_v1_20_5_1_21_1_play_toClient_packet_player_chat_type(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_1::play::to_client::ChatTypesHolder>
 {
-	let _0 = &v;
-	Ok(::bungeeoxide_minecraft::v1_21_1::play::to_client::ChatTypesHolder::Id(*_0))
+	let value = &v;
+	Ok(::bungeeoxide_minecraft::v1_21_1::play::to_client::ChatTypesHolder::Id(*value))
 }
 
 pub fn up_v1_20_5_1_21_1_play_toClient_packet_profileless_chat_type(
@@ -207698,8 +207610,8 @@ pub fn up_v1_20_5_1_21_1_play_toClient_packet_profileless_chat_type(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_1::play::to_client::ChatTypesHolder>
 {
-	let _0 = &v;
-	Ok(::bungeeoxide_minecraft::v1_21_1::play::to_client::ChatTypesHolder::Id(*_0))
+	let value = &v;
+	Ok(::bungeeoxide_minecraft::v1_21_1::play::to_client::ChatTypesHolder::Id(*value))
 }
 
 pub fn up_v1_20_5_1_21_1_play_toClient_packet_statistics(
@@ -207724,35 +207636,35 @@ pub fn up_v1_20_5_1_21_1_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id).0,
-		1_i32 => match up_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id).0,
+		1_i32 => match up_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		8_i32 => _0.statistic_id,
+		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_20_5, Version::V1_21_1, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_20_5, Version::V1_21_1, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -207823,8 +207735,8 @@ pub fn up_v1_20_5_1_21_1_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = crate::custom::tricky_world_event_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_data = crate::custom::tricky_world_event_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
 	} = v;
@@ -208077,8 +207989,8 @@ pub fn up_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_craft_progress_bar(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketCraftProgressBar,
 > {
-	let _0 = &v;
-	let __f_value = crate::custom::tricky_window_property_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_value = crate::custom::tricky_window_property_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketCraftProgressBar {
 		window_id, property, ..
 	} = v;
@@ -208124,8 +208036,8 @@ pub fn up_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_open_horse_window(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketOpenHorseWindow,
 > {
-	let _0 = &v;
-	let __f_nbSlots = _0.nb_slots.wrapping_sub(1_i32).wrapping_div(3_i32);
+	let value = &v;
+	let __f_nbSlots = value.nb_slots.wrapping_sub(1_i32).wrapping_div(3_i32);
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketOpenHorseWindow {
 		window_id, entity_id, ..
 	} = v;
@@ -209635,11 +209547,11 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Transfer(p)]
 		}
 		::bungeeoxide_minecraft::v1_20_5::configuration::to_client::Packet::FeatureFlags(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::FeatureFlags({
 					let mut items = Vec::new();
-					for b_item_1 in _0 {
+					for b_item_1 in value {
 						'item: {
 							items.push(match b_item_1 {
 								__p0 if __p0 == &"update_1_21" => break 'item,
@@ -210969,10 +210881,10 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_20_5,
 		Version::V1_21_1,
 		false,
@@ -211155,8 +211067,8 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_play_toClient_packet_set_projectile_power(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketSetProjectilePower,
 > {
-	let _0 = &v;
-	let __f_accelerationPower = (_0.power.x * _0.power.x + _0.power.y * _0.power.y + _0.power.z * _0.power.z).sqrt();
+	let value = &v;
+	let __f_accelerationPower = (value.power.x * value.power.x + value.power.y * value.power.y + value.power.z * value.power.z).sqrt();
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketSetProjectilePower { id, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketSetProjectilePower {
@@ -211632,8 +211544,8 @@ pub fn up_v1_20_5_1_21_1_v1_21_1_play_toServer_packet_use_item(
 	v: ::bungeeoxide_minecraft::v1_19::play::to_server::PacketUseItem,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_1::play::to_server::PacketUseItem> {
-	let _0 = &v;
-	let __f_rotation = crate::custom::tricky_use_item_rotation_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_rotation = crate::custom::tricky_use_item_rotation_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_19::play::to_server::PacketUseItem { hand, sequence, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_1::play::to_server::PacketUseItem {
@@ -211787,9 +211699,9 @@ pub fn down_v1_20_5_1_21_1_SlotComponent_attribute_modifiers_attributes_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_5::SlotComponentAttributeModifiersAttributesValue,
 > {
-	let _0 = &v;
-	let __f_uuid = crate::custom::tricky_attribute_uuid_down_1_20_5(_0, cx)?;
-	let __f_name = crate::custom::tricky_attribute_name_down_1_20_5(_0, cx)?;
+	let value = &v;
+	let __f_uuid = crate::custom::tricky_attribute_uuid_down_1_20_5(value, cx)?;
+	let __f_name = crate::custom::tricky_attribute_name_down_1_20_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_1::SlotComponentAttributeModifiersAttributesValue {
 		type_id, value, operation, slot, ..
 	} = v;
@@ -211877,8 +211789,8 @@ pub fn down_v1_20_5_1_21_1_SlotComponent_enchantments_enchantments_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_5::SlotComponentEnchantmentsEnchantmentsValue,
 > {
-	let _0 = &v;
-	let __f_id = crate::custom::tricky_enchantment_down_1_20_5(_0, cx)?;
+	let value = &v;
+	let __f_id = crate::custom::tricky_enchantment_down_1_20_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_1::SlotComponentEnchantmentsEnchantmentsValue {
 		level, ..
 	} = v;
@@ -211948,8 +211860,8 @@ pub fn down_v1_20_5_1_21_1_SlotComponent_stored_enchantments_enchantments_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_5::SlotComponentStoredEnchantmentsEnchantmentsValue,
 > {
-	let _0 = &v;
-	let __f_id = crate::custom::tricky_stored_enchantment_down_1_20_5(_0, cx)?;
+	let value = &v;
+	let __f_id = crate::custom::tricky_stored_enchantment_down_1_20_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_1::SlotComponentStoredEnchantmentsEnchantmentsValue {
 		level, ..
 	} = v;
@@ -212198,35 +212110,35 @@ pub fn down_v1_20_5_1_21_1_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id).0,
-		1_i32 => match down_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id).0,
+		1_i32 => match down_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_20_5_1_21_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		8_i32 => _0.statistic_id,
+		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_1, Version::V1_20_5, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_1, Version::V1_20_5, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -212342,8 +212254,8 @@ pub fn down_v1_20_5_1_21_1_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = crate::custom::tricky_world_event_down_1_20_5(_0, cx)?;
+	let value = &v;
+	let __f_data = crate::custom::tricky_world_event_down_1_20_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
 	} = v;
@@ -212522,10 +212434,10 @@ pub fn down_v1_20_5_1_21_1_v1_20_3_play_toClient_packet_game_state_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketGameStateChange,
 > {
-	let _0 = &v;
-	let __f_gameMode = match &_0.reason {
+	let value = &v;
+	let __f_gameMode = match &value.reason {
 		::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketGameStateChangeReason::WinGame => 1.0_f32,
-		_ => _0.game_mode,
+		_ => value.game_mode,
 	};
 	let ::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketGameStateChange { reason, .. } = v;
 	Ok(
@@ -215112,8 +215024,8 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_craft_progress_bar(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketCraftProgressBar,
 > {
-	let _0 = &v;
-	let __f_value = crate::custom::tricky_window_property_down_1_20_5(_0, cx)?;
+	let value = &v;
+	let __f_value = crate::custom::tricky_window_property_down_1_20_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketCraftProgressBar {
 		window_id, property, ..
 	} = v;
@@ -215468,10 +215380,10 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_1,
 		Version::V1_20_5,
 		false,
@@ -215608,8 +215520,8 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_open_horse_window(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketOpenHorseWindow,
 > {
-	let _0 = &v;
-	let __f_nbSlots = _0.nb_slots.wrapping_mul(3_i32).wrapping_add(1_i32);
+	let value = &v;
+	let __f_nbSlots = value.nb_slots.wrapping_mul(3_i32).wrapping_add(1_i32);
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketOpenHorseWindow {
 		window_id, entity_id, ..
 	} = v;
@@ -215628,8 +215540,8 @@ pub fn down_v1_20_5_1_21_1_v1_20_5_play_toClient_packet_set_projectile_power(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketSetProjectilePower,
 > {
-	let _0 = &v;
-	let __f_power = crate::custom::tricky_projectile_power_down_1_20_5(_0, cx)?;
+	let value = &v;
+	let __f_power = crate::custom::tricky_projectile_power_down_1_20_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketSetProjectilePower { id, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketSetProjectilePower {
@@ -216411,35 +216323,35 @@ pub fn up_v1_21_1_1_21_3_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v1_21_1_1_21_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v1_21_1_1_21_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_21_1_1_21_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_21_1_1_21_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v1_21_1_1_21_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_21_1_1_21_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_1, Version::V1_21_3, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_1, Version::V1_21_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -216665,12 +216577,12 @@ pub fn up_v1_21_1_1_21_3_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => up_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => up_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -216824,12 +216736,12 @@ pub fn up_v1_21_1_1_21_3_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_21_1) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_21_1) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -217005,10 +216917,10 @@ pub fn up_v1_21_1_1_21_3_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -217110,11 +217022,11 @@ pub fn up_v1_21_1_1_21_3_v1_21_1_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Transfer(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::FeatureFlags(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::FeatureFlags({
 					let mut items = Vec::new();
-					for b_item_1 in _0 {
+					for b_item_1 in value {
 						'item: {
 							items.push(match b_item_1 {
 								__p0 if __p0 == &"bundle" => break 'item,
@@ -217271,21 +217183,21 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_Particle(
 			::bungeeoxide_minecraft::v1_21_3::Particle::FallingWater
 		}
 		::bungeeoxide_minecraft::v1_21_1::Particle::Dust(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_3::Particle::Dust(
 				::bungeeoxide_minecraft::v1_21_3::ParticleDust {
-					color: ((_0.red * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_mul(65536_i32).wrapping_add(((_0.green * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_mul(256_i32)).wrapping_add((_0.blue * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_sub(16777216_i32),
-					scale: _0.scale,
+					color: ((value.red * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_mul(65536_i32).wrapping_add(((value.green * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_mul(256_i32)).wrapping_add((value.blue * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_sub(16777216_i32),
+					scale: value.scale,
 				},
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_1::Particle::DustColorTransition(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_3::Particle::DustColorTransition(
 				::bungeeoxide_minecraft::v1_21_3::ParticleDustColorTransition {
-					from_color: ((_0.from_red * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_mul(65536_i32).wrapping_add(((_0.from_green * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_mul(256_i32)).wrapping_add((_0.from_blue * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_sub(16777216_i32),
-					to_color: ((_0.to_red * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_mul(65536_i32).wrapping_add(((_0.to_green * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_mul(256_i32)).wrapping_add((_0.to_blue * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_sub(16777216_i32),
-					scale: _0.scale,
+					from_color: ((value.from_red * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_mul(65536_i32).wrapping_add(((value.from_green * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_mul(256_i32)).wrapping_add((value.from_blue * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_sub(16777216_i32),
+					to_color: ((value.to_red * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_mul(65536_i32).wrapping_add(((value.to_green * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_mul(256_i32)).wrapping_add((value.to_blue * 255.0_f32).clamp(0.0_f32, 255.0_f32) as ::bungeeoxide_minecraft::I32be).wrapping_sub(16777216_i32),
+					scale: value.scale,
 				},
 			)
 		}
@@ -219016,10 +218928,10 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_play_toClient_PositionUpdateRelatives(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_3::play::to_client::PositionUpdateRelatives,
 > {
-	let _0 = &v;
-	let __f_dx = _0.x;
-	let __f_dy = _0.y;
-	let __f_dz = _0.z;
+	let value = &v;
+	let __f_dx = value.x;
+	let __f_dy = value.y;
+	let __f_dz = value.z;
 	let __f_yawDelta = false;
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PositionUpdateRelatives {
 		x, y, z, yaw, pitch, ..
@@ -219702,20 +219614,20 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::Collect(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::EntityTeleport(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::SyncEntityPosition(
 					::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketSyncEntityPosition {
-						entity_id: _0.entity_id,
-						x: _0.x,
-						y: _0.y,
-						z: _0.z,
+						entity_id: value.entity_id,
+						x: value.x,
+						y: value.y,
+						z: value.z,
 						dx: 0.0_f64,
 						dy: 0.0_f64,
 						dz: 0.0_f64,
-						yaw: _0.yaw as ::bungeeoxide_minecraft::F32be * 360.0_f32 / 256.0_f32,
-						pitch: _0.pitch as ::bungeeoxide_minecraft::F32be * 360.0_f32 / 256.0_f32,
-						on_ground: _0.on_ground,
+						yaw: value.yaw as ::bungeeoxide_minecraft::F32be * 360.0_f32 / 256.0_f32,
+						pitch: value.pitch as ::bungeeoxide_minecraft::F32be * 360.0_f32 / 256.0_f32,
+						on_ground: value.on_ground,
 					},
 				),
 			]
@@ -220103,10 +220015,10 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_1,
 		Version::V1_21_3,
 		false,
@@ -220126,8 +220038,8 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_play_toClient_packet_login(
 	v: ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketLogin,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketLogin> {
-	let _0 = &v;
-	let __f_entityId = crate::custom::tricky_login_entity_1_21_3(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::tricky_login_entity_1_21_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketLogin {
 		is_hardcore,
 		world_names,
@@ -220334,8 +220246,8 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_play_toClient_packet_respawn(
 	v: ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketRespawn,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketRespawn> {
-	let _0 = &v;
-	let __f_copyMetadata = crate::custom::tricky_respawn_1_21_3(_0, cx)?;
+	let value = &v;
+	let __f_copyMetadata = crate::custom::tricky_respawn_1_21_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketRespawn { world_state, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketRespawn {
@@ -220350,8 +220262,8 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_play_toClient_packet_set_cooldown(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketSetCooldown>
 {
-	let _0 = &v;
-	let __f_cooldownGroup = crate::custom::tricky_cooldown_group_1_21_3(_0, cx)?;
+	let value = &v;
+	let __f_cooldownGroup = crate::custom::tricky_cooldown_group_1_21_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketSetCooldown {
 		cooldown_ticks,
 		..
@@ -220395,13 +220307,13 @@ pub fn up_v1_21_1_1_21_3_v1_21_3_play_toClient_packet_update_time(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketUpdateTime>
 {
-	let _0 = &v;
-	let __f_time = match &(_0.time < 0_i64) {
-		true => 0_i64.wrapping_sub(_0.time),
-		false => _0.time,
+	let value = &v;
+	let __f_time = match &(value.time < 0_i64) {
+		true => 0_i64.wrapping_sub(value.time),
+		false => value.time,
 		_ => unreachable!("non-exhaustive match"),
 	};
-	let __f_tickDayTime = _0.time >= 0_i64;
+	let __f_tickDayTime = value.time >= 0_i64;
 	let ::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketUpdateTime { age, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketUpdateTime {
@@ -220860,10 +220772,10 @@ pub fn down_v1_21_1_1_21_3_SlotComponent_food(
 	v: ::bungeeoxide_minecraft::v1_21_3::SlotComponentFood,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_1::SlotComponentFood> {
-	let _0 = &v;
-	let __f_secondsToEat = crate::custom::tricky_food_seconds_down_1_21_1(_0, cx)?;
-	let __f_usingConvertsTo = crate::custom::tricky_food_remainder_down_1_21_1(_0, cx)?;
-	let __f_effects = crate::custom::tricky_food_effects_down_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_secondsToEat = crate::custom::tricky_food_seconds_down_1_21_1(value, cx)?;
+	let __f_usingConvertsTo = crate::custom::tricky_food_remainder_down_1_21_1(value, cx)?;
+	let __f_effects = crate::custom::tricky_food_effects_down_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::SlotComponentFood {
 		nutrition,
 		saturation_modifier,
@@ -220904,8 +220816,8 @@ pub fn down_v1_21_1_1_21_3_Slot_default(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_1::SlotDefault> {
 	crate::pds::stack::check()?;
-	let _0 = &v;
-	let __f_itemId = crate::custom::tricky_slot_item_down_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_itemId = crate::custom::tricky_slot_item_down_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::SlotDefault {
 		components,
 		remove_components,
@@ -221041,35 +220953,35 @@ pub fn down_v1_21_1_1_21_3_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_21_1_1_21_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_21_1_1_21_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_21_1_1_21_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_21_1_1_21_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_21_1_1_21_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v1_21_1_1_21_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_21_1_1_21_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_3, Version::V1_21_1, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_3, Version::V1_21_1, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -221140,8 +221052,8 @@ pub fn down_v1_21_1_1_21_3_play_toClient_packet_trade_list_trades_items_inputIte
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketTradeListTradesValueInputItem1,
 > {
-	let _0 = &v;
-	let __f_itemId = crate::custom::tricky_trade_item_down_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_itemId = crate::custom::tricky_trade_item_down_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketTradeListTradesValueInputItem1 {
 		item_count, components, ..
 	} = v;
@@ -221174,8 +221086,8 @@ pub fn down_v1_21_1_1_21_3_play_toClient_packet_trade_list_trades_items_inputIte
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketTradeListTradesValueInputItem2Value,
 > {
-	let _0 = &v;
-	let __f_itemId = crate::custom::tricky_trade_item2_down_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_itemId = crate::custom::tricky_trade_item2_down_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketTradeListTradesValueInputItem2Value {
 		item_count, components, ..
 	} = v;
@@ -221192,8 +221104,8 @@ pub fn down_v1_21_1_1_21_3_v1_0_1_play_toServer_packet_look(
 	v: ::bungeeoxide_minecraft::v1_21_3::play::to_server::PacketLook,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_0_1::play::to_server::PacketLook> {
-	let _0 = &v;
-	let __f_onGround = crate::custom::tricky_look_ground_down_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_onGround = crate::custom::tricky_look_ground_down_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_server::PacketLook { yaw, pitch, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_0_1::play::to_server::PacketLook {
@@ -221266,8 +221178,8 @@ pub fn down_v1_21_1_1_21_3_v1_13_play_toClient_packet_set_cooldown(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_13::play::to_client::PacketSetCooldown>
 {
-	let _0 = &v;
-	let __f_itemID = crate::custom::tricky_cooldown_item_down_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_itemID = crate::custom::tricky_cooldown_item_down_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketSetCooldown {
 		cooldown_ticks,
 		..
@@ -221334,12 +221246,12 @@ pub fn down_v1_21_1_1_21_3_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => down_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => down_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -222119,8 +222031,8 @@ pub fn down_v1_21_1_1_21_3_v1_20_5_play_toClient_packet_login(
 	v: ::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketLogin,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketLogin> {
-	let _0 = &v;
-	let __f_entityId = crate::custom::tricky_login_entity_down_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::tricky_login_entity_down_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketLogin {
 		is_hardcore,
 		world_names,
@@ -222192,10 +222104,10 @@ pub fn down_v1_21_1_1_21_3_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v1_21_1_1_21_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -222304,36 +222216,36 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_Particle(
 			::bungeeoxide_minecraft::v1_21_1::Particle::DrippingWater
 		}
 		::bungeeoxide_minecraft::v1_21_3::Particle::BlockCrumble(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_1::Particle::Block(
-				down_v1_21_1_1_21_3_v1_13_BlockState(*_0, cx)?,
+				down_v1_21_1_1_21_3_v1_13_BlockState(*value, cx)?,
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::Particle::FallingWater => {
 			::bungeeoxide_minecraft::v1_21_1::Particle::FallingWater
 		}
 		::bungeeoxide_minecraft::v1_21_3::Particle::Dust(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_1::Particle::Dust(
 				::bungeeoxide_minecraft::v1_21_1::ParticleDust {
-					red: (_0.color as ::bungeeoxide_minecraft::U32be).wrapping_div(65536_u32).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
-					green: (_0.color as ::bungeeoxide_minecraft::U32be).wrapping_div(256_u32).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
-					blue: (_0.color as ::bungeeoxide_minecraft::U32be).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
-					scale: _0.scale,
+					red: (value.color as ::bungeeoxide_minecraft::U32be).wrapping_div(65536_u32).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
+					green: (value.color as ::bungeeoxide_minecraft::U32be).wrapping_div(256_u32).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
+					blue: (value.color as ::bungeeoxide_minecraft::U32be).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
+					scale: value.scale,
 				},
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::Particle::DustColorTransition(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_1::Particle::DustColorTransition(
 				::bungeeoxide_minecraft::v1_21_1::ParticleDustColorTransition {
-					from_red: (_0.from_color as ::bungeeoxide_minecraft::U32be).wrapping_div(65536_u32).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
-					from_green: (_0.from_color as ::bungeeoxide_minecraft::U32be).wrapping_div(256_u32).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
-					from_blue: (_0.from_color as ::bungeeoxide_minecraft::U32be).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
-					scale: _0.scale,
-					to_red: (_0.to_color as ::bungeeoxide_minecraft::U32be).wrapping_div(65536_u32).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
-					to_green: (_0.to_color as ::bungeeoxide_minecraft::U32be).wrapping_div(256_u32).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
-					to_blue: (_0.to_color as ::bungeeoxide_minecraft::U32be).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
+					from_red: (value.from_color as ::bungeeoxide_minecraft::U32be).wrapping_div(65536_u32).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
+					from_green: (value.from_color as ::bungeeoxide_minecraft::U32be).wrapping_div(256_u32).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
+					from_blue: (value.from_color as ::bungeeoxide_minecraft::U32be).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
+					scale: value.scale,
+					to_red: (value.to_color as ::bungeeoxide_minecraft::U32be).wrapping_div(65536_u32).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
+					to_green: (value.to_color as ::bungeeoxide_minecraft::U32be).wrapping_div(256_u32).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
+					to_blue: (value.to_color as ::bungeeoxide_minecraft::U32be).wrapping_rem(256_u32) as ::bungeeoxide_minecraft::F32be / 255.0_f32,
 				},
 			)
 		}
@@ -222446,8 +222358,8 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_Particle(
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::Particle::Trail(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v1_21_1::Particle::EntityEffect(_0.color)
+			let value = &p;
+			::bungeeoxide_minecraft::v1_21_1::Particle::EntityEffect(value.color)
 		}
 		::bungeeoxide_minecraft::v1_21_3::Particle::ItemSlime => {
 			::bungeeoxide_minecraft::v1_21_1::Particle::ItemSlime
@@ -222796,8 +222708,8 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_SlotComponent(
 			return Err(crate::pds::convert::Error::Dropped);
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::DamageResistant(p) => {
-			let _0 = &p;
-			match &(_0).strip_prefix("minecraft:").unwrap_or(_0).to_owned() {
+			let value = &p;
+			match &(value).strip_prefix("minecraft:").unwrap_or(value).to_owned() {
 				__p0 if __p0 == &"is_fire" => ::bungeeoxide_minecraft::v1_21_1::SlotComponent::FireResistant,
 				_ => return Err(crate::pds::convert::Error::Dropped),
 			}
@@ -223949,12 +223861,12 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_configuration_toClient_packet(
 			return crate::custom::tricky_feature_flags_down_1_21_1(p, cx);
 		}
 		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::tricky_item_tags_1_21_3(_0, cx)?);
+				items.extend(crate::custom::tricky_item_tags_1_21_3(value, cx)?);
 				items.push(::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Tags(
-					down_v1_21_1_1_21_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+					down_v1_21_1_1_21_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(value.clone(), cx)?,
 				));
 				items
 			}
@@ -224461,17 +224373,17 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::EntityStatus(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::SyncEntityPosition(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::EntityTeleport(
 					::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityTeleport {
-						entity_id: _0.entity_id,
-						x: _0.x,
-						y: _0.y,
-						z: _0.z,
-						yaw: (_0.yaw * 256.0_f32 / 360.0_f32).floor() as ::bungeeoxide_minecraft::I32be as ::bungeeoxide_minecraft::I8,
-						pitch: (_0.pitch * 256.0_f32 / 360.0_f32).floor() as ::bungeeoxide_minecraft::I32be as ::bungeeoxide_minecraft::I8,
-						on_ground: _0.on_ground,
+						entity_id: value.entity_id,
+						x: value.x,
+						y: value.y,
+						z: value.z,
+						yaw: (value.yaw * 256.0_f32 / 360.0_f32).floor() as ::bungeeoxide_minecraft::I32be as ::bungeeoxide_minecraft::I8,
+						pitch: (value.pitch * 256.0_f32 / 360.0_f32).floor() as ::bungeeoxide_minecraft::I32be as ::bungeeoxide_minecraft::I8,
+						on_ground: value.on_ground,
 					},
 				),
 			]
@@ -224499,11 +224411,11 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::InitializeWorldBorder(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::KeepAlive(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::tricky_pending_recipes_1_21_1(_0, cx)?);
-				items.push(::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::KeepAlive(*_0));
+				items.extend(crate::custom::tricky_pending_recipes_1_21_1(value, cx)?);
+				items.push(::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::KeepAlive(*value));
 				items
 			}
 		}
@@ -224557,11 +224469,11 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::OpenBook(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::OpenWindow(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::tricky_pending_recipes_1_21_1(_0, cx)?);
-				items.push(::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::OpenWindow(_0.clone()));
+				items.extend(crate::custom::tricky_pending_recipes_1_21_1(value, cx)?);
+				items.push(::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::OpenWindow(value.clone()));
 				items
 			}
 		}
@@ -224737,12 +224649,12 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::SetTitleSubtitle(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::UpdateTime(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::tricky_pending_recipes_1_21_1(_0, cx)?);
+				items.extend(crate::custom::tricky_pending_recipes_1_21_1(value, cx)?);
 				items.push(::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::UpdateTime(
-					down_v1_21_1_1_21_3_v1_4_2_play_toClient_packet_update_time(_0.clone(), cx)?,
+					down_v1_21_1_1_21_3_v1_4_2_play_toClient_packet_update_time(value.clone(), cx)?,
 				));
 				items
 			}
@@ -224815,12 +224727,12 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_play_toClient_packet(
 			return crate::custom::tricky_declare_recipes_down_1_21_1(p, cx);
 		}
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::Packet::Tags(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::tricky_item_tags_1_21_3(_0, cx)?);
+				items.extend(crate::custom::tricky_item_tags_1_21_3(value, cx)?);
 				items.push(::bungeeoxide_minecraft::v1_21_1::play::to_client::Packet::Tags(
-					down_v1_21_1_1_21_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+					down_v1_21_1_1_21_3_v1_17_play_toClient_packet_tags_Value_array_inline_varint(value.clone(), cx)?,
 				));
 				items
 			}
@@ -225158,10 +225070,10 @@ pub fn down_v1_21_1_1_21_3_v1_21_1_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_3,
 		Version::V1_21_1,
 		false,
@@ -225609,10 +225521,10 @@ pub fn down_v1_21_1_1_21_3_v1_4_2_play_toClient_packet_update_time(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_4_2::play::to_client::PacketUpdateTime>
 {
-	let _0 = &v;
-	let __f_time = match &_0.tick_day_time {
-		true => _0.time,
-		false => match &_0.time {
+	let value = &v;
+	let __f_time = match &value.tick_day_time {
+		true => value.time,
+		false => match &value.time {
 			0_i64 => -1_i64,
 			b_t => 0_i64.wrapping_sub(*b_t),
 		},
@@ -225655,8 +225567,8 @@ pub fn down_v1_21_1_1_21_3_v1_8_play_toServer_packet_position(
 	v: ::bungeeoxide_minecraft::v1_21_3::play::to_server::PacketPosition,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_server::PacketPosition> {
-	let _0 = &v;
-	let __f_onGround = crate::custom::tricky_position_ground_down_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_onGround = crate::custom::tricky_position_ground_down_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_server::PacketPosition { x, y, z, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_8::play::to_server::PacketPosition {
@@ -225673,8 +225585,8 @@ pub fn down_v1_21_1_1_21_3_v1_8_play_toServer_packet_position_look(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_server::PacketPositionLook>
 {
-	let _0 = &v;
-	let __f_onGround = crate::custom::tricky_position_look_ground_down_1_21_1(_0, cx)?;
+	let value = &v;
+	let __f_onGround = crate::custom::tricky_position_look_ground_down_1_21_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_server::PacketPositionLook {
 		x, y, z, yaw, pitch, ..
 	} = v;
@@ -225942,35 +225854,35 @@ pub fn up_v1_21_3_1_21_4_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v1_21_3_1_21_4_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v1_21_3_1_21_4_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_21_3_1_21_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_21_3_1_21_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v1_21_3_1_21_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_21_3_1_21_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_3, Version::V1_21_4, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_3, Version::V1_21_4, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -226095,12 +226007,12 @@ pub fn up_v1_21_3_1_21_4_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => up_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => up_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -226210,12 +226122,12 @@ pub fn up_v1_21_3_1_21_4_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_21_3) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_21_3) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -226431,10 +226343,10 @@ pub fn up_v1_21_3_1_21_4_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -226536,11 +226448,11 @@ pub fn up_v1_21_3_1_21_4_v1_21_1_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::Transfer(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::FeatureFlags(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_21_1::configuration::to_client::Packet::FeatureFlags({
 					let mut items = Vec::new();
-					for b_item_1 in _0 {
+					for b_item_1 in value {
 						'item: {
 							items.push(match b_item_1 {
 								__p0 if __p0 == &"winter_drop" => break 'item,
@@ -227274,10 +227186,10 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_SlotComponent(
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_3::SlotComponent::CustomModelData(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_4::SlotComponent::CustomModelData(
 				Box::new(::bungeeoxide_minecraft::v1_21_4::SlotComponentCustomModelData {
-					floats: vec![*_0 as ::bungeeoxide_minecraft::F32be],
+					floats: vec![*value as ::bungeeoxide_minecraft::F32be],
 					flags: vec![],
 					strings: vec![],
 					colors: vec![],
@@ -229820,10 +229732,10 @@ pub fn up_v1_21_3_1_21_4_v1_21_4_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_3,
 		Version::V1_21_4,
 		false,
@@ -230850,35 +230762,35 @@ pub fn down_v1_21_3_1_21_4_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_21_3_1_21_4_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_21_3_1_21_4_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_21_3_1_21_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_21_3_1_21_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_21_3_1_21_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v1_21_3_1_21_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_21_3_1_21_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_4, Version::V1_21_3, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_4, Version::V1_21_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -231003,12 +230915,12 @@ pub fn down_v1_21_3_1_21_4_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => down_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => down_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -231118,12 +231030,12 @@ pub fn down_v1_21_3_1_21_4_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_21_4) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_21_4) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			down_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -231339,10 +231251,10 @@ pub fn down_v1_21_3_1_21_4_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v1_21_3_1_21_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -234709,10 +234621,10 @@ pub fn down_v1_21_3_1_21_4_v1_21_3_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_4,
 		Version::V1_21_3,
 		false,
@@ -236005,8 +235917,8 @@ pub fn up_v1_21_4_1_21_5_entityMetadataEntry_value(
 			::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::FrogVariant(p)
 		}
 		::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::OptionalGlobalPos(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::OptionalGlobalPos(match _0 {
+			let value = &p;
+			::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::OptionalGlobalPos(match value {
 				None => None,
 				Some(b_some_1) => {
 					match b_some_1 {
@@ -236947,35 +236859,35 @@ pub fn up_v1_21_4_1_21_5_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v1_21_4_1_21_5_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v1_21_4_1_21_5_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_21_4_1_21_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_21_4_1_21_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v1_21_4_1_21_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_21_4_1_21_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_4, Version::V1_21_5, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_4, Version::V1_21_5, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -237081,14 +236993,14 @@ pub fn up_v1_21_4_1_21_5_play_toClient_packet_teams_mode_v0(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketTeamsModeV0>
 {
-	let _0 = &v;
-	let __f_nameTagVisibility = match &_0.name_tag_visibility {
+	let value = &v;
+	let __f_nameTagVisibility = match &value.name_tag_visibility {
 		__p0 if __p0 == &"never" => 1_i32,
 		__p0 if __p0 == &"hideForOtherTeams" => 2_i32,
 		__p0 if __p0 == &"hideForOwnTeam" => 3_i32,
 		_ => 0_i32,
 	};
-	let __f_collisionRule = match &_0.collision_rule {
+	let __f_collisionRule = match &value.collision_rule {
 		__p0 if __p0 == &"never" => 1_i32,
 		__p0 if __p0 == &"pushOtherTeams" => 2_i32,
 		__p0 if __p0 == &"pushOwnTeam" => 3_i32,
@@ -237143,14 +237055,14 @@ pub fn up_v1_21_4_1_21_5_play_toClient_packet_teams_mode_v2(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketTeamsModeV2>
 {
-	let _0 = &v;
-	let __f_nameTagVisibility = match &_0.name_tag_visibility {
+	let value = &v;
+	let __f_nameTagVisibility = match &value.name_tag_visibility {
 		__p0 if __p0 == &"never" => 1_i32,
 		__p0 if __p0 == &"hideForOtherTeams" => 2_i32,
 		__p0 if __p0 == &"hideForOwnTeam" => 3_i32,
 		_ => 0_i32,
 	};
-	let __f_collisionRule = match &_0.collision_rule {
+	let __f_collisionRule = match &value.collision_rule {
 		__p0 if __p0 == &"never" => 1_i32,
 		__p0 if __p0 == &"pushOtherTeams" => 2_i32,
 		__p0 if __p0 == &"pushOwnTeam" => 3_i32,
@@ -237220,9 +237132,9 @@ pub fn up_v1_21_4_1_21_5_play_toClient_packet_trade_list_trades_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketTradeListTradesValue,
 > {
-	let _0 = &v;
-	let __f_inputItem1 = crate::custom::late_trade_input1_up_1_21_5(_0, cx)?;
-	let __f_inputItem2 = crate::custom::late_trade_input2_up_1_21_5(_0, cx)?;
+	let value = &v;
+	let __f_inputItem1 = crate::custom::late_trade_input1_up_1_21_5(value, cx)?;
+	let __f_inputItem2 = crate::custom::late_trade_input2_up_1_21_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketTradeListTradesValue {
 		output_item,
 		trade_disabled,
@@ -237361,12 +237273,12 @@ pub fn up_v1_21_4_1_21_5_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => up_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => up_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -237504,12 +237416,12 @@ pub fn up_v1_21_4_1_21_5_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_21_4) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_21_4) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -237547,8 +237459,8 @@ pub fn up_v1_21_4_1_21_5_v1_20_2_chunkBlockEntity(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_2::ChunkBlockEntity> {
 	let mut v = v;
 	crate::custom::remap_nbt(&mut v.nbt_data, Version::V1_21_4, Version::V1_21_5, cx)?;
-	let _0 = &v;
-	let __f_nbtData = crate::custom::late_chunk_block_entity_up_1_21_5(_0, cx)?;
+	let value = &v;
+	let __f_nbtData = crate::custom::late_chunk_block_entity_up_1_21_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_2::ChunkBlockEntity {
 		anon, y, r#type, ..
 	} = v;
@@ -237590,8 +237502,8 @@ pub fn up_v1_21_4_1_21_5_v1_20_2_play_toClient_packet_tile_entity_data(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketTileEntityData,
 > {
-	let _0 = &v;
-	let __f_nbtData = crate::custom::late_tile_entity_up_1_21_5(_0, cx)?;
+	let value = &v;
+	let __f_nbtData = crate::custom::late_tile_entity_up_1_21_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketTileEntityData {
 		location, action, ..
 	} = v;
@@ -237797,14 +237709,14 @@ pub fn up_v1_21_4_1_21_5_v1_20_5_play_toClient_packet_entity_effect(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketEntityEffect,
 > {
-	let _0 = &v;
-	let __f_flags = match &_0.effect_id.0 {
-		8_i32 => match &(_0.flags.wrapping_div(8_u8).wrapping_rem(2_u8) == 0_u8) {
-			true => _0.flags.wrapping_add(8_u8),
-			false => _0.flags,
+	let value = &v;
+	let __f_flags = match &value.effect_id.0 {
+		8_i32 => match &(value.flags.wrapping_div(8_u8).wrapping_rem(2_u8) == 0_u8) {
+			true => value.flags.wrapping_add(8_u8),
+			false => value.flags,
 			_ => unreachable!("non-exhaustive match"),
 		},
-		_ => _0.flags,
+		_ => value.flags,
 	};
 	let ::bungeeoxide_minecraft::v1_20_5::play::to_client::PacketEntityEffect {
 		entity_id, effect_id, amplifier, duration, ..
@@ -237869,10 +237781,10 @@ pub fn up_v1_21_4_1_21_5_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -238052,8 +237964,8 @@ pub fn up_v1_21_4_1_21_5_v1_21_3_play_toClient_packet_login(
 	v: ::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketLogin,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketLogin> {
-	let _0 = &v;
-	let __f_entityId = crate::custom::late_login_up_1_21_5(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::late_login_up_1_21_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketLogin {
 		is_hardcore,
 		world_names,
@@ -239895,13 +239807,13 @@ pub fn up_v1_21_4_1_21_5_v1_21_5_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_5::play::to_client::Packet::ScoreboardDisplayObjective(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_4::play::to_client::Packet::EntityMetadata(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
 				items.push(::bungeeoxide_minecraft::v1_21_5::play::to_client::Packet::EntityMetadata(
-					up_v1_21_4_1_21_5_v1_21_5_play_toClient_packet_entity_metadata(_0.clone(), cx)?,
+					up_v1_21_4_1_21_5_v1_21_5_play_toClient_packet_entity_metadata(value.clone(), cx)?,
 				));
-				items.extend(crate::custom::late_saddles_up_1_21_5(_0, cx)?);
+				items.extend(crate::custom::late_saddles_up_1_21_5(value, cx)?);
 				items
 			}
 		}
@@ -240431,10 +240343,10 @@ pub fn up_v1_21_4_1_21_5_v1_21_5_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_4,
 		Version::V1_21_5,
 		false,
@@ -240481,8 +240393,8 @@ pub fn up_v1_21_4_1_21_5_v1_21_5_play_toClient_packet_map_chunk(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketMapChunk>
 {
-	let _0 = &v;
-	let __f_heightmaps = crate::custom::late_heightmaps_up_1_21_5(_0, cx)?;
+	let value = &v;
+	let __f_heightmaps = crate::custom::late_heightmaps_up_1_21_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketMapChunk {
 		x,
 		z,
@@ -240532,8 +240444,8 @@ pub fn up_v1_21_4_1_21_5_v1_21_5_play_toClient_packet_player_chat(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketPlayerChat>
 {
-	let _0 = &v;
-	let __f_globalIndex = crate::custom::late_chat_index_up_1_21_5(_0, cx)?;
+	let value = &v;
+	let __f_globalIndex = crate::custom::late_chat_index_up_1_21_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_1::play::to_client::PacketPlayerChat {
 		sender_uuid,
 		index,
@@ -240747,8 +240659,8 @@ pub fn up_v1_21_4_1_21_5_v1_21_5_play_toClient_packet_set_player_inventory(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketSetPlayerInventory,
 > {
-	let _0 = &v;
-	let __f_contents = crate::custom::late_player_inventory_up_1_21_5(_0, cx)?;
+	let value = &v;
+	let __f_contents = crate::custom::late_player_inventory_up_1_21_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketSetPlayerInventory {
 		slot_id, ..
 	} = v;
@@ -240764,8 +240676,8 @@ pub fn up_v1_21_4_1_21_5_v1_21_5_play_toClient_packet_set_slot(
 	v: ::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketSetSlot,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketSetSlot> {
-	let _0 = &v;
-	let __f_item = crate::custom::late_set_slot_up_1_21_5(_0, cx)?;
+	let value = &v;
+	let __f_item = crate::custom::late_set_slot_up_1_21_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketSetSlot {
 		window_id, state_id, slot, ..
 	} = v;
@@ -240823,8 +240735,8 @@ pub fn up_v1_21_4_1_21_5_v1_21_5_play_toClient_packet_window_items(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketWindowItems>
 {
-	let _0 = &v;
-	let __f_items = crate::custom::late_window_items_up_1_21_5(_0, cx)?;
+	let value = &v;
+	let __f_items = crate::custom::late_window_items_up_1_21_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketWindowItems {
 		window_id,
 		state_id,
@@ -241184,8 +241096,8 @@ pub fn up_v1_21_4_1_21_5_v1_21_5_play_toServer_packet_set_creative_slot(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_5::play::to_server::PacketSetCreativeSlot,
 > {
-	let _0 = &v;
-	let __f_item = crate::custom::late_creative_slot_up_1_21_5(_0, cx)?;
+	let value = &v;
+	let __f_item = crate::custom::late_creative_slot_up_1_21_5(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_4::play::to_server::PacketSetCreativeSlot { slot, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_5::play::to_server::PacketSetCreativeSlot {
@@ -241592,9 +241504,9 @@ pub fn down_v1_21_4_1_21_5_entityMetadataEntry_value(
 			return Err(crate::pds::convert::Error::Dropped);
 		}
 		::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::WolfVariant(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::WolfVariant(
-				::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValueWolfVariant::Id(*_0),
+				::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValueWolfVariant::Id(*value),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::WolfSoundVariant(p) => {
@@ -241610,8 +241522,8 @@ pub fn down_v1_21_4_1_21_5_entityMetadataEntry_value(
 			return Err(crate::pds::convert::Error::Dropped);
 		}
 		::bungeeoxide_minecraft::v1_21_5::EntityMetadataEntryValue::OptionalGlobalPos(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::OptionalGlobalPos(match _0 {
+			let value = &p;
+			::bungeeoxide_minecraft::v1_21_4::EntityMetadataEntryValue::OptionalGlobalPos(match value {
 				None => None,
 				Some(b_some_1) => {
 					match b_some_1 {
@@ -242586,35 +242498,35 @@ pub fn down_v1_21_4_1_21_5_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_21_4_1_21_5_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_21_4_1_21_5_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_21_4_1_21_5_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_21_4_1_21_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_21_4_1_21_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v1_21_4_1_21_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_21_4_1_21_5_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_5, Version::V1_21_4, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_5, Version::V1_21_4, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -242720,14 +242632,14 @@ pub fn down_v1_21_4_1_21_5_play_toClient_packet_teams_mode_v0(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketTeamsModeV0>
 {
-	let _0 = &v;
-	let __f_nameTagVisibility = match &_0.name_tag_visibility {
+	let value = &v;
+	let __f_nameTagVisibility = match &value.name_tag_visibility {
 		1_i32 => String::from("never"),
 		2_i32 => String::from("hideForOtherTeams"),
 		3_i32 => String::from("hideForOwnTeam"),
 		_ => String::from("always"),
 	};
-	let __f_collisionRule = match &_0.collision_rule {
+	let __f_collisionRule = match &value.collision_rule {
 		1_i32 => String::from("never"),
 		2_i32 => String::from("pushOtherTeams"),
 		3_i32 => String::from("pushOwnTeam"),
@@ -242782,14 +242694,14 @@ pub fn down_v1_21_4_1_21_5_play_toClient_packet_teams_mode_v2(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketTeamsModeV2>
 {
-	let _0 = &v;
-	let __f_nameTagVisibility = match &_0.name_tag_visibility {
+	let value = &v;
+	let __f_nameTagVisibility = match &value.name_tag_visibility {
 		1_i32 => String::from("never"),
 		2_i32 => String::from("hideForOtherTeams"),
 		3_i32 => String::from("hideForOwnTeam"),
 		_ => String::from("always"),
 	};
-	let __f_collisionRule = match &_0.collision_rule {
+	let __f_collisionRule = match &value.collision_rule {
 		1_i32 => String::from("never"),
 		2_i32 => String::from("pushOtherTeams"),
 		3_i32 => String::from("pushOwnTeam"),
@@ -242859,9 +242771,9 @@ pub fn down_v1_21_4_1_21_5_play_toClient_packet_trade_list_trades_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketTradeListTradesValue,
 > {
-	let _0 = &v;
-	let __f_inputItem1 = crate::custom::late_trade_input1_down_1_21_4(_0, cx)?;
-	let __f_inputItem2 = crate::custom::late_trade_input2_down_1_21_4(_0, cx)?;
+	let value = &v;
+	let __f_inputItem1 = crate::custom::late_trade_input1_down_1_21_4(value, cx)?;
+	let __f_inputItem2 = crate::custom::late_trade_input2_down_1_21_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketTradeListTradesValue {
 		output_item,
 		trade_disabled,
@@ -243000,12 +242912,12 @@ pub fn down_v1_21_4_1_21_5_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => down_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => down_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -243263,8 +243175,8 @@ pub fn down_v1_21_4_1_21_5_v1_20_2_chunkBlockEntity(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_2::ChunkBlockEntity> {
 	let mut v = v;
 	crate::custom::remap_nbt(&mut v.nbt_data, Version::V1_21_5, Version::V1_21_4, cx)?;
-	let _0 = &v;
-	let __f_nbtData = crate::custom::late_chunk_block_entity_down_1_21_4(_0, cx)?;
+	let value = &v;
+	let __f_nbtData = crate::custom::late_chunk_block_entity_down_1_21_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_2::ChunkBlockEntity {
 		anon, y, r#type, ..
 	} = v;
@@ -243305,8 +243217,8 @@ pub fn down_v1_21_4_1_21_5_v1_20_2_play_toClient_packet_map_chunk(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketMapChunk>
 {
-	let _0 = &v;
-	let __f_heightmaps = crate::custom::late_heightmaps_down_1_21_4(_0, cx)?;
+	let value = &v;
+	let __f_heightmaps = crate::custom::late_heightmaps_down_1_21_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketMapChunk {
 		x,
 		z,
@@ -243357,8 +243269,8 @@ pub fn down_v1_21_4_1_21_5_v1_20_2_play_toClient_packet_tile_entity_data(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketTileEntityData,
 > {
-	let _0 = &v;
-	let __f_nbtData = crate::custom::late_tile_entity_down_1_21_4(_0, cx)?;
+	let value = &v;
+	let __f_nbtData = crate::custom::late_tile_entity_down_1_21_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_2::play::to_client::PacketTileEntityData {
 		location, action, ..
 	} = v;
@@ -244210,10 +244122,10 @@ pub fn down_v1_21_4_1_21_5_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v1_21_4_1_21_5_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -246250,10 +246162,10 @@ pub fn down_v1_21_4_1_21_5_v1_21_4_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_4::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_5,
 		Version::V1_21_4,
 		false,
@@ -246804,8 +246716,8 @@ pub fn down_v1_21_4_1_21_5_v1_21_4_play_toServer_packet_set_creative_slot(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_4::play::to_server::PacketSetCreativeSlot,
 > {
-	let _0 = &v;
-	let __f_item = crate::custom::late_creative_slot_down_1_21_4(_0, cx)?;
+	let value = &v;
+	let __f_item = crate::custom::late_creative_slot_down_1_21_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_5::play::to_server::PacketSetCreativeSlot { slot, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_4::play::to_server::PacketSetCreativeSlot {
@@ -246904,9 +246816,9 @@ pub fn up_v1_21_5_1_21_6_SlotComponent_equippable(
 	v: ::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippable,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_6::SlotComponentEquippable> {
-	let _0 = &v;
+	let value = &v;
 	let __f_shearable = false;
-	let __f_shearingSound = crate::custom::late_shearing_sound_up_1_21_6(_0, cx)?;
+	let __f_shearingSound = crate::custom::late_shearing_sound_up_1_21_6(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_5::SlotComponentEquippable {
 		slot,
 		sound,
@@ -247241,8 +247153,8 @@ pub fn up_v1_21_5_1_21_6_play_toClient_packet_map_chunk_heightmaps_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketMapChunkHeightmapsValue,
 > {
-	let _0 = &v;
-	let __f_type = match &_0.r#type {
+	let value = &v;
+	let __f_type = match &value.r#type {
 		0_i32 => ::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketMapChunkHeightmapsValueType::WorldSurfaceWg,
 		1_i32 => ::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketMapChunkHeightmapsValueType::WorldSurface,
 		2_i32 => ::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketMapChunkHeightmapsValueType::OceanFloorWg,
@@ -247286,39 +247198,39 @@ pub fn up_v1_21_5_1_21_6_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v1_21_5_1_21_6_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v1_21_5_1_21_6_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_21_5_1_21_6_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_21_5_1_21_6_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => match &(_0.statistic_id >= 17_i32) {
-			true => _0.statistic_id.wrapping_add(1_i32),
-			false => _0.statistic_id,
+		6_i32 => up_v1_21_5_1_21_6_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_21_5_1_21_6_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => match &(value.statistic_id >= 17_i32) {
+			true => value.statistic_id.wrapping_add(1_i32),
+			false => value.statistic_id,
 			_ => unreachable!("non-exhaustive match"),
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_5, Version::V1_21_6, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_5, Version::V1_21_6, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -247483,12 +247395,12 @@ pub fn up_v1_21_5_1_21_6_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => up_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => up_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -247556,12 +247468,12 @@ pub fn up_v1_21_5_1_21_6_v1_19_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_21_5) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_21_5) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -247687,10 +247599,10 @@ pub fn up_v1_21_5_1_21_6_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -247928,8 +247840,8 @@ pub fn up_v1_21_5_1_21_6_v1_21_3_play_toClient_packet_login(
 	v: ::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketLogin,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketLogin> {
-	let _0 = &v;
-	let __f_entityId = crate::custom::late_login_up_1_21_6(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::late_login_up_1_21_6(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketLogin {
 		is_hardcore,
 		world_names,
@@ -247964,8 +247876,8 @@ pub fn up_v1_21_5_1_21_6_v1_21_3_play_toClient_packet_respawn(
 	v: ::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketRespawn,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketRespawn> {
-	let _0 = &v;
-	let __f_copyMetadata = crate::custom::late_respawn_up_1_21_6(_0, cx)?;
+	let value = &v;
+	let __f_copyMetadata = crate::custom::late_respawn_up_1_21_6(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketRespawn { world_state, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketRespawn {
@@ -252195,10 +252107,10 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_5,
 		Version::V1_21_6,
 		false,
@@ -252477,24 +252389,24 @@ pub fn up_v1_21_5_1_21_6_v1_21_6_play_toClient_packet_recipe_book_settings(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketRecipeBookSettings,
 > {
-	let _0 = &v;
+	let value = &v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketRecipeBookSettings {
 			crafting: ::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeBookSetting {
-				open: _0.crafting_gui_open,
-				filtering: _0.crafting_filtering_craftable,
+				open: value.crafting_gui_open,
+				filtering: value.crafting_filtering_craftable,
 			},
 			furnace: ::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeBookSetting {
-				open: _0.smelting_gui_open,
-				filtering: _0.smelting_filtering_craftable,
+				open: value.smelting_gui_open,
+				filtering: value.smelting_filtering_craftable,
 			},
 			blast: ::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeBookSetting {
-				open: _0.blast_gui_open,
-				filtering: _0.blast_filtering_craftable,
+				open: value.blast_gui_open,
+				filtering: value.blast_filtering_craftable,
 			},
 			smoker: ::bungeeoxide_minecraft::v1_21_6::play::to_client::RecipeBookSetting {
-				open: _0.smoker_gui_open,
-				filtering: _0.smoker_filtering_craftable,
+				open: value.smoker_gui_open,
+				filtering: value.smoker_filtering_craftable,
 			},
 		},
 	)
@@ -253763,8 +253675,8 @@ pub fn down_v1_21_5_1_21_6_play_toClient_packet_map_chunk_heightmaps_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketMapChunkHeightmapsValue,
 > {
-	let _0 = &v;
-	let __f_type = ::bungeeoxide_minecraft::v1_21_6::play::to_client::packet_map_chunk_heightmaps_value_type::virtual_tag(&_0.r#type);
+	let value = &v;
+	let __f_type = ::bungeeoxide_minecraft::v1_21_6::play::to_client::packet_map_chunk_heightmaps_value_type::virtual_tag(&value.r#type);
 	let ::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketMapChunkHeightmapsValue {
 		data, ..
 	} = v;
@@ -254356,42 +254268,42 @@ pub fn down_v1_21_5_1_21_6_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_21_5_1_21_6_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_21_5_1_21_6_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_21_5_1_21_6_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_21_5_1_21_6_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_21_5_1_21_6_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => match &_0.statistic_id {
+		6_i32 => down_v1_21_5_1_21_6_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_21_5_1_21_6_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => match &value.statistic_id {
 			17_i32 => return Err(crate::pds::convert::Error::Dropped),
-			_ => match &(_0.statistic_id > 17_i32) {
-				true => _0.statistic_id.wrapping_sub(1_i32),
-				false => _0.statistic_id,
+			_ => match &(value.statistic_id > 17_i32) {
+				true => value.statistic_id.wrapping_sub(1_i32),
+				false => value.statistic_id,
 				_ => unreachable!("non-exhaustive match"),
 			},
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_6, Version::V1_21_5, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_6, Version::V1_21_5, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -254654,12 +254566,12 @@ pub fn down_v1_21_5_1_21_6_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => down_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => down_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -255158,10 +255070,10 @@ pub fn down_v1_21_5_1_21_6_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v1_21_5_1_21_6_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -255589,17 +255501,17 @@ pub fn down_v1_21_5_1_21_6_v1_21_3_play_toClient_packet_recipe_book_settings(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketRecipeBookSettings,
 > {
-	let _0 = &v;
+	let value = &v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketRecipeBookSettings {
-			crafting_gui_open: _0.crafting.open,
-			crafting_filtering_craftable: _0.crafting.filtering,
-			smelting_gui_open: _0.furnace.open,
-			smelting_filtering_craftable: _0.furnace.filtering,
-			blast_gui_open: _0.blast.open,
-			blast_filtering_craftable: _0.blast.filtering,
-			smoker_gui_open: _0.smoker.open,
-			smoker_filtering_craftable: _0.smoker.filtering,
+			crafting_gui_open: value.crafting.open,
+			crafting_filtering_craftable: value.crafting.filtering,
+			smelting_gui_open: value.furnace.open,
+			smelting_filtering_craftable: value.furnace.filtering,
+			blast_gui_open: value.blast.open,
+			blast_filtering_craftable: value.blast.filtering,
+			smoker_gui_open: value.smoker.open,
+			smoker_filtering_craftable: value.smoker.filtering,
 		},
 	)
 }
@@ -259596,10 +259508,10 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_5::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_6,
 		Version::V1_21_5,
 		false,
@@ -260147,8 +260059,8 @@ pub fn down_v1_21_5_1_21_6_v1_21_5_play_toServer_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v1_21_6::play::to_server::Packet::ChangeGamemode(p) => {
-			let _0 = &p;
-			match _0 {
+			let value = &p;
+			match value {
 				::bungeeoxide_minecraft::v1_21_6::play::to_server::PacketChangeGamemode::Survival => vec![
 					::bungeeoxide_minecraft::v1_21_5::play::to_server::Packet::ChatCommand(
 						String::from("gamemode survival"),
@@ -260549,35 +260461,35 @@ pub fn up_v1_21_6_1_21_8_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id).0,
-		1_i32 => match up_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id).0,
+		1_i32 => match up_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		8_i32 => _0.statistic_id,
+		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_6, Version::V1_21_8, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_6, Version::V1_21_8, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -263329,10 +263241,10 @@ pub fn up_v1_21_6_1_21_8_v1_21_6_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_6,
 		Version::V1_21_8,
 		false,
@@ -264047,35 +263959,35 @@ pub fn down_v1_21_6_1_21_8_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id).0,
-		1_i32 => match down_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id).0,
+		1_i32 => match down_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_21_6_1_21_8_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		8_i32 => _0.statistic_id,
+		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_8, Version::V1_21_6, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_8, Version::V1_21_6, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -266863,10 +266775,10 @@ pub fn down_v1_21_6_1_21_8_v1_21_6_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_8,
 		Version::V1_21_6,
 		false,
@@ -267581,8 +267493,8 @@ pub fn up_v1_21_8_1_21_9_SlotComponent_bees_items(
 	v: ::bungeeoxide_minecraft::v1_21_6::SlotComponentBeesValue,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::SlotComponentBeesValue> {
-	let _0 = &v;
-	let __f_type = crate::custom::late_bee_type_up_1_21_9(_0, cx)?;
+	let value = &v;
+	let __f_type = crate::custom::late_bee_type_up_1_21_9(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_6::SlotComponentBeesValue {
 		nbt_data,
 		ticks_in_hive,
@@ -267857,35 +267769,35 @@ pub fn up_v1_21_8_1_21_9_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v1_21_8_1_21_9_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v1_21_8_1_21_9_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_21_8_1_21_9_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_21_8_1_21_9_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v1_21_8_1_21_9_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_21_8_1_21_9_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_8, Version::V1_21_9, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_8, Version::V1_21_9, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -268010,12 +267922,12 @@ pub fn up_v1_21_8_1_21_9_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => up_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => up_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -268036,9 +267948,9 @@ pub fn up_v1_21_8_1_21_9_v1_17_play_toClient_packet_initialize_world_border(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_17::play::to_client::PacketInitializeWorldBorder,
 > {
-	let _0 = &v;
-	let __f_x = crate::custom::late_border_x_up_1_21_9(_0, cx)?;
-	let __f_z = crate::custom::late_border_z_up_1_21_9(_0, cx)?;
+	let value = &v;
+	let __f_x = crate::custom::late_border_x_up_1_21_9(value, cx)?;
+	let __f_z = crate::custom::late_border_z_up_1_21_9(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_17::play::to_client::PacketInitializeWorldBorder {
 		old_diameter,
 		new_diameter,
@@ -268078,9 +267990,9 @@ pub fn up_v1_21_8_1_21_9_v1_17_play_toClient_packet_world_border_center(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_17::play::to_client::PacketWorldBorderCenter,
 > {
-	let _0 = &v;
-	let __f_x = crate::custom::late_border_center_x_up_1_21_9(_0, cx)?;
-	let __f_z = crate::custom::late_border_center_z_up_1_21_9(_0, cx)?;
+	let value = &v;
+	let __f_x = crate::custom::late_border_center_x_up_1_21_9(value, cx)?;
+	let __f_z = crate::custom::late_border_center_z_up_1_21_9(value, cx)?;
 	Ok(
 		::bungeeoxide_minecraft::v1_17::play::to_client::PacketWorldBorderCenter { x: __f_x, z: __f_z },
 	)
@@ -268236,10 +268148,10 @@ pub fn up_v1_21_8_1_21_9_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -268474,8 +268386,8 @@ pub fn up_v1_21_8_1_21_9_v1_21_3_play_toServer_packet_look(
 	v: ::bungeeoxide_minecraft::v1_21_3::play::to_server::PacketLook,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::play::to_server::PacketLook> {
-	let _0 = &v;
-	let __f_yaw = crate::custom::late_look_yaw_up_1_21_9(_0, cx)?;
+	let value = &v;
+	let __f_yaw = crate::custom::late_look_yaw_up_1_21_9(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_server::PacketLook { pitch, flags, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_3::play::to_server::PacketLook {
@@ -268492,8 +268404,8 @@ pub fn up_v1_21_8_1_21_9_v1_21_3_play_toServer_packet_position_look(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_3::play::to_server::PacketPositionLook,
 > {
-	let _0 = &v;
-	let __f_yaw = crate::custom::late_position_look_yaw_up_1_21_9(_0, cx)?;
+	let value = &v;
+	let __f_yaw = crate::custom::late_position_look_yaw_up_1_21_9(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_server::PacketPositionLook {
 		x, y, z, pitch, flags, ..
 	} = v;
@@ -269700,14 +269612,14 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_SlotComponent(
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_6::SlotComponent::Profile(p) => {
-			let _0 = &*p;
+			let value = &*p;
 			::bungeeoxide_minecraft::v1_21_9::SlotComponent::Profile(
 				Box::new(::bungeeoxide_minecraft::v1_21_9::ResolvableProfile {
 					anon: ::bungeeoxide_minecraft::v1_21_9::ResolvableProfileAnon::Partial(
 						::bungeeoxide_minecraft::v1_21_9::PartialResolvableProfile {
-							name: _0.name.clone(),
-							uuid: _0.uuid.clone(),
-							properties: up_v1_21_8_1_21_9_v1_21_9_GameProfileProperty_array_inline_varint_from_SlotComponent_profile_properties_Value_array_inline_varint(_0.properties.clone(), cx)?,
+							name: value.name.clone(),
+							uuid: value.uuid.clone(),
+							properties: up_v1_21_8_1_21_9_v1_21_9_GameProfileProperty_array_inline_varint_from_SlotComponent_profile_properties_Value_array_inline_varint(value.properties.clone(), cx)?,
 						},
 					),
 					skin_patch: ::bungeeoxide_minecraft::v1_21_9::PlayerSkinPatch {
@@ -271209,8 +271121,8 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_play_toClient_SpawnInfo(
 	v: ::bungeeoxide_minecraft::v1_21_3::play::to_client::SpawnInfo,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::play::to_client::SpawnInfo> {
-	let _0 = &v;
-	let __f_name = crate::custom::late_spawn_info_up_1_21_9(_0, cx)?;
+	let value = &v;
+	let __f_name = crate::custom::late_spawn_info_up_1_21_9(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_client::SpawnInfo {
 		dimension,
 		hashed_seed,
@@ -272374,10 +272286,10 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_8,
 		Version::V1_21_9,
 		false,
@@ -272399,8 +272311,8 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_play_toClient_packet_entity_velocity(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketEntityVelocity,
 > {
-	let _0 = &v;
-	let __f_velocity = crate::custom::late_velocity_up_1_21_9(_0, cx)?;
+	let value = &v;
+	let __f_velocity = crate::custom::late_velocity_up_1_21_9(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityVelocity { entity_id, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketEntityVelocity {
@@ -272415,11 +272327,11 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_play_toClient_packet_explosion(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketExplosion>
 {
-	let _0 = &v;
+	let value = &v;
 	let __f_center = ::bungeeoxide_minecraft::v1_19_4::Vec3f64 {
-		x: _0.x,
-		y: _0.y,
-		z: _0.z,
+		x: value.x,
+		y: value.y,
+		z: value.z,
 	};
 	let __f_radius = 0.0_f32;
 	let __f_blockCount = 0_i32;
@@ -272749,12 +272661,12 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_play_toClient_packet_player_rotation(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketPlayerRotation,
 > {
-	let _0 = &v;
+	let value = &v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketPlayerRotation {
-			yaw: _0.yaw,
+			yaw: value.yaw,
 			relative_yaw: false,
-			pitch: _0.pitch,
+			pitch: value.pitch,
 			relative_pitch: false,
 		},
 	)
@@ -272970,13 +272882,13 @@ pub fn up_v1_21_8_1_21_9_v1_21_9_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_velocity = crate::custom::late_spawn_velocity_up_1_21_9(_0, cx)?;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_21_8) {
+	let value = &v;
+	let __f_velocity = crate::custom::late_spawn_velocity_up_1_21_9(value, cx)?;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_21_8) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -274699,35 +274611,35 @@ pub fn down_v1_21_8_1_21_9_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_21_8_1_21_9_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_21_8_1_21_9_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_21_8_1_21_9_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_21_8_1_21_9_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_21_8_1_21_9_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v1_21_8_1_21_9_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_21_8_1_21_9_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_9, Version::V1_21_8, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_9, Version::V1_21_8, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -274911,12 +274823,12 @@ pub fn down_v1_21_8_1_21_9_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => down_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => down_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -274937,9 +274849,9 @@ pub fn down_v1_21_8_1_21_9_v1_17_play_toClient_packet_initialize_world_border(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_17::play::to_client::PacketInitializeWorldBorder,
 > {
-	let _0 = &v;
-	let __f_x = crate::custom::late_border_x_down_1_21_8(_0, cx)?;
-	let __f_z = crate::custom::late_border_z_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_x = crate::custom::late_border_x_down_1_21_8(value, cx)?;
+	let __f_z = crate::custom::late_border_z_down_1_21_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_17::play::to_client::PacketInitializeWorldBorder {
 		old_diameter,
 		new_diameter,
@@ -274979,9 +274891,9 @@ pub fn down_v1_21_8_1_21_9_v1_17_play_toClient_packet_world_border_center(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_17::play::to_client::PacketWorldBorderCenter,
 > {
-	let _0 = &v;
-	let __f_x = crate::custom::late_border_center_x_down_1_21_8(_0, cx)?;
-	let __f_z = crate::custom::late_border_center_z_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_x = crate::custom::late_border_center_x_down_1_21_8(value, cx)?;
+	let __f_z = crate::custom::late_border_center_z_down_1_21_8(value, cx)?;
 	Ok(
 		::bungeeoxide_minecraft::v1_17::play::to_client::PacketWorldBorderCenter { x: __f_x, z: __f_z },
 	)
@@ -275399,10 +275311,10 @@ pub fn down_v1_21_8_1_21_9_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v1_21_8_1_21_9_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -275641,8 +275553,8 @@ pub fn down_v1_21_8_1_21_9_v1_21_3_play_toClient_SpawnInfo(
 	v: ::bungeeoxide_minecraft::v1_21_9::play::to_client::SpawnInfo,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::play::to_client::SpawnInfo> {
-	let _0 = &v;
-	let __f_name = crate::custom::late_spawn_info_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_name = crate::custom::late_spawn_info_down_1_21_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::SpawnInfo {
 		dimension,
 		hashed_seed,
@@ -275737,8 +275649,8 @@ pub fn down_v1_21_8_1_21_9_v1_21_3_play_toClient_packet_entity_teleport(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketEntityTeleport,
 > {
-	let _0 = &v;
-	let __f_entityId = crate::custom::late_teleport_entity_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::late_teleport_entity_down_1_21_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketEntityTeleport {
 		x, y, z, dx, dy, dz, yaw, pitch, flags, on_ground, ..
 	} = v;
@@ -275763,8 +275675,8 @@ pub fn down_v1_21_8_1_21_9_v1_21_3_play_toClient_packet_login(
 	v: ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketLogin,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketLogin> {
-	let _0 = &v;
-	let __f_entityId = crate::custom::late_login_entity_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::late_login_entity_down_1_21_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketLogin {
 		is_hardcore,
 		world_names,
@@ -275825,8 +275737,8 @@ pub fn down_v1_21_8_1_21_9_v1_21_3_play_toClient_packet_respawn(
 	v: ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketRespawn,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketRespawn> {
-	let _0 = &v;
-	let __f_copyMetadata = crate::custom::late_respawn_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_copyMetadata = crate::custom::late_respawn_down_1_21_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketRespawn { world_state, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketRespawn {
@@ -275842,8 +275754,8 @@ pub fn down_v1_21_8_1_21_9_v1_21_3_play_toClient_packet_sync_entity_position(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketSyncEntityPosition,
 > {
-	let _0 = &v;
-	let __f_entityId = crate::custom::late_sync_position_entity_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::late_sync_position_entity_down_1_21_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketSyncEntityPosition {
 		x, y, z, dx, dy, dz, yaw, pitch, on_ground, ..
 	} = v;
@@ -277073,8 +276985,8 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_SlotComponent(
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_9::SlotComponent::Profile(p) => {
-			let _0 = &*p;
-			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Profile(Box::new(match &_0.anon {
+			let value = &*p;
+			::bungeeoxide_minecraft::v1_21_6::SlotComponent::Profile(Box::new(match &value.anon {
 				::bungeeoxide_minecraft::v1_21_9::ResolvableProfileAnon::Partial(b_profile) => ::bungeeoxide_minecraft::v1_21_6::SlotComponentProfile {
 					name: b_profile.name.clone(),
 					uuid: b_profile.uuid.clone(),
@@ -279198,12 +279110,12 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_play_toClient_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v1_21_9::play::to_client::Packet::SpawnPosition(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_21_6::play::to_client::Packet::SpawnPosition(
 					::bungeeoxide_minecraft::v1_17::play::to_client::PacketSpawnPosition {
-						location: _0.global_pos.location.clone(),
-						angle: _0.yaw,
+						location: value.global_pos.location.clone(),
+						angle: value.yaw,
 					},
 				),
 			]
@@ -279642,8 +279554,8 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_play_toClient_packet_entity_equipment(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketEntityEquipment,
 > {
-	let _0 = &v;
-	let __f_entityId = crate::custom::late_equipment_entity_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::late_equipment_entity_down_1_21_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketEntityEquipment {
 		equipments, ..
 	} = v;
@@ -279697,11 +279609,11 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
-	let __f_entityId = crate::custom::late_meta_entity_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::late_meta_entity_down_1_21_8(value, cx)?;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_9,
 		Version::V1_21_8,
 		false,
@@ -279749,10 +279661,10 @@ pub fn down_v1_21_8_1_21_9_v1_21_6_play_toClient_packet_explosion(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketExplosion>
 {
-	let _0 = &v;
-	let __f_x = _0.center.x;
-	let __f_y = _0.center.y;
-	let __f_z = _0.center.z;
+	let value = &v;
+	let __f_x = value.center.x;
+	let __f_y = value.center.y;
+	let __f_z = value.center.z;
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketExplosion {
 		player_knockback,
 		explosion_particle,
@@ -280484,8 +280396,8 @@ pub fn down_v1_21_8_1_21_9_v1_8_play_toClient_packet_entity_head_rotation(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityHeadRotation,
 > {
-	let _0 = &v;
-	let __f_entityId = crate::custom::late_head_rotation_entity_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::late_head_rotation_entity_down_1_21_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityHeadRotation {
 		head_yaw, ..
 	} = v;
@@ -280501,8 +280413,8 @@ pub fn down_v1_21_8_1_21_9_v1_8_play_toClient_packet_entity_look(
 	v: ::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityLook,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityLook> {
-	let _0 = &v;
-	let __f_entityId = crate::custom::late_look_entity_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::late_look_entity_down_1_21_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityLook {
 		yaw, pitch, on_ground, ..
 	} = v;
@@ -280521,8 +280433,8 @@ pub fn down_v1_21_8_1_21_9_v1_8_play_toClient_packet_entity_velocity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityVelocity>
 {
-	let _0 = &v;
-	let __f_velocity = crate::custom::late_velocity_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_velocity = crate::custom::late_velocity_down_1_21_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketEntityVelocity {
 		entity_id, ..
 	} = v;
@@ -280539,8 +280451,8 @@ pub fn down_v1_21_8_1_21_9_v1_9_play_toClient_packet_entity_move_look(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityMoveLook>
 {
-	let _0 = &v;
-	let __f_entityId = crate::custom::late_move_look_entity_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::late_move_look_entity_down_1_21_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketEntityMoveLook {
 		d_x, d_y, d_z, yaw, pitch, on_ground, ..
 	} = v;
@@ -280562,8 +280474,8 @@ pub fn down_v1_21_8_1_21_9_v1_9_play_toClient_packet_rel_entity_move(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketRelEntityMove>
 {
-	let _0 = &v;
-	let __f_entityId = crate::custom::late_rel_move_entity_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::late_rel_move_entity_down_1_21_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketRelEntityMove {
 		d_x, d_y, d_z, on_ground, ..
 	} = v;
@@ -280583,8 +280495,8 @@ pub fn down_v1_21_8_1_21_9_v1_9_play_toClient_packet_set_passengers(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_9::play::to_client::PacketSetPassengers>
 {
-	let _0 = &v;
-	let __f_entityId = crate::custom::late_passengers_entity_down_1_21_8(_0, cx)?;
+	let value = &v;
+	let __f_entityId = crate::custom::late_passengers_entity_down_1_21_8(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_9::play::to_client::PacketSetPassengers { passengers, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_9::play::to_client::PacketSetPassengers {
@@ -280616,9 +280528,9 @@ pub fn up_v1_21_9_1_21_11_DataComponentMatchers_partialMatchers_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_11::DataComponentMatchersPartialMatchersValue,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_type = ::bungeeoxide_minecraft::v1_21_11::DataComponentMatchersPartialMatchersValueType::True(
-		_0.r#type,
+		value.r#type,
 	);
 	let ::bungeeoxide_minecraft::v1_21_9::DataComponentMatchersPartialMatchersValue {
 		predicate, ..
@@ -281122,39 +281034,39 @@ pub fn up_v1_21_9_1_21_11_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id).0,
-		1_i32 => match up_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id).0,
+		1_i32 => match up_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v1_21_9_1_21_11_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v1_21_9_1_21_11_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => match &(_0.statistic_id >= 22_i32) {
-			true => _0.statistic_id.wrapping_add(1_i32),
-			false => _0.statistic_id,
+		6_i32 => up_v1_21_9_1_21_11_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v1_21_9_1_21_11_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => match &(value.statistic_id >= 22_i32) {
+			true => value.statistic_id.wrapping_add(1_i32),
+			false => value.statistic_id,
 			_ => unreachable!("non-exhaustive match"),
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_9, Version::V1_21_11, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_9, Version::V1_21_11, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -281216,8 +281128,8 @@ pub fn up_v1_21_9_1_21_11_v1_17_play_toClient_packet_initialize_world_border(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_17::play::to_client::PacketInitializeWorldBorder,
 > {
-	let _0 = &v;
-	let __f_speed = _0.speed.wrapping_div(50_i64);
+	let value = &v;
+	let __f_speed = value.speed.wrapping_div(50_i64);
 	let ::bungeeoxide_minecraft::v1_17::play::to_client::PacketInitializeWorldBorder {
 		x,
 		z,
@@ -281258,8 +281170,8 @@ pub fn up_v1_21_9_1_21_11_v1_17_play_toClient_packet_world_border_lerp_size(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_17::play::to_client::PacketWorldBorderLerpSize,
 > {
-	let _0 = &v;
-	let __f_speed = _0.speed.wrapping_div(50_i64);
+	let value = &v;
+	let __f_speed = value.speed.wrapping_div(50_i64);
 	let ::bungeeoxide_minecraft::v1_17::play::to_client::PacketWorldBorderLerpSize {
 		old_diameter,
 		new_diameter,
@@ -285061,10 +284973,10 @@ pub fn up_v1_21_9_1_21_11_v1_21_11_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_11::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_9,
 		Version::V1_21_11,
 		false,
@@ -286180,12 +286092,12 @@ pub fn up_v1_21_9_1_21_11_v1_21_9_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::FeatureFlags(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::late_added_registries_1_21_11(_0, cx)?);
+				items.extend(crate::custom::late_added_registries_1_21_11(value, cx)?);
 				items.push(::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(
-					up_v1_21_9_1_21_11_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+					up_v1_21_9_1_21_11_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(value.clone(), cx)?,
 				));
 				items
 			}
@@ -286272,8 +286184,8 @@ pub fn down_v1_21_9_1_21_11_DataComponentMatchers_partialMatchers_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_9::DataComponentMatchersPartialMatchersValue,
 > {
-	let _0 = &v;
-	let __f_type = match &_0.r#type {
+	let value = &v;
+	let __f_type = match &value.r#type {
 		::bungeeoxide_minecraft::v1_21_11::DataComponentMatchersPartialMatchersValueType::True(b_id) => *b_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
@@ -286788,42 +286700,42 @@ pub fn down_v1_21_9_1_21_11_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id).0,
-		1_i32 => match down_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => ::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id).0,
+		1_i32 => match down_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_21_9_1_21_11_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v1_21_9_1_21_11_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v1_21_9_1_21_11_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => match &_0.statistic_id {
+		6_i32 => down_v1_21_9_1_21_11_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v1_21_9_1_21_11_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => match &value.statistic_id {
 			22_i32 => return Err(crate::pds::convert::Error::Dropped),
-			_ => match &(_0.statistic_id > 22_i32) {
-				true => _0.statistic_id.wrapping_sub(1_i32),
-				false => _0.statistic_id,
+			_ => match &(value.statistic_id > 22_i32) {
+				true => value.statistic_id.wrapping_sub(1_i32),
+				false => value.statistic_id,
 				_ => unreachable!("non-exhaustive match"),
 			},
 		},
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_11, Version::V1_21_9, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_11, Version::V1_21_9, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -286885,8 +286797,8 @@ pub fn down_v1_21_9_1_21_11_v1_17_play_toClient_packet_initialize_world_border(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_17::play::to_client::PacketInitializeWorldBorder,
 > {
-	let _0 = &v;
-	let __f_speed = (_0.speed).clamp(-184467440737095516_i64, 184467440737095516_i64).wrapping_mul(50_i64);
+	let value = &v;
+	let __f_speed = (value.speed).clamp(-184467440737095516_i64, 184467440737095516_i64).wrapping_mul(50_i64);
 	let ::bungeeoxide_minecraft::v1_17::play::to_client::PacketInitializeWorldBorder {
 		x,
 		z,
@@ -286927,8 +286839,8 @@ pub fn down_v1_21_9_1_21_11_v1_17_play_toClient_packet_world_border_lerp_size(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_17::play::to_client::PacketWorldBorderLerpSize,
 > {
-	let _0 = &v;
-	let __f_speed = (_0.speed).clamp(-184467440737095516_i64, 184467440737095516_i64).wrapping_mul(50_i64);
+	let value = &v;
+	let __f_speed = (value.speed).clamp(-184467440737095516_i64, 184467440737095516_i64).wrapping_mul(50_i64);
 	let ::bungeeoxide_minecraft::v1_17::play::to_client::PacketWorldBorderLerpSize {
 		old_diameter,
 		new_diameter,
@@ -287029,10 +286941,10 @@ pub fn down_v1_21_9_1_21_11_v1_19_play_toServer_packet_block_dig(
 	v: ::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig> {
-	let _0 = &v;
-	let __f_status = match &_0.status {
+	let value = &v;
+	let __f_status = match &value.status {
 		7_i32 => return Err(crate::pds::convert::Error::Dropped),
-		_ => _0.status,
+		_ => value.status,
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig {
 		location, face, sequence, ..
@@ -291474,10 +291386,10 @@ pub fn down_v1_21_9_1_21_11_v1_21_9_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_11,
 		Version::V1_21_9,
 		false,
@@ -292298,8 +292210,8 @@ pub fn up_v1_21_11_26_1_SlotComponent_blocks_attacks(
 	v: ::bungeeoxide_minecraft::v1_21_11::SlotComponentBlocksAttacks,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_1::SlotComponentBlocksAttacks> {
-	let _0 = &v;
-	let __f_bypassedBy = match &_0.bypassed_by {
+	let value = &v;
+	let __f_bypassedBy = match &value.bypassed_by {
 		None => None,
 		Some(b_some_1) => {
 			match b_some_1 {
@@ -292814,8 +292726,8 @@ pub fn up_v1_21_11_26_1_play_toClient_packet_advancements_advancementMapping_ite
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_1::play::to_client::PacketAdvancementsAdvancementMappingValueValueDisplayDataValue,
 > {
-	let _0 = &v;
-	let __f_icon = crate::custom::late_icon_up_26_1(_0, cx)?;
+	let value = &v;
+	let __f_icon = crate::custom::late_icon_up_26_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_11::play::to_client::PacketAdvancementsAdvancementMappingValueValueDisplayDataValue {
 		title,
 		description,
@@ -292868,35 +292780,35 @@ pub fn up_v1_21_11_26_1_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v1_21_11_26_1_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v1_21_11_26_1_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		8_i32 => _0.statistic_id,
+		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V1_21_11, Version::V26_1, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V1_21_11, Version::V26_1, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -293006,12 +292918,12 @@ pub fn up_v1_21_11_26_1_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => up_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => up_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -293151,10 +293063,10 @@ pub fn up_v1_21_11_26_1_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -293434,12 +293346,12 @@ pub fn up_v1_21_11_26_1_v1_21_9_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::FeatureFlags(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::late_tags_seen_26_1(_0, cx)?);
+				items.extend(crate::custom::late_tags_seen_26_1(value, cx)?);
 				items.push(::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(
-					up_v1_21_11_26_1_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+					up_v1_21_11_26_1_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(value.clone(), cx)?,
 				));
 				items
 			}
@@ -293473,12 +293385,12 @@ pub fn up_v1_21_11_26_1_v1_21_9_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V1_21_11) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V1_21_11) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -293514,8 +293426,8 @@ pub fn up_v1_21_11_26_1_v26_1_ChunkSection(
 	v: ::bungeeoxide_minecraft::v1_21_5::ChunkSection,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_1::ChunkSection> {
-	let _0 = &v;
-	let __f_fluidCount = crate::custom::late_fluid_count_26_1(_0, cx)?;
+	let value = &v;
+	let __f_fluidCount = crate::custom::late_fluid_count_26_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_5::ChunkSection {
 		block_count,
 		states,
@@ -294925,8 +294837,8 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent(
 			::bungeeoxide_minecraft::v26_1::SlotComponent::CatVariant(p)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::CatCollar(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v26_1::SlotComponent::CatCollar(match _0 {
+			let value = &p;
+			::bungeeoxide_minecraft::v26_1::SlotComponent::CatCollar(match value {
 				0_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::White,
 				1_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Orange,
 				10_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Purple,
@@ -294947,8 +294859,8 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent(
 			})
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::SheepColor(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v26_1::SlotComponent::SheepColor(match _0 {
+			let value = &p;
+			::bungeeoxide_minecraft::v26_1::SlotComponent::SheepColor(match value {
 				0_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::White,
 				1_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Orange,
 				10_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Purple,
@@ -294969,8 +294881,8 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent(
 			})
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::ShulkerColor(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v26_1::SlotComponent::ShulkerColor(match _0 {
+			let value = &p;
+			::bungeeoxide_minecraft::v26_1::SlotComponent::ShulkerColor(match value {
 				0_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::White,
 				1_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Orange,
 				10_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Purple,
@@ -295062,9 +294974,11 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent(
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::DamageResistant(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v26_1::SlotComponent::DamageResistant(
-				::bungeeoxide_minecraft::v1_20_5::IdSet::Named((_0).strip_prefix("#").unwrap_or(_0).to_owned()),
+				::bungeeoxide_minecraft::v1_20_5::IdSet::Named(
+					(value).strip_prefix("#").unwrap_or(value).to_owned(),
+				),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Tool(p) => {
@@ -295221,9 +295135,11 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent(
 			crate::custom::late_jukebox_up_26_1(p, cx)?
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::ProvidesBannerPatterns(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v26_1::SlotComponent::ProvidesBannerPatterns(
-				::bungeeoxide_minecraft::v1_20_5::IdSet::Named((_0).strip_prefix("#").unwrap_or(_0).to_owned()),
+				::bungeeoxide_minecraft::v1_20_5::IdSet::Named(
+					(value).strip_prefix("#").unwrap_or(value).to_owned(),
+				),
 			)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::Recipes(p) => {
@@ -295255,8 +295171,8 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent(
 			::bungeeoxide_minecraft::v26_1::SlotComponent::BannerPatterns(p)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::BaseColor(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v26_1::SlotComponent::BaseColor(match _0 {
+			let value = &p;
+			::bungeeoxide_minecraft::v26_1::SlotComponent::BaseColor(match value {
 				0_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::White,
 				1_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Orange,
 				10_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Purple,
@@ -295318,8 +295234,8 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent(
 			::bungeeoxide_minecraft::v26_1::SlotComponent::WolfSoundVariant(p)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::WolfCollar(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v26_1::SlotComponent::WolfCollar(match _0 {
+			let value = &p;
+			::bungeeoxide_minecraft::v26_1::SlotComponent::WolfCollar(match value {
 				0_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::White,
 				1_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Orange,
 				10_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Purple,
@@ -295352,8 +295268,8 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent(
 			::bungeeoxide_minecraft::v26_1::SlotComponent::TropicalFishPattern(p)
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::TropicalFishBaseColor(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v26_1::SlotComponent::TropicalFishBaseColor(match _0 {
+			let value = &p;
+			::bungeeoxide_minecraft::v26_1::SlotComponent::TropicalFishBaseColor(match value {
 				0_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::White,
 				1_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Orange,
 				10_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Purple,
@@ -295374,8 +295290,8 @@ pub fn up_v1_21_11_26_1_v26_1_SlotComponent(
 			})
 		}
 		::bungeeoxide_minecraft::v1_21_11::SlotComponent::TropicalFishPatternColor(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v26_1::SlotComponent::TropicalFishPatternColor(match _0 {
+			let value = &p;
+			::bungeeoxide_minecraft::v26_1::SlotComponent::TropicalFishPatternColor(match value {
 				0_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::White,
 				1_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Orange,
 				10_i32 => ::bungeeoxide_minecraft::v26_1::DyeColor::Purple,
@@ -297495,9 +297411,9 @@ pub fn up_v1_21_11_26_1_v26_1_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v26_1::play::to_client::Packet::VehicleMove(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_client::Packet::OpenBook(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
-				::bungeeoxide_minecraft::v26_1::play::to_client::Packet::OpenBook(match _0 {
+				::bungeeoxide_minecraft::v26_1::play::to_client::Packet::OpenBook(match value {
 					0_i32 => ::bungeeoxide_minecraft::v26_1::play::to_client::PacketOpenBook::MainHand,
 					1_i32 => ::bungeeoxide_minecraft::v26_1::play::to_client::PacketOpenBook::OffHand,
 					b_v => ::bungeeoxide_minecraft::v26_1::play::to_client::PacketOpenBook::Default(*b_v),
@@ -298145,10 +298061,10 @@ pub fn up_v1_21_11_26_1_v26_1_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_1::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V1_21_11,
 		Version::V26_1,
 		false,
@@ -298634,13 +298550,13 @@ pub fn up_v1_21_11_26_1_v26_1_play_toClient_packet_update_time(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_1::play::to_client::PacketUpdateTime>
 {
-	let _0 = &v;
+	let value = &v;
 	let __f_clockUpdates = vec![
 		::bungeeoxide_minecraft::v26_1::play::to_client::PacketUpdateTimeClockUpdatesValue {
 			id: 0_i32,
-			total_ticks: _0.time as ::bungeeoxide_minecraft::Varlong,
+			total_ticks: value.time as ::bungeeoxide_minecraft::Varlong,
 			partial_tick: 0.0_f32,
-			rate: match &_0.tick_day_time {
+			rate: match &value.tick_day_time {
 				true => 1.0_f32,
 				false => 0.0_f32,
 				_ => unreachable!("non-exhaustive match"),
@@ -298648,9 +298564,9 @@ pub fn up_v1_21_11_26_1_v26_1_play_toClient_packet_update_time(
 		},
 		::bungeeoxide_minecraft::v26_1::play::to_client::PacketUpdateTimeClockUpdatesValue {
 			id: 1_i32,
-			total_ticks: _0.time as ::bungeeoxide_minecraft::Varlong,
+			total_ticks: value.time as ::bungeeoxide_minecraft::Varlong,
 			partial_tick: 0.0_f32,
-			rate: match &_0.tick_day_time {
+			rate: match &value.tick_day_time {
 				true => 1.0_f32,
 				false => 0.0_f32,
 				_ => unreachable!("non-exhaustive match"),
@@ -298917,9 +298833,9 @@ pub fn up_v1_21_11_26_1_v26_1_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v26_1::play::to_server::Packet::UpdateSign(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_11::play::to_server::Packet::ArmAnimation(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
-				::bungeeoxide_minecraft::v26_1::play::to_server::Packet::ArmAnimation(match _0 {
+				::bungeeoxide_minecraft::v26_1::play::to_server::Packet::ArmAnimation(match value {
 					0_i32 => ::bungeeoxide_minecraft::v26_1::play::to_server::PacketArmAnimation::MainHand,
 					1_i32 => ::bungeeoxide_minecraft::v26_1::play::to_server::PacketArmAnimation::OffHand,
 					b_v => ::bungeeoxide_minecraft::v26_1::play::to_server::PacketArmAnimation::Default(*b_v),
@@ -298956,8 +298872,8 @@ pub fn up_v1_21_11_26_1_v26_1_play_toServer_packet_block_place(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_1::play::to_server::PacketBlockPlace>
 {
-	let _0 = &v;
-	let __f_hand = match &_0.hand {
+	let value = &v;
+	let __f_hand = match &value.hand {
 		0_i32 => ::bungeeoxide_minecraft::v26_1::play::to_server::PacketBlockPlaceHand::MainHand,
 		1_i32 => ::bungeeoxide_minecraft::v26_1::play::to_server::PacketBlockPlaceHand::OffHand,
 		b_v => ::bungeeoxide_minecraft::v26_1::play::to_server::PacketBlockPlaceHand::Default(*b_v),
@@ -299027,8 +298943,8 @@ pub fn up_v1_21_11_26_1_v26_1_play_toServer_packet_use_item(
 	v: ::bungeeoxide_minecraft::v1_21_1::play::to_server::PacketUseItem,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_1::play::to_server::PacketUseItem> {
-	let _0 = &v;
-	let __f_hand = match &_0.hand {
+	let value = &v;
+	let __f_hand = match &value.hand {
 		0_i32 => ::bungeeoxide_minecraft::v26_1::play::to_server::PacketUseItemHand::MainHand,
 		1_i32 => ::bungeeoxide_minecraft::v26_1::play::to_server::PacketUseItemHand::OffHand,
 		b_v => ::bungeeoxide_minecraft::v26_1::play::to_server::PacketUseItemHand::Default(*b_v),
@@ -299220,8 +299136,8 @@ pub fn down_v1_21_11_26_1_SlotComponent_blocks_attacks(
 	v: ::bungeeoxide_minecraft::v26_1::SlotComponentBlocksAttacks,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_11::SlotComponentBlocksAttacks> {
-	let _0 = &v;
-	let __f_bypassedBy = crate::custom::late_bypassed_down_1_21_11(_0, cx)?;
+	let value = &v;
+	let __f_bypassedBy = crate::custom::late_bypassed_down_1_21_11(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_1::SlotComponentBlocksAttacks {
 		block_delay_seconds,
 		disable_cooldown_scale,
@@ -299741,8 +299657,8 @@ pub fn down_v1_21_11_26_1_play_toClient_packet_advancements_advancementMapping_i
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_11::play::to_client::PacketAdvancementsAdvancementMappingValueValueDisplayDataValue,
 > {
-	let _0 = &v;
-	let __f_icon = crate::custom::late_icon_down_1_21_11(_0, cx)?;
+	let value = &v;
+	let __f_icon = crate::custom::late_icon_down_1_21_11(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_1::play::to_client::PacketAdvancementsAdvancementMappingValueValueDisplayDataValue {
 		title,
 		description,
@@ -299795,35 +299711,35 @@ pub fn down_v1_21_11_26_1_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v1_21_11_26_1_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v1_21_11_26_1_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v1_21_11_26_1_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id).0,
-		8_i32 => _0.statistic_id,
+		6_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		7_i32 => ::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id).0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_1, Version::V1_21_11, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V26_1, Version::V1_21_11, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -299954,12 +299870,12 @@ pub fn down_v1_21_11_26_1_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => down_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => down_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -300101,10 +300017,10 @@ pub fn down_v1_21_11_26_1_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -300857,21 +300773,21 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent(
 			return Err(crate::pds::convert::Error::Dropped);
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::CatCollar(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::CatCollar(
-				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(_0),
+				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(value),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::SheepColor(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::SheepColor(
-				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(_0),
+				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(value),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::ShulkerColor(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::ShulkerColor(
-				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(_0),
+				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(value),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Lore(p) => {
@@ -301142,9 +301058,9 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent(
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::BannerPatterns(p)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::BaseColor(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::BaseColor(
-				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(_0),
+				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(value),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::PotDecorations(p) => {
@@ -301172,9 +301088,9 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent(
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::ContainerLoot(p)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::DamageType(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::DamageType(
-				::bungeeoxide_minecraft::v1_21_11::SlotComponentDamageType::True(*_0),
+				::bungeeoxide_minecraft::v1_21_11::SlotComponentDamageType::True(*value),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::BreakSound(p) => {
@@ -301192,9 +301108,9 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent(
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::WolfSoundVariant(p)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::WolfCollar(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::WolfCollar(
-				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(_0),
+				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(value),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::FoxVariant(p) => {
@@ -301210,18 +301126,18 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent(
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::TropicalFishPattern(p)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::TropicalFishBaseColor(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::TropicalFishBaseColor(
-				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(_0),
+				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(value),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::ItemName(p) => {
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::ItemName(p)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::TropicalFishPatternColor(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::TropicalFishPatternColor(
-				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(_0),
+				::bungeeoxide_minecraft::v26_1::dye_color::virtual_tag(value),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::MooshroomVariant(p) => {
@@ -301243,18 +301159,18 @@ pub fn down_v1_21_11_26_1_v1_21_11_SlotComponent(
 			return Err(crate::pds::convert::Error::Dropped);
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::ChickenVariant(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::ChickenVariant(
-				::bungeeoxide_minecraft::v1_21_11::SlotComponentChickenVariant::True(*_0),
+				::bungeeoxide_minecraft::v1_21_11::SlotComponentChickenVariant::True(*value),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::ChickenSoundVariant(p) => {
 			return Err(crate::pds::convert::Error::Dropped);
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::ZombieNautilusVariant(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v1_21_11::SlotComponent::ZombieNautilusVariant(
-				::bungeeoxide_minecraft::v1_21_11::SlotComponentZombieNautilusVariant::True(*_0),
+				::bungeeoxide_minecraft::v1_21_11::SlotComponentZombieNautilusVariant::True(*value),
 			)
 		}
 		::bungeeoxide_minecraft::v26_1::SlotComponent::Default(t) => {
@@ -303374,10 +303290,10 @@ pub fn down_v1_21_11_26_1_v1_21_11_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_11::play::to_client::Packet::VehicleMove(p)]
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_client::Packet::OpenBook(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_21_11::play::to_client::Packet::OpenBook(
-					::bungeeoxide_minecraft::v26_1::play::to_client::packet_open_book::virtual_tag(_0),
+					::bungeeoxide_minecraft::v26_1::play::to_client::packet_open_book::virtual_tag(value),
 				),
 			]
 		}
@@ -303972,10 +303888,10 @@ pub fn down_v1_21_11_26_1_v1_21_11_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_11::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V26_1,
 		Version::V1_21_11,
 		false,
@@ -304419,11 +304335,11 @@ pub fn down_v1_21_11_26_1_v1_21_11_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_21_11::play::to_server::Packet::TeleportConfirm(p)]
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_server::Packet::Attack(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_21_11::play::to_server::Packet::UseEntity(
 					::bungeeoxide_minecraft::v1_16::play::to_server::PacketUseEntity {
-						target: *_0,
+						target: *value,
 						mouse: ::bungeeoxide_minecraft::v1_16::play::to_server::PacketUseEntityMouse::Default(1_i32),
 						sneaking: false,
 					},
@@ -304617,11 +304533,11 @@ pub fn down_v1_21_11_26_1_v1_21_11_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v1_21_11::play::to_server::Packet::UpdateSign(p)]
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_server::Packet::SpectateEntity(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_21_11::play::to_server::Packet::UseEntity(
 					::bungeeoxide_minecraft::v1_16::play::to_server::PacketUseEntity {
-						target: *_0,
+						target: *value,
 						mouse: ::bungeeoxide_minecraft::v1_16::play::to_server::PacketUseEntityMouse::Default(1_i32),
 						sneaking: false,
 					},
@@ -304629,10 +304545,10 @@ pub fn down_v1_21_11_26_1_v1_21_11_play_toServer_packet(
 			]
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_server::Packet::ArmAnimation(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v1_21_11::play::to_server::Packet::ArmAnimation(
-					::bungeeoxide_minecraft::v26_1::play::to_server::packet_arm_animation::virtual_tag(_0),
+					::bungeeoxide_minecraft::v26_1::play::to_server::packet_arm_animation::virtual_tag(value),
 				),
 			]
 		}
@@ -304747,8 +304663,8 @@ pub fn down_v1_21_11_26_1_v1_21_1_play_toServer_packet_use_item(
 	v: ::bungeeoxide_minecraft::v26_1::play::to_server::PacketUseItem,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_1::play::to_server::PacketUseItem> {
-	let _0 = &v;
-	let __f_hand = ::bungeeoxide_minecraft::v26_1::play::to_server::packet_use_item_hand::virtual_tag(&_0.hand);
+	let value = &v;
+	let __f_hand = ::bungeeoxide_minecraft::v26_1::play::to_server::packet_use_item_hand::virtual_tag(&value.hand);
 	let ::bungeeoxide_minecraft::v26_1::play::to_server::PacketUseItem {
 		sequence, rotation, ..
 	} = v;
@@ -304888,9 +304804,9 @@ pub fn down_v1_21_11_26_1_v1_21_3_play_toClient_packet_update_time(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketUpdateTime>
 {
-	let _0 = &v;
-	let __f_time = crate::custom::late_day_time_down_1_21_11(_0, cx)?;
-	let __f_tickDayTime = crate::custom::late_tick_day_time_down_1_21_11(_0, cx)?;
+	let value = &v;
+	let __f_time = crate::custom::late_day_time_down_1_21_11(value, cx)?;
+	let __f_tickDayTime = crate::custom::late_tick_day_time_down_1_21_11(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_1::play::to_client::PacketUpdateTime { age, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketUpdateTime {
@@ -304906,8 +304822,8 @@ pub fn down_v1_21_11_26_1_v1_21_3_play_toServer_packet_block_place(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_3::play::to_server::PacketBlockPlace>
 {
-	let _0 = &v;
-	let __f_hand = ::bungeeoxide_minecraft::v26_1::play::to_server::packet_block_place_hand::virtual_tag(&_0.hand);
+	let value = &v;
+	let __f_hand = ::bungeeoxide_minecraft::v26_1::play::to_server::packet_block_place_hand::virtual_tag(&value.hand);
 	let ::bungeeoxide_minecraft::v26_1::play::to_server::PacketBlockPlace {
 		location,
 		direction,
@@ -306041,12 +305957,12 @@ pub fn down_v1_21_11_26_1_v1_21_9_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V26_1) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V26_1) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			down_v1_21_11_26_1_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -306335,35 +306251,35 @@ pub fn up_v26_1_26_2_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v26_1_26_2_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v26_1_26_2_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v26_1_26_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v26_1_26_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v26_1_26_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v26_1_26_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_1, Version::V26_2, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V26_1, Version::V26_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -306412,9 +306328,9 @@ pub fn up_v26_1_26_2_play_toClient_packet_teams_mode_add(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_2::play::to_client::PacketTeamsModeAdd>
 {
-	let _0 = &v;
-	let __f_formatting = match &(_0.formatting >= 0_i32 && _0.formatting < 16_i32) {
-		true => Some(_0.formatting),
+	let value = &v;
+	let __f_formatting = match &(value.formatting >= 0_i32 && value.formatting < 16_i32) {
+		true => Some(value.formatting),
 		false => None,
 		_ => unreachable!("non-exhaustive match"),
 	};
@@ -306451,9 +306367,9 @@ pub fn up_v26_1_26_2_play_toClient_packet_teams_mode_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_2::play::to_client::PacketTeamsModeChange,
 > {
-	let _0 = &v;
-	let __f_formatting = match &(_0.formatting >= 0_i32 && _0.formatting < 16_i32) {
-		true => Some(_0.formatting),
+	let value = &v;
+	let __f_formatting = match &(value.formatting >= 0_i32 && value.formatting < 16_i32) {
+		true => Some(value.formatting),
 		false => None,
 		_ => unreachable!("non-exhaustive match"),
 	};
@@ -306726,12 +306642,12 @@ pub fn up_v26_1_26_2_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => up_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => up_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -307054,10 +306970,10 @@ pub fn up_v26_1_26_2_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -307543,12 +307459,12 @@ pub fn up_v26_1_26_2_v1_21_9_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::FeatureFlags(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::late_tags_seen_26_2(_0, cx)?);
+				items.extend(crate::custom::late_tags_seen_26_2(value, cx)?);
 				items.push(::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(
-					up_v26_1_26_2_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+					up_v26_1_26_2_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(value.clone(), cx)?,
 				));
 				items
 			}
@@ -307617,8 +307533,8 @@ pub fn up_v26_1_26_2_v1_21_9_play_toClient_packet_spawn_entity(
 {
 	let mut v = v;
 	crate::custom::late_fake_entity_up_26_2(&mut v.entity_id, Version::V26_1, Version::V26_2, cx)?;
-	let _0 = &v;
-	let __f_objectData = crate::custom::late_object_data_up_26_2(_0, cx)?;
+	let value = &v;
+	let __f_objectData = crate::custom::late_object_data_up_26_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity {
 		entity_id,
 		object_uuid,
@@ -310875,8 +310791,8 @@ pub fn up_v26_1_26_2_v26_2_login_toClient_packet_success(
 	v: ::bungeeoxide_minecraft::v1_19::login::to_client::PacketSuccess,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_2::login::to_client::PacketSuccess> {
-	let _0 = &v;
-	let __f_sessionId = crate::custom::late_session_id_up_26_2(_0, cx)?;
+	let value = &v;
+	let __f_sessionId = crate::custom::late_session_id_up_26_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_19::login::to_client::PacketSuccess {
 		uuid, username, properties, ..
 	} = v;
@@ -312421,10 +312337,10 @@ pub fn up_v26_1_26_2_v26_2_play_toClient_packet_entity_metadata(
 > {
 	let mut v = v;
 	crate::custom::late_fake_entity_up_26_2(&mut v.entity_id, Version::V26_1, Version::V26_2, cx)?;
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V26_1,
 		Version::V26_2,
 		false,
@@ -312476,8 +312392,8 @@ pub fn up_v26_1_26_2_v26_2_play_toClient_packet_login(
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_2::play::to_client::PacketLogin> {
 	let mut v = v;
 	crate::custom::late_login_entity_up_26_2(&mut v.entity_id, Version::V26_1, Version::V26_2, cx)?;
-	let _0 = &v;
-	let __f_onlineMode = crate::custom::late_online_mode_up_26_2(_0, cx)?;
+	let value = &v;
+	let __f_onlineMode = crate::custom::late_online_mode_up_26_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketLogin {
 		entity_id,
 		is_hardcore,
@@ -313246,10 +313162,10 @@ pub fn up_v26_1_26_2_v26_2_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v26_2::play::to_server::Packet::UpdateSign(p)]
 		}
 		::bungeeoxide_minecraft::v26_1::play::to_server::Packet::SpectateEntity(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v26_2::play::to_server::Packet::SpectatorAction(
-					(*_0).wrapping_add(1_i32),
+					(*value).wrapping_add(1_i32),
 				),
 			]
 		}
@@ -313591,35 +313507,35 @@ pub fn down_v26_1_26_2_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v26_1_26_2_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v26_1_26_2_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v26_1_26_2_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v26_1_26_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v26_1_26_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v26_1_26_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v26_1_26_2_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_2, Version::V26_1, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V26_2, Version::V26_1, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -313670,8 +313586,8 @@ pub fn down_v26_1_26_2_play_toClient_packet_teams_mode_add(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketTeamsModeAdd,
 > {
-	let _0 = &v;
-	let __f_formatting = match &_0.formatting {
+	let value = &v;
+	let __f_formatting = match &value.formatting {
 		None => 21_i32,
 		Some(b_some_1) => {
 			match b_some_1 {
@@ -313712,8 +313628,8 @@ pub fn down_v26_1_26_2_play_toClient_packet_teams_mode_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_21_6::play::to_client::PacketTeamsModeChange,
 > {
-	let _0 = &v;
-	let __f_formatting = match &_0.formatting {
+	let value = &v;
+	let __f_formatting = match &value.formatting {
 		None => 21_i32,
 		Some(b_some_1) => {
 			match b_some_1 {
@@ -313975,12 +313891,12 @@ pub fn down_v26_1_26_2_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => down_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => down_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -314327,10 +314243,10 @@ pub fn down_v26_1_26_2_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -315100,12 +315016,12 @@ pub fn down_v26_1_26_2_v1_21_9_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V26_2) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V26_2) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			down_v26_1_26_2_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -319756,10 +319672,10 @@ pub fn down_v26_1_26_2_v26_1_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_1::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V26_2,
 		Version::V26_1,
 		false,
@@ -321039,8 +320955,8 @@ pub fn up_v26_2_26_3_play_toClient_packet_advancements_advancementMapping_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_3::play::to_client::PacketAdvancementsAdvancementMappingValue,
 > {
-	let _0 = &v;
-	let __f_x = match &_0.value.display_data {
+	let value = &v;
+	let __f_x = match &value.value.display_data {
 		None => 0.0_f32,
 		Some(b_some_1) => {
 			match b_some_1 {
@@ -321048,7 +320964,7 @@ pub fn up_v26_2_26_3_play_toClient_packet_advancements_advancementMapping_items(
 			}
 		}
 	};
-	let __f_y = match &_0.value.display_data {
+	let __f_y = match &value.value.display_data {
 		None => 0.0_f32,
 		Some(b_some_1) => {
 			match b_some_1 {
@@ -321275,35 +321191,35 @@ pub fn up_v26_2_26_3_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v26_2_26_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v26_2_26_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v26_2_26_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v26_2_26_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v26_2_26_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v26_2_26_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_2, Version::V26_3, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V26_2, Version::V26_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -321444,12 +321360,12 @@ pub fn up_v26_2_26_3_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => up_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => up_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -321516,10 +321432,10 @@ pub fn up_v26_2_26_3_v1_19_play_toServer_packet_block_dig(
 	v: ::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig> {
-	let _0 = &v;
-	let __f_status = match &(_0.status >= 1_i32) {
-		true => _0.status.wrapping_add(1_i32),
-		false => _0.status,
+	let value = &v;
+	let __f_status = match &(value.status >= 1_i32) {
+		true => value.status.wrapping_add(1_i32),
+		false => value.status,
 		_ => unreachable!("non-exhaustive match"),
 	};
 	let ::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig {
@@ -321655,10 +321571,10 @@ pub fn up_v26_2_26_3_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -321839,12 +321755,12 @@ pub fn up_v26_2_26_3_v1_21_9_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V26_2) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V26_2) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -322110,8 +322026,8 @@ pub fn up_v26_2_26_3_v26_3_ArmorTrimMaterial(
 	v: ::bungeeoxide_minecraft::v1_21_5::ArmorTrimMaterial,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_3::ArmorTrimMaterial> {
-	let _0 = &v;
-	let __f_paletteId = crate::custom::late_trim_palette_up_26_3(_0, cx)?;
+	let value = &v;
+	let __f_paletteId = crate::custom::late_trim_palette_up_26_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_21_5::ArmorTrimMaterial { description, .. } = v;
 	Ok(::bungeeoxide_minecraft::v26_3::ArmorTrimMaterial {
 		palette_id: __f_paletteId,
@@ -322335,10 +322251,10 @@ pub fn up_v26_2_26_3_v26_3_ItemConsumeEffect(
 			::bungeeoxide_minecraft::v26_3::ItemConsumeEffect::ClearAllEffects
 		}
 		::bungeeoxide_minecraft::v1_21_3::ItemConsumeEffect::TeleportRandomly(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v26_3::ItemConsumeEffect::TeleportRandomly(
 				::bungeeoxide_minecraft::v26_3::ItemConsumeEffectTeleportRandomly {
-					diameter: *_0,
+					diameter: *value,
 					directional_particles: false,
 				},
 			)
@@ -323210,18 +323126,18 @@ pub fn up_v26_2_26_3_v26_3_SlotComponent(
 			::bungeeoxide_minecraft::v26_3::SlotComponent::Unbreakable
 		}
 		::bungeeoxide_minecraft::v26_2::SlotComponent::SwingAnimation(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v26_3::SlotComponent::AttackAnimation(
 				::bungeeoxide_minecraft::v26_3::SlotComponentAttackAnimation {
-					r#type: match &_0.r#type {
+					r#type: match &value.r#type {
 						::bungeeoxide_minecraft::v26_2::SlotComponentSwingAnimationType::None => ::bungeeoxide_minecraft::v26_3::SlotComponentAttackAnimationType::None,
 						::bungeeoxide_minecraft::v26_2::SlotComponentSwingAnimationType::Whack => ::bungeeoxide_minecraft::v26_3::SlotComponentAttackAnimationType::Whack,
 						::bungeeoxide_minecraft::v26_2::SlotComponentSwingAnimationType::Stab => ::bungeeoxide_minecraft::v26_3::SlotComponentAttackAnimationType::Stab,
 						_ => ::bungeeoxide_minecraft::v26_3::SlotComponentAttackAnimationType::Default(
-							::bungeeoxide_minecraft::v26_2::slot_component_swing_animation_type::virtual_tag(&_0.r#type),
+							::bungeeoxide_minecraft::v26_2::slot_component_swing_animation_type::virtual_tag(&value.r#type),
 						),
 					},
-					duration: _0.duration,
+					duration: value.duration,
 				},
 			)
 		}
@@ -325312,12 +325228,12 @@ pub fn up_v26_2_26_3_v26_3_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v26_3::configuration::to_client::Packet::FeatureFlags(p)]
 		}
 		::bungeeoxide_minecraft::v1_21_9::configuration::to_client::Packet::Tags(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::late_tags_seen_26_3(_0, cx)?);
+				items.extend(crate::custom::late_tags_seen_26_3(value, cx)?);
 				items.push(::bungeeoxide_minecraft::v26_3::configuration::to_client::Packet::Tags(
-					up_v26_2_26_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+					up_v26_2_26_3_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(value.clone(), cx)?,
 				));
 				items
 			}
@@ -325655,10 +325571,10 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_SlotDisplay(
 			)
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::SlotDisplay::Tag(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v26_3::play::to_client::SlotDisplay::Tag(
 				::bungeeoxide_minecraft::v1_21_3::ItemSet::Named(
-					(_0).strip_prefix("#").unwrap_or(_0).to_owned(),
+					(value).strip_prefix("#").unwrap_or(value).to_owned(),
 				),
 			)
 		}
@@ -325787,9 +325703,9 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_SpawnInfo(
 	v: ::bungeeoxide_minecraft::v1_21_9::play::to_client::SpawnInfo,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_3::play::to_client::SpawnInfo> {
-	let _0 = &v;
-	let __f_previousGamemode = match &(_0.previous_gamemode <= 3_u8) {
-		true => (_0.previous_gamemode as ::bungeeoxide_minecraft::Varint).wrapping_add(1_i32),
+	let value = &v;
+	let __f_previousGamemode = match &(value.previous_gamemode <= 3_u8) {
+		true => (value.previous_gamemode as ::bungeeoxide_minecraft::Varint).wrapping_add(1_i32),
 		false => 0_i32,
 		_ => unreachable!("non-exhaustive match"),
 	};
@@ -326004,12 +325920,12 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v26_2::play::to_client::Packet::Animation(p) => {
-			let _0 = &p;
-			match &_0.animation {
+			let value = &p;
+			match &value.animation {
 				0_u8 => vec![
 					::bungeeoxide_minecraft::v26_3::play::to_client::Packet::SwingAnimation(
 						::bungeeoxide_minecraft::v26_3::play::to_client::PacketSwingAnimation {
-							entity_id: _0.entity_id,
+							entity_id: value.entity_id,
 							hand: 0_i32,
 							animation_type: 1_i32,
 							duration: 6_i32,
@@ -326019,7 +325935,7 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet(
 				3_u8 => vec![
 					::bungeeoxide_minecraft::v26_3::play::to_client::Packet::SwingAnimation(
 						::bungeeoxide_minecraft::v26_3::play::to_client::PacketSwingAnimation {
-							entity_id: _0.entity_id,
+							entity_id: value.entity_id,
 							hand: 1_i32,
 							animation_type: 1_i32,
 							duration: 6_i32,
@@ -326029,7 +325945,7 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet(
 				2_u8 => vec![
 					::bungeeoxide_minecraft::v26_3::play::to_client::Packet::Animation(
 						::bungeeoxide_minecraft::v1_7::play::to_client::PacketAnimation {
-							entity_id: _0.entity_id,
+							entity_id: value.entity_id,
 							animation: 0_u8,
 						},
 					),
@@ -326037,7 +325953,7 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet(
 				4_u8 => vec![
 					::bungeeoxide_minecraft::v26_3::play::to_client::Packet::Animation(
 						::bungeeoxide_minecraft::v1_7::play::to_client::PacketAnimation {
-							entity_id: _0.entity_id,
+							entity_id: value.entity_id,
 							animation: 1_u8,
 						},
 					),
@@ -326045,7 +325961,7 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet(
 				5_u8 => vec![
 					::bungeeoxide_minecraft::v26_3::play::to_client::Packet::Animation(
 						::bungeeoxide_minecraft::v1_7::play::to_client::PacketAnimation {
-							entity_id: _0.entity_id,
+							entity_id: value.entity_id,
 							animation: 2_u8,
 						},
 					),
@@ -326172,22 +326088,22 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v26_3::play::to_client::Packet::EntityStatus(p)]
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::Packet::SyncEntityPosition(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v26_3::play::to_client::Packet::SyncEntityPosition(
 					::bungeeoxide_minecraft::v26_3::play::to_client::PacketSyncEntityPosition {
-						entity_id: _0.entity_id,
+						entity_id: value.entity_id,
 						anon: ::bungeeoxide_minecraft::v26_3::play::to_client::PacketSyncEntityPositionAnon::Stepped(vec![
 							::bungeeoxide_minecraft::v26_3::play::to_client::PacketSyncEntityPositionAnonSteppedValue {
-								x: _0.x,
-								y: _0.y,
-								z: _0.z,
+								x: value.x,
+								y: value.y,
+								z: value.z,
 								tick_offset: 3_i32,
 							},
 						]),
-						yaw: _0.yaw,
-						pitch: _0.pitch,
-						on_ground: _0.on_ground,
+						yaw: value.yaw,
+						pitch: value.pitch,
+						on_ground: value.on_ground,
 					},
 				),
 			]
@@ -326227,16 +326143,16 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v26_2::play::to_client::Packet::WorldEvent(p) => {
-			let _0 = &p;
-			match &_0.effect_id {
+			let value = &p;
+			match &value.effect_id {
 				2002_i32 => vec![
 					::bungeeoxide_minecraft::v26_3::play::to_client::Packet::WorldEvent(
-						up_v26_2_26_3_v1_14_play_toClient_packet_world_event(_0.clone(), cx)?,
+						up_v26_2_26_3_v1_14_play_toClient_packet_world_event(value.clone(), cx)?,
 					),
 					::bungeeoxide_minecraft::v26_3::play::to_client::Packet::WorldEvent(
 						::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 							effect_id: 1053_i32,
-							location: _0.location.clone(),
+							location: value.location.clone(),
 							data: 0_i32,
 							global: false,
 						},
@@ -326244,12 +326160,12 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet(
 				],
 				2007_i32 => vec![
 					::bungeeoxide_minecraft::v26_3::play::to_client::Packet::WorldEvent(
-						up_v26_2_26_3_v1_14_play_toClient_packet_world_event(_0.clone(), cx)?,
+						up_v26_2_26_3_v1_14_play_toClient_packet_world_event(value.clone(), cx)?,
 					),
 					::bungeeoxide_minecraft::v26_3::play::to_client::Packet::WorldEvent(
 						::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 							effect_id: 1054_i32,
-							location: _0.location.clone(),
+							location: value.location.clone(),
 							data: 0_i32,
 							global: false,
 						},
@@ -326311,20 +326227,20 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v26_3::play::to_client::Packet::OpenBook(p)]
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_client::Packet::OpenWindow(p) => {
-			let _0 = &p;
-			match &_0.inventory_type {
+			let value = &p;
+			match &value.inventory_type {
 				11_i32 => vec![
-					::bungeeoxide_minecraft::v26_3::play::to_client::Packet::OpenWindow(_0.clone()),
+					::bungeeoxide_minecraft::v26_3::play::to_client::Packet::OpenWindow(value.clone()),
 					::bungeeoxide_minecraft::v26_3::play::to_client::Packet::CraftProgressBar(
 						::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketCraftProgressBar {
-							window_id: _0.window_id,
+							window_id: value.window_id,
 							property: 2_i16,
 							value: 400_i16,
 						},
 					),
 					::bungeeoxide_minecraft::v26_3::play::to_client::Packet::CraftProgressBar(
 						::bungeeoxide_minecraft::v1_21_3::play::to_client::PacketCraftProgressBar {
-							window_id: _0.window_id,
+							window_id: value.window_id,
 							property: 3_i16,
 							value: 20_i16,
 						},
@@ -326793,8 +326709,8 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet_declare_recipes(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_3::play::to_client::PacketDeclareRecipes,
 > {
-	let _0 = &v;
-	let __f_recipes = crate::custom::late_recipe_sets_up_26_3(_0, cx)?;
+	let value = &v;
+	let __f_recipes = crate::custom::late_recipe_sets_up_26_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_2::play::to_client::PacketDeclareRecipes {
 		stone_cutter_recipes,
 		..
@@ -326922,10 +326838,10 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_3::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V26_2,
 		Version::V26_3,
 		false,
@@ -327557,10 +327473,10 @@ pub fn up_v26_2_26_3_v26_3_play_toClient_packet_world_particles(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_3::play::to_client::PacketWorldParticles,
 > {
-	let _0 = &v;
-	let __f_xMaxSpeed = _0.velocity_offset;
-	let __f_yMaxSpeed = _0.velocity_offset;
-	let __f_zMaxSpeed = _0.velocity_offset;
+	let value = &v;
+	let __f_xMaxSpeed = value.velocity_offset;
+	let __f_yMaxSpeed = value.velocity_offset;
+	let __f_zMaxSpeed = value.velocity_offset;
 	let __f_randomizationType = ::bungeeoxide_minecraft::v26_3::play::to_client::PacketWorldParticlesRandomizationType::default;
 	let ::bungeeoxide_minecraft::v26_2::play::to_client::PacketWorldParticles {
 		particle,
@@ -327798,8 +327714,8 @@ pub fn up_v26_2_26_3_v26_3_play_toServer_packet(
 			vec![::bungeeoxide_minecraft::v26_3::play::to_server::Packet::SpectatorAction(p)]
 		}
 		::bungeeoxide_minecraft::v26_2::play::to_server::Packet::ArmAnimation(p) => {
-			let _0 = &p;
-			match _0 {
+			let value = &p;
+			match value {
 				::bungeeoxide_minecraft::v26_1::play::to_server::PacketArmAnimation::MainHand => vec![::bungeeoxide_minecraft::v26_3::play::to_server::Packet::Punch],
 				_ => return Ok(vec![]),
 			}
@@ -328421,8 +328337,8 @@ pub fn down_v26_2_26_3_play_toClient_packet_advancements_advancementMapping_item
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_2::play::to_client::PacketAdvancementsAdvancementMappingValue,
 > {
-	let _0 = &v;
-	let __f_key = crate::custom::late_advancement_key_down_26_2(_0, cx)?;
+	let value = &v;
+	let __f_key = crate::custom::late_advancement_key_down_26_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_3::play::to_client::PacketAdvancementsAdvancementMappingValue {
 		value, ..
 	} = v;
@@ -328483,9 +328399,9 @@ pub fn down_v26_2_26_3_play_toClient_packet_advancements_advancementMapping_item
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_2::play::to_client::PacketAdvancementsAdvancementMappingValueValueDisplayDataValue,
 > {
-	let _0 = &v;
-	let __f_xCord = crate::custom::late_advancement_x_down_26_2(_0, cx)?;
-	let __f_yCord = crate::custom::late_advancement_y_down_26_2(_0, cx)?;
+	let value = &v;
+	let __f_xCord = crate::custom::late_advancement_x_down_26_2(value, cx)?;
+	let __f_yCord = crate::custom::late_advancement_y_down_26_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_3::play::to_client::PacketAdvancementsAdvancementMappingValueValueDisplayDataValue {
 		title,
 		description,
@@ -328579,10 +328495,10 @@ pub fn down_v26_2_26_3_play_toClient_packet_map_icons_value_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketMapIconsValueValue,
 > {
-	let _0 = &v;
-	let __f_type = match &(_0.r#type >= 35_i32) {
+	let value = &v;
+	let __f_type = match &(value.r#type >= 35_i32) {
 		true => 4_i32,
-		false => _0.r#type,
+		false => value.r#type,
 		_ => unreachable!("non-exhaustive match"),
 	};
 	let ::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketMapIconsValueValue {
@@ -328650,35 +328566,35 @@ pub fn down_v26_2_26_3_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v26_2_26_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v26_2_26_3_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v26_2_26_3_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v26_2_26_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v26_2_26_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v26_2_26_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v26_2_26_3_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_3, Version::V26_2, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V26_3, Version::V26_2, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -328819,12 +328735,12 @@ pub fn down_v26_2_26_3_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => down_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => down_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -328891,12 +328807,12 @@ pub fn down_v26_2_26_3_v1_19_play_toServer_packet_block_dig(
 	v: ::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig> {
-	let _0 = &v;
-	let __f_status = match &_0.status {
+	let value = &v;
+	let __f_status = match &value.status {
 		1_i32 => return Err(crate::pds::convert::Error::Dropped),
-		_ => match &(_0.status > 1_i32) {
-			true => _0.status.wrapping_sub(1_i32),
-			false => _0.status,
+		_ => match &(value.status > 1_i32) {
+			true => value.status.wrapping_sub(1_i32),
+			false => value.status,
 			_ => unreachable!("non-exhaustive match"),
 		},
 	};
@@ -329033,10 +328949,10 @@ pub fn down_v26_2_26_3_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -329206,8 +329122,8 @@ pub fn down_v26_2_26_3_v1_21_3_ItemConsumeEffect(
 			::bungeeoxide_minecraft::v1_21_3::ItemConsumeEffect::ClearAllEffects
 		}
 		::bungeeoxide_minecraft::v26_3::ItemConsumeEffect::TeleportRandomly(p) => {
-			let _0 = &p;
-			::bungeeoxide_minecraft::v1_21_3::ItemConsumeEffect::TeleportRandomly(_0.diameter)
+			let value = &p;
+			::bungeeoxide_minecraft::v1_21_3::ItemConsumeEffect::TeleportRandomly(value.diameter)
 		}
 		::bungeeoxide_minecraft::v26_3::ItemConsumeEffect::PlaySound(p) => {
 			::bungeeoxide_minecraft::v1_21_3::ItemConsumeEffect::PlaySound(
@@ -329297,8 +329213,8 @@ pub fn down_v26_2_26_3_v1_21_5_ArmorTrimMaterial(
 	v: ::bungeeoxide_minecraft::v26_3::ArmorTrimMaterial,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_5::ArmorTrimMaterial> {
-	let _0 = &v;
-	let __f_assetBase = crate::custom::late_trim_asset_down_26_2(_0, cx)?;
+	let value = &v;
+	let __f_assetBase = crate::custom::late_trim_asset_down_26_2(value, cx)?;
 	let __f_overrideArmorAssets = vec![];
 	let ::bungeeoxide_minecraft::v26_3::ArmorTrimMaterial { description, .. } = v;
 	Ok(::bungeeoxide_minecraft::v1_21_5::ArmorTrimMaterial {
@@ -329974,8 +329890,8 @@ pub fn down_v26_2_26_3_v1_21_9_play_toClient_SpawnInfo(
 	v: ::bungeeoxide_minecraft::v26_3::play::to_client::SpawnInfo,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::play::to_client::SpawnInfo> {
-	let _0 = &v;
-	let __f_previousGamemode = match &_0.previous_gamemode {
+	let value = &v;
+	let __f_previousGamemode = match &value.previous_gamemode {
 		1_i32 => 0_u8,
 		2_i32 => 1_u8,
 		3_i32 => 2_u8,
@@ -330058,12 +329974,12 @@ pub fn down_v26_2_26_3_v1_21_9_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V26_3) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V26_3) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			down_v26_2_26_3_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -331534,18 +331450,18 @@ pub fn down_v26_2_26_3_v26_2_SlotComponent(
 			::bungeeoxide_minecraft::v26_2::SlotComponent::Unbreakable
 		}
 		::bungeeoxide_minecraft::v26_3::SlotComponent::AttackAnimation(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v26_2::SlotComponent::SwingAnimation(
 				::bungeeoxide_minecraft::v26_2::SlotComponentSwingAnimation {
-					r#type: match &_0.r#type {
+					r#type: match &value.r#type {
 						::bungeeoxide_minecraft::v26_3::SlotComponentAttackAnimationType::None => ::bungeeoxide_minecraft::v26_2::SlotComponentSwingAnimationType::None,
 						::bungeeoxide_minecraft::v26_3::SlotComponentAttackAnimationType::Whack => ::bungeeoxide_minecraft::v26_2::SlotComponentSwingAnimationType::Whack,
 						::bungeeoxide_minecraft::v26_3::SlotComponentAttackAnimationType::Stab => ::bungeeoxide_minecraft::v26_2::SlotComponentSwingAnimationType::Stab,
 						_ => ::bungeeoxide_minecraft::v26_2::SlotComponentSwingAnimationType::Default(
-							::bungeeoxide_minecraft::v26_3::slot_component_attack_animation_type::virtual_tag(&_0.r#type),
+							::bungeeoxide_minecraft::v26_3::slot_component_attack_animation_type::virtual_tag(&value.r#type),
 						),
 					},
-					duration: _0.duration,
+					duration: value.duration,
 				},
 			)
 		}
@@ -333794,12 +333710,12 @@ pub fn down_v26_2_26_3_v26_2_play_toClient_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v26_3::play::to_client::Packet::Animation(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v26_2::play::to_client::Packet::Animation(
 					::bungeeoxide_minecraft::v1_7::play::to_client::PacketAnimation {
-						entity_id: _0.entity_id,
-						animation: match &_0.animation {
+						entity_id: value.entity_id,
+						animation: match &value.animation {
 							0_u8 => 2_u8,
 							1_u8 => 4_u8,
 							2_u8 => 5_u8,
@@ -333968,8 +333884,8 @@ pub fn down_v26_2_26_3_v26_2_play_toClient_packet(
 			),
 		],
 		::bungeeoxide_minecraft::v26_3::play::to_client::Packet::WorldEvent(p) => {
-			let _0 = &p;
-			match &_0.effect_id {
+			let value = &p;
+			match &value.effect_id {
 				1053_i32 => return Ok(vec![]),
 				1054_i32 => return Ok(vec![]),
 				_ => vec![
@@ -334239,14 +334155,14 @@ pub fn down_v26_2_26_3_v26_2_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v26_2::play::to_client::Packet::StoreCookie(p)]
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::Packet::SwingAnimation(p) => {
-			let _0 = &p;
-			match &_0.animation_type {
+			let value = &p;
+			match &value.animation_type {
 				0_i32 => return Ok(vec![]),
 				_ => vec![
 					::bungeeoxide_minecraft::v26_2::play::to_client::Packet::Animation(
 						::bungeeoxide_minecraft::v1_7::play::to_client::PacketAnimation {
-							entity_id: _0.entity_id,
-							animation: match &_0.hand {
+							entity_id: value.entity_id,
+							animation: match &value.hand {
 								0_i32 => 0_u8,
 								_ => 3_u8,
 							},
@@ -334493,8 +334409,8 @@ pub fn down_v26_2_26_3_v26_2_play_toClient_packet_declare_recipes(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_2::play::to_client::PacketDeclareRecipes,
 > {
-	let _0 = &v;
-	let __f_recipes = crate::custom::late_recipe_sets_down_26_2(_0, cx)?;
+	let value = &v;
+	let __f_recipes = crate::custom::late_recipe_sets_down_26_2(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_3::play::to_client::PacketDeclareRecipes {
 		stone_cutter_recipes,
 		..
@@ -334604,10 +334520,10 @@ pub fn down_v26_2_26_3_v26_2_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_2::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V26_3,
 		Version::V26_2,
 		false,
@@ -335037,8 +334953,8 @@ pub fn down_v26_2_26_3_v26_2_play_toClient_packet_world_particles(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_2::play::to_client::PacketWorldParticles,
 > {
-	let _0 = &v;
-	let __f_velocityOffset = _0.x_max_speed;
+	let value = &v;
+	let __f_velocityOffset = value.x_max_speed;
 	let ::bungeeoxide_minecraft::v26_3::play::to_client::PacketWorldParticles {
 		long_distance,
 		always_show,
@@ -335075,16 +334991,16 @@ pub fn down_v26_2_26_3_v26_2_play_toServer_packet(
 ) -> crate::pds::convert::Result<Vec<::bungeeoxide_minecraft::v26_2::play::to_server::Packet>> {
 	Ok(match v {
 		::bungeeoxide_minecraft::v26_3::play::to_server::Packet::TeleportConfirm(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
-				::bungeeoxide_minecraft::v26_2::play::to_server::Packet::TeleportConfirm(_0.teleport_id),
+				::bungeeoxide_minecraft::v26_2::play::to_server::Packet::TeleportConfirm(value.teleport_id),
 				::bungeeoxide_minecraft::v26_2::play::to_server::Packet::PositionLook(
 					::bungeeoxide_minecraft::v1_21_3::play::to_server::PacketPositionLook {
-						x: _0.x,
-						y: _0.y,
-						z: _0.z,
-						yaw: _0.y_rot,
-						pitch: _0.x_rot,
+						x: value.x,
+						y: value.y,
+						z: value.z,
+						yaw: value.y_rot,
+						pitch: value.x_rot,
 						flags: ::bungeeoxide_minecraft::v1_21_3::play::to_server::MovementFlags {
 							on_ground: false,
 							has_horizontal_collision: false,
@@ -335560,8 +335476,8 @@ pub fn up_v26_3_26_4_SlotComponent_consumable(
 	v: ::bungeeoxide_minecraft::v26_3::SlotComponentConsumable,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_4::SlotComponentConsumable> {
-	let _0 = &v;
-	let __f_sound = crate::custom::late_consume_sound_up_26_4(_0, cx)?;
+	let value = &v;
+	let __f_sound = crate::custom::late_consume_sound_up_26_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_3::SlotComponentConsumable {
 		consume_seconds,
 		animation,
@@ -335582,9 +335498,9 @@ pub fn up_v26_3_26_4_SlotComponent_equippable(
 	v: ::bungeeoxide_minecraft::v26_3::SlotComponentEquippable,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_4::SlotComponentEquippable> {
-	let _0 = &v;
-	let __f_sound = crate::custom::late_equip_sound_up_26_4(_0, cx)?;
-	let __f_shearingSound = crate::custom::late_shearing_sound_up_26_4(_0, cx)?;
+	let value = &v;
+	let __f_sound = crate::custom::late_equip_sound_up_26_4(value, cx)?;
+	let __f_shearingSound = crate::custom::late_shearing_sound_up_26_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_3::SlotComponentEquippable {
 		slot,
 		model,
@@ -335758,9 +335674,9 @@ pub fn up_v26_3_26_4_command_node_extraNodeData_v2_properties(
 			::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftScoreboardSlot
 		}
 		::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2Properties::MinecraftScoreHolder(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftScoreHolder(
-				_0.allow_multiple != 0_u8,
+				value.allow_multiple != 0_u8,
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2Properties::MinecraftSwizzle => {
@@ -335802,7 +335718,7 @@ pub fn up_v26_3_26_4_command_node_extraNodeData_v2_properties(
 			::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftGamemode
 		}
 		::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2Properties::MinecraftTime(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftTime(
 				::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2PropertiesMinecraftTime {
 					flags: ::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2PropertiesMinecraftTimeFlags {
@@ -335810,7 +335726,7 @@ pub fn up_v26_3_26_4_command_node_extraNodeData_v2_properties(
 						max_present: 0_u8,
 						min_present: 1_u8,
 					},
-					min: ::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2PropertiesMinecraftTimeMin::V1(*_0),
+					min: ::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2PropertiesMinecraftTimeMin::V1(*value),
 					max: ::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2PropertiesMinecraftTimeMax::Default(
 						0_u8,
 					),
@@ -335821,18 +335737,18 @@ pub fn up_v26_3_26_4_command_node_extraNodeData_v2_properties(
 			::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftResourceOrTag(p)
 		}
 		::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2Properties::MinecraftResourceOrTagKey(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftResourceOrTag(
-				_0.clone(),
+				value.clone(),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2Properties::MinecraftResource(p) => {
 			::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftResource(p)
 		}
 		::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2Properties::MinecraftResourceKey(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftResource(
-				_0.clone(),
+				value.clone(),
 			)
 		}
 		::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2Properties::MinecraftResourceSelector(p) => {
@@ -335844,8 +335760,8 @@ pub fn up_v26_3_26_4_command_node_extraNodeData_v2_properties(
 			::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftTemplateMirror
 		}
 		::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2Properties::BrigadierString(p) => {
-			let _0 = &p;
-			match _0 {
+			let value = &p;
+			match value {
 				::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2PropertiesBrigadierString::SingleWord => ::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftWord,
 				::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2PropertiesBrigadierString::QuotablePhrase => ::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftQuotedString,
 				::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2PropertiesBrigadierString::GreedyPhrase => ::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftGreedyString,
@@ -335940,8 +335856,8 @@ pub fn up_v26_3_26_4_command_node_extraNodeData_v2_suggestionType_v1(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2SuggestionTypeV1,
 > {
-	let _0 = &v;
-	Ok(match _0 {
+	let value = &v;
+	Ok(match value {
 		__p0 if __p0 == &"minecraft:available_sounds" => ::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2SuggestionTypeV1::AvailableSounds,
 		__p0 if __p0 == &"available_sounds" => ::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2SuggestionTypeV1::AvailableSounds,
 		__p0 if __p0 == &"minecraft:summonable_entities" => ::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2SuggestionTypeV1::SummonableEntities,
@@ -336011,35 +335927,35 @@ pub fn up_v26_3_26_4_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => up_v26_3_26_4_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match up_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => up_v26_3_26_4_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match up_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match up_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match up_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match up_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match up_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match up_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match up_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match up_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match up_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => up_v26_3_26_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => up_v26_3_26_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => up_v26_3_26_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => up_v26_3_26_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_3, Version::V26_4, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V26_3, Version::V26_4, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -336164,12 +336080,12 @@ pub fn up_v26_3_26_4_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_data = match &_0.effect_id {
-		2001_i32 => up_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => up_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => up_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let value = &v;
+	let __f_data = match &value.effect_id {
+		2001_i32 => up_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => up_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => up_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		effect_id, location, global, ..
@@ -336236,8 +336152,8 @@ pub fn up_v26_3_26_4_v1_19_play_toServer_packet_block_dig(
 	v: ::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig> {
-	let _0 = &v;
-	let __f_status = match &_0.status {
+	let value = &v;
+	let __f_status = match &value.status {
 		7_i32 => 8_i32,
 		8_i32 => 9_i32,
 		b_v => *b_v,
@@ -336299,10 +336215,10 @@ pub fn up_v26_3_26_4_v1_20_3_play_toClient_packet_open_window(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketOpenWindow>
 {
-	let _0 = &v;
-	let __f_inventoryType = match &(_0.inventory_type >= 8_i32) {
-		true => _0.inventory_type.wrapping_add(1_i32),
-		false => _0.inventory_type,
+	let value = &v;
+	let __f_inventoryType = match &(value.inventory_type >= 8_i32) {
+		true => value.inventory_type.wrapping_add(1_i32),
+		false => value.inventory_type,
 		_ => unreachable!("non-exhaustive match"),
 	};
 	let ::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketOpenWindow {
@@ -336357,10 +336273,10 @@ pub fn up_v26_3_26_4_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match up_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -336584,13 +336500,13 @@ pub fn up_v26_3_26_4_v1_21_9_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_headPitch = crate::custom::late_spawn_head_up_26_4(_0, cx)?;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V26_3) {
+	let value = &v;
+	let __f_headPitch = crate::custom::late_spawn_head_up_26_4(value, cx)?;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V26_3) {
 		Some(EntityTypeName::FallingBlock) => {
-			up_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			up_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -336627,8 +336543,8 @@ pub fn up_v26_3_26_4_v1_8_play_toClient_packet_entity_head_rotation(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityHeadRotation,
 > {
-	let _0 = &v;
-	let __f_headYaw = crate::custom::late_head_yaw_up_26_4(_0, cx)?;
+	let value = &v;
+	let __f_headYaw = crate::custom::late_head_yaw_up_26_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityHeadRotation {
 		entity_id, ..
 	} = v;
@@ -340602,12 +340518,12 @@ pub fn up_v26_3_26_4_v26_4_configuration_toClient_packet(
 			vec![::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::FeatureFlags(p)]
 		}
 		::bungeeoxide_minecraft::v26_3::configuration::to_client::Packet::Tags(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::late_tags_seen_26_4(_0, cx)?);
+				items.extend(crate::custom::late_tags_seen_26_4(value, cx)?);
 				items.push(::bungeeoxide_minecraft::v26_4::configuration::to_client::Packet::Tags(
-					up_v26_3_26_4_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+					up_v26_3_26_4_v1_20_2_configuration_toClient_packet_tags_Value_array_inline_varint(value.clone(), cx)?,
 				));
 				items
 			}
@@ -340897,8 +340813,8 @@ pub fn up_v26_3_26_4_v26_4_login_toClient_packet_success(
 	v: ::bungeeoxide_minecraft::v26_2::login::to_client::PacketSuccess,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_4::login::to_client::PacketSuccess> {
-	let _0 = &v;
-	let __f_options = crate::custom::late_success_options_up_26_4(_0, cx)?;
+	let value = &v;
+	let __f_options = crate::custom::late_success_options_up_26_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_2::login::to_client::PacketSuccess {
 		uuid, username, properties, session_id, ..
 	} = v;
@@ -341703,12 +341619,12 @@ pub fn up_v26_3_26_4_v26_4_play_toClient_packet(
 			return crate::custom::late_sync_position_up_26_4(p, cx);
 		}
 		::bungeeoxide_minecraft::v26_3::play::to_client::Packet::Explosion(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::late_explosion_motion_up_26_4(_0, cx)?);
+				items.extend(crate::custom::late_explosion_motion_up_26_4(value, cx)?);
 				items.push(::bungeeoxide_minecraft::v26_4::play::to_client::Packet::Explosion(
-					up_v26_3_26_4_v26_4_play_toClient_packet_explosion(_0.clone(), cx)?,
+					up_v26_3_26_4_v26_4_play_toClient_packet_explosion(value.clone(), cx)?,
 				));
 				items
 			}
@@ -342629,10 +342545,10 @@ pub fn up_v26_3_26_4_v26_4_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_4::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V26_3,
 		Version::V26_4,
 		false,
@@ -342671,13 +342587,13 @@ pub fn up_v26_3_26_4_v26_4_play_toClient_packet_explosion(
 	v: ::bungeeoxide_minecraft::v26_3::play::to_client::PacketExplosion,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_4::play::to_client::PacketExplosion> {
-	let _0 = &v;
-	let __f_explosionParticle = match up_v26_3_26_4_v26_4_Particle(_0.explosion_particle.clone(), cx) {
+	let value = &v;
+	let __f_explosionParticle = match up_v26_3_26_4_v26_4_Particle(value.explosion_particle.clone(), cx) {
 		Ok(v) => Some(v),
 		Err(crate::pds::convert::Error::Dropped) => None,
 		Err(e) => return Err(e),
 	};
-	let __f_sound = crate::custom::late_explosion_sound_up_26_4(_0, cx)?;
+	let __f_sound = crate::custom::late_explosion_sound_up_26_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_3::play::to_client::PacketExplosion {
 		center,
 		radius,
@@ -343761,8 +343677,8 @@ pub fn down_v26_3_26_4_SlotComponent_consumable(
 	v: ::bungeeoxide_minecraft::v26_4::SlotComponentConsumable,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_3::SlotComponentConsumable> {
-	let _0 = &v;
-	let __f_sound = crate::custom::late_consume_sound_down_26_3(_0, cx)?;
+	let value = &v;
+	let __f_sound = crate::custom::late_consume_sound_down_26_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_4::SlotComponentConsumable {
 		consume_seconds,
 		animation,
@@ -343783,9 +343699,9 @@ pub fn down_v26_3_26_4_SlotComponent_equippable(
 	v: ::bungeeoxide_minecraft::v26_4::SlotComponentEquippable,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_3::SlotComponentEquippable> {
-	let _0 = &v;
-	let __f_sound = crate::custom::late_equip_sound_down_26_3(_0, cx)?;
-	let __f_shearingSound = crate::custom::late_shearing_sound_down_26_3(_0, cx)?;
+	let value = &v;
+	let __f_sound = crate::custom::late_equip_sound_down_26_3(value, cx)?;
+	let __f_shearingSound = crate::custom::late_shearing_sound_down_26_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_4::SlotComponentEquippable {
 		slot,
 		model,
@@ -344023,11 +343939,11 @@ pub fn down_v26_3_26_4_command_node_extraNodeData_v2_properties(
 			::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2Properties::MinecraftRotation
 		}
 		::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftScoreHolder(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2Properties::MinecraftScoreHolder(
 				::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2PropertiesMinecraftScoreHolder {
 					unused: 0_u8,
-					allow_multiple: match _0 {
+					allow_multiple: match value {
 						true => 1_u8,
 						false => 0_u8,
 						_ => unreachable!("non-exhaustive match"),
@@ -344066,9 +343982,9 @@ pub fn down_v26_3_26_4_command_node_extraNodeData_v2_properties(
 			::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2Properties::MinecraftTemplateRotation
 		}
 		::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2Properties::MinecraftTime(p) => {
-			let _0 = &p;
+			let value = &p;
 			::bungeeoxide_minecraft::v26_3::CommandNodeExtraNodeDataV2Properties::MinecraftTime(
-				match &_0.min {
+				match &value.min {
 					::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2PropertiesMinecraftTimeMin::V1(b_m) => *b_m,
 					_ => -2147483648_i32,
 				},
@@ -344128,8 +344044,8 @@ pub fn down_v26_3_26_4_command_node_extraNodeData_v2_suggestionType_v1(
 	v: ::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2SuggestionTypeV1,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<String> {
-	let _0 = &v;
-	Ok(match _0 {
+	let value = &v;
+	Ok(match value {
 		::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2SuggestionTypeV1::AvailableSounds => String::from("minecraft:available_sounds"),
 		::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2SuggestionTypeV1::SummonableEntities => String::from("minecraft:summonable_entities"),
 		::bungeeoxide_minecraft::v26_4::CommandNodeExtraNodeDataV2SuggestionTypeV1::PostEffects => String::from("minecraft:post_effects"),
@@ -344196,35 +344112,35 @@ pub fn down_v26_3_26_4_play_toClient_packet_statistics_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue,
 > {
-	let _0 = &v;
-	let __f_statisticId = match &_0.category_id {
-		0_i32 => down_v26_3_26_4_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(_0.statistic_id), cx)?.0,
-		1_i32 => match down_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+	let value = &v;
+	let __f_statisticId = match &value.category_id {
+		0_i32 => down_v26_3_26_4_v1_13_BlockId(::bungeeoxide_minecraft::v1_13::block_id::BlockId(value.statistic_id), cx)?.0,
+		1_i32 => match down_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		2_i32 => match down_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		2_i32 => match down_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		3_i32 => match down_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		3_i32 => match down_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		4_i32 => match down_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		4_i32 => match down_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		5_i32 => match down_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(_0.statistic_id), cx) {
+		5_i32 => match down_v26_3_26_4_ItemId_dropping(::bungeeoxide_minecraft::v1_13::item_id::ItemId(value.statistic_id), cx) {
 			Err(crate::pds::convert::Error::Dropped) => return Err(crate::pds::convert::Error::Dropped),
 			r => r?,
 		}.0,
-		6_i32 => down_v26_3_26_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		7_i32 => down_v26_3_26_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(_0.statistic_id), cx)?.0,
-		8_i32 => _0.statistic_id,
+		6_i32 => down_v26_3_26_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		7_i32 => down_v26_3_26_4_v1_14_EntityType(::bungeeoxide_minecraft::v1_14::entity_type::EntityType(value.statistic_id), cx)?.0,
+		8_i32 => value.statistic_id,
 		_ => return Err(crate::pds::convert::Error::Dropped),
 	};
-	let __f_value = crate::custom::own_statistic_value(_0, Version::V26_4, Version::V26_3, cx)?;
+	let __f_value = crate::custom::own_statistic_value(value, Version::V26_4, Version::V26_3, cx)?;
 	let ::bungeeoxide_minecraft::v1_13::play::to_client::PacketStatisticsValue {
 		category_id,
 		..
@@ -344349,19 +344265,19 @@ pub fn down_v26_3_26_4_v1_14_play_toClient_packet_world_event(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent>
 {
-	let _0 = &v;
-	let __f_effectId = match &_0.effect_id {
+	let value = &v;
+	let __f_effectId = match &value.effect_id {
 		1055_i32 => 1045_i32,
 		1056_i32 => 1040_i32,
 		1057_i32 => 1041_i32,
 		1058_i32 => 1041_i32,
 		b_v => *b_v,
 	};
-	let __f_data = match &_0.effect_id {
-		2001_i32 => down_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		2014_i32 => down_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		3008_i32 => down_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
-		_ => _0.data,
+	let __f_data = match &value.effect_id {
+		2001_i32 => down_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		2014_i32 => down_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		3008_i32 => down_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.data as ::bungeeoxide_minecraft::Varint), cx)?.0 as ::bungeeoxide_minecraft::I32be,
+		_ => value.data,
 	};
 	let ::bungeeoxide_minecraft::v1_14::play::to_client::PacketWorldEvent {
 		location, global, ..
@@ -344472,8 +344388,8 @@ pub fn down_v26_3_26_4_v1_19_play_toServer_packet_block_dig(
 	v: ::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_19::play::to_server::PacketBlockDig> {
-	let _0 = &v;
-	let __f_status = match &_0.status {
+	let value = &v;
+	let __f_status = match &value.status {
 		7_i32 => 6_i32,
 		8_i32 => 7_i32,
 		9_i32 => 8_i32,
@@ -344555,8 +344471,8 @@ pub fn down_v26_3_26_4_v1_20_3_play_toClient_packet_open_window(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketOpenWindow>
 {
-	let _0 = &v;
-	let __f_inventoryType = crate::custom::late_menu_down_26_3(_0, cx)?;
+	let value = &v;
+	let __f_inventoryType = crate::custom::late_menu_down_26_3(value, cx)?;
 	let ::bungeeoxide_minecraft::v1_20_3::play::to_client::PacketOpenWindow {
 		window_id,
 		window_title,
@@ -344718,10 +344634,10 @@ pub fn down_v26_3_26_4_v1_20_play_toClient_packet_multi_block_change(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v1_20::play::to_client::PacketMultiBlockChange,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __f_records = {
 		let mut items = Vec::new();
-		for b_item_1 in &_0.records {
+		for b_item_1 in &value.records {
 			'item: {
 				items.push(match b_item_1 {
 					b_r => (match down_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState((*b_r as ::bungeeoxide_minecraft::U32be as ::bungeeoxide_minecraft::Varlong).wrapping_div(4096_i64) as ::bungeeoxide_minecraft::Varint), cx) {
@@ -345019,12 +344935,12 @@ pub fn down_v26_3_26_4_v1_21_9_play_toClient_packet_spawn_entity(
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity>
 {
-	let _0 = &v;
-	let __f_objectData = match cx.known.entities.get(_0.entity_id as i32, Version::V26_4) {
+	let value = &v;
+	let __f_objectData = match cx.known.entities.get(value.entity_id as i32, Version::V26_4) {
 		Some(EntityTypeName::FallingBlock) => {
-			down_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(_0.object_data), cx)?.0
+			down_v26_3_26_4_v1_13_BlockState(::bungeeoxide_minecraft::v1_13::block_state::BlockState(value.object_data), cx)?.0
 		}
-		_ => _0.object_data,
+		_ => value.object_data,
 	};
 	let ::bungeeoxide_minecraft::v1_21_9::play::to_client::PacketSpawnEntity {
 		entity_id,
@@ -350138,12 +350054,12 @@ pub fn down_v26_3_26_4_v26_3_play_toClient_packet(
 			vec![::bungeeoxide_minecraft::v26_3::play::to_client::Packet::EntityStatus(p)]
 		}
 		::bungeeoxide_minecraft::v26_4::play::to_client::Packet::SyncEntityPosition(p) => {
-			let _0 = &p;
+			let value = &p;
 			vec![
 				::bungeeoxide_minecraft::v26_3::play::to_client::Packet::SyncEntityPosition(
 					::bungeeoxide_minecraft::v26_3::play::to_client::PacketSyncEntityPosition {
-						entity_id: _0.entity_id,
-						anon: match &_0.anon {
+						entity_id: value.entity_id,
+						anon: match &value.anon {
 							::bungeeoxide_minecraft::v26_4::play::to_client::PacketSyncEntityPositionAnon::Linear(b_p) => ::bungeeoxide_minecraft::v26_3::play::to_client::PacketSyncEntityPositionAnon::Linear(
 								down_v26_3_26_4_v26_3_play_toClient_packet_sync_entity_position_ANON_linear(b_p.clone(), cx)?,
 							),
@@ -350163,15 +350079,15 @@ pub fn down_v26_3_26_4_v26_3_play_toClient_packet(
 							}),
 							::bungeeoxide_minecraft::v26_4::play::to_client::PacketSyncEntityPositionAnon::Default(b_t) => ::bungeeoxide_minecraft::v26_3::play::to_client::PacketSyncEntityPositionAnon::Default(*b_t),
 						},
-						yaw: _0.yaw,
-						pitch: _0.pitch,
-						on_ground: _0.on_ground,
+						yaw: value.yaw,
+						pitch: value.pitch,
+						on_ground: value.on_ground,
 					},
 				),
 				::bungeeoxide_minecraft::v26_3::play::to_client::Packet::EntityHeadRotation(
 					::bungeeoxide_minecraft::v1_8::play::to_client::PacketEntityHeadRotation {
-						entity_id: _0.entity_id,
-						head_yaw: (_0.head_yaw * 256.0_f32 / 360.0_f32).floor() as ::bungeeoxide_minecraft::I32be as ::bungeeoxide_minecraft::I8,
+						entity_id: value.entity_id,
+						head_yaw: (value.head_yaw * 256.0_f32 / 360.0_f32).floor() as ::bungeeoxide_minecraft::I32be as ::bungeeoxide_minecraft::I8,
 					},
 				),
 			]
@@ -351023,10 +350939,10 @@ pub fn down_v26_3_26_4_v26_3_play_toClient_packet_entity_metadata(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_3::play::to_client::PacketEntityMetadata,
 > {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.entity_id as i32,
+		value.entity_id as i32,
 		Version::V26_4,
 		Version::V26_3,
 		false,
@@ -351065,9 +350981,9 @@ pub fn down_v26_3_26_4_v26_3_play_toClient_packet_explosion(
 	v: ::bungeeoxide_minecraft::v26_4::play::to_client::PacketExplosion,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_3::play::to_client::PacketExplosion> {
-	let _0 = &v;
+	let value = &v;
 	let __f_playerKnockback = None;
-	let __f_explosionParticle = match &_0.explosion_particle {
+	let __f_explosionParticle = match &value.explosion_particle {
 		None => ::bungeeoxide_minecraft::v26_3::Particle::Block(
 			::bungeeoxide_minecraft::v1_13::block_state::BlockState(0_i32),
 		),
@@ -351080,8 +350996,8 @@ pub fn down_v26_3_26_4_v26_3_play_toClient_packet_explosion(
 			}
 		}
 	};
-	let __f_sound = crate::custom::late_explosion_sound_down_26_3(_0, cx)?;
-	let __f_playSound = match &_0.sound {
+	let __f_sound = crate::custom::late_explosion_sound_down_26_3(value, cx)?;
+	let __f_playSound = match &value.sound {
 		None => false,
 		Some(b_some_1) => {
 			match b_some_1 {
@@ -352053,8 +351969,8 @@ pub fn up_v26_4_26_4_1_play_toServer_packet_set_game_rule_items(
 ) -> crate::pds::convert::Result<
 	::bungeeoxide_minecraft::v26_4_1::play::to_server::PacketSetGameRuleValue,
 > {
-	let _0 = &v;
-	let __f_name = crate::custom::late_game_rule_up_26_4_1(_0, cx)?;
+	let value = &v;
+	let __f_name = crate::custom::late_game_rule_up_26_4_1(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_1::GameRule { value, .. } = v;
 	Ok(
 		::bungeeoxide_minecraft::v26_4_1::play::to_server::PacketSetGameRuleValue {
@@ -353504,8 +353420,8 @@ pub fn down_v26_4_26_4_1_play_toServer_packet_set_game_rule_items(
 	v: ::bungeeoxide_minecraft::v26_4_1::play::to_server::PacketSetGameRuleValue,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::bungeeoxide_minecraft::v26_1::GameRule> {
-	let _0 = &v;
-	let __f_name = crate::custom::late_game_rule_down_26_4(_0, cx)?;
+	let value = &v;
+	let __f_name = crate::custom::late_game_rule_down_26_4(value, cx)?;
 	let ::bungeeoxide_minecraft::v26_4_1::play::to_server::PacketSetGameRuleValue { value, .. } = v;
 	Ok(::bungeeoxide_minecraft::v26_1::GameRule {
 		name: __f_name,

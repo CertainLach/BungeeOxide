@@ -9,30 +9,28 @@ pub struct PacketOpenHorseWindow {
 	pub entity_id: ::bungeeoxide_minecraft_root::I32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(6);
-	::bungeeoxide_minecraft_root::u8::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.nb_slots, output)?;
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.entity_id, output)?;
+	::bungeeoxide_minecraft_root::u8::serialize_bytes(&value.window_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.nb_slots, output)?;
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&value.entity_id, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(6)?;
-	let f_windowId = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
-	let f_nbSlots = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_entityId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let window_id = ::bungeeoxide_minecraft_root::u8::deserialize_bytes(input)?;
+	let nb_slots = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let entity_id = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
 	Ok(Ty {
-		window_id: f_windowId,
-		nb_slots: f_nbSlots,
-		entity_id: f_entityId,
+		window_id,
+		nb_slots,
+		entity_id,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::u8::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.nb_slots)
-		+ ::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.entity_id)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	5 + ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.nb_slots)
 }
 
 pub use self::{

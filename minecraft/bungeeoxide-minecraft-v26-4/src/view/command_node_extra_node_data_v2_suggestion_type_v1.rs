@@ -12,8 +12,8 @@ pub enum CommandNodeExtraNodeDataV2SuggestionTypeV1<'i> {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
-	match _0 {
+pub fn name<'i>(value: &Ty<'i>) -> &'static str {
+	match value {
 		Ty::AskServer => "ask_server",
 		Ty::AvailableSounds => "available_sounds",
 		Ty::SummonableEntities => "summonable_entities",
@@ -23,8 +23,8 @@ pub fn name<'i>(_0: &Ty<'i>) -> &'static str {
 	}
 }
 
-pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag<'i>(value: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::AskServer => 0_i32,
 		Ty::AvailableSounds => 1_i32,
 		Ty::SummonableEntities => 2_i32,
@@ -34,8 +34,8 @@ pub fn virtual_tag<'i>(_0: &Ty<'i>) -> ::bungeeoxide_minecraft_root::Varint {
 	}
 }
 
-pub fn view<'i>(_0: &'i super::super::CommandNodeExtraNodeDataV2SuggestionTypeV1) -> Ty<'i> {
-	match _0 {
+pub fn view<'i>(value: &'i super::super::CommandNodeExtraNodeDataV2SuggestionTypeV1) -> Ty<'i> {
+	match value {
 		super::super::CommandNodeExtraNodeDataV2SuggestionTypeV1::AskServer => Ty::AskServer,
 		super::super::CommandNodeExtraNodeDataV2SuggestionTypeV1::AvailableSounds => {
 			Ty::AvailableSounds
@@ -53,54 +53,57 @@ pub fn view<'i>(_0: &'i super::super::CommandNodeExtraNodeDataV2SuggestionTypeV1
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::AskServer => Ok(()),
-		Ty::AvailableSounds => Ok(()),
-		Ty::SummonableEntities => Ok(()),
-		Ty::PostEffects => Ok(()),
-		Ty::Literal(__v) => {
-			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(__v, output)
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::AskServer => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&0, output)?,
+		Ty::AvailableSounds => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&1, output)?,
+		Ty::SummonableEntities => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&2, output)?,
+		Ty::PostEffects => ::bungeeoxide_minecraft_root::varint::serialize_bytes(&3, output)?,
+		Ty::Literal(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::varint::serialize_bytes(&4, output)?;
+			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(v, output)?;
 		}
-		Ty::Default(_) => Ok(()),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)? {
-		0_i32 => Ok(Ty::AskServer),
-		1_i32 => Ok(Ty::AvailableSounds),
-		2_i32 => Ok(Ty::SummonableEntities),
-		3_i32 => Ok(Ty::PostEffects),
-		4_i32 => Ok(Ty::Literal(
+	let tag = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(match tag {
+		0 => Ty::AskServer,
+		1 => Ty::AvailableSounds,
+		2 => Ty::SummonableEntities,
+		3 => Ty::PostEffects,
+		4 => Ty::Literal(
 			::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?,
-		)),
-		__tagv => Ok(Ty::Default(__tagv)),
+		),
+		_ => Ty::Default(tag),
+	})
+}
+
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::AskServer => 1,
+		Ty::AvailableSounds => 1,
+		Ty::SummonableEntities => 1,
+		Ty::PostEffects => 1,
+		Ty::Literal(v) => 2 + v.len(),
+		Ty::Default(_) => 1,
 	}
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	match _0 {
-		Ty::Literal(__v) => 2 + __v.len(),
-		Ty::AskServer | Ty::AvailableSounds | Ty::SummonableEntities | Ty::PostEffects | Ty::Default(_) => 1,
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	match value {
+		Ty::AskServer => 1,
+		Ty::AvailableSounds => 1,
+		Ty::SummonableEntities => 1,
+		Ty::PostEffects => 1,
+		Ty::Literal(v) => 1 + ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(v),
+		Ty::Default(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::AskServer => 0,
-			Ty::AvailableSounds => 0,
-			Ty::SummonableEntities => 0,
-			Ty::PostEffects => 0,
-			Ty::Literal(__v) => {
-				::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(__v)
-			}
-			Ty::Default(_) => 0,
-		}
 }
 
 pub use self::{

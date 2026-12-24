@@ -11,22 +11,22 @@ export type Ty = {
 	entityId: pds$i32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.windowId, output);
-	pds$varint.serialize_bytes(_0.nbSlots, output);
-	pds$i32be.serialize_bytes(_0.entityId, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.windowId, output);
+	pds$varint.serialize_bytes(value.nbSlots, output);
+	pds$i32be.serialize_bytes(value.entityId, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_windowId = pds$varint.deserialize_bytes(input);
-	const f_nbSlots = pds$varint.deserialize_bytes(input);
-	const f_entityId = pds$i32be.deserialize_bytes(input);
-	return { windowId: f_windowId, nbSlots: f_nbSlots, entityId: f_entityId };
+	const windowId = pds$varint.deserialize_bytes(input);
+	const nbSlots = pds$varint.deserialize_bytes(input);
+	const entityId = pds$i32be.deserialize_bytes(input);
+	return { windowId, nbSlots, entityId };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.windowId) +
-		pds$varint.size_of_bytes(_0.nbSlots) + pds$i32be.size_of_bytes(_0.entityId);
+export function size_of_bytes(value: Ty): number {
+	return 4 + pds$varint.size_of_bytes(value.windowId) +
+		pds$varint.size_of_bytes(value.nbSlots);
 }
 
 export {

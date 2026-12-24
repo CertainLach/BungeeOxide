@@ -13,31 +13,25 @@ export type Ty = {
 	signature: Uint8Array;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$UUID.serialize_bytes(_0.sessionUUID, output);
-	pds$i64be.serialize_bytes(_0.expireTime, output);
-	pds$buffer_inline_varint.serialize_bytes(_0.publicKey, output);
-	pds$buffer_inline_varint.serialize_bytes(_0.signature, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$UUID.serialize_bytes(value.sessionUUID, output);
+	pds$i64be.serialize_bytes(value.expireTime, output);
+	pds$buffer_inline_varint.serialize_bytes(value.publicKey, output);
+	pds$buffer_inline_varint.serialize_bytes(value.signature, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_sessionUUID = pds$UUID.deserialize_bytes(input);
-	const f_expireTime = pds$i64be.deserialize_bytes(input);
-	const f_publicKey = pds$buffer_inline_varint.deserialize_bytes(input);
-	const f_signature = pds$buffer_inline_varint.deserialize_bytes(input);
-	return {
-		sessionUUID: f_sessionUUID,
-		expireTime: f_expireTime,
-		publicKey: f_publicKey,
-		signature: f_signature,
-	};
+	const sessionUUID = pds$UUID.deserialize_bytes(input);
+	const expireTime = pds$i64be.deserialize_bytes(input);
+	const publicKey = pds$buffer_inline_varint.deserialize_bytes(input);
+	const signature = pds$buffer_inline_varint.deserialize_bytes(input);
+	return { sessionUUID, expireTime, publicKey, signature };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$UUID.size_of_bytes(_0.sessionUUID) +
-		pds$i64be.size_of_bytes(_0.expireTime) +
-		pds$buffer_inline_varint.size_of_bytes(_0.publicKey) +
-		pds$buffer_inline_varint.size_of_bytes(_0.signature);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$UUID.size_of_bytes(value.sessionUUID) +
+		pds$buffer_inline_varint.size_of_bytes(value.publicKey) +
+		pds$buffer_inline_varint.size_of_bytes(value.signature);
 }
 
 export {

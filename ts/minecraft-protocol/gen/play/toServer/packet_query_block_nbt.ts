@@ -10,20 +10,19 @@ export type Ty = {
 	location: pds$position.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.transactionId, output);
-	pds$position.serialize_bytes(_0.location, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.transactionId, output);
+	pds$position.serialize_bytes(value.location, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_transactionId = pds$varint.deserialize_bytes(input);
-	const f_location = pds$position.deserialize_bytes(input);
-	return { transactionId: f_transactionId, location: f_location };
+	const transactionId = pds$varint.deserialize_bytes(input);
+	const location = pds$position.deserialize_bytes(input);
+	return { transactionId, location };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.transactionId) +
-		pds$position.size_of_bytes(_0.location);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$varint.size_of_bytes(value.transactionId);
 }
 
 export {

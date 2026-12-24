@@ -11,23 +11,22 @@ export type Ty = {
 	freeTicketCount: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$position.serialize_bytes(_0.pos, output);
-	pds$varint.serialize_bytes(_0.poiType, output);
-	pds$varint.serialize_bytes(_0.freeTicketCount, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$position.serialize_bytes(value.pos, output);
+	pds$varint.serialize_bytes(value.poiType, output);
+	pds$varint.serialize_bytes(value.freeTicketCount, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_pos = pds$position.deserialize_bytes(input);
-	const f_poiType = pds$varint.deserialize_bytes(input);
-	const f_freeTicketCount = pds$varint.deserialize_bytes(input);
-	return { pos: f_pos, poiType: f_poiType, freeTicketCount: f_freeTicketCount };
+	const pos = pds$position.deserialize_bytes(input);
+	const poiType = pds$varint.deserialize_bytes(input);
+	const freeTicketCount = pds$varint.deserialize_bytes(input);
+	return { pos, poiType, freeTicketCount };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$position.size_of_bytes(_0.pos) +
-		pds$varint.size_of_bytes(_0.poiType) +
-		pds$varint.size_of_bytes(_0.freeTicketCount);
+export function size_of_bytes(value: Ty): number {
+	return 8 + pds$varint.size_of_bytes(value.poiType) +
+		pds$varint.size_of_bytes(value.freeTicketCount);
 }
 
 export {

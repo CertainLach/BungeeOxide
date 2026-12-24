@@ -8,30 +8,26 @@ pub struct PacketChatPreview {
 	pub message: Option<String>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&_0.query_id, output)?;
-	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&_0.message, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::i32be::serialize_bytes(&value.query_id, output)?;
+	::bungeeoxide_minecraft_v1_7::string_option::serialize_bytes(&value.message, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_queryId = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
-	let f_message = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
-	Ok(Ty {
-		query_id: f_queryId,
-		message: f_message,
-	})
+	let query_id = ::bungeeoxide_minecraft_root::i32be::deserialize_bytes(input)?;
+	let message = ::bungeeoxide_minecraft_v1_7::string_option::deserialize_bytes(input)?;
+	Ok(Ty { query_id, message })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	5 + _0.message.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	5 + value.message.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::i32be::size_of_bytes(&_0.query_id)
-		+ ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&_0.message)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4 + ::bungeeoxide_minecraft_v1_7::string_option::size_of_bytes(&value.message)
 }
 
 pub use self::{

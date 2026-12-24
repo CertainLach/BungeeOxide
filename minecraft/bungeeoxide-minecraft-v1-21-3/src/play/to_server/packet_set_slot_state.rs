@@ -9,30 +9,30 @@ pub struct PacketSetSlotState {
 	pub state: ::bungeeoxide_minecraft_root::Bool,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(3);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.slot_id, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.window_id, output)?;
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&_0.state, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.slot_id, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.window_id, output)?;
+	::bungeeoxide_minecraft_root::bool::serialize_bytes(&value.state, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_slot_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_window_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_state = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
+	let slot_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let window_id = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let state = ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)?;
 	Ok(Ty {
-		slot_id: f_slot_id,
-		window_id: f_window_id,
-		state: f_state,
+		slot_id,
+		window_id,
+		state,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.slot_id)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.window_id)
-		+ ::bungeeoxide_minecraft_root::bool::size_of_bytes(&_0.state)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.slot_id)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.window_id)
 }
 
 pub use self::{

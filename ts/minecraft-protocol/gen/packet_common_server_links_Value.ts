@@ -10,25 +10,25 @@ export type Ty = {
 	link: string;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
+export function serialize_bytes(value: Ty, output: Output): void {
 	pds$packet_common_server_links_Value_hasKnownType.serialize_bytes(
-		_0.hasKnownType,
+		value.hasKnownType,
 		output,
 	);
-	pds$pstring_varint.serialize_bytes(_0.link, output);
+	pds$pstring_varint.serialize_bytes(value.link, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_hasKnownType = pds$packet_common_server_links_Value_hasKnownType.deserialize_bytes(input);
-	const f_link = pds$pstring_varint.deserialize_bytes(input);
-	return { hasKnownType: f_hasKnownType, link: f_link };
+	const hasKnownType = pds$packet_common_server_links_Value_hasKnownType.deserialize_bytes(input);
+	const link = pds$pstring_varint.deserialize_bytes(input);
+	return { hasKnownType, link };
 }
 
-export function size_of_bytes(_0: Ty): number {
+export function size_of_bytes(value: Ty): number {
 	return pds$packet_common_server_links_Value_hasKnownType.size_of_bytes(
-		_0.hasKnownType,
+		value.hasKnownType,
 	) +
-		pds$pstring_varint.size_of_bytes(_0.link);
+		pds$pstring_varint.size_of_bytes(value.link);
 }
 
 export {

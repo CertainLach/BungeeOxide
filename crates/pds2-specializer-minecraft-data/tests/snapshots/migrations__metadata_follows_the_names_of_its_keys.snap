@@ -264,21 +264,21 @@ fn down_v1_2_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::mc::v1::Item)> {
 	match (name, value) {
 		(MetadataKey::MobFlags, ::mc::v2::EntityMetadataValueValue::Byte(p)) => {
-			let _0 = &p;
-			Ok((MetadataKey::NoAi, ::mc::v1::Item::Byte((*_0).wrapping_rem(2_i8))))
+			let value = &p;
+			Ok((MetadataKey::NoAi, ::mc::v1::Item::Byte((*value).wrapping_rem(2_i8))))
 		}
 		(MetadataKey::Baby, ::mc::v2::EntityMetadataValueValue::Boolean(p)) => {
-			let _0 = &p;
-			Ok((MetadataKey::Age, ::mc::v1::Item::Byte(match _0 {
+			let value = &p;
+			Ok((MetadataKey::Age, ::mc::v1::Item::Byte(match value {
 				true => -1_i8,
 				false => 0_i8,
 				_ => unreachable!("non-exhaustive match"),
 			})))
 		}
 		(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Block, ::mc::v1::Item::Int(down_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::Block, ::mc::v1::Item::Int(down_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -297,9 +297,9 @@ fn down_v2_3_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::mc::v2::EntityMetadataValueValue)> {
 	match (name, value) {
 		(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(down_v2_3_v1_BlockState(::mc::v1::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(down_v2_3_v1_BlockState(::mc::v1::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, value)),
@@ -314,17 +314,19 @@ fn up_v1_2_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::mc::v2::EntityMetadataValueValue)> {
 	match (name, value) {
 		(MetadataKey::NoAi, ::mc::v1::Item::Byte(p)) if matches!((of.from, of.to), (EntityTypeName::Zombie, Some(EntityTypeName::Husk))) => {
-			let _0 = &p;
-			Ok((MetadataKey::MobFlags, ::mc::v2::EntityMetadataValueValue::Byte((*_0).wrapping_rem(4_i8))))
+			let value = &p;
+			Ok(
+				(MetadataKey::MobFlags, ::mc::v2::EntityMetadataValueValue::Byte((*value).wrapping_rem(4_i8))),
+			)
 		}
 		(MetadataKey::Age, ::mc::v1::Item::Byte(p)) => {
-			let _0 = &p;
-			Ok((MetadataKey::Baby, ::mc::v2::EntityMetadataValueValue::Boolean(*_0 < 0_i8)))
+			let value = &p;
+			Ok((MetadataKey::Baby, ::mc::v2::EntityMetadataValueValue::Boolean(*value < 0_i8)))
 		}
 		(MetadataKey::Block, ::mc::v1::Item::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(up_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(up_v1_2_v1_BlockState(::mc::v1::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((match name {
@@ -343,9 +345,9 @@ fn up_v2_3_metadata_entry(
 ) -> crate::pds::convert::Result<(MetadataKey, ::mc::v2::EntityMetadataValueValue)> {
 	match (name, value) {
 		(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(p)) => {
-			let _0 = &p;
+			let value = &p;
 			Ok(
-				(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(up_v2_3_v1_BlockState(::mc::v1::block_state::BlockState(*_0), cx)?.0)),
+				(MetadataKey::Block, ::mc::v2::EntityMetadataValueValue::Int(up_v2_3_v1_BlockState(::mc::v1::block_state::BlockState(*value), cx)?.0)),
 			)
 		}
 		(name, value) => Ok((name, value)),
@@ -488,10 +490,10 @@ pub fn up_v1_2_v2_play_toClient_packet_metadata(
 	v: ::mc::v1::play::to_client::PacketMetadata,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketMetadata> {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.id as i32,
+		value.id as i32,
 		Version::V1,
 		Version::V2,
 		false,
@@ -507,10 +509,10 @@ pub fn up_v1_2_v2_play_toClient_packet_spawn(
 	v: ::mc::v1::play::to_client::PacketSpawn,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketSpawn> {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.id as i32,
+		value.id as i32,
 		Version::V1,
 		Version::V2,
 		true,
@@ -533,8 +535,8 @@ pub fn down_v1_2_entityMetadata_items_value(
 		::mc::v2::EntityMetadataValueValue::Byte(p) => ::mc::v1::Item::Byte(p),
 		::mc::v2::EntityMetadataValueValue::Int(p) => ::mc::v1::Item::Int(p),
 		::mc::v2::EntityMetadataValueValue::Boolean(p) => {
-			let _0 = &p;
-			::mc::v1::Item::Byte(::mc::I8::from(*_0))
+			let value = &p;
+			::mc::v1::Item::Byte(::mc::I8::from(*value))
 		}
 		::mc::v2::EntityMetadataValueValue::String(p) => ::mc::v1::Item::String(p),
 		_ => return Err(crate::pds::convert::Error::Dropped),
@@ -581,10 +583,10 @@ pub fn down_v1_2_v1_play_toClient_packet_metadata(
 	v: ::mc::v2::play::to_client::PacketMetadata,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketMetadata> {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.id as i32,
+		value.id as i32,
 		Version::V2,
 		Version::V1,
 		false,
@@ -600,10 +602,10 @@ pub fn down_v1_2_v1_play_toClient_packet_spawn(
 	v: ::mc::v2::play::to_client::PacketSpawn,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketSpawn> {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.id as i32,
+		value.id as i32,
 		Version::V2,
 		Version::V1,
 		true,
@@ -654,10 +656,10 @@ pub fn up_v2_3_v2_play_toClient_packet_metadata(
 	v: ::mc::v2::play::to_client::PacketMetadata,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketMetadata> {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.id as i32,
+		value.id as i32,
 		Version::V2,
 		Version::V3,
 		false,
@@ -673,10 +675,10 @@ pub fn up_v2_3_v2_play_toClient_packet_spawn(
 	v: ::mc::v2::play::to_client::PacketSpawn,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketSpawn> {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.id as i32,
+		value.id as i32,
 		Version::V2,
 		Version::V3,
 		true,
@@ -727,10 +729,10 @@ pub fn down_v2_3_v2_play_toClient_packet_metadata(
 	v: ::mc::v2::play::to_client::PacketMetadata,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketMetadata> {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.id as i32,
+		value.id as i32,
 		Version::V3,
 		Version::V2,
 		false,
@@ -746,10 +748,10 @@ pub fn down_v2_3_v2_play_toClient_packet_spawn(
 	v: ::mc::v2::play::to_client::PacketSpawn,
 	cx: &mut crate::Session,
 ) -> crate::pds::convert::Result<::mc::v2::play::to_client::PacketSpawn> {
-	let _0 = &v;
+	let value = &v;
 	let __of_metadata = MetadataOf::new(
 		&cx.known.entities,
-		_0.id as i32,
+		value.id as i32,
 		Version::V3,
 		Version::V2,
 		true,

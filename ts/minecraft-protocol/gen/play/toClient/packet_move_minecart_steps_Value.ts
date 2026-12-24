@@ -2,7 +2,7 @@
 // deno-fmt-ignore-file
 // deno-lint-ignore-file
 import * as pds$f32be from "../../f32be.ts";
-import * as pds$vec3f from "../../vec3f.ts";
+import type * as pds$vec3f from "../../vec3f.ts";
 import type { Input, Output } from "../../../pds.ts";
 
 export type Ty = {
@@ -13,33 +13,37 @@ export type Ty = {
 	weight: pds$f32be.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$vec3f.serialize_bytes(_0.position, output);
-	pds$vec3f.serialize_bytes(_0.velocity, output);
-	pds$f32be.serialize_bytes(_0.yaw, output);
-	pds$f32be.serialize_bytes(_0.pitch, output);
-	pds$f32be.serialize_bytes(_0.weight, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$f32be.serialize_bytes(value.position.x, output);
+	pds$f32be.serialize_bytes(value.position.y, output);
+	pds$f32be.serialize_bytes(value.position.z, output);
+	pds$f32be.serialize_bytes(value.velocity.x, output);
+	pds$f32be.serialize_bytes(value.velocity.y, output);
+	pds$f32be.serialize_bytes(value.velocity.z, output);
+	pds$f32be.serialize_bytes(value.yaw, output);
+	pds$f32be.serialize_bytes(value.pitch, output);
+	pds$f32be.serialize_bytes(value.weight, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_position = pds$vec3f.deserialize_bytes(input);
-	const f_velocity = pds$vec3f.deserialize_bytes(input);
-	const f_yaw = pds$f32be.deserialize_bytes(input);
-	const f_pitch = pds$f32be.deserialize_bytes(input);
-	const f_weight = pds$f32be.deserialize_bytes(input);
-	return {
-		position: f_position,
-		velocity: f_velocity,
-		yaw: f_yaw,
-		pitch: f_pitch,
-		weight: f_weight,
+	const position = {
+		x: pds$f32be.deserialize_bytes(input),
+		y: pds$f32be.deserialize_bytes(input),
+		z: pds$f32be.deserialize_bytes(input),
 	};
+	const velocity = {
+		x: pds$f32be.deserialize_bytes(input),
+		y: pds$f32be.deserialize_bytes(input),
+		z: pds$f32be.deserialize_bytes(input),
+	};
+	const yaw = pds$f32be.deserialize_bytes(input);
+	const pitch = pds$f32be.deserialize_bytes(input);
+	const weight = pds$f32be.deserialize_bytes(input);
+	return { position, velocity, yaw, pitch, weight };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$vec3f.size_of_bytes(_0.position) +
-		pds$vec3f.size_of_bytes(_0.velocity) + pds$f32be.size_of_bytes(_0.yaw) +
-		pds$f32be.size_of_bytes(_0.pitch) + pds$f32be.size_of_bytes(_0.weight);
+export function size_of_bytes(value: Ty): number {
+	return 36;
 }
 
 export {

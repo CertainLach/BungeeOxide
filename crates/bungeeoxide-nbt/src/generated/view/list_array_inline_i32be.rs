@@ -4,39 +4,38 @@ use crate::pds::{Error, Input, InvalidLength, Output};
 
 pub type Ty<'i> = Vec<super::List<'i>>;
 
-pub fn view<'i>(_0: &'i super::super::ListArrayInlineI32be) -> Ty<'i> {
-	_0.iter().map(|e| super::list::view(e)).collect()
+pub fn view<'i>(value: &'i super::super::ListArrayInlineI32be) -> Ty<'i> {
+	value.iter().map(|e| super::list::view(e)).collect()
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::ListArrayInlineI32be) -> Ty<'i> {
-	_0.iter_mut().map(|e| super::list::into_view(e)).collect()
+pub fn into_view<'i>(value: &'i mut super::super::ListArrayInlineI32be) -> Ty<'i> {
+	value.iter_mut().map(|e| super::list::into_view(e)).collect()
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
-	output.reserve(4 + _0.len());
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> super::super::BytesResult<()> {
+	output.reserve(4 + value.len());
 	super::super::i32be::serialize_bytes(
-		&_0.len().try_into().map_err(|_| super::super::LengthOverflow {})?,
+		&super::super::I32be::try_from(value.len()).map_err(|_| super::super::LengthOverflow {})?,
 		output,
 	)?;
-	for e in _0.iter() {
-		super::list::serialize_guarded_bytes(e, output)?;
+	for item in value.iter() {
+		super::list::serialize_guarded_bytes(item, output)?;
 	}
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> super::super::BytesResult<Ty<'i>> {
-	let count: usize = super::super::i32be::deserialize_bytes(input)?
-		.try_into()
+	let count = usize::try_from(super::super::i32be::deserialize_bytes(input)?)
 		.map_err(|_| Error::from(InvalidLength {}))?;
 	input.list(count, 1, super::list::deserialize_guarded_bytes)
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	let mut n = super::super::i32be::size_of_bytes(&_0.len().try_into().unwrap_or_default());
-	for e in _0.iter() {
-		n += super::list::size_of_bytes(e);
-	}
-	n
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	4
+		+ value
+			.iter()
+			.map(|item| super::list::size_of_bytes(item))
+			.sum::<usize>()
 }
 
 pub use self::{

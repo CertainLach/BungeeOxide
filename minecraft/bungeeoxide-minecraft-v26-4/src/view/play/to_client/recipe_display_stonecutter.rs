@@ -9,50 +9,50 @@ pub struct RecipeDisplayStonecutter<'i> {
 	pub crafting_station: super::SlotDisplay<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::RecipeDisplayStonecutter) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::RecipeDisplayStonecutter) -> Ty<'i> {
 	Ty {
-		ingredient: super::slot_display::view(&_0.ingredient),
-		result: super::slot_display::view(&_0.result),
-		crafting_station: super::slot_display::view(&_0.crafting_station),
+		ingredient: super::slot_display::view(&value.ingredient),
+		result: super::slot_display::view(&value.result),
+		crafting_station: super::slot_display::view(&value.crafting_station),
 	}
 }
 
-pub fn into_view<'i>(_0: &'i mut super::super::super::super::play::to_client::RecipeDisplayStonecutter) -> Ty<'i> {
+pub fn into_view<'i>(value: &'i mut super::super::super::super::play::to_client::RecipeDisplayStonecutter) -> Ty<'i> {
 	Ty {
-		ingredient: super::slot_display::into_view(&mut _0.ingredient),
-		result: super::slot_display::into_view(&mut _0.result),
-		crafting_station: super::slot_display::into_view(&mut _0.crafting_station),
+		ingredient: super::slot_display::into_view(&mut value.ingredient),
+		result: super::slot_display::into_view(&mut value.result),
+		crafting_station: super::slot_display::into_view(&mut value.crafting_station),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	super::slot_display::serialize_guarded_bytes(&_0.ingredient, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.result, output)?;
-	super::slot_display::serialize_guarded_bytes(&_0.crafting_station, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	super::slot_display::serialize_guarded_bytes(&value.ingredient, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.result, output)?;
+	super::slot_display::serialize_guarded_bytes(&value.crafting_station, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
-	let f_ingredient = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_result = super::slot_display::deserialize_guarded_bytes(input)?;
-	let f_craftingStation = super::slot_display::deserialize_guarded_bytes(input)?;
+	let ingredient = super::slot_display::deserialize_guarded_bytes(input)?;
+	let result = super::slot_display::deserialize_guarded_bytes(input)?;
+	let crafting_station = super::slot_display::deserialize_guarded_bytes(input)?;
 	Ok(Ty {
-		ingredient: f_ingredient,
-		result: f_result,
-		crafting_station: f_craftingStation,
+		ingredient,
+		result,
+		crafting_station,
 	})
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
+pub fn estimate_bytes<'i>(_value: &Ty<'i>) -> usize {
 	3
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	super::slot_display::size_of_bytes(&_0.ingredient)
-		+ super::slot_display::size_of_bytes(&_0.result)
-		+ super::slot_display::size_of_bytes(&_0.crafting_station)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	super::slot_display::size_of_bytes(&value.ingredient)
+		+ super::slot_display::size_of_bytes(&value.result)
+		+ super::slot_display::size_of_bytes(&value.crafting_station)
 }
 
 pub use self::{

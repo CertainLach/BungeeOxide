@@ -14,27 +14,25 @@ export type Ty = {
 	onGround: pds$bool.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(_0.entityId, output);
-	pds$i16be.serialize_bytes(_0.dX, output);
-	pds$i16be.serialize_bytes(_0.dY, output);
-	pds$i16be.serialize_bytes(_0.dZ, output);
-	pds$bool.serialize_bytes(_0.onGround, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$varint.serialize_bytes(value.entityId, output);
+	pds$i16be.serialize_bytes(value.dX, output);
+	pds$i16be.serialize_bytes(value.dY, output);
+	pds$i16be.serialize_bytes(value.dZ, output);
+	pds$bool.serialize_bytes(value.onGround, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_entityId = pds$varint.deserialize_bytes(input);
-	const f_dX = pds$i16be.deserialize_bytes(input);
-	const f_dY = pds$i16be.deserialize_bytes(input);
-	const f_dZ = pds$i16be.deserialize_bytes(input);
-	const f_onGround = pds$bool.deserialize_bytes(input);
-	return { entityId: f_entityId, dX: f_dX, dY: f_dY, dZ: f_dZ, onGround: f_onGround };
+	const entityId = pds$varint.deserialize_bytes(input);
+	const dX = pds$i16be.deserialize_bytes(input);
+	const dY = pds$i16be.deserialize_bytes(input);
+	const dZ = pds$i16be.deserialize_bytes(input);
+	const onGround = pds$bool.deserialize_bytes(input);
+	return { entityId, dX, dY, dZ, onGround };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$varint.size_of_bytes(_0.entityId) +
-		pds$i16be.size_of_bytes(_0.dX) + pds$i16be.size_of_bytes(_0.dY) +
-		pds$i16be.size_of_bytes(_0.dZ) + pds$bool.size_of_bytes(_0.onGround);
+export function size_of_bytes(value: Ty): number {
+	return 7 + pds$varint.size_of_bytes(value.entityId);
 }
 
 export {

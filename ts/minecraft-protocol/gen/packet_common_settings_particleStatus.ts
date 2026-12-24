@@ -10,8 +10,8 @@ export type Ty =
 	| { kind: "minimal" }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "all":
 			return 0;
 		case "decreased":
@@ -19,48 +19,51 @@ export function virtual_tag(_0: Ty): pds$varint.Ty {
 		case "minimal":
 			return 2;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "all":
-			return;
+			pds$varint.serialize_bytes(0, output);
+			break;
 		case "decreased":
-			return;
+			pds$varint.serialize_bytes(1, output);
+			break;
 		case "minimal":
-			return;
+			pds$varint.serialize_bytes(2, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "all" };
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "all" };
+		case 1:
+			return { kind: "decreased" };
+		case 2:
+			return { kind: "minimal" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "decreased" };
-	}
-	if (__tag === 2) {
-		return { kind: "minimal" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "all":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "decreased":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "minimal":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

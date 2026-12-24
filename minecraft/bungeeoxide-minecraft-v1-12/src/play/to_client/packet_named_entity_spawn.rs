@@ -14,54 +14,53 @@ pub struct PacketNamedEntitySpawn {
 	pub metadata: Vec<super::super::super::EntityMetadataValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(44, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.entity_id, output)?;
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.player_uuid, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.x, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.y, output)?;
-	::bungeeoxide_minecraft_root::f64be::serialize_bytes(&_0.z, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.yaw, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.pitch, output)?;
-	super::super::super::entity_metadata::serialize_bytes(&_0.metadata, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(44, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.entity_id, output)?;
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.player_uuid, output)?;
+	output.fixed::<26>(|fixed| {
+		fixed.be(value.x);
+		fixed.be(value.y);
+		fixed.be(value.z);
+		fixed.be(value.yaw);
+		fixed.be(value.pitch);
+	});
+	super::super::super::entity_metadata::serialize_bytes(&value.metadata, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i, B>(input: &mut Input<'i, B>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> where B: Backing<'i, Slice = &'i [u8]> + crate::pds_native::Get<crate::pds_native::ExtensionRegistry<crate::pds_native::EntityMetadata>> {
 	input.expect(44)?;
-	let f_entityId = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
-	let f_playerUUID = plain(::bungeeoxide_minecraft_root::uuid::deserialize_bytes)(input)?;
-	let f_x = plain(::bungeeoxide_minecraft_root::f64be::deserialize_bytes)(input)?;
-	let f_y = plain(::bungeeoxide_minecraft_root::f64be::deserialize_bytes)(input)?;
-	let f_z = plain(::bungeeoxide_minecraft_root::f64be::deserialize_bytes)(input)?;
-	let f_yaw = plain(::bungeeoxide_minecraft_root::i8::deserialize_bytes)(input)?;
-	let f_pitch = plain(::bungeeoxide_minecraft_root::i8::deserialize_bytes)(input)?;
-	let f_metadata = super::super::super::entity_metadata::deserialize_bytes(input)?;
+	let entity_id = plain(::bungeeoxide_minecraft_root::varint::deserialize_bytes)(input)?;
+	let player_uuid = plain(::bungeeoxide_minecraft_root::uuid::deserialize_bytes)(input)?;
+	let mut fixed = input.fixed::<26>()?;
+	let x = fixed.be::<f64>();
+	let y = fixed.be::<f64>();
+	let z = fixed.be::<f64>();
+	let yaw = fixed.be::<i8>();
+	let pitch = fixed.be::<i8>();
+	let metadata = super::super::super::entity_metadata::deserialize_bytes(input)?;
 	Ok(Ty {
-		entity_id: f_entityId,
-		player_uuid: f_playerUUID,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		yaw: f_yaw,
-		pitch: f_pitch,
-		metadata: f_metadata,
+		entity_id,
+		player_uuid,
+		x,
+		y,
+		z,
+		yaw,
+		pitch,
+		metadata,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	44 + _0.metadata.len() * 2
+pub fn estimate_bytes(value: &Ty) -> usize {
+	44 + value.metadata.len() * 2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.entity_id)
-		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.player_uuid)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.x)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.y)
-		+ ::bungeeoxide_minecraft_root::f64be::size_of_bytes(&_0.z)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.yaw)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.pitch)
-		+ super::super::super::entity_metadata::size_of_bytes(&_0.metadata)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	26
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.entity_id)
+		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.player_uuid)
+		+ super::super::super::entity_metadata::size_of_bytes(&value.metadata)
 }
 
 pub use self::{

@@ -9,46 +9,42 @@ pub struct PacketEditBook<'i> {
 	pub title: ::bungeeoxide_minecraft_v1_7::view::StringOption<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_server::PacketEditBook) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_server::PacketEditBook) -> Ty<'i> {
 	Ty {
-		hand: ::core::clone::Clone::clone(&_0.hand),
-		pages: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&_0.pages),
-		title: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&_0.title),
+		hand: ::core::clone::Clone::clone(&value.hand),
+		pages: ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::view(&value.pages),
+		title: ::bungeeoxide_minecraft_v1_7::view::string_option::view(&value.title),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.hand, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.hand, output)?;
 	::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::serialize_bytes(
-		&_0.pages,
+		&value.pages,
 		output,
 	)?;
-	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&_0.title, output)?;
+	::bungeeoxide_minecraft_v1_7::view::string_option::serialize_bytes(&value.title, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(3)?;
-	let f_hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_pages =
+	let hand = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let pages =
 		::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::deserialize_bytes(input)?;
-	let f_title = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
-	Ok(Ty {
-		hand: f_hand,
-		pages: f_pages,
-		title: f_title,
-	})
+	let title = ::bungeeoxide_minecraft_v1_7::view::string_option::deserialize_bytes(input)?;
+	Ok(Ty { hand, pages, title })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	3 + _0.pages.len() + _0.title.iter().map(|v| 1 + v.len()).sum::<usize>()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	3 + value.pages.len() + value.title.iter().map(|v| 1 + v.len()).sum::<usize>()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.hand)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&_0.pages)
-		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&_0.title)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.hand)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_array_inline_varint::size_of_bytes(&value.pages)
+		+ ::bungeeoxide_minecraft_v1_7::view::string_option::size_of_bytes(&value.title)
 }
 
 pub use self::{

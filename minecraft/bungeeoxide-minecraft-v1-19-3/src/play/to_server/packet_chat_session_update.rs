@@ -10,38 +10,38 @@ pub struct PacketChatSessionUpdate {
 	pub signature: Vec<u8>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(26, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&_0.session_uuid, output)?;
-	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&_0.expire_time, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.public_key, output)?;
-	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&_0.signature, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(26, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::uuid::serialize_bytes(&value.session_uuid, output)?;
+	::bungeeoxide_minecraft_root::i64be::serialize_bytes(&value.expire_time, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.public_key, output)?;
+	::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(&value.signature, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(26)?;
-	let f_sessionUUID = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
-	let f_expireTime = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
-	let f_publicKey = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
-	let f_signature = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	let session_uuid = ::bungeeoxide_minecraft_root::uuid::deserialize_bytes(input)?;
+	let expire_time = ::bungeeoxide_minecraft_root::i64be::deserialize_bytes(input)?;
+	let public_key = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
+	let signature = ::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		session_uuid: f_sessionUUID,
-		expire_time: f_expireTime,
-		public_key: f_publicKey,
-		signature: f_signature,
+		session_uuid,
+		expire_time,
+		public_key,
+		signature,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	26 + _0.public_key.len() + _0.signature.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	26 + value.public_key.len() + value.signature.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::uuid::size_of_bytes(&_0.session_uuid)
-		+ ::bungeeoxide_minecraft_root::i64be::size_of_bytes(&_0.expire_time)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.public_key)
-		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&_0.signature)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	8
+		+ ::bungeeoxide_minecraft_root::uuid::size_of_bytes(&value.session_uuid)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.public_key)
+		+ ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(&value.signature)
 }
 
 pub use self::{

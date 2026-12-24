@@ -10,20 +10,20 @@ export type Ty = {
 	duration: pds$varint.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$SlotComponent_swing_animation_type.serialize_bytes(_0.type, output);
-	pds$varint.serialize_bytes(_0.duration, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$SlotComponent_swing_animation_type.serialize_bytes(value.type, output);
+	pds$varint.serialize_bytes(value.duration, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_type = pds$SlotComponent_swing_animation_type.deserialize_bytes(input);
-	const f_duration = pds$varint.deserialize_bytes(input);
-	return { type: f_type, duration: f_duration };
+	const type = pds$SlotComponent_swing_animation_type.deserialize_bytes(input);
+	const duration = pds$varint.deserialize_bytes(input);
+	return { type, duration };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$SlotComponent_swing_animation_type.size_of_bytes(_0.type) +
-		pds$varint.size_of_bytes(_0.duration);
+export function size_of_bytes(value: Ty): number {
+	return pds$SlotComponent_swing_animation_type.size_of_bytes(value.type) +
+		pds$varint.size_of_bytes(value.duration);
 }
 
 export {

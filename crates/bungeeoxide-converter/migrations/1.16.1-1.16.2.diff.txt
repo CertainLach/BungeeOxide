@@ -11,7 +11,7 @@
     -ignoreOldData: field() => bool;
     ~biomes: nested change
 ~ play::toClient::packet_multi_block_change [FieldsAdded, FieldsRemoved, FieldsRetypedNested]
-    +chunkCoordinates: field() => bitfield { field(x, signed: true, size: 22); field(z, signed: true, size: 22); field(y, signed: false, size: 20); };
+    +chunkCoordinates: field() => bitfield { field(x, signed: true, size: 22); field(z, signed: true, size: 22); field(y, signed: true, size: 20); };
     +notTrustEdges: field() => bool;
     -chunkX: field() => i32;
     -chunkZ: field() => i32;

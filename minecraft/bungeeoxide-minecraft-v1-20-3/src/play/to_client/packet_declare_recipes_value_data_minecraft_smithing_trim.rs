@@ -9,37 +9,42 @@ pub struct PacketDeclareRecipesValueDataMinecraftSmithingTrim {
 	pub addition: Vec<::bungeeoxide_minecraft_v1_20_2::Slot>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::serialize_bytes(&_0.template, output)?;
-	::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::serialize_bytes(&_0.base, output)?;
-	::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::serialize_bytes(&_0.addition, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::serialize_bytes(
+		&value.template,
+		output,
+	)?;
+	::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::serialize_bytes(&value.base, output)?;
+	::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::serialize_bytes(
+		&value.addition,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_template =
+	let template =
 		::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::deserialize_bytes(input)?;
-	let f_base =
-		::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::deserialize_bytes(input)?;
-	let f_addition =
+	let base = ::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::deserialize_bytes(input)?;
+	let addition =
 		::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		template: f_template,
-		base: f_base,
-		addition: f_addition,
+		template,
+		base,
+		addition,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.template.len() + _0.base.len() + _0.addition.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.template.len() + value.base.len() + value.addition.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::size_of_bytes(&_0.template)
-		+ ::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::size_of_bytes(&_0.base)
-		+ ::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::size_of_bytes(&_0.addition)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::size_of_bytes(&value.template)
+		+ ::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::size_of_bytes(&value.base)
+		+ ::bungeeoxide_minecraft_v1_20_2::slot_array_inline_varint::size_of_bytes(&value.addition)
 }
 
 pub use self::{

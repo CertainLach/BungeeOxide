@@ -8,30 +8,29 @@ pub struct SlotComponentMobVisibility {
 	pub multiplier: ::bungeeoxide_minecraft_root::F32be,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(5, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_v1_21_3::entity_set::serialize_bytes(&_0.entities, output)?;
-	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&_0.multiplier, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(5, || estimate_bytes(value));
+	::bungeeoxide_minecraft_v1_21_3::entity_set::serialize_bytes(&value.entities, output)?;
+	::bungeeoxide_minecraft_root::f32be::serialize_bytes(&value.multiplier, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(5)?;
-	let f_entities = ::bungeeoxide_minecraft_v1_21_3::entity_set::deserialize_bytes(input)?;
-	let f_multiplier = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
+	let entities = ::bungeeoxide_minecraft_v1_21_3::entity_set::deserialize_bytes(input)?;
+	let multiplier = ::bungeeoxide_minecraft_root::f32be::deserialize_bytes(input)?;
 	Ok(Ty {
-		entities: f_entities,
-		multiplier: f_multiplier,
+		entities,
+		multiplier,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
+pub fn estimate_bytes(_value: &Ty) -> usize {
 	5
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_v1_21_3::entity_set::size_of_bytes(&_0.entities)
-		+ ::bungeeoxide_minecraft_root::f32be::size_of_bytes(&_0.multiplier)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	4 + ::bungeeoxide_minecraft_v1_21_3::entity_set::size_of_bytes(&value.entities)
 }
 
 pub use self::{

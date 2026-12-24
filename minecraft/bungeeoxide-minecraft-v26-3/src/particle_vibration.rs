@@ -8,30 +8,27 @@ pub struct ParticleVibration {
 	pub ticks: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	super::particle_vibration_position::serialize_bytes(&_0.position, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.ticks, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	super::particle_vibration_position::serialize_bytes(&value.position, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.ticks, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_position = super::particle_vibration_position::deserialize_bytes(input)?;
-	let f_ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		position: f_position,
-		ticks: f_ticks,
-	})
+	let position = super::particle_vibration_position::deserialize_bytes(input)?;
+	let ticks = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	Ok(Ty { position, ticks })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	1 + super::particle_vibration_position::estimate_bytes(&_0.position)
+pub fn estimate_bytes(value: &Ty) -> usize {
+	1 + super::particle_vibration_position::estimate_bytes(&value.position)
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	super::particle_vibration_position::size_of_bytes(&_0.position)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.ticks)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	super::particle_vibration_position::size_of_bytes(&value.position)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.ticks)
 }
 
 pub use self::{

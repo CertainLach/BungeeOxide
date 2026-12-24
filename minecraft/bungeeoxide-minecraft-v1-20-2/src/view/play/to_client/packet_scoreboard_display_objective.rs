@@ -8,37 +8,34 @@ pub struct PacketScoreboardDisplayObjective<'i> {
 	pub name: ::bungeeoxide_minecraft_root::view::PstringVarint<'i>,
 }
 
-pub fn view<'i>(_0: &'i super::super::super::super::play::to_client::PacketScoreboardDisplayObjective) -> Ty<'i> {
+pub fn view<'i>(value: &'i super::super::super::super::play::to_client::PacketScoreboardDisplayObjective) -> Ty<'i> {
 	Ty {
-		position: ::core::clone::Clone::clone(&_0.position),
-		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&_0.name),
+		position: ::core::clone::Clone::clone(&value.position),
+		name: ::bungeeoxide_minecraft_root::view::pstring_varint::view(&value.name),
 	}
 }
 
-pub fn serialize_bytes<'i>(_0: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.position, output)?;
-	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&_0.name, output)?;
+pub fn serialize_bytes<'i>(value: &Ty<'i>, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.position, output)?;
+	::bungeeoxide_minecraft_root::view::pstring_varint::serialize_bytes(&value.name, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes<'i>(input: &mut Input<'i>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty<'i>> {
 	input.expect(2)?;
-	let f_position = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
-	Ok(Ty {
-		position: f_position,
-		name: f_name,
-	})
+	let position = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let name = ::bungeeoxide_minecraft_root::view::pstring_varint::deserialize_bytes(input)?;
+	Ok(Ty { position, name })
 }
 
-pub fn estimate_bytes<'i>(_0: &Ty<'i>) -> usize {
-	2 + _0.name.len()
+pub fn estimate_bytes<'i>(value: &Ty<'i>) -> usize {
+	2 + value.name.len()
 }
 
-pub fn size_of_bytes<'i>(_0: &Ty<'i>) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.position)
-		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&_0.name)
+pub fn size_of_bytes<'i>(value: &Ty<'i>) -> usize {
+	::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.position)
+		+ ::bungeeoxide_minecraft_root::view::pstring_varint::size_of_bytes(&value.name)
 }
 
 pub use self::{

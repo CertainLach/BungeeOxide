@@ -14,27 +14,23 @@ export type Ty = {
 	correctDropForBlocks: pds$bool.Ty | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$IDSet.serialize_bytes(_0.blocks, output);
-	pds$f32be_option.serialize_bytes(_0.speed, output);
-	pds$bool_option.serialize_bytes(_0.correctDropForBlocks, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$IDSet.serialize_bytes(value.blocks, output);
+	pds$f32be_option.serialize_bytes(value.speed, output);
+	pds$bool_option.serialize_bytes(value.correctDropForBlocks, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_blocks = pds$IDSet.deserialize_bytes(input);
-	const f_speed = pds$f32be_option.deserialize_bytes(input);
-	const f_correctDropForBlocks = pds$bool_option.deserialize_bytes(input);
-	return {
-		blocks: f_blocks,
-		speed: f_speed,
-		correctDropForBlocks: f_correctDropForBlocks,
-	};
+	const blocks = pds$IDSet.deserialize_bytes(input);
+	const speed = pds$f32be_option.deserialize_bytes(input);
+	const correctDropForBlocks = pds$bool_option.deserialize_bytes(input);
+	return { blocks, speed, correctDropForBlocks };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$IDSet.size_of_bytes(_0.blocks) +
-		pds$f32be_option.size_of_bytes(_0.speed) +
-		pds$bool_option.size_of_bytes(_0.correctDropForBlocks);
+export function size_of_bytes(value: Ty): number {
+	return pds$IDSet.size_of_bytes(value.blocks) +
+		pds$f32be_option.size_of_bytes(value.speed) +
+		pds$bool_option.size_of_bytes(value.correctDropForBlocks);
 }
 
 export {

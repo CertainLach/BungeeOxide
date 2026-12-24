@@ -22,56 +22,49 @@ export type Ty = {
 	particle: pds$Particle.Ty;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$bool.serialize_bytes(_0.longDistance, output);
-	pds$bool.serialize_bytes(_0.alwaysShow, output);
-	pds$f64be.serialize_bytes(_0.x, output);
-	pds$f64be.serialize_bytes(_0.y, output);
-	pds$f64be.serialize_bytes(_0.z, output);
-	pds$f32be.serialize_bytes(_0.offsetX, output);
-	pds$f32be.serialize_bytes(_0.offsetY, output);
-	pds$f32be.serialize_bytes(_0.offsetZ, output);
-	pds$f32be.serialize_bytes(_0.velocityOffset, output);
-	pds$i32be.serialize_bytes(_0.amount, output);
-	pds$Particle.serialize_bytes(_0.particle, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$bool.serialize_bytes(value.longDistance, output);
+	pds$bool.serialize_bytes(value.alwaysShow, output);
+	pds$f64be.serialize_bytes(value.x, output);
+	pds$f64be.serialize_bytes(value.y, output);
+	pds$f64be.serialize_bytes(value.z, output);
+	pds$f32be.serialize_bytes(value.offsetX, output);
+	pds$f32be.serialize_bytes(value.offsetY, output);
+	pds$f32be.serialize_bytes(value.offsetZ, output);
+	pds$f32be.serialize_bytes(value.velocityOffset, output);
+	pds$i32be.serialize_bytes(value.amount, output);
+	pds$Particle.serialize_bytes(value.particle, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_longDistance = pds$bool.deserialize_bytes(input);
-	const f_alwaysShow = pds$bool.deserialize_bytes(input);
-	const f_x = pds$f64be.deserialize_bytes(input);
-	const f_y = pds$f64be.deserialize_bytes(input);
-	const f_z = pds$f64be.deserialize_bytes(input);
-	const f_offsetX = pds$f32be.deserialize_bytes(input);
-	const f_offsetY = pds$f32be.deserialize_bytes(input);
-	const f_offsetZ = pds$f32be.deserialize_bytes(input);
-	const f_velocityOffset = pds$f32be.deserialize_bytes(input);
-	const f_amount = pds$i32be.deserialize_bytes(input);
-	const f_particle = pds$Particle.deserialize_bytes(input);
+	const longDistance = pds$bool.deserialize_bytes(input);
+	const alwaysShow = pds$bool.deserialize_bytes(input);
+	const x = pds$f64be.deserialize_bytes(input);
+	const y = pds$f64be.deserialize_bytes(input);
+	const z = pds$f64be.deserialize_bytes(input);
+	const offsetX = pds$f32be.deserialize_bytes(input);
+	const offsetY = pds$f32be.deserialize_bytes(input);
+	const offsetZ = pds$f32be.deserialize_bytes(input);
+	const velocityOffset = pds$f32be.deserialize_bytes(input);
+	const amount = pds$i32be.deserialize_bytes(input);
+	const particle = pds$Particle.deserialize_bytes(input);
 	return {
-		longDistance: f_longDistance,
-		alwaysShow: f_alwaysShow,
-		x: f_x,
-		y: f_y,
-		z: f_z,
-		offsetX: f_offsetX,
-		offsetY: f_offsetY,
-		offsetZ: f_offsetZ,
-		velocityOffset: f_velocityOffset,
-		amount: f_amount,
-		particle: f_particle,
+		longDistance,
+		alwaysShow,
+		x,
+		y,
+		z,
+		offsetX,
+		offsetY,
+		offsetZ,
+		velocityOffset,
+		amount,
+		particle,
 	};
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$bool.size_of_bytes(_0.longDistance) +
-		pds$bool.size_of_bytes(_0.alwaysShow) + pds$f64be.size_of_bytes(_0.x) +
-		pds$f64be.size_of_bytes(_0.y) + pds$f64be.size_of_bytes(_0.z) +
-		pds$f32be.size_of_bytes(_0.offsetX) + pds$f32be.size_of_bytes(_0.offsetY) +
-		pds$f32be.size_of_bytes(_0.offsetZ) +
-		pds$f32be.size_of_bytes(_0.velocityOffset) +
-		pds$i32be.size_of_bytes(_0.amount) +
-		pds$Particle.size_of_bytes(_0.particle);
+export function size_of_bytes(value: Ty): number {
+	return 46 + pds$Particle.size_of_bytes(value.particle);
 }
 
 export {

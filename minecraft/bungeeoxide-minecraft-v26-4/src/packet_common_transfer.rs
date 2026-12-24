@@ -9,12 +9,12 @@ pub struct PacketCommonTransfer {
 	pub properties: Vec<super::PacketCommonTransferPropertiesValue>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(3, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.host, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.port, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(3, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.host, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.port, output)?;
 	super::packet_common_transfer_properties_value_array_inline_varint::serialize_bytes(
-		&_0.properties,
+		&value.properties,
 		output,
 	)?;
 	Ok(())
@@ -22,27 +22,26 @@ pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(3)?;
-	let f_host = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_port = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_properties = super::packet_common_transfer_properties_value_array_inline_varint::deserialize_bytes(
-		input,
-	)?;
+	let host = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let port = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let properties =
+		super::packet_common_transfer_properties_value_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		host: f_host,
-		port: f_port,
-		properties: f_properties,
+		host,
+		port,
+		properties,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	3 + _0.host.len() + _0.properties.len() * 2
+pub fn estimate_bytes(value: &Ty) -> usize {
+	3 + value.host.len() + value.properties.len() * 2
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.host)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.port)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.host)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.port)
 		+ super::packet_common_transfer_properties_value_array_inline_varint::size_of_bytes(
-			&_0.properties,
+			&value.properties,
 		)
 }
 

@@ -8,12 +8,12 @@ pub fn up_v1_2_v2_play_toClient_packet(
 ) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
 	Ok(match v {
 		::mc::v1::play::to_client::Packet::Tags(p) => {
-			let _0 = &p;
+			let value = &p;
 			{
 				let mut items = Vec::new();
-				items.extend(crate::custom::seen(_0, cx)?);
+				items.extend(crate::custom::seen(value, cx)?);
 				items.push(::mc::v2::play::to_client::Packet::Tags(
-					up_v1_2_v2_play_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+					up_v1_2_v2_play_toClient_packet_tags_Value_array_inline_varint(value.clone(), cx)?,
 				));
 				items
 			}

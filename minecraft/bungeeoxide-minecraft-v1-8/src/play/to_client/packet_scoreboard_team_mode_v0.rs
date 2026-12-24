@@ -13,52 +13,57 @@ pub struct PacketScoreboardTeamModeV0 {
 	pub players: Vec<String>,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(7, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.prefix, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.suffix, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.friendly_fire, output)?;
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.name_tag_visibility, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.color, output)?;
-	::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(&_0.players, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(7, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.name, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.prefix, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.suffix, output)?;
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.friendly_fire, output)?;
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(
+		&value.name_tag_visibility,
+		output,
+	)?;
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.color, output)?;
+	::bungeeoxide_minecraft_v1_7::string_array_inline_varint::serialize_bytes(
+		&value.players,
+		output,
+	)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(7)?;
-	let f_name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_prefix = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_suffix = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_friendlyFire = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_nameTagVisibility =
+	let name = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let prefix = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let suffix = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let friendly_fire = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let name_tag_visibility =
 		::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_color = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_players =
+	let color = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	let players =
 		::bungeeoxide_minecraft_v1_7::string_array_inline_varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		name: f_name,
-		prefix: f_prefix,
-		suffix: f_suffix,
-		friendly_fire: f_friendlyFire,
-		name_tag_visibility: f_nameTagVisibility,
-		color: f_color,
-		players: f_players,
+		name,
+		prefix,
+		suffix,
+		friendly_fire,
+		name_tag_visibility,
+		color,
+		players,
 	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	7 + _0.name.len() + _0.prefix.len() + _0.suffix.len() + _0.name_tag_visibility.len() + _0.players.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	7 + value.name.len() + value.prefix.len() + value.suffix.len() + value.name_tag_visibility.len() + value.players.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.name)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.prefix)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.suffix)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.friendly_fire)
-		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.name_tag_visibility)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.color)
-		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&_0.players)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	2
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.name)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.prefix)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.suffix)
+		+ ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.name_tag_visibility)
+		+ ::bungeeoxide_minecraft_v1_7::string_array_inline_varint::size_of_bytes(&value.players)
 }
 
 pub use self::{

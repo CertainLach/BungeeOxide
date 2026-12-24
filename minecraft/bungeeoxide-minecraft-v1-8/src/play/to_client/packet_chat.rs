@@ -8,30 +8,26 @@ pub struct PacketChat {
 	pub position: ::bungeeoxide_minecraft_root::I8,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(2, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&_0.message, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.position, output)?;
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	output.reserve_for(2, || estimate_bytes(value));
+	::bungeeoxide_minecraft_root::pstring_varint::serialize_bytes(&value.message, output)?;
+	::bungeeoxide_minecraft_root::i8::serialize_bytes(&value.position, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(2)?;
-	let f_message = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
-	let f_position = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	Ok(Ty {
-		message: f_message,
-		position: f_position,
-	})
+	let message = ::bungeeoxide_minecraft_root::pstring_varint::deserialize_bytes(input)?;
+	let position = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
+	Ok(Ty { message, position })
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	2 + _0.message.len()
+pub fn estimate_bytes(value: &Ty) -> usize {
+	2 + value.message.len()
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&_0.message)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.position)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	1 + ::bungeeoxide_minecraft_root::pstring_varint::size_of_bytes(&value.message)
 }
 
 pub use self::{

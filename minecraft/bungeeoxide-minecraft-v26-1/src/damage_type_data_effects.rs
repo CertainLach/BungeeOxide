@@ -11,8 +11,8 @@ pub enum DamageTypeDataEffects {
 	Default(::bungeeoxide_minecraft_root::Varint),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Hurt => "hurt",
 		Ty::Thorns => "thorns",
 		Ty::Drowning => "drowning",
@@ -23,8 +23,8 @@ pub fn name(_0: &Ty) -> &'static str {
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Varint {
+	match value {
 		Ty::Hurt => 0_i32,
 		Ty::Thorns => 1_i32,
 		Ty::Drowning => 2_i32,

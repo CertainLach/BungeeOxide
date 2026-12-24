@@ -11,8 +11,8 @@ export type Ty =
 	| { kind: "strict" }
 	| { kind: "default"; tag: pds$u8.Ty };
 
-export function virtual_tag(_0: Ty): pds$u8.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$u8.Ty {
+	switch (value.kind) {
 		case "ignore_entities":
 			return 0;
 		case "show_air":
@@ -22,55 +22,58 @@ export function virtual_tag(_0: Ty): pds$u8.Ty {
 		case "strict":
 			return 3;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$u8.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "ignore_entities":
-			return;
+			pds$u8.serialize_bytes(0, output);
+			break;
 		case "show_air":
-			return;
+			pds$u8.serialize_bytes(1, output);
+			break;
 		case "show_bounding_box":
-			return;
+			pds$u8.serialize_bytes(2, output);
+			break;
 		case "strict":
-			return;
+			pds$u8.serialize_bytes(3, output);
+			break;
 		case "default":
-			return;
+			pds$u8.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$u8.deserialize_bytes(input);
-	if (__tag === 0) {
-		return { kind: "ignore_entities" };
+	const tag = pds$u8.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return { kind: "ignore_entities" };
+		case 1:
+			return { kind: "show_air" };
+		case 2:
+			return { kind: "show_bounding_box" };
+		case 3:
+			return { kind: "strict" };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 1) {
-		return { kind: "show_air" };
-	}
-	if (__tag === 2) {
-		return { kind: "show_bounding_box" };
-	}
-	if (__tag === 3) {
-		return { kind: "strict" };
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "ignore_entities":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "show_air":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "show_bounding_box":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "strict":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 		case "default":
-			return pds$u8.size_of_bytes(virtual_tag(_0));
+			return 1;
 	}
 }
 

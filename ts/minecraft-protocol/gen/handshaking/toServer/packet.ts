@@ -14,58 +14,60 @@ export type Ty =
 	| { kind: "legacy_server_list_ping"; value: pds$u8.Ty }
 	| { kind: "default"; tag: pds$varint.Ty };
 
-export function virtual_tag(_0: Ty): pds$varint.Ty {
-	switch (_0.kind) {
+export function virtual_tag(value: Ty): pds$varint.Ty {
+	switch (value.kind) {
 		case "set_protocol":
 			return 0;
 		case "legacy_server_list_ping":
 			return 254;
 		case "default":
-			return _0.tag;
+			return value.tag;
 	}
 }
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$varint.serialize_bytes(virtual_tag(_0), output);
-	switch (_0.kind) {
+export function serialize_bytes(value: Ty, output: Output): void {
+	switch (value.kind) {
 		case "set_protocol":
-			pds$handshaking$toServer$packet_set_protocol.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(0, output);
+			pds$handshaking$toServer$packet_set_protocol.serialize_bytes(
+				value.value,
+				output,
+			);
+			break;
 		case "legacy_server_list_ping":
-			pds$u8.serialize_bytes(_0.value, output);
-			return;
+			pds$varint.serialize_bytes(254, output);
+			pds$u8.serialize_bytes(value.value, output);
+			break;
 		case "default":
-			return;
+			pds$varint.serialize_bytes(value.tag, output);
+			break;
 	}
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const __tag = pds$varint.deserialize_bytes(input);
-	if (__tag === 0) {
-		return {
-			kind: "set_protocol",
-			value: pds$handshaking$toServer$packet_set_protocol.deserialize_bytes(input),
-		};
+	const tag = pds$varint.deserialize_bytes(input);
+	switch (tag) {
+		case 0:
+			return {
+				kind: "set_protocol",
+				value: pds$handshaking$toServer$packet_set_protocol.deserialize_bytes(input),
+			};
+		case 254:
+			return { kind: "legacy_server_list_ping", value: pds$u8.deserialize_bytes(input) };
+		default:
+			return { kind: "default", tag };
 	}
-	if (__tag === 254) {
-		return {
-			kind: "legacy_server_list_ping",
-			value: pds$u8.deserialize_bytes(input),
-		};
-	}
-	return { kind: "default", tag: __tag };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	switch (_0.kind) {
+export function size_of_bytes(value: Ty): number {
+	switch (value.kind) {
 		case "set_protocol":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$handshaking$toServer$packet_set_protocol.size_of_bytes(_0.value);
+			return 1 +
+				pds$handshaking$toServer$packet_set_protocol.size_of_bytes(value.value);
 		case "legacy_server_list_ping":
-			return pds$varint.size_of_bytes(virtual_tag(_0)) +
-				pds$u8.size_of_bytes(_0.value);
+			return 3;
 		case "default":
-			return pds$varint.size_of_bytes(virtual_tag(_0));
+			return pds$varint.size_of_bytes(value.tag);
 	}
 }
 

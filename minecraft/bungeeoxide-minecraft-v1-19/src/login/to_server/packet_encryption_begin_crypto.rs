@@ -8,56 +8,56 @@ pub enum PacketEncryptionBeginCrypto {
 	True(Vec<u8>),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::False(_) => "false",
 		Ty::True(_) => "true",
 	}
 }
 
-pub fn virtual_tag(_0: &Ty) -> ::bungeeoxide_minecraft_root::Bool {
-	match _0 {
+pub fn virtual_tag(value: &Ty) -> ::bungeeoxide_minecraft_root::Bool {
+	match value {
 		Ty::False(_) => false,
 		Ty::True(_) => true,
 	}
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	output.reserve_for(1, || estimate_bytes(_0));
-	::bungeeoxide_minecraft_root::bool::serialize_bytes(&virtual_tag(_0), output)?;
-	match _0 {
-		Ty::False(__v) => super::packet_encryption_begin_crypto_false::serialize_bytes(__v, output),
-		Ty::True(__v) => {
-			::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(__v, output)
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::False(v) => {
+			output.reserve(10);
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(&false, output)?;
+			super::packet_encryption_begin_crypto_false::serialize_bytes(v, output)?;
+		}
+		Ty::True(v) => {
+			output.reserve(2);
+			::bungeeoxide_minecraft_root::bool::serialize_bytes(&true, output)?;
+			::bungeeoxide_minecraft_root::buffer_inline_varint::serialize_bytes(v, output)?;
 		}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(1)?;
-	match ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
-		false => {
-			Ok(Ty::False(super::packet_encryption_begin_crypto_false::deserialize_bytes(input)?))
-		}
-		true => Ok(Ty::True(::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(
-			input,
-		)?)),
+	Ok(match ::bungeeoxide_minecraft_root::bool::deserialize_bytes(input)? {
+		false => Ty::False(super::packet_encryption_begin_crypto_false::deserialize_bytes(input)?),
+		true => Ty::True(::bungeeoxide_minecraft_root::buffer_inline_varint::deserialize_bytes(input)?),
+	})
+}
+
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::False(v) => 1 + super::packet_encryption_begin_crypto_false::estimate_bytes(v),
+		Ty::True(v) => 2 + v.len(),
 	}
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::False(__v) => 1 + super::packet_encryption_begin_crypto_false::estimate_bytes(__v),
-		Ty::True(__v) => 2 + __v.len(),
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::False(v) => 1 + super::packet_encryption_begin_crypto_false::size_of_bytes(v),
+		Ty::True(v) => 1 + ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(v),
 	}
-}
-
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::bool::size_of_bytes(&virtual_tag(_0))
-		+ match _0 {
-			Ty::False(__v) => super::packet_encryption_begin_crypto_false::size_of_bytes(__v),
-			Ty::True(__v) => ::bungeeoxide_minecraft_root::buffer_inline_varint::size_of_bytes(__v),
-		}
 }
 
 pub use self::{

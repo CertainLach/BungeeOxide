@@ -13,17 +13,17 @@ pub enum PacketSculkVibrationSignalDestination {
 	Default(String),
 }
 
-pub fn name(_0: &Ty) -> &'static str {
-	match _0 {
+pub fn name(value: &Ty) -> &'static str {
+	match value {
 		Ty::Block(_) => "block",
 		Ty::EntityId(_) => "entityId",
 		Ty::Default(..) => "default",
 	}
 }
 
-pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
+pub fn debug_assert_tag(value: &Ty, __tag: &String) {
 	debug_assert!(
-		match _0 {
+		match value {
 			Ty::Block(_) => *__tag == "block",
 			Ty::EntityId(_) => *__tag == "entityId",
 			Ty::Default(_) => true,
@@ -32,39 +32,38 @@ pub fn debug_assert_tag(_0: &Ty, __tag: &String) {
 	);
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
-	match _0 {
-		Ty::Block(__v) => ::bungeeoxide_minecraft_v1_14::position::serialize_bytes(__v, output),
-		Ty::EntityId(__v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(__v, output),
-		Ty::Default(_) => Ok(()),
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+	match value {
+		Ty::Block(v) => {
+			output.reserve(8);
+			::bungeeoxide_minecraft_v1_14::position::serialize_bytes(v, output)?;
+		}
+		Ty::EntityId(v) => ::bungeeoxide_minecraft_root::varint::serialize_bytes(v, output)?,
+		Ty::Default(_) => {}
 	}
+	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input, args: Args<'_>) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
-	let __tag = args.destination_identifier;
-	match __tag.as_str() {
-		"block" => {
-			Ok(Ty::Block(::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?))
-		}
-		"entityId" => {
-			Ok(Ty::EntityId(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?))
-		}
-		_ => Ok(Ty::Default(__tag.clone())),
-	}
+	Ok(match args.destination_identifier.as_str() {
+		"block" => Ty::Block(::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?),
+		"entityId" => Ty::EntityId(::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?),
+		_ => Ty::Default(args.destination_identifier.clone()),
+	})
 }
 
-pub fn estimate_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Default(_) => 0,
-		Ty::EntityId(_) => 1,
+pub fn estimate_bytes(value: &Ty) -> usize {
+	match value {
 		Ty::Block(_) => 8,
+		Ty::EntityId(_) => 1,
+		Ty::Default(_) => 0,
 	}
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	match _0 {
-		Ty::Block(__v) => ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(__v),
-		Ty::EntityId(__v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(__v),
+pub fn size_of_bytes(value: &Ty) -> usize {
+	match value {
+		Ty::Block(_) => 8,
+		Ty::EntityId(v) => ::bungeeoxide_minecraft_root::varint::size_of_bytes(v),
 		Ty::Default(_) => 0,
 	}
 }

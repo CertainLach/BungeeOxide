@@ -10,20 +10,20 @@ export type Ty = {
 	filteredContent: string | null;
 };
 
-export function serialize_bytes(_0: Ty, output: Output): void {
-	pds$pstring_varint.serialize_bytes(_0.content, output);
-	pds$string_option.serialize_bytes(_0.filteredContent, output);
+export function serialize_bytes(value: Ty, output: Output): void {
+	pds$pstring_varint.serialize_bytes(value.content, output);
+	pds$string_option.serialize_bytes(value.filteredContent, output);
 }
 
 export function deserialize_bytes(input: Input): Ty {
-	const f_content = pds$pstring_varint.deserialize_bytes(input);
-	const f_filteredContent = pds$string_option.deserialize_bytes(input);
-	return { content: f_content, filteredContent: f_filteredContent };
+	const content = pds$pstring_varint.deserialize_bytes(input);
+	const filteredContent = pds$string_option.deserialize_bytes(input);
+	return { content, filteredContent };
 }
 
-export function size_of_bytes(_0: Ty): number {
-	return pds$pstring_varint.size_of_bytes(_0.content) +
-		pds$string_option.size_of_bytes(_0.filteredContent);
+export function size_of_bytes(value: Ty): number {
+	return pds$pstring_varint.size_of_bytes(value.content) +
+		pds$string_option.size_of_bytes(value.filteredContent);
 }
 
 export {

@@ -10,34 +10,37 @@ pub struct PacketBlockDig {
 	pub sequence: ::bungeeoxide_minecraft_root::Varint,
 }
 
-pub fn serialize_bytes(_0: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
+pub fn serialize_bytes(value: &Ty, output: &mut Output) -> ::bungeeoxide_minecraft_root::BytesResult<()> {
 	output.reserve(11);
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.status, output)?;
-	::bungeeoxide_minecraft_v1_14::position::serialize_bytes(&_0.location, output)?;
-	::bungeeoxide_minecraft_root::i8::serialize_bytes(&_0.face, output)?;
-	::bungeeoxide_minecraft_root::varint::serialize_bytes(&_0.sequence, output)?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.status, output)?;
+	output.try_fixed::<9, ::bungeeoxide_minecraft_root::BytesError>(|fixed| {
+		::bungeeoxide_minecraft_v1_14::position::serialize_fixed_bytes(&value.location, fixed)?;
+		fixed.be(value.face);
+		Ok(())
+	})?;
+	::bungeeoxide_minecraft_root::varint::serialize_bytes(&value.sequence, output)?;
 	Ok(())
 }
 
 pub fn deserialize_bytes(input: &mut Input) -> ::bungeeoxide_minecraft_root::BytesResult<Ty> {
 	input.expect(11)?;
-	let f_status = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
-	let f_location = ::bungeeoxide_minecraft_v1_14::position::deserialize_bytes(input)?;
-	let f_face = ::bungeeoxide_minecraft_root::i8::deserialize_bytes(input)?;
-	let f_sequence = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let status = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
+	let mut fixed = input.fixed::<9>()?;
+	let location = ::bungeeoxide_minecraft_v1_14::position::deserialize_fixed_bytes(&mut fixed)?;
+	let face = fixed.be::<i8>();
+	let sequence = ::bungeeoxide_minecraft_root::varint::deserialize_bytes(input)?;
 	Ok(Ty {
-		status: f_status,
-		location: f_location,
-		face: f_face,
-		sequence: f_sequence,
+		status,
+		location,
+		face,
+		sequence,
 	})
 }
 
-pub fn size_of_bytes(_0: &Ty) -> usize {
-	::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.status)
-		+ ::bungeeoxide_minecraft_v1_14::position::size_of_bytes(&_0.location)
-		+ ::bungeeoxide_minecraft_root::i8::size_of_bytes(&_0.face)
-		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&_0.sequence)
+pub fn size_of_bytes(value: &Ty) -> usize {
+	9
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.status)
+		+ ::bungeeoxide_minecraft_root::varint::size_of_bytes(&value.sequence)
 }
 
 pub use self::{
