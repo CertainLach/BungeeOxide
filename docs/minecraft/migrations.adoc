@@ -1,0 +1,864 @@
+= Version migrations
+:order: 1
+
+bungeeoxide (`crates/bungeeoxide-converter`) keeps one schema per protocol
+version and the migrations between them:
+
+[cols="1,3"]
+|===
+| Path | Contents
+
+| `minecraft.pds` | the root schema: a package per version, in version order, and the `migrations` definition
+| `natives.pds` | the types every version leaves to runtime code (`UUID`, `nbt`, ...), included at the root of `minecraft.pds`, with their layout and what they require. `pds2 minecraft-data upgrade --natives natives.pds` leaves out those a version would declare itself; one declared here with other attributes, such as `@view`, than the version needs is an error.
+| `pds/<version>.pds` | the schema of a version. `just update` regenerates every release minecraft-data has, headed by `@!doc` (source commit, Minecraft versions served), `@!protocol [...]` and `@!snapshots [(protocol: ..., name: "..."), ...]`. A schema lists the snapshots numbered from `0x40000000` (written in decimal) of the releases it serves: the release in the snapshot's name, or for weekly names the next release by data version, or for April Fools builds off the data version line the release of the build before them. Snapshots of a release no schema serves yet go to the latest schema. Versions minecraft-data lacks are written by hand next to them, with their own `@!protocol` (`@!legacy_protocol` for pre-netty numbers, which collide with netty ones).
+| `names.pds` | number fields that hold an id, as `type(ItemId) => ["Slot/*/itemId", ...];`. `pds2 minecraft-data name` gives them that nominal type in every schema and defines it; a field may also use a name for a number, like `optvarint`; `*` is any one name, `items` an array element and `value` an option's. `from: "1.13"` and `until: "1.12.2"` limit an entry to those versions, both included. A `def` of the same name in this file replaces the nominal type, for instance to bound a number: `def(GridSize) => assert(assertion: ./$value <= 10) => varint;`, with the `import` it needs. In a virtual field, such as the count of an array, the `value` is cast to the type as well. `join` builds one value from fields lying apart and `default` gives a union's `default` arm a payload, see below. A path no version has is an error.
+| `minecraft-data.commit` | the minecraft-data commit `just update` reads; `just bump` moves it to upstream master
+| `minecraft-data.pins` | data folders read from another commit, one `<folder> <commit> <source>` line each (tab separated), for versions only an unmerged minecraft-data branch has
+| `patches/<path>` | fixes to minecraft-data files, `<path>` mirroring the file in minecraft-data: a file or a directory of files applied in name order, RFC 6902 `.json` patches for JSON (guarded by `test` operations) and unified `.patch` diffs for text. A patch can create a file minecraft-data lacks.
+| `data/` | registries extracted by `just update`: block states, items, entities, particles, sounds, vanilla registry codecs
+| `migrations/<old>-<new>.pds` | rules converting between adjacent versions
+| `migrations/every.pds` | hooks applied in every step
+| `migrations/<old>-<new>.diff.txt` | definitions that changed between them, from `just diff`
+|===
+
+Items before 1.13 are an id and a damage value which most packets write apart.
+`join` in `names.pds` makes them one struct: the listed fields turn into virtual
+ones and a `computed_field` holds the struct. `$tag` is the tag of the union whose
+`default` the path names, and a number stands for a member the packet lacks:
+
+[source,pds]
+----
+def(LegacyItem) => container { field(id) => i16; field(damage) => i16; };
+
+join(LegacyItem, as: item, until: "1.12.2") => [
+    (in: "slot/default", id: $tag, damage: itemDamage),
+];
+join(LegacyItem, as: item, until: "1.8") => [
+    (in: "play::toClient::packet_named_entity_spawn", id: currentItem, damage: 0),
+];
+----
+
+A number that packs both members is split with `/` and `%`, and written back as
+`id * 16 + metadata`. `join` of a `type` gives one more place that type, where the
+wire has another encoding, so `$tag` names its own there:
+
+[source,pds]
+----
+join(LegacyBlock, as: block, from: "1.8", until: "1.12.2") => [
+    (in: "play::toClient::packet_block_change", id: type / 16, metadata: type % 16),
+];
+join(ItemId, as: itemId, from: "1.13", until: "1.13.1") => [
+    (in: "slot/default", value: i16($tag)),
+];
+----
+
+`default` gives the `default` arm of the unions at its paths a payload, in the versions
+`from` and `until` name:
+
+[source,pds]
+----
+default(metadataExtension(type: varint(../$tag)), from: "1.9") => [
+    "entityMetadataItem",
+];
+----
+
+`arms` names the arms of a union of numbers, by their tags counted from 0, where
+minecraft-data calls them `v0`, `v1` and so on. Equal names in two versions match, whatever their tags are:
+
+[source,pds]
+----
+arms("entityMetadataItem", until: "1.8") => [byte, short, int, float, string, item_stack];
+----
+
+`field` gives the fields at its paths a type, whatever they had before, and with a path to the
+`value` of an option or the `items` of a list only what these hold. The `def`s it
+needs come from the same file, for the versions their own `from` and `until` name, and so
+do the `import`s, of which a schema gets the names it uses:
+
+[source,pds]
+----
+import("specializer:minecraft_data", chunkSections, palettedContainer);
+
+def(ChunkSection, from: "1.16", until: "1.17.1") => container {
+    field(blockCount) => i16;
+    field(states) => palettedContainer(entries: 4096, bits: 15, format: "packed") => BlockState;
+};
+
+field("play::toClient::packet_map_chunk/chunkData", from: "1.16", until: "1.17.1")
+    => chunkSections(Count: varint, padded: false) => ChunkSection;
+----
+
+[source,pds]
+----
+@!deduplicate true
+
+package(v1_8) {
+    @!doc "Minecraft 1.8 protocol types"
+    include("pds/1.8.pds");
+};
+
+package(v1_9) {
+    @!doc "Minecraft 1.9 protocol types"
+    include("pds/1.9.pds");
+};
+
+package(convert) {
+    migrations {
+        version(v1_8, name: "1.8");
+        version(v1_9, name: "1.9") {
+            include("migrations/1.8-1.9.pds");
+        };
+        every {
+            include("migrations/every.pds");
+        };
+    };
+};
+----
+
+Every version is a package, so `just gen` compiles a crate per version
+(`bungeeoxide-minecraft-v1-8`, ...), and `@!deduplicate` keeps one copy of
+what versions share: a definition lives in the first version that has it and
+later versions re-export it (see
+xref:../language/definitions.adoc[Definitions]). Natives sit at the top level,
+in `bungeeoxide-minecraft-root`.
+
+`migrations` comes from `pds2-specializer-minecraft-data`. It lists the
+versions in order: `version(package, name: "...")` names a version's package
+and its name, and its block holds the rules of the step from the previous
+version, here included from the migration files. The protocol numbers are the
+package's `@!protocol`, `@!legacy_protocol` and `@!snapshots`, which the
+included schema brings. `step: false` leaves the step from the previous version out, and
+`every` holds the hooks of every step. A schema has one `migrations`; the
+package holding it is written with `--module convert=src/gen/convert.rs`, so the
+generated `convert` module lands in the crate that has `crate::custom` and
+`crate::Session`. It has one step per pair of adjacent versions, in both
+directions (`up` = older to newer, `down` = newer to older). Converting across
+several versions chains the steps. To add a version, `just update` writes its
+schema; add its package and its `version` to `minecraft.pds`, then run `just
+scaffold`.
+
+Identical types pass through untouched. Containers are matched field by field
+and unions arm by arm, by name, so renumbered packets and moved fields need no
+rules. A field, arm or list element that both versions pass the same argument
+with different values (a list counted by another field, a union switched on
+another tag) is not converted by itself: its layout depends on that value.
+Everything else must be written down in the step's migration file,
+otherwise generation fails listing each missing rule; rules that end up unused
+are errors too. A step marked `step: false` is not generated:
+`STEPS[i]` tells whether the step from version `i` to `i + 1` exists, and
+`reachable(a, b)` whether every step between two versions does.
+`version_of(protocol)` maps a protocol number to its version index and
+`legacy_version_of` a pre-netty one; `Version` names every version
+(`Version::V1_8`) and indexes tables directly. `SNAPSHOTS` holds `(protocol,
+name, version)` for every snapshot, sorted by protocol, and
+`snapshots_of(protocol)` returns the entries of one number: usually one, none
+for an unknown number, and several where snapshots share a number, possibly
+listed under different versions. A snapshot number that is also a release
+number, or a snapshot listed twice, is an error. `packet_name(root, version,
+bytes)` reads only the packet id.
+
+For hand-written code `convert` also has a module per version that has a
+step, re-exporting each type that version uses under its unversioned name:
+`convert::v1_8::slot`, `convert::v1_9::play_toClient_packet`. Types without a
+name of their own are reached through their owner: `__field`, `__arm` and
+`__items` for list elements, as in
+`convert::v1_8::play_toClient_packet_spawn_entity__velocity`. These names stay
+the same when other versions join.
+
+[source,pds]
+----
+updated(entityMetadata, up: custom(metadata_1_10), down: custom(metadata_1_9_4));
+
+namespace(play) {
+    namespace(toClient) {
+        updated(packet) {
+            removed(map_chunk_bulk, up: custom(map_chunk_bulk_1_9));
+            renamed(scoreboard_team, to: teams);
+            added(boss_bar, down: drop);
+            converted(keep_alive);
+        };
+
+        updated(packet_entity_teleport) {
+            converted(x, up: f64(./x) / 32.0, down: i32(./x * 32.0));
+        };
+
+        updated(packet_map) {
+            added(trackingPosition, up: true);
+        };
+    };
+};
+----
+
+`updated(name)` names a definition by its path inside the version's package,
+or a field or arm when nested. A definition that only names a list or an
+option (`def(ids) => array(Count: varint) => varint;`) has no type of its own,
+so its rules go where it is used, under the field or arm holding it. Inside
+`updated`:
+
+[cols="1,3"]
+|===
+| Rule | Meaning
+
+| `added(x, up: ...)` | `x` exists only in the newer version; `up` computes it. Arms take `down` instead, to handle the arm when going down.
+| `removed(x, down: ...)` | `x` exists only in the older version; `down` computes it (arms: `up`)
+| `renamed(old, to: new)` | the same field or arm under another name
+| `converted(x, up: ..., down: ...)` | the type of `x` changed; without `up`/`down`, a numeric cast
+| `hooked(x, down: custom(f))` | `f` rewrites `x` in place before the step converts it (`up:` for the other direction); see below
+| `updated(x) { ... }` | rules for a nested field or arm
+|===
+
+An action is one of:
+
+* an expression over the source value: `./field`, `self` for the whole
+  value, casts (`f64(./x)`), arithmetic, records (`(a: 1, b: ./c)`), lists,
+  union symbols and `match`, whose arms read the source value and, as `./$v`,
+  the names their pattern binds: `match(./id) { 7 => 6; $v => ./$v; }`. The arms
+  have to cover every value, so matching numbers needs a `_` or `$v` arm. A comparison needs a `bool` cast to be
+  matched on: `match(bool(./id >= 7)) { true => ./id + 1; false => ./id; }`. On a union arm, `self` and `./field` read the arm's payload
+  and the value is the payload of the target arm, `()` if it has none;
+* `converted(...)`, `for`, functions and joined texts, see <<Rule expressions>>;
+* `custom(fn)`, calling `crate::custom::fn`;
+* `registry(name)`, looking the ids of a type up, see <<Ids of a registry>>;
+* `tags`, converting a packet of tags, see <<Tags>>;
+* `drop`: inside a list the element is left out, inside an option it becomes
+  empty, anywhere else the packet is not sent;
+* `default`: an arm becomes the target union's payload-less `default` arm with
+  the same tag. `converted(default, both: drop)` drops the tags no version names,
+  as it has to when the tags are numbers in one version and names in the other;
+* `unsupported`: conversion fails at runtime.
+
+A `nominal` alias of a number is a type of its own here, so ids of a registry can
+share one rule wherever they are used. Its function gets the number as `i32` and
+both versions, whatever the number is encoded as in each of them:
+
+[source,pds]
+----
+def(ItemId) { derive(Copy); nominal; } => varint;
+
+every {
+    updated(ItemId, up: custom(remap_item), down: custom(remap_item));
+};
+----
+
+An id for which it returns `Error::Dropped` is left out of the list or option it
+is in. A step with an `up` or `down` of its own for the type uses only those.
+
+=== Rule expressions
+
+Rules use the xref:../language/expressions.adoc[expression language] on the source value.
+A type name in a cast means what it means in the schema of the version: `import`s with
+`as`, `def`s and `nominal` types. What an expression builds is of the newer version
+going up and of the older one going down, so names there are those of that version. A
+name which is another number type in each of the two versions is an error.
+
+`converted(value)` converts a part of the value the way the step does, with the rules of
+its type. A number that holds an id only sometimes gets the type first:
+
+[source,pds]
+----
+every(from: "1.13") {
+    namespace(play) { namespace(toClient) {
+        updated(packet_world_event) {
+            converted(data, both: match(./effectId) {
+                [2001, 2014] => converted(BlockState(./data));
+                _ => ./data;
+            });
+        };
+    }; };
+};
+----
+
+[cols="1,3"]
+|===
+| Form | Meaning
+
+| `both: value` | the same expression for `up` and `down`. `both: custom(f)` passes `f` both versions before the session, as in `every`.
+| `down: inverse`, `up: inverse` | the other direction read backwards. It has to be made of `+`, `-`, `*` and `/` with constants, one cast of the value, and `match` of constants to distinct constants, with `$v => ./$v` for the rest. A cast the other way cuts fractions off.
+| `converted(value)` | `value` converted by the step
+| `converted(T(value))` | the number `value` as the `T` of the source version, converted to that of the target version
+| `converted(value, missing: other)` | `other` if the conversion drops `value`, as an id without a counterpart. Without `missing` the drop goes on: the element, option or packet around it goes. Where an option is expected it becomes empty.
+| `converted(self)` | in a rule of a packet arm, the packet; in a rule of a whole type, the conversion the type has without the rule
+| `drop`, `default`, `unsupported`, `custom(f)` | the actions, as the value of a `match` arm too; in a list of packets `custom(f)` adds those `f` makes of a reference to the payload
+| `(default: $tag) => value` | binds the tag of a union's `default` arm without a payload, `(default: 4)` matches one
+| `[a, b] => value` | a `match` arm for several patterns
+| `none => value` | matches an empty option; the other patterns match what an option holds
+| `for(./list) { $x => value; }` | a list of the values, one per element. The arms are those of `match`; an element whose value is `drop` is left out.
+| `size(./list)` | how many elements a list or bytes a text has, as the number expected there
+| `tagged(./number)` | the arm of a union without payloads which has this tag
+| `i8(./flag)` | 1 or 0 for a `bool`
+| `b"\x00"` | bytes
+| `"a" .. ./name` | joined texts and whole numbers
+| `strip(text, "prefix")` | the text without the prefix, or as it is if it has none
+| `floor`, `ceil`, `round`, `sqrt`, `abs` | of a float; `abs` of any signed number
+| `min(a, b)`, `max(a, b)`, `clamp(v, low, high)` | of numbers of one type
+|===
+
+A rule of a packet arm gives the payload of that arm, or another packet as
+`(packet: payload)`. It becomes several packets with a list of these, where
+`converted(self)` stands for the packet itself and `for` adds one per element:
+
+[source,pds]
+----
+converted(open_window, up: match(./inventoryType) {
+    7 => [converted(self), (craft_progress_bar: (windowId: ./windowId, property: 3, value: 200))];
+    _ => converted(self);
+});
+removed(entity_equipment, up: [
+    for(./equipments) { $e => (entity_equipment_one: (entityId: ./entityId, item: converted(./$e/item))); },
+]);
+----
+
+An expression used in several rules is a function: `fn(name, params...) => value;` in
+`migrations` for every step, or in the file of a step for that one.
+
+[source,pds]
+----
+fn(fixed, v) => f64(v) / 32.0;
+updated(packet_entity_teleport) { converted(x, up: fixed(./x), down: inverse); };
+----
+
+An `every` with a `from` or `until` holds for the steps between these versions, both
+included, and there may be several of them. A step skips a `converted` of `every` which
+names a type one of its versions lacks, or which it has a rule of its own for. It also
+skips one whose `converted(T(x))` are all of types that stay the same in that step, so such
+a rule has to give back what it got if no id changes.
+A step in which such a rule changes nothing, because the types it converts are the same
+in both versions and no rule changes them, passes the packet on.
+
+=== Ids of a registry
+
+An id type needs no function: `registry(name)` converts it with the registry of
+that name:
+
+[source,pds]
+----
+every {
+    updated(ItemId, up: registry(item, missing: 0), down: registry(item, missing: 0));
+    updated(EntityType, up: registry(entity_type), down: registry(entity_type));
+    updated(BlockState, up: registry(block, states: true), down: registry(block, states: true));
+};
+----
+
+`missing` says what an id without a counterpart becomes: `drop` (the default)
+is `Error::Dropped`, `self` keeps the id and a number is the id to use instead.
+`converted(ItemId(x), missing: ...)` in an expression goes before it.
+
+A `registryEntryHolderSet` or `registryEntryHolder` whose ids have a type, as in
+`registryEntryHolderSet(Id: BlockId) { field(name) => string; }`, converts them with the
+rule of that type. A set leaves out the ids without a counterpart, whatever `missing` is. `names.pds`
+gives the sets of a schema such types:
+
+[source,pds]
+----
+def(BlockSet) => registryEntryHolderSet(Id: BlockId) { field(name) => string; };
+field("SlotComponent/tool/rules/items/blocks", from: "1.20.5") => BlockSet;
+----
+
+`registry(name)` of a `registryEntryHolder` converts its id. There, `missing` can be what the
+holder has inline instead, with the name the id has in the source version, without
+its namespace, as `$name`:
+
+[source,pds]
+----
+updated(ItemSoundHolder, both: registry(sound_event, missing: (soundName: "minecraft:" .. ./$name, fixedRange: none)));
+----
+`states: true` is for numbers of entry states. Where the entries have metadata,
+the type may also be a container of two numbers, the id and the metadata. A
+`nominal` number has metadata 0 there, and the new metadata is left out. The step
+where metadata goes away needs a rule of its own.
+
+A rule of `every` costs nothing in the steps whose two versions have the same
+registry, or where one of them has none: ids pass through, unknown ones too, and
+so do packets without other changes. In a step's own block such a rule is an error.
+
+The generated code asks the session, which can put ids it learned from the server
+before the generated tables. A learned registry has to be the same in both
+versions wherever the listed one is. `crate::Session` needs a field
+`registries` with
+
+[cols="2,3"]
+|===
+| Method | Used for
+
+| `remap(&self, RegistryKey, from: Version, to: Version, id: i32) -> Option<i32>` | ids
+| `name(&self, version: Version, registry: &str, id: i32) -> Option<&str>` | `missing` with `$name`
+| `remap_state(&self, RegistryKey, from, to, state: i32) -> Option<i32>` | `states: true`; where the entries have metadata, a state packs both the way the packets do
+| `remap_metadata(&self, RegistryKey, from, to, id: i32, metadata: i32) -> Option<(i32, i32)>` | registries with metadata
+|===
+
+=== Tags
+
+`tags(registry) => (tag: [entries])` next to a registry lists what a version changes of
+the tags the version before has: a tag with its entries is new or replaced, `added` and
+`removed` change some entries, and `drop` says that the tag is gone. `"#other"` stands for the entries of
+another tag. The first version with tags lists all of them, and a tag stated as it was before is an error:
+
+[source,pds]
+----
+tags(block) => (
+    climbable: [ladder, vine],
+    logs: ["#oak_logs", "#birch_logs"],
+    planks: (added: [cherry_planks], removed: [old_planks]),
+    carpets: drop,
+);
+----
+
+A step names the tags which only changed their name, the others need no rule:
+
+[source,pds]
+----
+tags(item) {
+    renamed(carpets, to: wool_carpets);
+};
+----
+
+`tags` converts a packet of tags. It is a list of registries, each a name and a list of tags, or a
+container of such lists, for which `tags(field: registry)` tells the registries. A
+tag is a name and a list of ids. The two versions may differ in this:
+
+[source,pds]
+----
+every(from: "1.13", until: "1.20") {
+    namespace(play) { namespace(toClient) {
+        updated(packet_tags, both: tags(blockTags: block, itemTags: item, complete: true));
+    }; };
+};
+every(from: "1.20.2") {
+    namespace(play) { namespace(toClient) { updated(packet_tags, both: tags); }; };
+};
+----
+
+* Ids follow their registry, and those without a counterpart are left out: another entry
+  that stands in for them elsewhere doesn't get the tag. Where the step has `removed(a, up: b)`,
+  though, `b` has the tags of `a`, and going down `a` those of `b`. The ids of a registry without a
+  list in one of the versions stay, and so do those of one the server sends which the session didn't learn.
+* Tags the target version has and the packet lacks are added. If the version it comes from had
+  them too they are empty, otherwise they have the entries the target version lists. Tags no
+  version lists are kept.
+* A registry which only the source version has is left out, and of one listed twice the last
+  is used, as clients do.
+* `complete: true` is for packets which hold the tags of all registries: the registries they lack
+  are added as well.
+
+A step in which neither ids nor tags change passes the packet on.
+
+The generated `vanilla_tags(registry, version, cx)` gives the tags a version lists, `missing_tags(from, to, cx)` all of
+the version `from` converted to `to`, to send if the server sent none, and `tag_groups`
+converts registries which don't come from a packet. `crate::Session`'s `registries` also needs
+`learned(&self, version: Version, registry: &str) -> bool` and
+`id(&self, version: Version, registry: &str, name: &str) -> Option<i32>`.
+
+=== What a session knows
+
+Some rules need a value of an earlier packet, like the type of an entity which its spawn packet
+gave. `state` in `migrations` declares such values: a number, or a map from numbers to the
+entries of `registry(entity_type)`. An `every` says which packets change them, in the versions
+from `from` to `until`:
+
+[source,pds]
+----
+state(player) => varint;
+state(entities, key: varint) => registry(entity_type);
+
+every(from: "1.14") {
+    namespace(play) { namespace(toClient) {
+        updated(packet) {
+            updated(login) {
+                clears(entities);
+                sets(player, ./entityId);
+                sets(entities(./entityId), player);
+            };
+            updated(respawn) { clears(entities); sets(entities($player), player); };
+            updated(spawn_entity) { sets(entities(./entityId), entry(entity_type, ./type)); };
+            updated(entity_destroy) { forgets(entities(self)); };
+        };
+    }; };
+};
+----
+
+An entity is written as its name, one of those in `registry(entity_type)`, `registry(object)`
+and the metadata keys of any version, or as `entry(registry, id)`, and `match` chooses between them. The key may
+be a list, and `$name` is a state with one value. `./field/$tag` reads the tag of a union.
+
+A rule matches on a state with the names of its version:
+
+[source,pds]
+----
+converted(objectData, both: match(entities(./entityId)) {
+    falling_block => converted(BlockState(./objectData));
+    _ => ./objectData;
+});
+----
+
+The effects read a packet as the server sent it, and once more after each step that converted it. So a
+state has a value for each version: `get(key, version)` of the generated `Entries` is what the entity is in
+that version, whether a registry rule, a `custom` function or nothing at all changed it on the
+way. Only versions in which it became something else take space, so an entity is one small entry
+unless it changes. `target(key, from, to)` is what it becomes in a step, before the
+packet is converted too. What the server sent anew, forgot or cleared holds for all versions.
+
+A packet that only changes a state is read for it, but still passes on as bytes. The state is
+`crate::Session`'s field `known`, a `convert::Known` with a field for each `state`, and `custom`
+functions may read it. `carry` and `observe` do the same for packets that didn't come through `convert`.
+
+=== Metadata of entities
+
+A list of metadata is a list of entries with a `key` and a union as `value`, and what a key means
+depends on the entity. `metadata(state(key))` converts such a field with the keys the entity has in
+the two versions, see `keys: true` in <<Registries>>, and the type a state knows it to have:
+
+[source,pds]
+----
+every {
+    namespace(play) { namespace(toClient) {
+        updated(packet_entity_metadata) { converted(metadata, both: metadata(entities(./entityId))); };
+        updated(packet_spawn_entity_living) {
+            converted(metadata, both: metadata(entities(./entityId), first: true));
+        };
+    }; };
+};
+----
+
+Keys match by their names, and one the target version lacks is left out. The value converts as the
+union does, arm by arm. Where the types of a key differ and both are among `byte`,
+`short`, `int`, `long`, `float` and `boolean` it is cast: a number that doesn't fit becomes the nearest one,
+and `true` is 1. Any other change of type needs a rule, or it is an error.
+
+A step says what else changed, for an entity or everything that extends a class. The names are
+those of either version, and `self` in an expression is the value:
+
+[source,pds]
+----
+metadata(ageable_mob) {
+    renamed(age, to: baby);
+    converted(baby, up: bool(self < 0), down: match(self) { true => -1; false => 0; });
+};
+metadata(husk) { removed(zombie_type, down: 6); };
+metadata(wolf, up: custom(wolf_anger));
+----
+
+[cols="1,3"]
+|===
+| Rule | Meaning
+
+| `renamed(old, to: new)` | the same key under another name
+| `converted(key, up: ..., down: ...)` | the value of the key, called as in the newer version: an expression, `drop`, or `custom(f)` with `fn(&value, cx) -> Result<Value>`. The rules of a step go before those of `every`.
+| `added(key, up: ...)`, `removed(key, down: ...)` | a value for a key of the version it is sent to, added to the packet that is `first: true`, as it brings the entity, unless the list has one
+| `metadata(..., up: custom(f))` | `fn(&[Entry], &MetadataOf, cx) -> Result<Vec<Entry>>` gives entries to add, for keys which depend on several others. `MetadataOf` tells the entity and its names in both versions, and its `push` adds a value under the name of a key.
+|===
+
+What reaches the client always has a key of its version with the type that version gives it, as a client
+since 1.20.5 disconnects otherwise. So these are left out: keys the entity doesn't have, values of
+another type and entries a rule drops. An entity whose type is not known, because the server never spawned it or a mod
+brings it, keeps what every entity has, the keys of the class that extends nothing. The packet of an entity
+which the client doesn't have, as its type has no counterpart, is dropped.
+
+A step where the keys, their types and values are the same passes the packet on. For `custom`
+functions there are `metadata_name(version, entity, key)` and, for lists they make themselves,
+the generated `up_v1_2_metadata(entries, of, cx)`. Where only the metadata tells which of several new types
+an entity has, a `custom` function on a field before the list calls
+`cx.known.entities.became(id, from, to, name)`. A rule for one of these types then holds only for it.
+
+=== Actions on whole types
+
+`converted(items)` casts list elements whose numeric type changed.
+`updated(name, up: ..., down: ...)` with actions replaces the whole conversion
+of a type, also for types that did not change shape: identical types pass
+through untouched otherwise, so a byte buffer whose format changed or ids that
+were renumbered need such a rule. A file may update the same definition in
+several blocks; they are merged. Custom functions get `&mut crate::Session`:
+`cx.state::<T>()` keeps per-module state across packets, and `cx.send(root,
+version, packet)` queues a decoded packet for the other direction (a serverbound
+conversion answering the client, for example), which the caller converts from
+that version and delivers.
+
+[cols="1,3"]
+|===
+| Rule position | Signature
+
+| field | `fn(source: &SourceContainer, cx) -> Result<Field>`
+| packet arm | `fn(payload, cx) -> Result<Vec<TargetPacket>>`
+| whole type | `fn(value: Source, cx) -> Result<Target>`
+| whole type in `every` or with `both:` | `fn(value: Source, from: Version, to: Version, cx) -> Result<Target>`
+| hook | `fn(value: &mut T, from: Version, to: Version, cx) -> Result<()>`
+| `nominal` type | `fn(value: i32, from: Version, to: Version, cx) -> Result<i32>`
+|===
+
+A hook names a field or arm holding a leaf value: a string, a native such as
+`anonymousNbt`, or an option or list of them. Its function gets the value of
+the version the step starts from, with both version indices, and may rewrite
+it; the step then converts the rewritten value with its other rules. Where `x`
+holds a container or union, or does not exist, the hook is skipped. Hooks
+nested under `updated` blocks run together, as one prologue of the type that
+owns the outer `updated`, before any of its rules, `custom` ones included. So
+a hook placed under the packet union (`updated(packet) { updated(chat) {
+hooked(message, ...) } }`) runs even in steps that convert that packet arm by
+hand.
+
+`every` holds hooks that apply to every step, written like a step but with
+`hooked` and `updated` rules, `converted` with expressions and `custom(...)`, `registry(...)` or `tags` of whole types only. Each step merges them
+into its own rules wherever the named definitions, fields and arms exist in
+its source version; a step only has to convert a type because of them in the
+hook's direction. A rule of `every` that no step uses is an error.
+bungeeoxide uses it to translate text keys an older client
+does not know (`custom::localize`, see `languages`).
+
+The crate's `Justfile` drives the work:
+
+[cols="1,3"]
+|===
+| Recipe | Does
+
+| `just gen` | compiles `minecraft.pds` into the version crates in `minecraft/` and the `convert` module, adds new crates to the workspace and runs the tests
+| `just scaffold` | creates missing migration files and appends a rule for every structural difference: `drop` for packets one side lacks, `unsupported` where a conversion has to be written. Rules it added that turn out unused are removed again. The files have to be included from `minecraft.pds` already.
+| `just languages` | downloads the English strings of every version (minecraft-data `language.json`, through `minecraft-data.commit` and `patches/`) into `target/minecraft-languages/<folder>.json`, with `index.tsv` mapping version names to folders; `just update` runs it too. Mojang's text stays out of git.
+| `just report [from] [to]` | replays recorded 1.8 server traffic one step at a time, decoding the result at every version, and lists what each step drops or fails
+|===
+
+`pds2 compile ... --check` reports missing and unused rules without writing
+anything.
+
+Steps pass packets on without encoding them. `convert` keeps the bytes of a packet
+until the first step that changes it, decodes them there, once, and encodes the
+packet once, at the target version. A packet no step changes is never decoded: only
+its number is read and, where the versions number it differently, written anew.
+`convert::passed(root, from, to)` lists these packets of a step as runs of `(first,
+last, new)`: the numbers `first..=last` become `new` and the ones after it.
+A step leaves a packet alone if both versions give it the same type and nothing in it
+has a rule for that direction, a hook of `every` in that direction or an id that changes. Ids do not
+change in a direction where every entry keeps its number, as when a version only adds
+entries after the ones before it. Numbers no version lists and unions whose tag is not
+at the start are decoded.
+
+Two more kinds of packets may pass, after a test: `convert::tested(root, from, to)`
+lists them as `(old, new, tests)`, `tests` being a bit for each of the tests below.
+
+* The encoding needs an `output(...)` context, which belongs to a version. The packet
+  passes if `Session::same_output(&self, from, to)` says that the outputs of both
+  versions write the same bytes.
+* Hooks of `every` are all that would touch the packet, and each names a test of the
+  bytes: `hook(f, when: bytes(test));` in `every` says that `custom(f)` changes nothing
+  unless `custom::test(&[u8]) -> bool` is true. The test gets the packet after its
+  number and runs once per packet, however many steps ask for it. It may be true too
+  often, but never false for a value the hook would change:
+
+[source,pds]
+----
+every {
+    hook(localize, when: bytes(names_translation));
+    namespace(play) { namespace(toClient) { updated(packet) {
+        updated(system_chat) { hooked(content, down: custom(localize)); };
+    }; }; };
+};
+----
+
+Bytes passed on are not checked: a malformed packet that no step changes arrives
+as it came, and so do bytes left after a packet and numbers encoded longer than
+necessary. A step that changes the packet rejects or normalizes them.
+
+`convert::Packet` holds a packet of any version
+and root; `decode`, `encode` and `name` work on it, and every packet type
+converts into it and back. `carry` converts packets which are `Carrier::Wire` (bytes)
+or `Carrier::Packet` (decoded). `step` does one step. `convert::inspect(root, version,
+bytes)` decodes bytes as a version's packet and names it.
+
+When natives of the packets require something of their input or output, `convert`
+takes both from the session: `Session::input(&self, version, bytes)` returns the `Input` and
+`Session::output(&self, version)` the `Output` with what they require. If they
+require something of the output it also needs `Session::same_output`, see above. `Packet::read` and
+`encode_to` accept such ones too, while `decode`, `encode` and `inspect` have only
+the bytes, so `&[u8]` and `()` have to meet the requirements as well.
+
+Chunks convert with the same rules. `palettedContainer`, `biomeContainer`,
+`chunkColumn` and `chunkSections` of `specializer:minecraft_data` keep the palette
+in memory, so a step maps its entries and not the blocks, and the arguments telling how
+the bytes look may differ between versions without a rule:
+
+[source,pds]
+----
+def(ChunkSection) => container {
+    field(blockCount) => i16;
+    field(states) => palettedContainer(entries: 4096, bits: 15, format: "single") => BlockState;
+    field(biomes) => biomeContainer(entries: 64, format: "single") => BiomeId;
+};
+def(packet_map_chunk) => container {
+    field(chunkData) => chunkSections(Count: varint, padded: true) => ChunkSection;
+};
+----
+
+`bits` is the width of a value written without a palette. That of a biome follows the
+registry of the server, which `crate::pds_native::ChunkContext` tells the output, like
+the number of sections of a dimension to the input of `padded` ones, which servers
+fill up with zeros. `Sections::next` fails where a chunk has more sections than it allows. A `chunkColumn` is the form up to 1.14: sections with light inside
+and the biomes after them. The runtime code is `crate::pds_native`'s `Paletted`,
+`ChunkColumn`, `Sections` and `PaletteLayout`; only the Rust generator has them.
+
+Ids are converted with the tables described in <<Registries>>.
+Tables are built once per version pair and read without locks.
+
+`languages` reads the cache of `just languages` lazily, on the first text that
+needs it: `languages::load(dir)` names the directory, `languages::install`
+puts in a ready table (tests build small ones with `Languages::new`). Versions
+older than the oldest language (1.6.x) use its keys. Every step going down
+turns `translate` components whose key the older version's language lacks
+into literal text with the English pattern (or the component's `fallback`)
+applied to the arguments, keeping styles and events; keys no language has
+stay, unless a `fallback` has to stand in below 1.19.4. Text without
+`"translate"` is not parsed. Text flattened to legacy strings (chat before
+1.6, kicks before 1.7, signs for 1.7, item names and scores before 1.13)
+renders every key. Without the cache, keys pass through and flattening knows
+a dozen chat keys.
+
+Chat typed by a `chat_type` id (1.19+) becomes plain chat in the steps whose
+older side cannot show it (1.19.3 to 1.19.2, 1.19.2 to 1.19, 1.19 to 1.18.2,
+and inline chat types from 1.21.1 to 1.20.5). Those steps keep the chat type
+registry of the login that passed through them (falling back to the vanilla
+one) and render the entry's decoration as vanilla clients do: its translation
+key with the `sender`, `target` and `content` parameters and its style, so
+data pack chat types work too. The rendered text goes through the same
+translation fallback.
+
+== Registries
+
+`registry(name) => [entries]` in a package lists a registry of that version. Ids
+count from 0 and a number in the list continues from there. Names that aren't
+identifiers are strings:
+
+[source,pds]
+----
+registry(item) => [air, stone, grass, 256, iron_shovel, "record.13"];
+----
+
+A step says what became of the entries only one of its versions has. The others
+keep their name, and an entry without a rule is an error naming the rule to add:
+
+[source,pds]
+----
+registry(item) {
+    renamed(grass, to: short_grass);
+    added(granite, down: stone);
+    removed("record.13", up: drop);
+};
+----
+
+Entries with properties, like blocks, get a state for each combination of values,
+numbered in order with the last property changing fastest. `default` names the
+values that aren't the first of their list:
+
+[source,pds]
+----
+registry(block) => [
+    air,
+    grass_block(snowy: [true, false], default: (snowy: false)),
+    cauldron(level: [0, 1, 2, 3]),
+];
+----
+
+States keep the values both blocks have. `converted` maps the values of a
+property wherever the other version lacks them, or a block with some values to
+another one, and a target may set values too. A value that is gone without a rule
+is an error, unless the block itself was replaced:
+
+[source,pds]
+----
+registry(block) {
+    converted(east, up: (true: low, false: none), down: (none: false, low: true, tall: true));
+    converted(cauldron(level: 1), up: water_cauldron(level: 1));
+    added(lava_cauldron, down: cauldron(level: 3));
+};
+----
+
+Before 1.13 blocks and items are an id and a metadata value, and before 1.9 a potion is
+the damage value of its item. `metadata: true` marks
+their lists, and rules can pick values of it and compute the new one. Without a
+`metadata` the substitute gets 0, and an entry both versions have keeps its own:
+
+[source,pds]
+----
+registry(block, metadata: true) => [air, stone, 17, log, 162, log2];
+
+registry(block) {
+    added(stone(metadata: [1..6]), down: stone);
+    added(log2, down: log(metadata: ./metadata / 4 * 4));
+};
+----
+
+In the step where metadata goes away, `renamed` tells what each value becomes, and
+holds in both directions. Every registry has such a step of its own, and metadata can't
+come back later. An entry nothing becomes needs `added` with another entry
+of the newer version, whose place it takes going down. `flattening()` gives both
+tables:
+
+[source,pds]
+----
+registry(block) {
+    renamed(stone(metadata: 1), to: granite);
+    renamed(log(metadata: 4), to: oak_log(axis: x));
+    added(blue_ice, down: packed_ice);
+};
+----
+
+A registry whose entries were only metadata has one entry in the older versions:
+
+[source,pds]
+----
+registry(potion, metadata: true) => [potion];
+
+registry(potion) {
+    renamed(potion(metadata: [8197, 8261]), to: healing);
+    renamed(potion(metadata: 8203), to: leaping);
+    added(luck, down: leaping);
+};
+----
+
+A registry the server sends to the client is a record from the entries to their
+contents, as NBT. `true` and `false` are bytes, a number with a point is a float,
+one without an int, and `i8`, `i16`, `i64`, `f64` and `ints(...)` (an int array)
+give the others:
+
+[source,pds]
+----
+registry(jukebox_song) => (
+    13: (length_in_seconds: 178.0, sound_event: "minecraft:music_disc.13"),
+    cat: (length_in_seconds: 185.0, sound_event: "minecraft:music_disc.cat"),
+);
+----
+
+Facts the server doesn't send are written the same way next to a list, for the
+entries that have any, and `data(version)` reads them:
+
+[source,pds]
+----
+registry(entity_type, data: true) => (
+    magma_cube: (name: "LavaSlime", category: "mob"),
+);
+----
+
+The metadata of an entity has a key for each value, and `keys: true` gives their names
+and types. An entity has the keys of the one it `extends` first, and its own ones count
+on from there. A number in brackets sets the key, for versions with gaps between them:
+
+[source,pds]
+----
+registry(entity_type, keys: true) => (
+    entity: (shared_flags: byte, air_supply: short),
+    mob: (extends: entity, no_ai: byte(15)),
+    creeper: (extends: mob, swell_dir: byte, is_powered: byte),
+    zombie: (extends: mob, baby: byte(12), villager: byte),
+    zombie_pigman: zombie,
+);
+----
+
+A version gives only the entities that differ from the version before it. Every entry of
+`registry(entity_type)` and `registry(object)` needs its keys, once a version has given
+some. The types are arms of the union in the version's list of metadata.
+
+If the ids of a sent registry have gaps, a list of the same registry gives them. Entries of these
+registries keep their names between versions, so they take no rules, and
+`contents(version)` reads the values.
+
+Every package gets a `registry` module with its lists, the root crate the names
+(looked up through a `phf` map, so the crates need `--crate-dependency phf`), and
+the migrations module `RegistryKey` with `list(version)` and
+`remap(from, to, id)`, which goes through the versions one by one, `remap_metadata`
+for those with metadata, and `states` and `remap_state` for entries with properties.

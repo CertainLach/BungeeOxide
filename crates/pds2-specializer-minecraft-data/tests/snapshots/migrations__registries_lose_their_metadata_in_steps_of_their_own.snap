@@ -1,0 +1,13 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: "&code[from..to]"
+---
+pub fn flattening(self) -> Option<&'static Flattening> {
+		match self {
+			RegistryKey::Potion => Some(&Flattening {pairs: &[(0, 8197, 1), (0, 8203, 2), (0, 8261, 1)],
+			substitutes: &[(3, 2)],}),
+			RegistryKey::Block => Some(&Flattening {pairs: &[(0, 0, 0), (1, 0, 1), (1, 1, 2)],
+			substitutes: &[],}),
+			_ => None,
+		}
+	}

@@ -1,0 +1,599 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: "out[&PathBuf::from(\"/host/src/convert.rs\")]"
+---
+#![allow(unreachable_code)]
+
+use std::borrow::Cow;
+use std::fmt;
+use std::str::FromStr;
+
+pub const VERSIONS: &[&str] = &["1", "2", "3"];
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[repr(usize)]
+pub enum Version {
+	V1,
+	V2,
+	V3,
+}
+
+impl Version {
+	pub const ALL: &[Version] = &[Version::V1, Version::V2, Version::V3];
+	pub const FIRST: Version = Version::V1;
+	pub const LATEST: Version = Version::V3;
+
+	pub fn name(self) -> &'static str {
+		VERSIONS[self as usize]
+	}
+
+	pub fn index(self) -> usize {
+		self as usize
+	}
+
+	pub fn at(index: usize) -> Option<Version> {
+		Self::ALL.get(index).copied()
+	}
+
+	pub fn of(name: &str) -> Option<Version> {
+		VERSIONS.iter().position(|v| *v == name).and_then(Self::at)
+	}
+
+	pub fn next(self) -> Option<Version> {
+		Self::at(self as usize + 1)
+	}
+
+	pub fn prev(self) -> Option<Version> {
+		(self as usize).checked_sub(1).and_then(Self::at)
+	}
+
+	pub fn span(range: impl std::ops::RangeBounds<Version>) -> &'static [Version] {
+		use std::ops::Bound;
+		let start = match range.start_bound() {
+			Bound::Included(v) => *v as usize,
+			Bound::Excluded(v) => *v as usize + 1,
+			Bound::Unbounded => 0,
+		};
+		let end = match range.end_bound() {
+			Bound::Included(v) => *v as usize + 1,
+			Bound::Excluded(v) => *v as usize,
+			Bound::Unbounded => Self::ALL.len(),
+		};
+		Self::ALL.get(start..end).unwrap_or(&[])
+	}
+}
+
+impl fmt::Display for Version {
+	fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+		f.write_str(self.name())
+	}
+}
+
+impl FromStr for Version {
+	type Err = String;
+
+	fn from_str(name: &str) -> Result<Self, String> {
+		Self::of(name).ok_or_else(|| format!("unknown version {name}"))
+	}
+}
+
+#[macro_export]
+macro_rules! version_range {
+	($a:ident ..= $b:ident) => { $crate::version_range!(@from $a [= $b]) };
+	($a:ident .. $b:ident) => { $crate::version_range!(@from $a [$b]) };
+	($a:ident ..) => { $crate::version_range!(@from $a []) };
+	(..= $b:ident) => { $crate::version_range!(@take [= $b] [] V1 V2 V3) };
+	(.. $b:ident) => { $crate::version_range!(@take [$b] [] V1 V2 V3) };
+	(@from V1 $end:tt) => { $crate::version_range!(@take $end [] V1 V2 V3) };
+	(@from V2 $end:tt) => { $crate::version_range!(@take $end [] V2 V3) };
+	(@from V3 $end:tt) => { $crate::version_range!(@take $end [] V3) };
+	(@take [= V1] [$($acc:ident)*] V1 $($rest:ident)*) => { $(Version::$acc |)* Version::V1 };
+	(@take [V1] [] V1 $($rest:ident)*) => { compile_error!("empty version range") };
+	(@take [V1] [$($acc:ident)+] V1 $($rest:ident)*) => { $(Version::$acc)|+ };
+	(@take [= V2] [$($acc:ident)*] V2 $($rest:ident)*) => { $(Version::$acc |)* Version::V2 };
+	(@take [V2] [] V2 $($rest:ident)*) => { compile_error!("empty version range") };
+	(@take [V2] [$($acc:ident)+] V2 $($rest:ident)*) => { $(Version::$acc)|+ };
+	(@take [= V3] [$($acc:ident)*] V3 $($rest:ident)*) => { $(Version::$acc |)* Version::V3 };
+	(@take [V3] [] V3 $($rest:ident)*) => { compile_error!("empty version range") };
+	(@take [V3] [$($acc:ident)+] V3 $($rest:ident)*) => { $(Version::$acc)|+ };
+	(@from $a:ident $end:tt) => { compile_error!(concat!("unknown version ", stringify!($a))) };
+	(@take [] [$($acc:ident)*]) => { $(Version::$acc)|* };
+	(@take $end:tt [$($acc:ident)*]) => { compile_error!(concat!("version range end not reached: ", stringify!($end))) };
+	(@take $end:tt [$($acc:ident)*] $head:ident $($rest:ident)*) => { $crate::version_range!(@take $end [$($acc)* $head] $($rest)*) };
+}
+
+pub const PROTOCOLS: &[(i32, Version)] = &[(1, Version::V1), (2, Version::V2), (3, Version::V3)];
+
+pub fn version_of(protocol: i32) -> Option<Version> {
+	PROTOCOLS
+		.iter()
+		.find(|(p, _)| *p == protocol)
+		.map(|(_, v)| *v)
+}
+
+pub const LEGACY_PROTOCOLS: &[(i32, Version)] = &[];
+
+pub fn legacy_version_of(protocol: i32) -> Option<Version> {
+	LEGACY_PROTOCOLS
+		.iter()
+		.find(|(p, _)| *p == protocol)
+		.map(|(_, v)| *v)
+}
+
+pub const SNAPSHOTS: &[(i32, &str, Version)] = &[
+	(1073741825, "2-pre1", Version::V2),
+	(1073741826, "2-rc1", Version::V2),
+	(1073741826, "3-snapshot-1", Version::V3),
+];
+
+pub fn snapshots_of(protocol: i32) -> &'static [(i32, &'static str, Version)] {
+	let start = SNAPSHOTS.partition_point(|(p, _, _)| *p < protocol);
+	let end = SNAPSHOTS.partition_point(|(p, _, _)| *p <= protocol);
+	&SNAPSHOTS[start..end]
+}
+
+pub const STEPS: &[bool] = &[true, true];
+
+pub fn reachable(a: Version, b: Version) -> bool {
+	STEPS[a.min(b) as usize..a.max(b) as usize]
+		.iter()
+		.all(|s| *s)
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Root {
+	PlayToClient,
+}
+
+impl Root {
+	pub fn to_client(self) -> bool {
+		matches!(self, Root::PlayToClient)
+	}
+}
+
+pub enum Packet {
+	PlayToClientV1(::mc::v1::play::to_client::Packet),
+	PlayToClientV2(::mc::v2::play::to_client::Packet),
+}
+
+impl Packet {
+	pub fn read(
+		root: Root,
+		version: Version,
+		input: &mut crate::pds::Input,
+	) -> crate::pds::convert::Result<Packet> {
+		match (root, version) {
+			(Root::PlayToClient, Version::V1) => decoded(
+				::mc::v1::play::to_client::packet::deserialize(input),
+				Packet::PlayToClientV1,
+			),
+			(Root::PlayToClient, Version::V2) => decoded(
+				::mc::v2::play::to_client::packet::deserialize(input),
+				Packet::PlayToClientV2,
+			),
+			(Root::PlayToClient, Version::V3) => decoded(
+				::mc::v2::play::to_client::packet::deserialize(input),
+				Packet::PlayToClientV2,
+			),
+			_ => crate::pds::convert::unconvertible(format!("{root:?} does not exist in {version}")),
+		}
+	}
+
+	pub fn decode(
+		root: Root,
+		version: Version,
+		data: &[u8],
+	) -> crate::pds::convert::Result<Packet> {
+		Packet::read(root, version, &mut crate::pds::Input::new(data))
+	}
+
+	pub fn encode(&self) -> crate::pds::convert::Result<Vec<u8>> {
+		let mut out = crate::pds::Output::new();
+		match self {
+			Packet::PlayToClientV1(p) => {
+				encoded(::mc::v1::play::to_client::packet::serialize(p, &mut out))
+			}
+			Packet::PlayToClientV2(p) => {
+				encoded(::mc::v2::play::to_client::packet::serialize(p, &mut out))
+			}
+		}?;
+		Ok(out.into_inner())
+	}
+
+	pub fn name(&self) -> String {
+		match self {
+			Packet::PlayToClientV1(p) => ::mc::v1::play::to_client::packet::name(p).to_owned(),
+			Packet::PlayToClientV2(p) => ::mc::v2::play::to_client::packet::name(p).to_owned(),
+		}
+	}
+}
+
+impl From<::mc::v1::play::to_client::Packet> for Packet {
+	fn from(packet: ::mc::v1::play::to_client::Packet) -> Self {
+		Packet::PlayToClientV1(packet)
+	}
+}
+
+impl TryFrom<Packet> for ::mc::v1::play::to_client::Packet {
+	type Error = crate::pds::convert::Error;
+
+	fn try_from(packet: Packet) -> crate::pds::convert::Result<Self> {
+		match packet {
+			Packet::PlayToClientV1(packet) => Ok(packet),
+			_ => misplaced(),
+		}
+	}
+}
+
+impl From<::mc::v2::play::to_client::Packet> for Packet {
+	fn from(packet: ::mc::v2::play::to_client::Packet) -> Self {
+		Packet::PlayToClientV2(packet)
+	}
+}
+
+impl TryFrom<Packet> for ::mc::v2::play::to_client::Packet {
+	type Error = crate::pds::convert::Error;
+
+	fn try_from(packet: Packet) -> crate::pds::convert::Result<Self> {
+		match packet {
+			Packet::PlayToClientV2(packet) => Ok(packet),
+			_ => misplaced(),
+		}
+	}
+}
+
+fn decoded<T, E: fmt::Debug>(
+	packet: std::result::Result<T, E>,
+	wrap: fn(T) -> Packet,
+) -> crate::pds::convert::Result<Packet> {
+	packet
+		.map(wrap)
+		.map_err(|e| crate::pds::convert::Error::Encoding(format!("{e:?}")))
+}
+
+fn encoded<E: fmt::Debug>(
+	done: std::result::Result<(), E>,
+) -> crate::pds::convert::Result<()> {
+	done.map_err(|e| crate::pds::convert::Error::Encoding(format!("{e:?}")))
+}
+
+fn stepped<T>(
+	packets: crate::pds::convert::Result<Vec<T>>,
+	wrap: fn(T) -> Packet,
+) -> crate::pds::convert::Result<Vec<Packet>> {
+	match packets {
+		Err(crate::pds::convert::Error::Dropped) => Ok(vec![]),
+		packets => Ok(packets?.into_iter().map(wrap).collect()),
+	}
+}
+
+fn misplaced<T>() -> crate::pds::convert::Result<T> {
+	crate::pds::convert::unconvertible("a packet of another version")
+}
+
+pub fn unchanged(root: Root, from: Version, to: Version) -> bool {
+	matches!(
+		(root, from, to),
+		(Root::PlayToClient, Version::V2, Version::V3)
+			| (Root::PlayToClient, Version::V3, Version::V2),
+	)
+}
+
+pub fn passed(root: Root, from: Version, to: Version) -> &'static [(i64, i64, i64)] {
+	match (root, from, to) {
+		(Root::PlayToClient, Version::V1, Version::V2) => &[(1, 1, 1)],
+		(Root::PlayToClient, Version::V2, Version::V1) => &[(1, 1, 1)],
+		_ => &[],
+	}
+}
+
+pub fn tested(root: Root, from: Version, to: Version) -> &'static [(i64, i64, u32)] {
+	match (root, from, to) {
+		_ => &[],
+	}
+}
+
+pub fn step(
+	root: Root,
+	from: Version,
+	to: Version,
+	packet: Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<Packet>> {
+	match (root, from, to) {
+		(Root::PlayToClient, Version::V1, Version::V2) => step_playtoclient_v1_v2(packet, cx),
+		(Root::PlayToClient, Version::V2, Version::V1) => step_playtoclient_v2_v1(packet, cx),
+		_ if unchanged(root, from, to) => Ok(vec![packet]),
+		_ => crate::pds::convert::unconvertible(format!("no step {from} -> {to} for {root:?}")),
+	}
+}
+
+pub fn packet_name(root: Root, version: Version, data: &[u8]) -> Option<&'static str> {
+	let mut input = crate::pds::Input::new(data);
+	match (root, version) {
+		(Root::PlayToClient, Version::V1) => {
+			let tag = ::mc::varint::deserialize(&mut input).ok()? as i64;
+			let table: &[(i64, &str)] = &[(0, "move"), (1, "ping")];
+			table.iter().find(|(t, _)| *t == tag).map(|(_, n)| *n)
+		}
+		(Root::PlayToClient, Version::V2) => {
+			let tag = ::mc::varint::deserialize(&mut input).ok()? as i64;
+			let table: &[(i64, &str)] = &[(0, "move"), (1, "ping")];
+			table.iter().find(|(t, _)| *t == tag).map(|(_, n)| *n)
+		}
+		(Root::PlayToClient, Version::V3) => {
+			let tag = ::mc::varint::deserialize(&mut input).ok()? as i64;
+			let table: &[(i64, &str)] = &[(0, "move"), (1, "ping")];
+			table.iter().find(|(t, _)| *t == tag).map(|(_, n)| *n)
+		}
+		_ => None,
+	}
+}
+
+pub fn inspect(root: Root, version: Version, data: &[u8]) -> std::result::Result<String, String> {
+	let mut input = crate::pds::Input::new(data);
+	let name = Packet::read(root, version, &mut input)
+		.map_err(|e| e.to_string())?
+		.name();
+	match input.remaining() {
+		0 => Ok(name),
+		n => Err(format!("{n} bytes left after {name}")),
+	}
+}
+
+fn toward(at: Version, to: Version) -> Version {
+	if to > at { at.next() } else { at.prev() }
+		.expect("a version between two versions")
+}
+
+fn numbering(root: Root, version: Version) -> Option<usize> {
+	match (root, version) {
+		_ => Some(0),
+	}
+}
+
+fn read_number(numbering: usize, input: &mut crate::pds::Input) -> Option<i64> {
+	match numbering {
+		0 => ::mc::varint::deserialize(input).ok().map(|n| n as i64),
+		_ => None,
+	}
+}
+
+fn write_number(
+	numbering: usize,
+	number: i64,
+	out: &mut crate::pds::Output,
+) -> crate::pds::convert::Result<()> {
+	match numbering {
+		0 => encoded(::mc::varint::serialize(&(number as ::mc::Varint), out)),
+		_ => misplaced(),
+	}
+}
+
+pub struct Wire<'a> {
+	data: &'a [u8],
+	body: usize,
+	written: Option<(usize, i64)>,
+	number: i64,
+	asked: u32,
+	needed: u32,
+}
+
+impl<'a> Wire<'a> {
+	pub fn new(root: Root, version: Version, data: &'a [u8]) -> Self {
+		let mut input = crate::pds::Input::new(data);
+		let written = numbering(root, version)
+			.and_then(|numbering| Some((numbering, read_number(numbering, &mut input)?)));
+		Wire {
+			data,
+			body: input.offset(),
+			written,
+			number: written.map_or(0, |(_, number)| number),
+			asked: 0,
+			needed: 0,
+		}
+	}
+
+	fn needs(&mut self, tests: u32, from: Version, to: Version, cx: &crate::Session) -> bool {
+		tests & self.needed != 0
+	}
+
+	fn pass(&mut self, root: Root, from: Version, to: Version, cx: &crate::Session) -> bool {
+		if unchanged(root, from, to) {
+			return true;
+		}
+		if self.written.is_none() {
+			return false;
+		}
+		let runs = passed(root, from, to);
+		let at = runs.partition_point(|(_, last, _)| *last < self.number);
+		match runs.get(at) {
+			Some((first, _, new)) if *first <= self.number => {
+				self.number += new - first;
+				return true;
+			}
+			_ => {}
+		}
+		let tested = tested(root, from, to);
+		let Ok(at) = tested.binary_search_by_key(&self.number, |(old, _, _)| *old) else {
+			return false;
+		};
+		let (_, new, tests) = tested[at];
+		if self.needs(tests, from, to, cx) {
+			return false;
+		}
+		self.number = new;
+		true
+	}
+
+	fn bytes(
+		&self,
+		root: Root,
+		version: Version,
+	) -> crate::pds::convert::Result<Cow<'a, [u8]>> {
+		match (self.written, numbering(root, version)) {
+			(Some(written), Some(numbering)) if written != (numbering, self.number) => {
+				let mut out = crate::pds::Output::with_capacity(self.data.len() + 9);
+				write_number(numbering, self.number, &mut out)?;
+				out.write(&self.data[self.body..]);
+				Ok(Cow::Owned(out.into_inner()))
+			}
+			_ => Ok(Cow::Borrowed(self.data)),
+		}
+	}
+
+	fn finish(self, root: Root, version: Version) -> crate::pds::convert::Result<Vec<u8>> {
+		Ok(self.bytes(root, version)?.into_owned())
+	}
+}
+
+pub enum Carrier<'a> {
+	Wire(Wire<'a>),
+	Packet(Packet),
+}
+
+impl<T: Into<Packet>> From<T> for Carrier<'_> {
+	fn from(packet: T) -> Self {
+		Carrier::Packet(packet.into())
+	}
+}
+
+pub fn convert(
+	root: Root,
+	from: Version,
+	to: Version,
+	data: &[u8],
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+	let mut wire = Wire::new(root, from, data);
+	let mut at = from;
+	while at != to {
+		let next = toward(at, to);
+		if !wire.pass(root, at, next, cx) {
+			return carry(root, at, to, vec![Carrier::Wire(wire)], cx);
+		}
+		at = next;
+	}
+	Ok(vec![wire.finish(root, to)?])
+}
+
+pub fn carry(
+	root: Root,
+	from: Version,
+	to: Version,
+	mut packets: Vec<Carrier>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<Vec<u8>>> {
+	let mut at = from;
+	while at != to {
+		let next = toward(at, to);
+		let mut out = Vec::new();
+		for p in packets {
+			let packet = match p {
+				Carrier::Wire(mut wire) => {
+					if wire.pass(root, at, next, cx) {
+						out.push(Carrier::Wire(wire));
+						continue;
+					}
+					let bytes = wire.bytes(root, at)?;
+					Packet::decode(root, at, &bytes)?
+				}
+				Carrier::Packet(packet) => packet,
+			};
+			out.extend(step(root, at, next, packet, cx)?.into_iter().map(Carrier::Packet));
+		}
+		packets = out;
+		at = next;
+	}
+	let mut wire = Vec::new();
+	for p in packets {
+		match p {
+			Carrier::Wire(packet) => wire.push(packet.finish(root, to)?),
+			Carrier::Packet(packet) => wire.push(packet.encode()?),
+		}
+	}
+	Ok(wire)
+}
+
+pub mod v1 {
+	pub use ::mc::v1::entity;
+	pub use ::mc::v1::play::to_client::packet as play_to_client_packet;
+}
+
+pub mod v2 {
+	pub use ::mc::v2::entity;
+	pub use ::mc::v2::play::to_client::packet as play_to_client_packet;
+}
+
+pub mod v3 {
+	pub use ::mc::v2::entity;
+	pub use ::mc::v2::play::to_client::packet as play_to_client_packet;
+}
+
+fn step_playtoclient_v1_v2(
+	packet: Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<Packet>> {
+	let Packet::PlayToClientV1(v) = packet else {
+		return misplaced();
+	};
+	stepped(up_v1_2_v2_play_toClient_packet(v, cx), Packet::PlayToClientV2)
+}
+
+fn step_playtoclient_v2_v1(
+	packet: Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<Packet>> {
+	let Packet::PlayToClientV2(v) = packet else {
+		return misplaced();
+	};
+	stepped(down_v1_2_v1_play_toClient_packet(v, cx), Packet::PlayToClientV1)
+}
+
+pub fn up_v1_2_v2_entity(
+	v: ::mc::v1::Entity,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v2::Entity> {
+	let _0 = &v;
+	let __f_x = _0.x as ::mc::F64 / 32.0_f64;
+	let ::mc::v1::Entity { id, .. } = v;
+	Ok(::mc::v2::Entity { id, x: __f_x })
+}
+
+pub fn up_v1_2_v2_play_toClient_packet(
+	v: ::mc::v1::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v1::play::to_client::Packet::Move(p) => {
+			vec![::mc::v2::play::to_client::Packet::Move(up_v1_2_v2_entity(p, cx)?)]
+		}
+		::mc::v1::play::to_client::Packet::Ping(p) => {
+			vec![::mc::v2::play::to_client::Packet::Ping(p)]
+		}
+	})
+}
+
+pub fn down_v1_2_v1_entity(
+	v: ::mc::v2::Entity,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::Entity> {
+	let _0 = &v;
+	let __f_x = (_0.x * 32.0_f64) as ::mc::I32;
+	let ::mc::v2::Entity { id, .. } = v;
+	Ok(::mc::v1::Entity { id, x: __f_x })
+}
+
+pub fn down_v1_2_v1_play_toClient_packet(
+	v: ::mc::v2::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v2::play::to_client::Packet::Move(p) => {
+			vec![::mc::v1::play::to_client::Packet::Move(down_v1_2_v1_entity(p, cx)?)]
+		}
+		::mc::v2::play::to_client::Packet::Ping(p) => {
+			vec![::mc::v1::play::to_client::Packet::Ping(p)]
+		}
+	})
+}

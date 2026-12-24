@@ -1,0 +1,7 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: err
+---
+generating `migrations` definitions: migrations are incomplete:
+1 -> 2: play::toClient::packet/grid/cells: argument count changed from h to w, it can't be converted automatically, add a rule
+1 -> 2: play::toClient::packet/grid/cells: argument count changed from w to h, it can't be converted automatically, add a rule

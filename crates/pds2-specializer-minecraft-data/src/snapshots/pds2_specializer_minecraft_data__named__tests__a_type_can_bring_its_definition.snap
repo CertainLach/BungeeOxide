@@ -1,0 +1,15 @@
+---
+source: crates/pds2-specializer-minecraft-data/src/named.rs
+expression: once
+---
+import("specializer:bytes", varint);
+
+import("specializer:generic", assert);
+
+def(GridSize) => assert(assertion: ./$value <= 10) => varint;
+
+def(grid) => container {
+	field(width) => GridSize;
+
+	field(height) => GridSize;
+};

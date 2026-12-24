@@ -1,0 +1,100 @@
+import("specializer:bytes", varint);
+import("specializer:protodef", LengthOverflow);
+
+@specializer entityMetadataLoop
+def_native(entityMetadataLoop) {
+	argument(end) => End;
+	type(End);
+	type(Value);
+	body;
+};
+
+@display("array is empty")
+error(EmptyArray) {};
+
+@display("element starts with its top bit set")
+error(ElementTopBitSet) {};
+
+@specializer topBitSetTerminatedArray
+def_native(topBitSetTerminatedArray) {
+	type(Value);
+	throws(EmptyArray, ElementTopBitSet);
+};
+
+@specializer registryEntryHolder
+def_native(minecraft_data_registryEntryHolder) {
+	argument(baseName);
+	type(Id);
+	body {
+		item(field) {
+			type(Value);
+		};
+	};
+};
+
+@specializer registryEntryHolderSet
+def_native(minecraft_data_registryEntryHolderSet) {
+	argument(baseName);
+	type(Id);
+	throws(LengthOverflow);
+	body {
+		item(field) {
+			type(Value);
+		};
+	};
+};
+
+def(registryEntryHolder) {
+	names_target;
+	type(Id) => varint;
+} => minecraft_data_registryEntryHolder(Id: Id);
+
+def(registryEntryHolderSet) {
+	names_target;
+	type(Id) => varint;
+} => minecraft_data_registryEntryHolderSet(Id: Id);
+
+@specializer palettedContainer
+def_native(palettedContainer) {
+	argument(entries);
+	argument(bits);
+	argument(format);
+	type(Value);
+	body;
+	repr(rust::default) {
+		layout(size: 56, niche: true);
+	};
+};
+
+@specializer biomeContainer
+def_native(biomeContainer) {
+	argument(entries);
+	argument(format);
+	type(Value);
+	body;
+	repr(rust::default) {
+		layout(size: 56, niche: true);
+	};
+};
+
+@specializer chunkSections
+def_native(chunkSections) {
+	argument(padded);
+	type(Count);
+	type(Value);
+	body;
+	repr(rust::default) {
+		layout(size: 24, niche: true);
+	};
+};
+
+@specializer chunkColumn
+def_native(chunkColumn) {
+	argument(bits);
+	argument(format);
+	type(Value);
+	body;
+	repr(rust::default) {
+		layout(size: 48, niche: true);
+	};
+};

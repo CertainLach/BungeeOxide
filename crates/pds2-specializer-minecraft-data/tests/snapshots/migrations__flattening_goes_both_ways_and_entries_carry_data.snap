@@ -1,0 +1,29 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: shown
+---
+pub fn contents(self, version: Version) -> Option<&'static [(u16, &'static Nbt)]> {
+		REGISTRY_CONTENTS[self as usize][version as usize]
+	}
+
+	pub fn data(self, version: Version) -> Option<&'static [(u16, &'static Nbt)]> {
+		REGISTRY_DATA[self as usize][version as usize]
+	}
+
+	pub fn flattening(self) -> Option<&'static Flattening> {
+		match self {
+			RegistryKey::Block => Some(&Flattening {pairs: &[(0, 0, 0), (1, 0, 1), (1, 1, 2), (17, 0, 4), (17, 4, 3)],
+			substitutes: &[(4, 1)],}),
+			_ => None,
+		}
+	}
+
+	use ::mc_root::registry::Nbt;
+
+pub static BLOCK_STONE: Nbt = Nbt::Compound(&[("hardness", Nbt::Float(1.5))]);
+
+pub static BLOCK_DATA: &[(u16, &Nbt)] = &[(1, &BLOCK_STONE)];
+
+pub use ::mc_v2::registry::BLOCK_STATES;
+
+pub use ::mc_v2::registry::BLOCK;

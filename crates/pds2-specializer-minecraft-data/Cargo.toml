@@ -1,0 +1,23 @@
+[package]
+name = "pds2-specializer-minecraft-data"
+version = "0.4.4"
+edition.workspace = true
+license.workspace = true
+description = "PDS2 specializer for minecraft-data protocols"
+
+[dependencies]
+anyhow.workspace = true
+genco.workspace = true
+phf_generator.workspace = true
+phf_shared.workspace = true
+pds2-core.workspace = true
+pds2-specializer-bytes.workspace = true
+pds2-specializer-generic.workspace = true
+pds2-specializer-protodef.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(prefer_ir)'] }

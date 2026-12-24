@@ -1,0 +1,33 @@
+---
+source: crates/pds2-specializer-minecraft-data/src/named.rs
+expression: old
+---
+def(LegacyItem) => container {
+	field(id) => i16;
+
+	field(damage) => i16;
+};
+
+def(slot) => union(Tag: i16) {
+	variant(_1, match: -1) => void;
+
+	default(value: ./item/id) => container {
+		field(count) => i8;
+
+		virtual_field(itemDamage, value: ./item/damage) => i16;
+
+		computed_field(item, value: (id: ../$tag, damage: ./itemDamage)) => LegacyItem;
+
+		field(nbt) => nbt;
+	};
+};
+
+namespace(play) {
+	def(packet_cooldown) => container {
+		virtual_field(itemID, value: varint(./item/id)) => varint;
+
+		computed_field(item, value: (id: i16(./itemID), damage: 0)) => LegacyItem;
+
+		field(ticks) => varint;
+	};
+};

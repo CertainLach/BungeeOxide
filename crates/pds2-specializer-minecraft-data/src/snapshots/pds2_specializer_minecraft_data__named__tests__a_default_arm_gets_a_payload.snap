@@ -1,0 +1,12 @@
+---
+source: crates/pds2-specializer-minecraft-data/src/named.rs
+expression: filled
+---
+def(item) {
+	argument(tag) => u8;
+}
+=> union(tag: $tag) {
+	variant(a, match: 0) => u8;
+
+	default => extension(type: varint(../$tag));
+};

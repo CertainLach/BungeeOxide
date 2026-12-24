@@ -1,0 +1,153 @@
+---
+source: crates/pds2-specializer-minecraft-data/tests/migrations.rs
+expression: "&out[out.find(\"pub fn up_v1_2\").unwrap()..out.find(\"pub trait Tag \").unwrap()]"
+---
+pub fn up_v1_2_v2_play_toClient_packet(
+	v: ::mc::v1::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v1::play::to_client::Packet::Tags(p) => {
+			let _0 = &p;
+			{
+				let mut items = Vec::new();
+				items.extend(crate::custom::seen(_0, cx)?);
+				items.push(::mc::v2::play::to_client::Packet::Tags(
+					up_v1_2_v2_play_toClient_packet_tags_Value_array_inline_varint(_0.clone(), cx)?,
+				));
+				items
+			}
+		}
+	})
+}
+
+pub fn up_v1_2_v2_play_toClient_packet_tags_Value_array_inline_varint(
+	v: ::mc::v1::play::to_client::PacketTags,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::PacketTagsValue>> {
+	let groups = [
+		("minecraft:block".to_owned(), v.block_tags),
+		("minecraft:item".to_owned(), v.item_tags),
+	].into_iter();
+	Ok(tag_groups(groups, Version::V1, Version::V2, true, cx))
+}
+
+pub fn down_v1_2_v1_play_toClient_packet(
+	v: ::mc::v2::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v1::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v2::play::to_client::Packet::Tags(p) => {
+			vec![::mc::v1::play::to_client::Packet::Tags(down_v1_2_v1_play_toClient_packet_tags(p, cx)?)]
+		}
+	})
+}
+
+pub fn down_v1_2_v1_play_toClient_packet_tags(
+	v: Vec<::mc::v2::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<::mc::v1::play::to_client::PacketTags> {
+	let mut v = v;
+	let mut taken = |registry: &str| {
+		let named = v.iter_mut().rfind(|g| bare(&g.tag_type) == registry);
+		named.map(|g| std::mem::take(&mut g.tags)).unwrap_or_default()
+	};
+	Ok(::mc::v1::play::to_client::PacketTags {
+		block_tags: converted_tags(
+			taken(RegistryKey::Block.name()),
+			RegistryKey::Block,
+			Version::V2,
+			Version::V1,
+			cx,
+		),
+		item_tags: converted_tags(
+			taken(RegistryKey::Item.name()),
+			RegistryKey::Item,
+			Version::V2,
+			Version::V1,
+			cx,
+		),
+	})
+}
+
+pub fn up_v2_3_v2_play_toClient_packet(
+	v: ::mc::v2::play::to_client::Packet,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::Packet>> {
+	Ok(match v {
+		::mc::v2::play::to_client::Packet::Tags(p) => vec![
+			::mc::v2::play::to_client::Packet::Tags(
+				up_v2_3_v2_play_toClient_packet_tags_Value_array_inline_varint(p, cx)?,
+			),
+		],
+	})
+}
+
+pub fn up_v2_3_v2_play_toClient_packet_tags_Value_array_inline_varint(
+	v: Vec<::mc::v2::play::to_client::PacketTagsValue>,
+	cx: &mut crate::Session,
+) -> crate::pds::convert::Result<Vec<::mc::v2::play::to_client::PacketTagsValue>> {
+	let groups = v.into_iter().map(|g| (g.tag_type, g.tags));
+	Ok(tag_groups(groups, Version::V2, Version::V3, true, cx))
+}
+
+impl Tag for ::mc::v1::TagsValue {
+	fn new(name: String, list: Vec<i32>) -> Self {
+		::mc::v1::TagsValue { tag_name: name, entries: list }
+	}
+
+	fn parts(self) -> (String, Vec<i32>) {
+		(self.tag_name, self.entries)
+	}
+}
+
+impl TagGroup for ::mc::v2::play::to_client::PacketTagsValue {
+	type Tag = ::mc::v1::TagsValue;
+
+	fn new(name: String, list: Vec<::mc::v1::TagsValue>) -> Self {
+		::mc::v2::play::to_client::PacketTagsValue { tag_type: name, tags: list }
+	}
+
+	fn parts(self) -> (String, Vec<::mc::v1::TagsValue>) {
+		(self.tag_type, self.tags)
+	}
+}
+
+static TAG_ENTRIES: &[&str] = &["#logs", "cloth", "log", "stick", "stone", "wool"];
+
+static TAGS: &[(RegistryKey, &[TagHistory])] = &[
+	(RegistryKey::Block, &[
+		TagHistory {
+			name: "burns",
+			since: &[(Version::V1, Some(&[0, 5])), (Version::V2, Some(&[0, 1]))],
+		},
+		TagHistory {
+			name: "carpets",
+			since: &[(Version::V1, Some(&[5])), (Version::V2, None)],
+		},
+		TagHistory {
+			name: "hard",
+			since: &[(Version::V2, Some(&[4]))],
+		},
+		TagHistory {
+			name: "logs",
+			since: &[(Version::V1, Some(&[2]))],
+		},
+		TagHistory {
+			name: "wool_carpets",
+			since: &[(Version::V2, Some(&[1]))],
+		},
+	]),
+	(RegistryKey::Item, &[
+		TagHistory {
+			name: "sticks",
+			since: &[(Version::V3, Some(&[3]))],
+		},
+	]),
+];
+
+type Renames = &'static [(Version, RegistryKey, &'static str, &'static str)];
+
+static RENAMED_TAGS: Renames = &[(Version::V2, RegistryKey::Block, "carpets", "wool_carpets")];
+
+static REPLACED_ENTRIES: Renames = &[(Version::V2, RegistryKey::Block, "wool", "cloth")];
