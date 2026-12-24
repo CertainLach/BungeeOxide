@@ -248,31 +248,6 @@ pub use self::void::Ty as Void;
 pub use self::void_option::Ty as VoidOption;
 pub use self::wire_type_mismatch::Ty as WireTypeMismatch;
 
-impl self::EmptyArray {
-	pub const ERROR_ID: u32 = 0xc7835234;
-	pub const ERROR_NAME: &'static str = "EmptyArray";
-}
-
-impl self::ElementTopBitSet {
-	pub const ERROR_ID: u32 = 0xbaa6fd4a;
-	pub const ERROR_NAME: &'static str = "ElementTopBitSet";
-}
-
-impl self::LengthMismatch {
-	pub const ERROR_ID: u32 = 0x5f169017;
-	pub const ERROR_NAME: &'static str = "LengthMismatch";
-}
-
-impl self::LengthOverflow {
-	pub const ERROR_ID: u32 = 0x619ed816;
-	pub const ERROR_NAME: &'static str = "LengthOverflow";
-}
-
-impl self::AssertionFailed {
-	pub const ERROR_ID: u32 = 0x2e8fc640;
-	pub const ERROR_NAME: &'static str = "AssertionFailed";
-}
-
 #[derive(Debug, thiserror::Error)]
 pub enum BitsError {
 	#[error(transparent)]

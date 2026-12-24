@@ -1,0 +1,21 @@
+---
+source: cmds/bungeeoxide-pds2/tests/lean.rs
+expression: table
+---
+What a decoder allocates at most: bytes, the same with the overhead of the allocator,
+and blocks. Each is a factor of the length of the input, and a constant.
+
+      bytes         heap         blocks
+  62 + 54      78 + 49     0.562 + 0   Chunk: Chunk / Section / Section_biomes
+  50 + 0       70 + 0      0.500 + 0   OldChunk: OldChunk
+
+Blocks allocated for one byte of input:
+ 0.562  Chunk: Chunk / Section / Section_biomes
+ 0.500  OldChunk: OldChunk
+
+Lists by the bytes they allocate for the least bytes of an item:
+   80  Chunk: Section, 480 for 6
+   32  Section_states: , 32 for 1
+   32  Section_biomes: , 32 for 1
+   32  OldChunk: , 32 for 1
+    1  OldChunk: , 448 for 514

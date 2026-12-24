@@ -1,0 +1,27 @@
+---
+source: cmds/bungeeoxide-pds2/tests/lean.rs
+expression: "format!(\"{bounded}\\n{unbounded}\")"
+---
+What a decoder allocates at most: bytes, the same with the overhead of the allocator,
+and blocks. Each is a factor of the length of the input, and a constant.
+
+      bytes         heap         blocks
+   1 + 17944    1 + 19503  0.062 + 33  Entries: Entries
+
+Blocks allocated for one byte of input:
+ 0.062  Entries: Entries
+
+Lists by the bytes they allocate for the least bytes of an item:
+   48  Entries: Entries_Value, 96 for 2
+
+What a decoder allocates at most: bytes, the same with the overhead of the allocator,
+and blocks. Each is a factor of the length of the input, and a constant.
+
+      bytes         heap         blocks
+  36 + 24      39 + 47     0.125 + 1   Entries: Entries / Entries_Value / u8
+
+Blocks allocated for one byte of input:
+ 0.125  Entries: Entries / Entries_Value / u8
+
+Lists by the bytes they allocate for the least bytes of an item:
+   48  Entries: Entries_Value, 96 for 2

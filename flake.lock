@@ -14,40 +14,6 @@
         "type": "github"
       }
     },
-    "crane_2": {
-      "locked": {
-        "lastModified": 1796168165,
-        "owner": "ipetkov",
-        "repo": "crane",
-        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ipetkov",
-        "repo": "crane",
-        "type": "github"
-      }
-    },
-    "flake-parts": {
-      "inputs": {
-        "nixpkgs-lib": [
-          "pds2",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796169493,
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hercules-ci",
-        "repo": "flake-parts",
-        "type": "github"
-      }
-    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -80,71 +46,15 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1796777375,
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "c2920233bec269cd1fc92fa244c70cccd11f4534",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "release-26.11",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "pds2": {
-      "inputs": {
-        "crane": "crane_2",
-        "flake-parts": "flake-parts",
-        "nixpkgs": "nixpkgs_2",
-        "rust-overlay": "rust-overlay",
-        "shelly": "shelly"
-      },
-      "locked": {
-        "lastModified": 1798069624,
-        "rev": "a07190d687861dfc9b154eb96f3bc62dd97b9d55",
-        "revCount": 183,
-        "type": "git",
-        "url": "file:///home/lach/Projects/deltarocks/pds2"
-      },
-      "original": {
-        "type": "git",
-        "url": "file:///home/lach/Projects/deltarocks/pds2"
-      }
-    },
     "root": {
       "inputs": {
         "crane": "crane",
         "flake-utils": "flake-utils",
         "nixpkgs": "nixpkgs",
-        "pds2": "pds2",
-        "rust-overlay": "rust-overlay_2"
+        "rust-overlay": "rust-overlay"
       }
     },
     "rust-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "pds2",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796734815,
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "00937cecb042acd8f76a06824f4af5c2fad1b043",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "rust-overlay_2": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
@@ -160,20 +70,6 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "shelly": {
-      "locked": {
-        "lastModified": 1793404176,
-        "owner": "CertainLach",
-        "repo": "shelly",
-        "rev": "69940450091885fab17a5e6e06428a2d3edfd4c0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "CertainLach",
-        "repo": "shelly",
         "type": "github"
       }
     },

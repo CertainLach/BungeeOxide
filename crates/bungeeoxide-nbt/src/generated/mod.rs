@@ -145,16 +145,6 @@ pub use self::virtual_field_mismatch::Ty as VirtualFieldMismatch;
 pub use self::void::Ty as Void;
 pub use self::wire_type_mismatch::Ty as WireTypeMismatch;
 
-impl self::LengthMismatch {
-	pub const ERROR_ID: u32 = 0x5f169017;
-	pub const ERROR_NAME: &'static str = "LengthMismatch";
-}
-
-impl self::LengthOverflow {
-	pub const ERROR_ID: u32 = 0x619ed816;
-	pub const ERROR_NAME: &'static str = "LengthOverflow";
-}
-
 #[derive(Debug, thiserror::Error)]
 pub enum BitsError {
 	#[error(transparent)]

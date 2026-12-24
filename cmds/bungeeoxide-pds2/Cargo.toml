@@ -1,0 +1,24 @@
+[package]
+name = "bungeeoxide-pds2"
+description = "PDS2 compiler with the specializer and tools for minecraft-data protocols"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+pds2-cli.workspace = true
+pds2-core.workspace = true
+pds2-specializer-bits.workspace = true
+pds2-specializer-bytes.workspace = true
+pds2-specializer-generic.workspace = true
+pds2-specializer-minecraft-data.workspace = true
+pds2-specializer-protodef.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+insta.workspace = true
+
+[lints]
+workspace = true

@@ -4,11 +4,13 @@ members = [
 	"cmds/bungeeoxide",
 	"cmds/bungeeoxide-convert-world",
 	"cmds/bungeeoxide-packet-dumper",
+	"cmds/bungeeoxide-pds2",
 	"minecraft/*",
 	"crates/bungeeoxide-pds-natives",
 	"crates/bungeeoxide-authlib",
 	"crates/bungeeoxide-converter",
 	"crates/bungeeoxide-nbt",
+	"crates/pds2-specializer-minecraft-data",
 ]
 default-members = ["cmds/bungeeoxide"]
 
@@ -89,7 +91,16 @@ bungeeoxide-converter = { version = "0.2.0", path = "crates/bungeeoxide-converte
 bungeeoxide-nbt = { version = "0.2.0", path = "crates/bungeeoxide-nbt" }
 
 pds-bytes-runtime = { version = "0.3.4" }
+pds2-cli = "0.4.4"
+pds2-core = "0.4.4"
+pds2-specializer-bits = "0.2.4"
+pds2-specializer-bytes = "0.3.4"
+pds2-specializer-generic = "0.3.4"
+pds2-specializer-minecraft-data = { version = "0.4.4", path = "crates/pds2-specializer-minecraft-data" }
+pds2-specializer-protodef = "0.3.4"
 phf = "0.13"
+phf_generator = "0.13"
+phf_shared = "0.13"
 
 aes = "0.8"
 anyhow = "1.0"
@@ -98,8 +109,10 @@ bytes = "1"
 clap = "4.5"
 flate2 = "1"
 futures = "0.3"
+genco = "0.20"
 hkdf = "0.12"
 hmac = "0.12"
+insta = "1.46"
 md-5 = "0.10"
 psm = "0.1.32"
 rand = "0.8"
@@ -118,4 +131,11 @@ ureq = { version = "3", default-features = false }
 x25519-dalek = "2"
 
 [patch.crates-io]
+pds-bits-runtime = { path = "../../Projects/deltarocks/pds2/crates/pds-bits-runtime" }
 pds-bytes-runtime = { path = "../../Projects/deltarocks/pds2/crates/pds-bytes-runtime" }
+pds2-cli = { path = "../../Projects/deltarocks/pds2/crates/pds2-cli" }
+pds2-core = { path = "../../Projects/deltarocks/pds2/crates/pds2-core" }
+pds2-specializer-bits = { path = "../../Projects/deltarocks/pds2/crates/pds2-specializer-bits" }
+pds2-specializer-bytes = { path = "../../Projects/deltarocks/pds2/crates/pds2-specializer-bytes" }
+pds2-specializer-generic = { path = "../../Projects/deltarocks/pds2/crates/pds2-specializer-generic" }
+pds2-specializer-protodef = { path = "../../Projects/deltarocks/pds2/crates/pds2-specializer-protodef" }

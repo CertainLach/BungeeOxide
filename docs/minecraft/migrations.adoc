@@ -119,7 +119,7 @@ Every version is a package, so `just gen` compiles a crate per version
 (`bungeeoxide-minecraft-v1-8`, ...), and `@!deduplicate` keeps one copy of
 what versions share: a definition lives in the first version that has it and
 later versions re-export it (see
-xref:../language/definitions.adoc[Definitions]). Natives sit at the top level,
+https://github.com/deltarocks/pds2/blob/trunk/docs/language/definitions.adoc[Definitions]). Natives sit at the top level,
 in `bungeeoxide-minecraft-root`.
 
 `migrations` comes from `pds2-specializer-minecraft-data`. It lists the
@@ -245,7 +245,7 @@ is in. A step with an `up` or `down` of its own for the type uses only those.
 
 === Rule expressions
 
-Rules use the xref:../language/expressions.adoc[expression language] on the source value.
+Rules use the https://github.com/deltarocks/pds2/blob/trunk/docs/language/expressions.adoc[expression language] on the source value.
 A type name in a cast means what it means in the schema of the version: `import`s with
 `as`, `def`s and `nominal` types. What an expression builds is of the newer version
 going up and of the older one going down, so names there are those of that version. A
@@ -717,6 +717,10 @@ one) and render the entry's decoration as vanilla clients do: its translation
 key with the `sender`, `target` and `content` parameters and its style, so
 data pack chat types work too. The rendered text goes through the same
 translation fallback.
+
+The chunk natives come with models for the `work` codec of `lean::model`. The models
+assume that a container with too few longs is an error, and that `chunkSections`
+finds the padding at the end in one pass.
 
 == Registries
 

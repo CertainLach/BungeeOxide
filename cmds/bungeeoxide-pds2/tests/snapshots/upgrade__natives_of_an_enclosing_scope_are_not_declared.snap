@@ -1,0 +1,13 @@
+---
+source: cmds/bungeeoxide-pds2/tests/upgrade.rs
+expression: "upgraded(\"def_native(UUID) { repr(rust::default) { layout(size: 16, align: 16); }; };\").unwrap()"
+---
+import("specializer:protodef", container);
+
+def(Entry) => container {
+	field(id) => UUID;
+
+	field(speed) => lpVec3;
+};
+
+@view borrow def_native(lpVec3);

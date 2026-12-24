@@ -1,0 +1,73 @@
+---
+source: cmds/bungeeoxide-pds2/tests/lean.rs
+expression: without_work_prelude(&model)
+---
+/-- Chunk -/
+def shape0 : Work.Shape :=
+  .seq (.call 2) (.sub (.many 0 none (.call 3)))
+
+/-- OldChunk -/
+def shape1 : Work.Shape :=
+  .seq (.seq (.read 1) (.many 0 none (.read 1))) (.twice (.seq (.many 0 none (.seq (.seq (.alt (.read 2) (.skip)) (.seq (.read 1) (.alt (.alt (.seq (.seq (.seq (.seq (.seq (.alt (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.many 0 none (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.peek 1)))) (.skip)) (.seq (.read 1) (.many 0 none (.read 1)))) (.read 512)) (.peek 8256)) (.many 0 none (.read 8))) (.take)) (.seq (.seq (.seq (.seq (.seq (.alt (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.many 0 none (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.peek 1)))) (.skip)) (.seq (.read 1) (.many 0 none (.read 1)))) (.read 4608)) (.peek 8768)) (.many 0 none (.read 8))) (.take))) (.fail)))) (.alt (.seq (.read 2048) (.alt (.read 2048) (.skip))) (.skip)))) (.alt (.alt (.skip) (.seq (.read 1024) (.peek 256))) (.alt (.seq (.read 256) (.peek 256)) (.fail)))))
+
+/-- varint -/
+def shape2 : Work.Shape :=
+  .seq (.seq (.many 0 none (.seq (.alt (.skip) (.fail)) (.read 1))) (.seq (.alt (.skip) (.fail)) (.read 1))) (.alt (.skip) (.fail))
+
+/-- Section -/
+def shape3 : Work.Shape :=
+  .seq (.seq (.call 4) (.call 5)) (.call 6)
+
+/-- i16be -/
+def shape4 : Work.Shape :=
+  .read 2
+
+/-- Section_states -/
+def shape5 : Work.Shape :=
+  .seq (.read 1) (.alt (.alt (.seq (.seq (.seq (.seq (.alt (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.many 0 none (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.peek 1)))) (.skip)) (.read 512)) (.peek 8256)) (.many 0 none (.read 8))) (.take)) (.seq (.seq (.seq (.seq (.alt (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.many 0 none (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.peek 1)))) (.skip)) (.read 4608)) (.peek 8768)) (.many 0 none (.read 8))) (.take))) (.alt (.fail) (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.alt (.take) (.skip)))))
+
+/-- Section_biomes -/
+def shape6 : Work.Shape :=
+  .seq (.read 1) (.alt (.alt (.seq (.seq (.seq (.seq (.seq (.alt (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.many 0 none (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.peek 1)))) (.skip)) (.seq (.read 1) (.many 0 none (.read 1)))) (.read 8)) (.peek 129)) (.many 0 none (.read 8))) (.take)) (.seq (.seq (.seq (.seq (.seq (.alt (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.many 0 none (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.peek 1)))) (.skip)) (.seq (.read 1) (.many 0 none (.read 1)))) (.read 32)) (.peek 132)) (.many 0 none (.read 8))) (.take))) (.alt (.fail) (.seq (.seq (.read 1) (.many 0 none (.read 1))) (.alt (.take) (.skip)))))
+
+def shapes : Work.Table Work.Shape :=
+  (.node (.node (.node .leaf shape3 .leaf) shape1 (.node .leaf shape5 .leaf)) shape0 (.node (.node .leaf shape4 .leaf) shape2 (.node .leaf shape6 .leaf)))
+
+def bounds : Work.Bounds where
+  slope := 34
+  natives := .leaf
+  types := (.node (.node (.node .leaf ⟨-194, 2⟩ .leaf) ⟨-31, 1⟩ (.node .leaf ⟨-65, 1⟩ .leaf)) ⟨-32, 3⟩ (.node (.node .leaf ⟨-67, 1⟩ .leaf) ⟨-33, 2⟩ (.node .leaf ⟨-65, 1⟩ .leaf)))
+
+/-- Every native has a model, so nothing is assumed. -/
+structure Unjustified (run : Work.Native) : Prop where
+
+theorem shapes_agree : shapes.agrees bounds bounds.types = true := by
+  decide +kernel
+
+theorem Unjustified.reads {run : Work.Native} (natives : Unjustified run) :
+  ∀ i n, bounds.natives.get i = some n → Work.Reads run i n :=
+  Work.Table.All.get (P := Work.Reads run) (at_ := fun i => i) (t := bounds.natives) .leaf
+
+/-- Decoding `len` units of input takes at most `34 * len + 4` steps, whether it fails or
+not, and decodes no more items than that. A decoder that read `used` of them took at most
+`34 * used + 0`. -/
+theorem Chunk.decode_work {run : Work.Native} (natives : Unjustified run)
+  {len used items steps : Nat} {ok : Bool}
+  (h : Work.Run shapes run (.call 0) len used items steps ok) :
+  used ≤ len ∧ items ≤ steps ∧ steps ≤ 34 * len + 4 ∧
+    (ok = true → steps ≤ 34 * used + 0) :=
+  Work.Run.total (b := bounds) shapes_agree natives.reads h
+    (x := ⟨-31, 4⟩) (by decide +kernel) (by decide) (by decide) (by decide)
+
+/-- Decoding `len` units of input takes at most `34 * len + 2` steps, whether it fails or
+not, and decodes no more items than that. A decoder that read `used` of them took at most
+`34 * used + 0`. -/
+theorem OldChunk.decode_work {run : Work.Native} (natives : Unjustified run)
+  {len used items steps : Nat} {ok : Bool}
+  (h : Work.Run shapes run (.call 1) len used items steps ok) :
+  used ≤ len ∧ items ≤ steps ∧ steps ≤ 34 * len + 2 ∧
+    (ok = true → steps ≤ 34 * used + 0) :=
+  Work.Run.total (b := bounds) shapes_agree natives.reads h
+    (x := ⟨-30, 2⟩) (by decide +kernel) (by decide) (by decide) (by decide)
+
+end Pds

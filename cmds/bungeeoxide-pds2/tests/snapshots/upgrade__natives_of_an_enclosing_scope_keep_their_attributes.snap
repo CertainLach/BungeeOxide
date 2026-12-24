@@ -1,0 +1,5 @@
+---
+source: cmds/bungeeoxide-pds2/tests/upgrade.rs
+expression: "upgraded(\"def_native(lpVec3);\").expect_err(\"should be rejected\")"
+---
+lpVec3: the enclosing declaration has other attributes than this native needs
