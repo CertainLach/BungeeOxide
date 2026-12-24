@@ -1,5 +1,5 @@
 use std::cell::RefCell;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use anyhow::{Context as _, Result, bail, ensure};
 use genco::lang::{Rust, rust};
@@ -116,6 +116,8 @@ struct Passed {
 
 struct Gen<'a> {
 	types: &'a TypeMap,
+	by_full_name: HashMap<String, TypeId>,
+	by_readable_name: HashMap<String, TypeId>,
 	names: RustNames<'a>,
 	elab: Elaborator<'a>,
 	base: BTreeMap<String, String>,
@@ -2263,8 +2265,16 @@ pub fn generate(
 	let tags: Vec<String> = data.versions.iter().map(|v| v.package.clone()).collect();
 	let base = data.base.clone();
 	let id_lists = IdLists::new(data, ctx)?;
+	let mut by_full_name = HashMap::new();
+	let mut by_readable_name = HashMap::new();
+	for (id, def) in &types.0 {
+		by_full_name.entry(full_name(types, *id)).or_insert(*id);
+		by_readable_name.entry(def.name.readable_name()).or_insert(*id);
+	}
 	let g = Gen {
 		types,
+		by_full_name,
+		by_readable_name,
 		names: ctx.names_in(namespace)?,
 		elab: Elaborator::new(types, reg),
 		alias_base: {
@@ -2322,7 +2332,7 @@ pub fn generate(
 		tags: tags.clone(),
 		data,
 	};
-	let roots_of = |tag: &str| -> BTreeMap<String, TypeId> {
+	let find_roots = |tag: &str| -> BTreeMap<String, TypeId> {
 		types
 			.0
 			.keys()
@@ -2334,6 +2344,11 @@ pub fn generate(
 			})
 			.collect()
 	};
+	let roots: HashMap<&str, _> = tags
+		.iter()
+		.map(|tag| (tag.as_str(), find_roots(tag)))
+		.collect();
+	let roots_of = |tag: &str| roots[tag].clone();
 	let mut dispatch = Vec::new();
 	let mut arms = Vec::new();
 	let mut root_names = BTreeSet::new();
@@ -2470,12 +2485,13 @@ pub fn generate(
 	for name in needs.keys().filter(|n| !hooks.contains(*n)) {
 		g.error(format!("every step: hook({name}): nothing is `hooked` with custom({name})"));
 	}
-	packets.retain(|id, _| {
-		tags.iter().any(|tag| {
-			let mut roots = roots_of(tag).into_iter();
-			roots.any(|(root, at)| at == *id && root_names.contains(&root))
-		})
-	});
+	let live: BTreeSet<TypeId> = roots
+		.values()
+		.flatten()
+		.filter(|(root, _)| root_names.contains(*root))
+		.map(|(_, id)| *id)
+		.collect();
+	packets.retain(|id, _| live.contains(id));
 	let states = !data.states.is_empty();
 	let observed = states.then(|| g.observed(&packets, root_variant));
 	let errors = g.errors.borrow();

@@ -370,18 +370,8 @@ impl<'g> Gen<'g> {
 	}
 
 	pub(super) fn type_named(&self, name: &str, version: usize) -> Option<TypeId> {
-		let find = |name: &str| {
-			let mut types = self.types.0.iter();
-			types
-				.find(|(_, d)| d.name.readable_name() == name)
-				.map(|(id, _)| *id)
-		};
-		let exact = |name: &str| {
-			let mut types = self.types.0.keys();
-			types
-				.find(|id| full_name(self.types, **id) == name)
-				.copied()
-		};
+		let find = |name: &str| self.by_readable_name.get(name).copied();
+		let exact = |name: &str| self.by_full_name.get(name).copied();
 		let mut name = name.to_owned();
 		let mut own = format!("{}::{name}", self.tags[version]);
 		for _ in 0..self.data.aliases.len() {
